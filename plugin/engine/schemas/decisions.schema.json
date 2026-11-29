@@ -42,6 +42,32 @@
         }
       }
     },
+    "localStoryboard": {
+      "type": "object",
+      "description": "是否需要第 6 道预览局部分镜；明确为 false 时该工序不适用",
+      "required": [
+        "status"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "confirmed",
+            "unknown"
+          ]
+        },
+        "value": {
+          "type": "boolean"
+        },
+        "source": {
+          "type": "string"
+        },
+        "confirmedAt": {
+          "type": "string"
+        }
+      }
+    },
     "aspects": {
       "type": "object",
       "required": [

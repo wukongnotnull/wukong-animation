@@ -40,7 +40,7 @@ test('voice stage discovers full recordings and formal sentence timing while wor
   assert.equal(catalog.items.find(item => item.relativePath === 'storyboard.md').step, 5);
 });
 
-test('storyboard, preview, main, variant and draft deliverables map to stages five through nine', t => {
+test('storyboard, preview, main, variant and draft deliverables map to stages five, seven through ten', t => {
   const f = fixture(t);
   const film = { title: '工序映射', style: 'ink-wash', size: [160, 90], fps: 10, seed: 1, shots: [{ id: 's01', file: 's01.js', duration: 1 }], audio: { voice_source: 'none' }, variants: { '9:16': {} } };
   f.put('film.json', JSON.stringify(film));
@@ -48,9 +48,9 @@ test('storyboard, preview, main, variant and draft deliverables map to stages fi
   f.put('.wka/final-delivery.json', JSON.stringify({ artifacts: [{ slot: '16:9/draft/jianying', path: path.join(f.dir, 'draft') }] }));
   const catalog = workbenchCatalog(f.dir), item = label => catalog.items.find(i => i.label === label);
   assert.deepEqual(catalog.warnings, []);
-  assert.equal(item('分镜稿').step, 5); assert.equal(item('小样视频').step, 6);
-  assert.equal(item('成片视频').step, 7); assert.equal(item('竖屏成片').step, 8); assert.equal(item('剪映草稿').step, 9);
-  assert.equal(catalog.notApplicable.has(8), false); assert.equal(catalog.notApplicable.has(9), false);
+  assert.equal(item('分镜稿').step, 5); assert.equal(item('小样视频').step, 7);
+  assert.equal(item('成片视频').step, 8); assert.equal(item('竖屏成片').step, 9); assert.equal(item('剪映草稿').step, 10);
+  assert.equal(catalog.notApplicable.has(6), false); assert.equal(catalog.notApplicable.has(9), false); assert.equal(catalog.notApplicable.has(10), false);
 });
 
 test('only explicitly absent voice is not applicable; unknown and missing recordings block', t => {
@@ -178,11 +178,11 @@ test('explicit recheck accepts the new dependency context without rewriting hist
 
 test('unknown scans are references; removed files keep a navigable history in their stage', t => {
   const f = fixture(t); f.put('review/reference.txt', '仅参考');
-  let item = f.stage(6).items.find(i => i.path.endsWith('reference.txt'));
+  let item = f.stage(7).items.find(i => i.path.endsWith('reference.txt'));
   assert.equal(item.required, false); assert.equal(item.category, 'reference');
   const note = api.addWorkbenchNote(f.dir, { artifactId: item.id, versionId: item.current.id, text: '参考建议' });
   fs.rmSync(path.join(f.dir, 'review/reference.txt'));
-  item = f.stage(6).items.find(i => i.id === item.id);
+  item = f.stage(7).items.find(i => i.id === item.id);
   assert.ok(item, '已移除文件必须能在原阶段访问'); assert.equal(item.availability, 'historical');
   assert.equal(item.notes[0].id, note.id); assert.equal(fs.readFileSync(api.workbenchFile(f.dir, item.id, item.current.id).file, 'utf8'), '仅参考');
 });
@@ -190,14 +190,14 @@ test('unknown scans are references; removed files keep a navigable history in th
 test('each media version stores its own shot context and does not invent it for legacy versions', t => {
   const f = fixture(t), film = { title: '结构', shots: [{ id: 's01', duration: 2 }, { id: 's02', duration: 3 }] };
   f.put('film.json', JSON.stringify(film)); f.put('review/小样.mp4', 'immutable media fixture; no encoding');
-  const old = f.stage(6).items.find(i => i.path.endsWith('小样.mp4')).current;
+  const old = f.stage(7).items.find(i => i.path.endsWith('小样.mp4')).current;
   assert.deepEqual(old.context.shots.map(s => [s.id, s.start, s.duration]), [['s01', 0, 2], ['s02', 2, 3]]);
   film.shots.reverse(); f.put('film.json', JSON.stringify(film)); f.put('review/小样.mp4', 'second media fixture');
-  let item = f.stage(6).items.find(i => i.path.endsWith('小样.mp4'));
+  let item = f.stage(7).items.find(i => i.path.endsWith('小样.mp4'));
   assert.equal(item.current.context.shots[0].id, 's02'); assert.equal(item.versions[0].context.shots[0].id, 's01');
   const file = path.join(f.dir, '.wka/workbench.json'), ledger = JSON.parse(fs.readFileSync(file));
   delete ledger.artifacts.find(a => a.id === item.id).versions[0].context; fs.writeFileSync(file, JSON.stringify(ledger));
-  item = f.stage(6).items.find(i => i.id === item.id); assert.equal(item.versions[0].context, undefined);
+  item = f.stage(7).items.find(i => i.id === item.id); assert.equal(item.versions[0].context, undefined);
 });
 
 test('blocking feedback survives replacement and repair awaits explicit current-result verification', t => {

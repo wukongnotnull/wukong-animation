@@ -144,7 +144,7 @@ test('HTTP report exposes complete voice recordings in stage four and streams th
   fs.writeFileSync(path.join(f.film, 'review/台词/台词定位.md'), '# 录音内句段');
   fs.writeFileSync(path.join(f.film, 'review/台词/逐词时间表.md'), '# 可选参考');
   const report = await (await f.request('/api/report?film=' + f.id)).json(), stage = report.stages.find(s => s.step === 4);
-  assert.equal(report.stages.length, 9);
+  assert.equal(report.stages.length, 10);
   const recording = stage.items.find(i => i.relativePath === 'full.wav');
   assert.equal(recording.required, true); assert.equal(recording.kind, 'audio');
   assert.equal(stage.items.find(i => i.relativePath.endsWith('台词定位.md')).required, true);
@@ -317,7 +317,7 @@ test('CLI capture and pending work from a copied plugin without opening a server
   const run = args => spawnSync(process.execPath, [path.join(copy, 'plugin/engine/bin/wka.mjs'), ...args], { cwd: f.root, encoding: 'utf8', timeout: 10000 });
   const capture = run(['workbench', f.film, '--capture']);
   assert.equal(capture.status, 0, capture.stderr);
-  assert.equal(JSON.parse(capture.stdout).stages.length, 9);
+  assert.equal(JSON.parse(capture.stdout).stages.length, 10);
   const pending = run(['workbench', f.film, '--pending']);
   assert.equal(pending.status, 0, pending.stderr); assert.ok(Array.isArray(JSON.parse(pending.stdout).notes));
 });

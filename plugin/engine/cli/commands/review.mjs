@@ -18,8 +18,9 @@ import { fail } from '../context.mjs';
 
 import { requireVoiceReview } from '../../core/voice-review.mjs';
 import { PRODUCTION_ROLES } from '../../core/state.mjs';
+import { checkLocalStoryboard } from '../../core/local-storyboard.mjs';
 
-const { voice: VOICE_STEP, storyboard: SHOT_SIZE_STEP, proxy: PROXY_STEP,
+const { voice: VOICE_STEP, storyboard: SHOT_SIZE_STEP, localStoryboard: LOCAL_STORYBOARD_STEP, proxy: PROXY_STEP,
   final: FINAL_REVIEW_STEP, variant: VARIANT_STEP } = PRODUCTION_ROLES;
 
 export function reviewCommands({ pos, opt, log, aspectOpt }) {
@@ -60,6 +61,10 @@ export function reviewCommands({ pos, opt, log, aspectOpt }) {
         const problems = checkShotSizes(loadFilm(pos[0], { requireShots: false }).film.shots);
         if (problems.length && !opt('force')) fail(`景别检查未通过，分镜先别签批：\n  ${problems.join('\n  ')}\n  改 film.json 的 shots[].size 和 storyboard.md 的景别栏；确实要这样拍，加 --force`);
         if (problems.length) note = `${note}（景别检查未通过：${problems.join('；')}）`;
+      }
+      if (decision === 'approved' && step === LOCAL_STORYBOARD_STEP) {
+        const checked = checkLocalStoryboard(pos[0], shotHashes(pos[0]));
+        if (!checked.ok) fail(`局部分镜样片不能签批：\n  ${checked.errors.join('\n  ')}`);
       }
       const pendingFile=path.join(path.resolve(pos[0]),'.wka/pending-approval.json');
       const pending=readJson(pendingFile),id=String(opt('approval-id')||(pending?.status!=='completed'&&pending?.note===note?pending.id:crypto.randomUUID()));

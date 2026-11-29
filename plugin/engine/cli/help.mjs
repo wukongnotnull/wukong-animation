@@ -19,10 +19,11 @@ export const HELP = `wka —— wukong-animation 引擎命令行。
   wka still <片目录> [--frames N] [--at s02:1.5,s03:2] [--word-review] [--proxy] [--aspect 9:16] [--isolated]   静帧 + 接触表（--isolated 配合 --at 并行自查主版，输出到本批临时目录）
   wka animatic <片目录> [--proxy] [--aspect 9:16]   动态分镜：代表帧按镜头时长排成粗片并配上声轨
   wka render <片目录> [--proxy] [--only s01,s03] [--force] [--aspect 9:16]   渲染（--proxy 为小样；--aspect 出副版）
+  wka storyboard-preview <片目录> --only s01,s03 [--native]   预览局部分镜（第 6 道）：选定镜头的样片，只带已批准人声
   wka preview <片目录> [--only s01,s03] [--native] [--force] [--aspect 9:16]   日常局部小样（--native 原画质与原帧率）
   wka clean <片目录> --render-cache [--aspect 9:16]   主动清理当前画幅的可再生渲染缓存
   wka clean <片目录> --deep [--yes]   深度清理：先列清单；加 --yes 才删缓存、可再生的审阅副本和无引用的工作台对象
   wka align-voice <片目录> [--words|--prepare --binary 路径 --model 路径|--status|--import 时间点.json --confirm "用户确认说明"]  本地台词定位；默认同时生成逐词时间表，--words 只重算词表
-  wka soundtrack <片目录>           制作小样内的声轨：用户录音 + 配乐 + 音效 + 环境声，写入声音同步点（不要求镜头文件已写好）
+  wka soundtrack <片目录>           第 7 道制作小样内的声轨：用户录音 + 配乐 + 音效 + 环境声，写入声音同步点（不要求镜头文件已写好）
   wka sfx <片目录> [--list]         录音音效：--list 只列来源与大小（给用户确认），不带参数则下载并处理
   wka final <片目录> [--proxy] [--only ...] [--formats mp4,gif] [--aspect 9:16|all]   制作成片：渲染、混音和编码`;

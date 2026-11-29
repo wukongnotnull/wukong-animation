@@ -10,6 +10,7 @@ import { commandContext } from './context.mjs';
 import { reviewCommands } from './commands/review.mjs';
 import { commitSnapshot } from '../core/project.mjs';
 import { finalDeliveryReport } from '../core/final-delivery.mjs';
+import { PRODUCTION_ROLES } from '../core/state.mjs';
 import { scopedPath, workbenchJson } from '../core/workbench-catalog.mjs';
 import { readWorkbenchReport, workbenchFile, workbenchOriginal, workbenchPending, addWorkbenchNote, recordWorkbenchRepair, resolveWorkbenchNote, checkWorkbenchArtifact, decideWorkbenchStage } from '../core/workbench.mjs';
 import { readWorkbenchUI, writeWorkbenchUI, workbenchStatus } from '../core/workbench-ui.mjs';
@@ -91,7 +92,7 @@ function reveal(file) {
 }
 async function signoffExisting({ dir, step, note, id, openStatus }) {
   const args = ['signoff', dir, note, '--step', String(step), '--approval-id', id], logs = [];
-  if ([7, 8, 9].includes(step)) {
+  if ([PRODUCTION_ROLES.final, PRODUCTION_ROLES.variant, PRODUCTION_ROLES.draft].includes(step)) {
     const report = finalDeliveryReport(dir), set = report.reviewSets[step];
     if (set?.bindings.length) args.push('--delivery-revision', set.deliveryRevision);
     if (openStatus) args.push('--open-status', openStatus);

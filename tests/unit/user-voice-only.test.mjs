@@ -23,7 +23,7 @@ test('人声规范区分录音内定位与全片编排，并保留冲突决策',
  assert.match(voice, /完整录音.*实长/);
  assert.match(voice, /内部节奏.*语义定位.*返审人声/);
  for (const file of ['README.md', 'plugin/skills/film/SKILL.md', 'docs/WORKBENCH.md']) {
-  assert.match(read(file), /9 道工序.*最多 8 个审片节点/);
+  assert.match(read(file), /10 道工序.*最多 9 个审片节点/);
  }
  assert.doesNotMatch(read('README.md'), /也可以用 AI 配音/);
 });

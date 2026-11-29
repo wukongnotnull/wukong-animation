@@ -38,6 +38,7 @@ export function commandsFor(context) {
     'still': { preflight: 'film', lock: isolatedStill ? 'none' : 'film', active: !isolatedStill, observe: !isolatedStill, run: groups['media']['still'] },
     'animatic': { preflight: 'film', lock: 'film', active: true, run: groups['media']['animatic'] },
     'preview': { preflight: 'film', lock: 'film', active: true, run: groups['media']['preview'] },
+    'storyboard-preview': { preflight: 'film', lock: 'film', active: true, run: groups['media']['storyboard-preview'] },
     'clean': { preflight: 'film', lock: 'film', active: true, run: groups['media']['clean'] },
     'render': { preflight: 'film', lock: 'film', active: true, run: groups['media']['render'] },
     'align-voice': { preflight: 'film', lock: 'film', active: false, run: groups['audio']['align-voice'] },

@@ -45,7 +45,7 @@
 | `voices[].kind` | vo 画外音 / dialogue 对白 / os 画外在场人声 / live 同期声；全部来自用户录音 |
 | `voices[].chars` | `true` 时 `wka soundtrack` 给这一句的每个字写同步点 `名#1`、`名#2`……（按停顿分句、句内均分的近似时间），镜头里用 `s.cueChars('名')` 读。题字等屏幕文字要逐字跟着人声出现时用 |
 | `voices[].speaker` | 说话的人或声音来源，对应标记括号里的内容，如 `对白（老者）` 写 `"speaker": "老者"` |
-| `export.formats` | 已注册的导出器：`mp4` / `gif` / `png-seq` / `jianying`（剪映草稿，直接写进剪映草稿目录；不写进这里，等 ⑥ 成片定版后在第 9 道用 `wka final <片> --formats jianying` 单独导出） |
-| `variants` | 副版画幅（第 8 道调整画幅用）：键是画幅，如 `"variants": { "9:16": {} }`；主版画幅就是 `size`。值里可覆盖 `export.name`（缺省为主版名加 `-<后缀>`，如 `chenwu-9x16`）。主版和副版的画幅都必须在风格 `style.json` 的 `aspects` 里。副版尺寸按主版短边等比推出（主版 1920×1080 时 9:16 副版为 1080×1920）；分镜稿、时长、`cues`、声音两版共用。没有这个字段即只出主版 |
+| `export.formats` | 已注册的导出器：`mp4` / `gif` / `png-seq` / `jianying`（剪映草稿，直接写进剪映草稿目录；不写进这里，等 ⑥ 成片定版后在第 10 道用 `wka final <片> --formats jianying` 单独导出） |
+| `variants` | 副版画幅（第 9 道调整画幅用）：键是画幅，如 `"variants": { "9:16": {} }`；主版画幅就是 `size`。值里可覆盖 `export.name`（缺省为主版名加 `-<后缀>`，如 `chenwu-9x16`）。主版和副版的画幅都必须在风格 `style.json` 的 `aspects` 里。副版尺寸按主版短边等比推出（主版 1920×1080 时 9:16 副版为 1080×1920）；分镜稿、时长、`cues`、声音两版共用。没有这个字段即只出主版 |
 
 旧字段名 `voiceover` / `vo_source` 仍能读取，`wka soundtrack` 会提示改成新名；新旧两个名字同时出现会报错。

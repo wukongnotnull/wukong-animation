@@ -32,15 +32,15 @@ for (const flow of [5, 7]) test(`flow ${flow} 所有旧项目制作入口先拒�
   }
 });
 
-test('新简报与初始化共享新身份，补齐影片后仍可按九道流程恢复', async t => {
+test('新简报与初始化共享新身份，补齐影片后仍可按十道流程恢复', async t => {
   const { root } = project(t), dir = path.join(root, 'films', '新片');
   const brief = await cli(['brief', '新片', '--dir', root]); assert.equal(brief.code, 0, brief.error.join('\n'));
-  assert.equal(readProgress(dir).flow, 8);
+  assert.equal(readProgress(dir).flow, 9);
   const init = await cli(['init', '新片', '--style', 'ink-wash', '--dir', root]); assert.equal(init.code, 0, init.error.join('\n'));
-  assert.equal(readProgress(dir).flow, 8); assert.equal(readProgress(dir).step, 1);
+  assert.equal(readProgress(dir).flow, 9); assert.equal(readProgress(dir).step, 1);
   const film = JSON.parse(fs.readFileSync(path.join(dir, 'film.json'), 'utf8'));
   assert.notEqual(film.audio?.voice_source, 'ai'); assert.equal(film.subtitles?.mode ?? 'none', 'none');
-  const status = await cli(['status', root]); assert.equal(status.code, 0); assert.match(status.log.join('\n'), /历史项目（只读）/); assert.match(status.log.join('\n'), /1\/9/);
+  const status = await cli(['status', root]); assert.equal(status.code, 0); assert.match(status.log.join('\n'), /历史项目（只读）/); assert.match(status.log.join("\n"), /1\/10/);
 });
 
 test('旧片补简报或补影片工程拒绝，原目录保持不变', async t => {

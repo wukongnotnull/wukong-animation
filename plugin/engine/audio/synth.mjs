@@ -8,10 +8,16 @@
 //   synth.bed(buf, { from: 0, to: 15, gain: 0.5 });     // 口播片的铺底背景音乐
 //   synth.reverb(buf, { mix: 0.3, size: 0.8 });
 //   synth.writeWav(buf, 'audio/generated/score.wav');
+import { beatGrid } from './music-beats.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 
 export const SR = 48000;
+
+/** 按速度、拍号和首个强拍算出每一拍与每小节强拍的时间（秒）：{ beats, bars }。配乐脚本把同一份声明作为 grid 返回。 */
+export function grid(o) {
+  return beatGrid(o);
+}
 
 /** 创建一段静音缓冲。 */
 export function buffer(seconds, sr = SR) {

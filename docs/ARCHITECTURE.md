@@ -55,7 +55,7 @@ wukong-animation/                          # GitHub 仓库
     │   ├── state.json  decisions.json  final-delivery.json            # 进度、签批、决定、交付账本
     │   ├── voice-alignment.json  word-timeline.json  review-notes.json  materials-origin.json
     │   ├── operations.json  voice-sources.json  main-check.json       # 本机状态（不进 git）
-    │   └── approved/           # 第 8 道成片签批时的主版定稿快照（不进 git）
+    │   └── approved/           # 第 9 道成片签批时的主版定稿快照（不进 git）
     └── .cache/                 # 只放可删除的缓存（不进 git）
         ├── <后缀>/             # 每个画幅的片段、拼接结果、QC 中间数据
         └── mix.wav  operation.lock  render-speed.json
@@ -93,7 +93,7 @@ shots/*.js + 镜头哈希 ──► ShotCache ──命中──► 复用片段
 
 `film.json` 的 `size` 是主版画幅，`variants` 里是副版（如 `"9:16": {}`）。命令加 `--aspect <副版>` 处理副版：`core/variants.mjs` 把画幅解析成尺寸（按主版短边等比推出）、画幅后缀和各类路径，`loadFilm` 换上副版尺寸，镜头有覆盖文件 `sNN.<后缀>.<扩展名>` 时换成它。镜头表、`cues`、声轨两版共用；镜头从 `s.aspect` / `s.orientation` 知道当前画幅。
 
-主版第 8 道签批时，`core/approval.mjs` 把每镜哈希记进 `state.json`、片段存到 `.wka/approved/`；渲染副版前重算主版哈希，变了的镜头重渲后与快照逐帧比 PSNR（> 50 dB 且帧数相同算不变），写 `review/QC/主版不变报告-<后缀>.md`。副版在第 7 道签批时记下当时的主版哈希，主版之后重新签批且哈希变了，副版就过期，`wka final` 拒绝输出。
+主版第 9 道签批时，`core/approval.mjs` 把每镜哈希记进 `state.json`、片段存到 `.wka/approved/`；渲染副版前重算主版哈希，变了的镜头重渲后与快照逐帧比 PSNR（> 50 dB 且帧数相同算不变），写 `review/QC/主版不变报告-<后缀>.md`。副版在第 8 道签批时记下当时的主版哈希，主版之后重新签批且哈希变了，副版就过期，`wka final` 拒绝输出。
 
 ## 三类插槽
 

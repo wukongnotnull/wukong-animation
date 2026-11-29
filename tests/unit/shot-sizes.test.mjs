@@ -52,7 +52,7 @@ function filmWith(sizes) {
 
 test('signoff --step 5 refuses a storyboard that breaks the size rules and records nothing', () => {
   const dir = filmWith(['近景', '特写', '特写', '远景']);
-  const r = spawnSync(process.execPath, [WKA, 'signoff', dir, '分镜签批', '--step', '5'], { encoding: 'utf8' });
+  const r = spawnSync(process.execPath, [WKA, 'signoff', dir, '分镜签批', '--step', '6'], { encoding: 'utf8' });
   assert.notEqual(r.status, 0);
   assert.match(r.stderr, /s02 和 s03 都是特写/);
   assert.equal(readProgress(dir).step || 0, 0);
@@ -61,10 +61,10 @@ test('signoff --step 5 refuses a storyboard that breaks the size rules and recor
 
 test('signoff --step 5 --force records the sign-off with the problems attached', () => {
   const dir = filmWith(['近景', '特写', '特写', '远景']);
-  const r = spawnSync(process.execPath, [WKA, 'signoff', dir, '分镜签批', '--step', '5', '--force'], { encoding: 'utf8' });
+  const r = spawnSync(process.execPath, [WKA, 'signoff', dir, '分镜签批', '--step', '6', '--force'], { encoding: 'utf8' });
   assert.equal(r.status, 0, r.stderr);
   const st = readProgress(dir);
-  assert.equal(st.step, 6);
+  assert.equal(st.step, 7);
   assert.match(st.history.at(-1).note, /^分镜签批（景别检查未通过：s02 和 s03 都是特写/);
   fs.rmSync(dir, { recursive: true, force: true });
 });

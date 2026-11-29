@@ -134,8 +134,8 @@ test('queue filters find feedback and historical items; restoration never substi
   assert.match(restorePosition(report, { step: 2, item: 'a', version: 'missing' }).message, /版本/);
   assert.equal(restorePosition(report, null).item, 'a');
   assert.equal(restorePosition(report, { overview: true }).item, 'a');
-  assert.equal(restorePosition(report, { step: 9, item: 'gone' }).item, 'a');
-  assert.match(restorePosition(report, { step: 9, item: 'gone' }).message, /当前可用成果/);
+  assert.equal(restorePosition(report, { step: 10, item: 'gone' }).item, 'a');
+  assert.match(restorePosition(report, { step: 10, item: 'gone' }).message, /当前可用成果/);
   assert.notEqual(noteKey('film-a', 'a', 'v1'), noteKey('film-a', 'a', 'v2'));
   assert.notEqual(stageKey('film-a', 2, 'r'), stageKey('film-b', 2, 'r'));
   assert.equal(formatClock(8.5334), '00:08.53');

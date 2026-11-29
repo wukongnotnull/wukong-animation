@@ -42,7 +42,7 @@ test('consecutive runner calls return independent 1/0/2/0 outcomes with one erro
     const before = {argv: [...process.argv], cwd: process.cwd(), exitCode: process.exitCode};
     const out=[], errors=[], io={log:(...args)=>out.push(args.join(' ')),error:(...args)=>errors.push(args.join(' '))};
     assert.equal(await runCli(['signoff',${JSON.stringify(f.root)},'probe','--step','999'],io),1);
-    assert.deepEqual(errors,['✗ --step 取 1–10']);
+    assert.deepEqual(errors,['✗ --step 取 1–11']);
     assert.equal(await runCli(['help'],io),0);
     out.length=0;
     assert.equal(await runCli(['delivery',${JSON.stringify(f.root)},'--json'],io),2);
@@ -59,7 +59,7 @@ test('retained command policies stay stable; removed capabilities are absent', a
   assert.ok(fs.existsSync(file), 'the single command catalog is not yet implemented');
   const { commandsFor } = await import(pathToFileURL(file));
   const commands = commandsFor({ pos: [], opt: (_name, fallback = null) => fallback, log() {} });
-  assert.deepEqual(Object.entries(commands).filter(([name]) => !['workbench','align-voice','estimate','materials','recheck','storyboard-preview'].includes(name)).map(([command, { preflight, lock, active, run }]) => {
+  assert.deepEqual(Object.entries(commands).filter(([name]) => !['workbench','align-voice','estimate','materials','recheck','storyboard-preview','music'].includes(name)).map(([command, { preflight, lock, active, run }]) => {
     assert.equal(typeof run, 'function', command);
     return { command, preflight, lock, active };
   }), baseline.policies.filter(p => !['audition','subtitles'].includes(p.command)));
@@ -67,6 +67,8 @@ test('retained command policies stay stable; removed capabilities are absent', a
   assert.equal(typeof run, 'function'); assert.deepEqual(policy, { preflight: 'none', lock: 'none', active: false });
   const { run: storyboardRun, ...storyboardPolicy } = commands['storyboard-preview'];
   assert.equal(typeof storyboardRun, 'function'); assert.deepEqual(storyboardPolicy, { preflight: 'film', lock: 'film', active: true });
+  const { run: musicRun, ...musicPolicy } = commands.music;
+  assert.equal(typeof musicRun, 'function'); assert.deepEqual(musicPolicy, { preflight: 'film', lock: 'film', active: true });
 });
 
 test('CLI output, help aliases, usage errors and streams match the frozen baseline', t => {

@@ -44,7 +44,7 @@ test('真实CLI在没有分镜时完成剧本、人声交付和签批并保留�
   assert.ok(report.items.some(item => item.kind === '人声录音' && item.status === 'current'));
   assert.equal(report.items.every(item => item.openStatus === 'not-tested'), true);
   ok(run('signoff', dir, '人声试听通过', '--step', '4', '--approval-id', 'voice-1'));
-  assert.equal(readProgress(dir).step, 5);
+  assert.equal(readProgress(dir).step, 5, '人声通过后进入制作配乐');
   assert.equal(voiceReviewStatus(dir).approved, true);
   assert.deepEqual(fs.readFileSync(path.join(dir, 'voice.wav')), recording);
   const manifest = JSON.parse(fs.readFileSync(path.join(dir, 'review/交付/delivery-manifest.json')));
@@ -59,7 +59,7 @@ test('未批准的人声阻塞分镜签批，force 不能绕过', t => {
   const film = JSON.parse(fs.readFileSync(path.join(dir, 'film.json')));
   fs.writeFileSync(path.join(dir, 'film.json'), JSON.stringify({ ...film, shots: [{ id: 's01', file: 's01.js', duration: 1, size: '全景' }] }));
   fs.writeFileSync(path.join(dir, 'storyboard.md'), '# 分镜稿');
-  const result = run('signoff', dir, '分镜通过', '--step', '5', '--force');
+  const result = run('signoff', dir, '分镜通过', '--step', '6', '--force');
   assert.notEqual(result.status, 0); assert.match(result.stderr, /人声.*签批|人声.*过期/);
   assert.equal(readProgress(dir).history.length, 0);
 });

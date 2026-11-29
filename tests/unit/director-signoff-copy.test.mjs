@@ -27,7 +27,7 @@ test('voice has a formal sign-off before storyboarding and final review sets shi
   assert.match(stage, /词表.*pending.*不阻塞/);
   assert.match(stage, /none.*自动跳过/);
   assert.match(stage, /缺.*录音.*暂停/);
-  for (const step of [8, 9, 10]) {
+  for (const step of [9, 10, 11]) {
     const section = skill.split(`### 第 ${step} 道 · `)[1]?.split('### 第 ')[0];
     assert.ok(section?.includes(`reviewSets[${step}].deliveryRevision`));
   }

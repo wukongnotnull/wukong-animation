@@ -42,9 +42,71 @@
         }
       }
     },
+    "music": {
+      "type": "object",
+      "description": "配乐来源：user 客户提供、synth 导演合成、none 不要配乐（第 5 道不适用）",
+      "required": [
+        "status"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "confirmed",
+            "unknown"
+          ]
+        },
+        "value": {
+          "type": "string",
+          "enum": [
+            "user",
+            "synth",
+            "none"
+          ]
+        },
+        "source": {
+          "type": "string"
+        },
+        "confirmedAt": {
+          "type": "string"
+        }
+      }
+    },
+    "musicFit": {
+      "type": "object",
+      "description": "客户配乐与镜头总时长不一致时的处理：trim 截短、fade 淡出、loop 循环",
+      "required": [
+        "status"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "confirmed",
+            "unknown"
+          ]
+        },
+        "value": {
+          "type": "string",
+          "enum": [
+            "trim",
+            "fade",
+            "loop"
+          ]
+        },
+        "source": {
+          "type": "string"
+        },
+        "confirmedAt": {
+          "type": "string"
+        }
+      }
+    },
     "localStoryboard": {
       "type": "object",
-      "description": "是否需要第 6 道预览局部分镜；明确为 false 时该工序不适用",
+      "description": "是否需要第 7 道预览局部分镜；明确为 false 时该工序不适用",
       "required": [
         "status"
       ],

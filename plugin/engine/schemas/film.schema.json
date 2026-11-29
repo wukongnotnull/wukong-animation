@@ -81,7 +81,7 @@
               "特写",
               "大特写"
             ],
-            "description": "景别（画面框多大），与 storyboard.md 的景别栏一致。第 5 道签批时 wka 检查：每镜都写、4 镜及以上至少 3 种、相邻两镜不同"
+            "description": "景别（画面框多大），与 storyboard.md 的景别栏一致。第 6 道签批时 wka 检查：每镜都写、4 镜及以上至少 3 种、相邻两镜不同"
           },
           "full_bleed": {
             "type": "boolean",
@@ -171,6 +171,50 @@
             "none"
           ],
           "description": "人声来源：user 用户录音；none 无人声。整段或多段录音均可，按实际声音编排。"
+        },
+        "music": {
+          "type": "object",
+          "description": "第 5 道制作配乐：背景音乐的来源与混音方式",
+          "required": [
+            "source"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "source": {
+              "type": "string",
+              "enum": [
+                "user",
+                "synth",
+                "none"
+              ],
+              "description": "user 客户提供；synth 导演用配乐脚本合成；none 不要配乐"
+            },
+            "file": {
+              "type": "string",
+              "description": "配乐文件；客户配乐必填，合成配乐默认 audio/music/配乐.wav"
+            },
+            "build": {
+              "type": "string",
+              "description": "合成配乐脚本，导出 default async ({synth, out, duration, voices}) => ({grid})"
+            },
+            "duration": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "合成配乐的时长（秒）；缺省按已批人声的结束时间"
+            },
+            "has_vocals": {
+              "type": "boolean",
+              "description": "客户提供的歌曲含演唱；演唱不进入人声流程，也不生成 SRT"
+            },
+            "gain": {
+              "type": "number",
+              "description": "混音增益（dB），只改它不需要重审配乐"
+            },
+            "duck": {
+              "type": "boolean",
+              "description": "人声出现时压低配乐，默认 true"
+            }
+          }
         }
       }
     },

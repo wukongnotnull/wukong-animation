@@ -19,8 +19,9 @@ import { fail } from '../context.mjs';
 import { requireVoiceReview } from '../../core/voice-review.mjs';
 import { PRODUCTION_ROLES } from '../../core/state.mjs';
 import { checkLocalStoryboard } from '../../core/local-storyboard.mjs';
+import { requireMusicReview, checkMusicFit } from '../../audio/music.mjs';
 
-const { voice: VOICE_STEP, storyboard: SHOT_SIZE_STEP, localStoryboard: LOCAL_STORYBOARD_STEP, proxy: PROXY_STEP,
+const { voice: VOICE_STEP, music: MUSIC_STEP, storyboard: SHOT_SIZE_STEP, localStoryboard: LOCAL_STORYBOARD_STEP, proxy: PROXY_STEP,
   final: FINAL_REVIEW_STEP, variant: VARIANT_STEP } = PRODUCTION_ROLES;
 
 export function reviewCommands({ pos, opt, log, aspectOpt }) {
@@ -56,6 +57,12 @@ export function reviewCommands({ pos, opt, log, aspectOpt }) {
       const voiceReview = decision === 'approved' && step >= VOICE_STEP
         ? requireVoiceReview(pos[0], { requireApproval: step > VOICE_STEP, checkTotal: step >= SHOT_SIZE_STEP, requireApplied: step === VOICE_STEP }) : null;
       if (step === VOICE_STEP && voiceReview && !voiceReview.applicable) throw new Error('明确无人声时自动跳过制作人声，不生成无产物签批');
+      const musicReview = decision === 'approved' && step >= MUSIC_STEP ? requireMusicReview(pos[0], { requireApproval: step > MUSIC_STEP }) : null;
+      if (step === MUSIC_STEP && musicReview && !musicReview.applicable) throw new Error('本片不要配乐，第 5 道不适用，不生成无产物签批');
+      if (decision === 'approved' && step === SHOT_SIZE_STEP) {
+        const fit = checkMusicFit(pos[0], loadFilm(pos[0], { requireShots: false }).totalDuration);
+        if (fit) fail(fit);
+      }
       // 分镜签批前检查景别；--force 仅能豁免景别，不绕过人声签批。
       if (decision === 'approved' && step === SHOT_SIZE_STEP) {
         const problems = checkShotSizes(loadFilm(pos[0], { requireShots: false }).film.shots);
@@ -73,7 +80,7 @@ export function reviewCommands({ pos, opt, log, aspectOpt }) {
       const deliveryApproval=revision?prepareFinalApproval(pos[0],{id,step,revision,source:'用户明确签批（signoff）',note,openEvidence:opt('open-status')?{status:opt('open-status'),source:note}:null}):null;
       const manifest = buildManifest(pos[0], step);
       writeManifest(pos[0], manifest);
-      const signature=step === VOICE_STEP && voiceReview ? voiceReview.signature : digest({sources:treeEvidence(path.resolve(pos[0]),(rel,ent)=>ent.isDirectory()&&['.git','.cache','.wka','review','成片','generated','node_modules'].includes(ent.name)),implementation:implementationState(),decisions:readDecisions(pos[0]),shots:step===FINAL_REVIEW_STEP||step===VARIANT_STEP?shotHashes(pos[0]):null,...(revision?{deliveryRevision:revision}:{})});
+      const signature=step === VOICE_STEP && voiceReview ? voiceReview.signature : step === MUSIC_STEP && musicReview?.applicable ? musicReview.signature : digest({sources:treeEvidence(path.resolve(pos[0]),(rel,ent)=>ent.isDirectory()&&['.git','.cache','.wka','review','成片','generated','node_modules'].includes(ent.name)),implementation:implementationState(),decisions:readDecisions(pos[0]),shots:step===FINAL_REVIEW_STEP||step===VARIANT_STEP?shotHashes(pos[0]):null,...(revision?{deliveryRevision:revision}:{})});
       if(pending?.id===id&&pending.signature!==signature) throw new Error('待存档批准之后输入已变化，请重新核实审阅，不能沿用旧批准');
       const deliveryProof=deliveryApproval?{deliveryApproval:deliveryApproval.existing&&pending?.deliveryApproval?.review?pending.deliveryApproval:deliveryApproval}:{};
       atomicJson(pendingFile,{id,step,note,signature,status:'prepared',...deliveryProof});
@@ -113,7 +120,7 @@ export function reviewCommands({ pos, opt, log, aspectOpt }) {
       const review = commitPaths(pos[0], { message: `${label}: 待审 ${PRODUCTION_STEPS[step]}`, paths: prepared }, { log });
       if (readProgress(pos[0]).history.some(h => h.reviewSha === review.sha && h.decision === 'changes-requested')) throw new Error('这一版已经退回，请重新提交后再签批');
       if (voiceReview && requireVoiceReview(pos[0], { requireApproval: step > VOICE_STEP, checkTotal: step >= SHOT_SIZE_STEP, requireApplied: step === VOICE_STEP }).signature !== voiceReview.signature) throw new Error('存档期间人声输入变化，请重新核实审阅');
-      commitSignoff(pos[0],{id,step,note,signature,main,variants,voice:step===VOICE_STEP&&voiceReview?{signature:voiceReview.signature}:null,decision,reviewSha:review.sha,advanced:decision==='approved'?nextProductionStep(pos[0],step):null});
+      commitSignoff(pos[0],{id,step,note,signature,main,variants,voice:step===VOICE_STEP&&voiceReview?{signature:voiceReview.signature}:null,music:step===MUSIC_STEP&&musicReview?.applicable?{signature:musicReview.signature}:null,decision,reviewSha:review.sha,advanced:decision==='approved'?nextProductionStep(pos[0],step):null});
       if(decision==='approved'&&deliveryApproval)commitFinalApproval(pos[0],deliveryApproval);
       atomicJson(pendingFile,{id,step,note,signature,status:'completed',decision,git:'committed',sha:review.sha,...deliveryProof});
       const conclusionPaths=['.wka/state.json','.wka/pending-approval.json','.wka/final-delivery.json',...receipts].filter(file=>fs.existsSync(path.join(pos[0],file)));

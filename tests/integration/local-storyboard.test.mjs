@@ -1,4 +1,4 @@
-// 第 6 道预览局部分镜：真实 CLI 生成仅人声样片、替换整组、检查结果与签批过期拦截。
+// 第 7 道预览局部分镜：真实 CLI 生成仅人声样片、替换整组、检查结果与签批过期拦截。
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -47,7 +47,7 @@ function makeFilm(t, { voice = true } = {}) {
   return dir;
 }
 
-test('局部分镜样片只带人声，不混入配乐，并写出检查结果', opts, t => {
+test('局部分镜样片带人声，不混入配乐轨以外的音轨，并写出检查结果', opts, t => {
   const dir = makeFilm(t);
   ok(wka('storyboard-preview', dir, '--only', 's01,s02'));
   const s01 = path.join(dir, 'review/局部分镜/s01.mp4'), s02 = path.join(dir, 'review/局部分镜/s02.mp4');
@@ -77,20 +77,38 @@ test('重新生成替换整组样片，必须指定镜号', opts, t => {
   assert.equal(probe(path.join(dir, 'review/局部分镜/s03.mp4'), 'stream=codec_type'), 'video', '无人声时出无声样片');
 });
 
-test('签批第 6 道需要当前样片；镜头改动后拦截，通过后进入制作小样', opts, t => {
+test('签批第 7 道需要当前样片；镜头改动后拦截，通过后进入制作小样', opts, t => {
   const dir = makeFilm(t, { voice: false }); initReviewRepo(dir);
   ok(spawnSync('git', ['add', '.'], { cwd: dir })); ok(spawnSync('git', ['commit', '-qm', 'inputs'], { cwd: dir }));
-  const early = wka('signoff', dir, '局部分镜通过', '--step', '6');
+  const early = wka('signoff', dir, '局部分镜通过', '--step', '7');
   assert.notEqual(early.status, 0); assert.match(early.stderr, /storyboard-preview/);
   ok(wka('storyboard-preview', dir, '--only', 's01,s03'));
   fs.writeFileSync(path.join(dir, 'shots/s03.js'), SHOT('#0000FF'));
-  const stale = wka('signoff', dir, '局部分镜通过', '--step', '6');
+  const stale = wka('signoff', dir, '局部分镜通过', '--step', '7');
   assert.notEqual(stale.status, 0); assert.match(stale.stderr, /s03.*改动/);
   ok(wka('storyboard-preview', dir, '--only', 's01,s03'));
-  ok(wka('signoff', dir, '局部分镜通过', '--step', '6'));
+  ok(wka('signoff', dir, '局部分镜通过', '--step', '7'));
   const progress = readProgress(dir);
-  assert.equal(progress.step, 7);
-  assert.equal(progress.history.at(-1).gate, '⑤局部分镜');
+  assert.equal(progress.step, 8);
+  assert.equal(progress.history.at(-1).gate, '⑥局部分镜');
   const manifest = JSON.parse(fs.readFileSync(path.join(dir, 'review/交付/delivery-manifest.json'), 'utf8'));
   assert.deepEqual(manifest.generated.map(g => g.path).sort(), ['review/局部分镜/s01.mp4', 'review/局部分镜/s03.mp4', 'review/局部分镜/局部分镜检查.json']);
+});
+
+test('已批准的配乐进入局部分镜样片，配乐轨以外的音轨仍不混入', opts, t => {
+  const dir = makeFilm(t, { voice: false });
+  const film = JSON.parse(fs.readFileSync(path.join(dir, 'film.json'), 'utf8'));
+  fs.writeFileSync(path.join(dir, 'audio/music.mjs'), `export default async ({ synth, out, duration }) => {
+  const buf = synth.buffer(duration);
+  for (let t = 0; t < duration; t += 0.5) synth.knock(buf, { at: t, gain: 0.8 });
+  synth.writeWav(buf, out);
+  return { grid: { bpm: 120, meter: [4, 4], offset: 0 } };
+};
+`);
+  fs.writeFileSync(path.join(dir, 'film.json'), JSON.stringify({ ...film, audio: { ...film.audio, music: { source: 'synth', build: 'audio/music.mjs', duration: 3 } } }));
+  ok(wka('music', dir));
+  ok(wka('storyboard-preview', dir, '--only', 's02'));
+  const s02 = path.join(dir, 'review/局部分镜/s02.mp4');
+  assert.equal(probe(s02, 'stream=codec_type'), 'video\naudio');
+  assert.ok(maxVolume(s02) > -40, '无人声的镜头也带配乐');
 });

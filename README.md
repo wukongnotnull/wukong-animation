@@ -91,7 +91,7 @@ codex plugin add wukong-animation@wukong-animation
 
 ### 其他 Agent 工具
 
-Cursor、Copilot、Gemini CLI、OpenCode、Roo Code 等工具使用同一份完整技能包，引擎和风格随包安装。下载 [v0.27.0 发布包](https://github.com/wukongnotnull/wukong-animation/releases/tag/v0.27.0) 里的 `wukong-animation-agent-skills-v0.27.0.zip` 和 `SHA256SUMS`。安装、更新、卸载及逐平台验证边界见 [Agent 安装指南](docs/agent-installation.md)。
+Cursor、Copilot、Gemini CLI、OpenCode、Roo Code 等工具使用同一份完整技能包，引擎和风格随包安装。下载 [v0.28.0 发布包](https://github.com/wukongnotnull/wukong-animation/releases/tag/v0.28.0) 里的 `wukong-animation-agent-skills-v0.28.0.zip` 和 `SHA256SUMS`。安装、更新、卸载及逐平台验证边界见 [Agent 安装指南](docs/agent-installation.md)。
 
 ## 拍你的第一支片
 
@@ -105,7 +105,7 @@ Cursor、Copilot、Gemini CLI、OpenCode、Roo Code 等工具使用同一份完�
 
 ### 整个过程是什么样的
 
-制作分为 10 道工序，最多 9 个审片节点；调整画幅与剪映草稿按需要执行。
+制作分为 11 道工序，最多 10 个审片节点；调整画幅与剪映草稿按需要执行。
 
 | 工序 | 交付物 | 你要检查什么 |
 |---|---|---|
@@ -113,12 +113,13 @@ Cursor、Copilot、Gemini CLI、OpenCode、Roo Code 等工具使用同一份完�
 | 2 · 确定简报 | 方案简报 | 用途、内容、画幅、时长与美术方向 |
 | 3 · 编写剧本 | 剧本 | 内容与表达 |
 | 4 · 制作人声 | 人声录音与定位结果 | 试听完整录音、核对稿件与句段时间 |
-| 5 · 规划镜头 | 分镜稿 | 镜头安排与节奏 |
-| 6 · 预览局部分镜 | 局部分镜样片 | 代表镜头的画风、动作与人声同步 |
-| 7 · 制作小样 | 小样视频 | 完整画面、动画、声音和剪辑节奏 |
-| 8 · 制作成片 | 成片视频，有人声时附备用 SRT | 最终画质、声音与字幕同步 |
-| 9 · 调整画幅 | 横屏成片／竖屏成片 | 另一画幅的构图与主版不变检查 |
-| 10 · 导出剪映草稿 | 剪映草稿，有人声时附 SRT | 在剪映中打开，检查分轨、素材和字幕同步 |
+| 5 · 制作配乐 | 配乐与节奏标注 | 试听配乐，核对节拍、段落和重音点 |
+| 6 · 规划镜头 | 分镜稿 | 镜头安排与节奏 |
+| 7 · 预览局部分镜 | 局部分镜样片 | 代表镜头的画风、动作与人声同步 |
+| 8 · 制作小样 | 小样视频 | 完整画面、动画、声音和剪辑节奏 |
+| 9 · 制作成片 | 成片视频，有人声时附备用 SRT | 最终画质、声音与字幕同步 |
+| 10 · 调整画幅 | 横屏成片／竖屏成片 | 另一画幅的构图与主版不变检查 |
+| 11 · 导出剪映草稿 | 剪映草稿，有人声时附 SRT | 在剪映中打开，检查分轨、素材和字幕同步 |
 
 人声先独立试听签批，再按真实录音规划镜头；分镜图按需在制作小样时绘制，配乐、音效、环境声、完整混音与剪辑在小样环节完成。工作台用于预览、批注和审阅。
 
@@ -138,7 +139,7 @@ Cursor、Copilot、Gemini CLI、OpenCode、Roo Code 等工具使用同一份完�
 
 新流程项目可以继续制作。下次在**同一个目录**里说「用 wukong-animation 继续制作」（Claude Code 也可输入 `/wukong-animation:film`），助手会发现在制的片子，问你是接着做还是新开一支。
 
-旧 flow 8 及更早项目只读留档，原文件、成片与审阅记录保留。继续原片需要另行迁移，本次不提供迁移能力。需要续作时新建一支片子，复用素材并重新审阅，不自动迁移或继承旧签批。
+旧 flow 9 及更早项目只读留档，原文件、成片与审阅记录保留。继续原片需要另行迁移，本次不提供迁移能力。需要续作时新建一支片子，复用素材并重新审阅，不自动迁移或继承旧签批。
 
 ## 72 种风格
 
@@ -203,5 +204,5 @@ Cursor、Copilot、Gemini CLI、OpenCode、Roo Code 等工具使用同一份完�
 想了解实现原理或参与贡献：
 
 - 架构说明：[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
-- 完整制作流程（10 道工序）：[plugin/skills/director/SKILL.md](plugin/skills/director/SKILL.md)
+- 完整制作流程（11 道工序）：[plugin/skills/director/SKILL.md](plugin/skills/director/SKILL.md)
 - 贡献新风格：[docs/CONTRIBUTING.md](docs/CONTRIBUTING.md)

@@ -6,10 +6,10 @@ import { finalContract } from './final-delivery.mjs';
 import { pickCues } from './cues.mjs';
 import { aspectOf, suffixOf } from './variants.mjs';
 import { FINAL_DIR } from './layout.mjs';
-import { PRODUCTION_ROLES, skipsLocalStoryboard } from './state.mjs';
+import { PRODUCTION_ROLES, skipsLocalStoryboard, hasNoMusic } from './state.mjs';
 import { readLocalStoryboard, LOCAL_STORYBOARD_CHECK } from './local-storyboard.mjs';
 
-const { voice: VOICE_STEP, localStoryboard: LOCAL_STORYBOARD_STEP, proxy: PROXY_STEP, final: FINAL_STEP, variant: VARIANT_STEP, draft: DRAFT_STEP } = PRODUCTION_ROLES;
+const { voice: VOICE_STEP, music: MUSIC_STEP, storyboard: STORYBOARD_STEP, localStoryboard: LOCAL_STORYBOARD_STEP, proxy: PROXY_STEP, final: FINAL_STEP, variant: VARIANT_STEP, draft: DRAFT_STEP } = PRODUCTION_ROLES;
 
 export function workbenchJson(file, fallback) {
   try { return JSON.parse(fs.readFileSync(file, 'utf8')); }
@@ -53,6 +53,7 @@ function walk(root, relative, track = () => {}) {
 // The main aspect also carries a suffix (局部小样-9x16/); only other aspects belong to the variant step.
 function inferredStep(file, mainSuffix) {
   if (/台词定位|逐词时间表/.test(file)) return VOICE_STEP;
+  if (/(^|[/\\])配乐[/\\]/.test(file)) return MUSIC_STEP;
   if (/(^|[/\\])局部分镜[/\\]/.test(file)) return LOCAL_STORYBOARD_STEP;
   const suffixes = [...file.matchAll(/[-./\\](\d+x\d+)(?=[./\\-]|$)/g)].map(match => match[1]);
   if (suffixes.some(suffix => suffix !== mainSuffix)) return VARIANT_STEP;
@@ -85,11 +86,19 @@ export function workbenchCatalog(dir, registrations = []) {
       id: digest(relativePath === null ? 'external:' + absolute : 'project:' + relativePath).slice(0, 24), path: absolute, relativePath });
   };
   if (fs.existsSync(scopedPath(dir, 'review/环境检查.md'))) add('review/环境检查.md', 1, { label: '环境检查结果', required: false });
-  add('brief.md', 2, { label: '方案简报' }); add('story.md', 3, { label: '剧本' }); add('storyboard.md', 5, { label: '分镜稿' });
+  add('brief.md', 2, { label: '方案简报' }); add('story.md', 3, { label: '剧本' }); add('storyboard.md', STORYBOARD_STEP, { label: '分镜稿' });
+  const decisions = workbenchJson(scopedPath(dir, '.wka/decisions.json'), {});
   const noVoice = film.audio?.voice_source === 'none' && !(film.audio?.voices || []).length;
   if (!noVoice) {
     for (const voice of film.audio?.voices || []) if (voice.file) add(voice.file, VOICE_STEP, { label: `完整录音：${voice.cue || path.basename(voice.file)}` });
     add('review/台词/台词定位.md', VOICE_STEP, { label: '台词定位' });
+  }
+  const music = film.audio?.music;
+  if (music && !hasNoMusic(film, decisions)) {
+    add('review/配乐/配乐.m4a', MUSIC_STEP, { label: '配乐试听' });
+    add('review/配乐/节奏标注.md', MUSIC_STEP, { label: '节奏标注' });
+    if (!noVoice && (film.audio?.voices || []).length) add('review/配乐/人声配乐试听.m4a', MUSIC_STEP, { label: '人声配乐试听' });
+    if (music.file) add(music.file, MUSIC_STEP, { label: '配乐源文件', required: false });
   }
   const mainSuffix = Array.isArray(film.size) && film.size.length === 2 ? suffixOf(aspectOf(film.size)) : null;
   const localStoryboard = readLocalStoryboard(dir);
@@ -140,7 +149,7 @@ export function workbenchCatalog(dir, registrations = []) {
   const notApplicable = new Set();
   if (noVoice) notApplicable.add(VOICE_STEP);
   if (configured && !Object.keys(film.variants || {}).length) notApplicable.add(VARIANT_STEP);
-  const decisions = workbenchJson(scopedPath(dir, '.wka/decisions.json'), {});
+  if (hasNoMusic(film, decisions)) notApplicable.add(MUSIC_STEP);
   if (skipsLocalStoryboard(decisions)) notApplicable.add(LOCAL_STORYBOARD_STEP);
   if (decisions.delivery?.status === 'confirmed' && decisions.delivery.value === 'video') notApplicable.add(DRAFT_STEP);
   let start = 0;
@@ -161,12 +170,17 @@ export function workbenchDependencies(dir, item, film, observation = null) {
   };
   if (item.depends) item.depends.forEach(add);
   else {
-    if ([3, 4, 5].includes(item.step)) add('brief.md');
-    if ([4, 5].includes(item.step)) add('story.md');
-    if ([4, 5].includes(item.step)) {
+    if (item.step >= 3 && item.step <= STORYBOARD_STEP) add('brief.md');
+    if (item.step >= VOICE_STEP && item.step <= STORYBOARD_STEP) add('story.md');
+    if (item.step >= VOICE_STEP && item.step <= STORYBOARD_STEP) {
       projections.voice = voiceProjection(dir, film);
-      if (item.step === 5) projections.voicePlacement = (film.audio?.voices || []).map(({ cue, at }) => ({ cue, at }));
+      if (item.step === STORYBOARD_STEP) projections.voicePlacement = (film.audio?.voices || []).map(({ cue, at }) => ({ cue, at }));
       for (const voice of film.audio?.voices || []) add(voice.file);
+    }
+    // 配乐与节奏标注：第 5 道本身、分镜及之后的画面都依赖它；只改音量不算变化。
+    if (item.step >= MUSIC_STEP && film.audio?.music) {
+      const { gain, ...music } = film.audio.music;
+      projections.music = music; add(music.file || 'audio/music/配乐.wav'); add(music.build); add('.wka/music-beats.json');
     }
     const sound = item.step >= LOCAL_STORYBOARD_STEP && item.kind !== 'image';
     const picture = item.step >= LOCAL_STORYBOARD_STEP;

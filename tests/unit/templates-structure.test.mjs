@@ -68,7 +68,7 @@ function entries(src) {
   return ['基本信息', ...s.filter((x) => x.startsWith('## ')).map((x) => x.slice(3))];
 }
 
-/** 第 8 道调整画幅时增加的「副画幅重排」表不属于模板骨架；兼容历史名称「副版重排」。 */
+/** 第 10 道调整画幅时增加的「副画幅重排」表不属于模板骨架；兼容历史名称「副版重排」。 */
 const withoutVariantAppendix = (src) => src.split(/^## 副(?:画幅|版)重排/m)[0];
 
 test('分镜骨架检查排除当前和历史名称的画幅重排附表', () => {

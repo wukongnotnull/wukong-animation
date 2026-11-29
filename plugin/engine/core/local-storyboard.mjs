@@ -1,4 +1,4 @@
-// 第 6 道「预览局部分镜」的记录与核对：只读文件，不渲染、不依赖编排模块。
+// 第 7 道「预览局部分镜」的记录与核对：只读文件，不渲染、不依赖编排模块。
 import fs from 'node:fs';
 import path from 'node:path';
 import { readJson } from './evidence.mjs';
@@ -32,7 +32,7 @@ export function localStoryboardDeliverables(record) {
 }
 
 /**
- * 签批第 6 道前的核对。currentHashes 为当前每镜哈希（由调用方计算），用来判断样片是否过期。
+ * 签批第 7 道前的核对。currentHashes 为当前每镜哈希（由调用方计算），用来判断样片是否过期。
  * @returns {{ok:boolean, errors:string[], record:object|null}}
  */
 export function checkLocalStoryboard(dir, currentHashes) {

@@ -211,9 +211,9 @@ test('exports an editable 剪映 draft with one SRT track using the aligned spee
   const report = finalDeliveryReport(dir);
   const subtitle = report.items.find(item => item.kind === 'subtitle');
   assert.deepEqual([subtitle.path, subtitle.availability, subtitle.freshness, subtitle.technical], [finalSrt, 'present', 'current', 'passed']);
-  assert.ok(report.reviewSets[8].bindings.some(binding => binding.path === finalSrt));
+  assert.ok(report.reviewSets[9].bindings.some(binding => binding.path === finalSrt));
   const item = workbenchCatalog(dir).items.find(item => item.path === finalSrt);
-  assert.deepEqual([item.step, item.kind, item.label], [8, 'text', '备用字幕（SRT）']);
+  assert.deepEqual([item.step, item.kind, item.label], [9, 'text', '备用字幕（SRT）']);
 
   const paths = [...draft.materials.videos, ...draft.materials.audios].map((m) => m.path);
   for (const p of paths) assert.ok(p.startsWith(path.join(draftDir, 'materials') + path.sep), `outside draft: ${p}`);

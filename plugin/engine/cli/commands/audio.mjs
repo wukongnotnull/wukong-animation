@@ -1,10 +1,12 @@
 import fs from 'node:fs';
+import path from 'node:path';
 import { alignVoice, prepareVoiceAlignment, voiceAlignmentStatus, importVoiceTiming, applyVoiceAlignment } from '../../audio/voice-alignment.mjs';
 import { alignWords, importWordTiming, wordTimelineStatus } from '../../audio/word-timeline.mjs';
 import { writeReview } from '../../core/job.mjs';
 import { loadFilm } from '../../core/film-context.mjs';
 import { fail } from '../context.mjs';
 import { reviewArtifacts } from '../review-artifacts.mjs';
+import { makeMusic, importMusic, musicStatus } from '../../audio/music.mjs';
 
 export function audioCommands({ pos, opt, log, aspectOpt }) {
   const { registerReview } = reviewArtifacts(log);
@@ -27,6 +29,28 @@ export function audioCommands({ pos, opt, log, aspectOpt }) {
     log('完成 ✓');
   }
   return {
+    'music': async () => {
+      if (!pos[0]) fail('用法：wka music <片目录> [--detect|--status|--import 节奏.json --confirm "用户确认说明"]');
+      if (opt('status')) {
+        const status = musicStatus(pos[0]);
+        if (!status.applicable) { log('本片不要配乐，第 5 道不适用'); return; }
+        const label = { confirmed: '已确认', detected: '待确认', stale: '已过期', missing: '尚未制作' }[status.status] || status.status;
+        log(`配乐节奏标注：${label}${status.map ? `（${status.map.bpm} BPM，${status.map.beats.length} 拍，${status.map.sections.length} 段，${status.map.hits.length} 个重音点）` : ''}`);
+        for (const issue of status.issues) log(`  ! ${issue}`);
+        return status.status === 'confirmed' ? 0 : 2;
+      }
+      const ctx = loadFilm(pos[0], { requireShots: false, requireTimeline: false });
+      if (opt('import')) {
+        if (opt('import') === true) fail('--import 后面要写节奏标注 JSON 文件');
+        const file = path.resolve(pos[0], String(opt('import'))), input = JSON.parse(fs.readFileSync(fs.existsSync(file) ? file : path.resolve(String(opt('import'))), 'utf8'));
+        const { outputs } = await importMusic(ctx, input, { confirmation: opt('confirm') === true ? '' : opt('confirm'), log });
+        registerReview(pos[0], 'music', outputs);
+        return;
+      }
+      const { outputs } = await makeMusic(ctx, { log });
+      registerReview(pos[0], 'music', outputs);
+      for (const out of outputs) log(`配乐交付：${out}`);
+    },
     'align-voice': async () => {
       if (!pos[0]) fail('用法：wka align-voice <片目录> [--words] [--prepare --binary 路径 --model 路径 | --status | --import 时间点.json --confirm "用户确认说明"]');
       const words = !!opt('words'), film = () => loadFilm(pos[0], { requireShots: false, requireTimeline: false });

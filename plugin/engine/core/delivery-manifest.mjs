@@ -7,14 +7,12 @@ import { reviewFile, finalFile } from './layout.mjs';
 import { assertActiveProduction, LAST_STEP, PRODUCTION_ROLES } from './state.mjs';
 import { scopedPath } from './workbench-catalog.mjs';
 import { hasSubtitleVoice } from './subtitle-srt.mjs';
+import { MUSIC_RECORD, MUSIC_REVIEW, musicConfig } from '../audio/music.mjs';
 import { readLocalStoryboard, localStoryboardDeliverables, LOCAL_STORYBOARD_RECORD } from './local-storyboard.mjs';
 
-const TEXT = {
-  2: ['brief.md'],
-  3: ['brief.md', 'story.md'],
-  4: ['brief.md', 'story.md'],
-  5: ['brief.md', 'story.md', 'storyboard.md'],
-};
+const SCRIPT_TEXT = ['brief.md', 'story.md'];
+const STORYBOARD_TEXT = [...SCRIPT_TEXT, 'storyboard.md'];
+const TEXT = { 2: ['brief.md'], 3: SCRIPT_TEXT, [PRODUCTION_ROLES.voice]: SCRIPT_TEXT, [PRODUCTION_ROLES.music]: SCRIPT_TEXT, [PRODUCTION_ROLES.storyboard]: STORYBOARD_TEXT };
 export const MANIFEST = 'review/交付/delivery-manifest.json';
 
 function relative(dir, file) {
@@ -41,6 +39,7 @@ function sourceFiles(dir, film) {
   const files = ['film.json', ...film.scripts || [], ...film.shots?.map(shot => shot.file) || []];
   if (film.audio?.build) files.push(film.audio.build);
   for (const item of [...film.audio?.tracks || [], ...film.audio?.voices || []]) if (item?.file) files.push(item.file);
+  if (film.audio?.music && film.audio.music.source !== 'none') files.push(film.audio.music.file || 'audio/music/配乐.wav', ...(film.audio.music.build ? [film.audio.music.build] : []), MUSIC_RECORD);
   for (const aspect of Object.keys(film.variants || {})) {
     const mark = `.${suffixOf(aspect)}`;
     for (const shot of film.shots || []) if (shot.file) {
@@ -66,13 +65,20 @@ export function buildManifest(dir, step) {
     const ctx = loadFilm(dir, { requireShots: false, requireTimeline: false });
     const recordings = (ctx.film.audio?.voices || []).map(voice => relative(dir, scopedPath(dir, voice.file)));
     const evidence = ['.wka/voice-alignment.json', '.wka/word-timeline.json', 'review/台词/台词定位.md', 'review/台词/逐词时间表.md'];
-    tracked = ['film.json', ...TEXT[4], ...recordings, ...evidence].filter(file => exists(dir, file));
+    tracked = ['film.json', ...TEXT[PRODUCTION_ROLES.voice], ...recordings, ...evidence].filter(file => exists(dir, file));
     media = [...recordings, ...evidence].filter(file => exists(dir, file));
+  }
+  else if (stepNumber === PRODUCTION_ROLES.music) {
+    const ctx = loadFilm(dir, { requireShots: false, requireTimeline: false }), music = musicConfig(ctx.film);
+    const source = music ? [relative(dir, scopedPath(dir, music.file))] : [];
+    const review = Object.values(MUSIC_REVIEW).map(name => relative(dir, reviewFile(dir, name)));
+    tracked = ['film.json', ...TEXT[PRODUCTION_ROLES.music], ...(music?.build ? [music.build] : []), ...source, MUSIC_RECORD, review.find(f => f.endsWith('.md'))].filter(file => exists(dir, file));
+    media = [...source, ...review].filter(file => exists(dir, file));
   }
   else if (stepNumber <= PRODUCTION_ROLES.storyboard) tracked = ['film.json', ...TEXT[stepNumber]].filter(file => exists(dir, file));
   else if (fs.existsSync(path.join(dir, 'film.json'))) {
     const ctx = loadFilm(dir, { requireShots: false });
-    tracked = [...TEXT[5].filter(file => exists(dir, file)), ...sourceFiles(dir, ctx.film)];
+    tracked = [...STORYBOARD_TEXT.filter(file => exists(dir, file)), ...sourceFiles(dir, ctx.film)];
     media = stepNumber === PRODUCTION_ROLES.proxy ? generated(dir, ctx, true) : stepNumber === PRODUCTION_ROLES.final ? generated(dir, ctx, false) : [];
     if (stepNumber === PRODUCTION_ROLES.localStoryboard) {
       tracked.push(LOCAL_STORYBOARD_RECORD);

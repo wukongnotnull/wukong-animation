@@ -54,10 +54,12 @@
 
   // 声音同步点：film.json 的 cues（全片时间，秒）→ 镜头内的本地时间
   const cues = cfg.cues || {};
+  // 按帧取整的同步点：逐词与配乐节拍
+  const FRAME_CUE = /^(word|beat|bar|section|hit):/;
   function cueOf(name, meta, i) {
     const c = cues[name];
     if (!c) throw new Error(`没有声音同步点 "${name}"。已有：${Object.keys(cues).join('、') || '（无）'}。先运行 wka soundtrack`);
-    return c[i] - (name.startsWith('word:') ? meta.renderStart : meta.start);
+    return c[i] - (FRAME_CUE.test(name) ? meta.renderStart : meta.start);
   }
   // 逐字同步点：wka soundtrack 给 voices[].chars 为 true 的句子写出 名#1、名#2……
   function charsOf(name, meta) {
@@ -72,7 +74,7 @@
       /** 同步点入点（相对本镜头，秒）：wk.seg(t, s.cueIn('第二句'), s.cueOut('第二句')) */
       cueIn: (name) => cueOf(name, meta, 0),
       cueFrame: (name) => {
-        if (!name.startsWith('word:') || !Object.hasOwn(meta.wordFrames || {}, name)) throw new Error(`没有词首帧 ${name}，请检查 sync-points.json`);
+        if (!FRAME_CUE.test(name) || !Object.hasOwn(meta.wordFrames || {}, name)) throw new Error(`没有同步帧 ${name}：词用 word:，配乐节拍用 beat: / bar: / section: / hit:，请检查词表或节奏标注`);
         return meta.wordFrames[name];
       },
       /** 同步点出点（相对本镜头，秒） */

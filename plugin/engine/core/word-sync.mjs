@@ -8,6 +8,10 @@ import { countChars } from './spoken-text.mjs';
 import { usedCueNames } from './cues.mjs';
 import { run, probeDuration } from './ffmpeg.mjs';
 import { wordTimelineCues, WORD_CUE } from '../audio/word-timeline.mjs';
+import { musicTimelineCues } from '../audio/music.mjs';
+
+/** 配乐节拍同步点：beat:N、bar:N、section:名、hit:名。 */
+export const MUSIC_CUE = /^(beat|bar|section|hit):[\p{L}\p{N}_-]+$/u;
 
 const hash = value => crypto.createHash('sha256').update(value).digest('hex');
 const fileHash = file => hash(fs.readFileSync(file));
@@ -95,8 +99,8 @@ function resolveSyncPoints(ctx) {
 }
 
 export function resolveWordSync(ctx) {
-  const points=resolveSyncPoints(ctx), timeline=wordTimelineCues(ctx);
-  return {...points,cues:{...timeline.cues,...points.cues},evidence:{...timeline.evidence,...points.evidence},timeline};
+  const points=resolveSyncPoints(ctx), timeline=wordTimelineCues(ctx), music=musicTimelineCues(ctx.filmDir);
+  return {...points,cues:{...music.cues,...timeline.cues,...points.cues},evidence:{...timeline.evidence,...points.evidence},timeline,music};
 }
 
 /** fps 滤镜的近邻采样：输出 j 取原生 ceil((j+.5)*native/output)-1 帧。 */
@@ -119,6 +123,7 @@ export function prepareWordShots(job) {
     const files=[shot.path,...job.styleScripts,...job.filmScripts];
     const used=usedCueNames(files.filter(f=>fs.existsSync(f)).map(f=>fs.readFileSync(f,'utf8')));
     for(const name of used || []) {
+      if(MUSIC_CUE.test(name) && !Object.hasOwn(resolved.cues,name)) throw new Error(`镜头 ${shot.id} 用到的节拍同步点 ${name} 不可用：${resolved.music.unavailable || '节奏标注里没有这个同步点，请查看 review/配乐/节奏标注.md'}`);
       const voice=name.match(WORD_CUE)?.[1];
       if(!voice || Object.hasOwn(resolved.cues,name)) continue;
       const known=resolved.timeline.unavailable;
@@ -130,7 +135,8 @@ export function prepareWordShots(job) {
       const loc=wordFrame({in:resolved.cues[key][0]},shot,{fps:job.fps});
       if(job.everyNthFrame>1 && loc.valid) loc.frame=loc.outputFrame*job.everyNthFrame;
       wordFrames[key]=loc.frame;
-      if(!used && Object.hasOwn(resolved.timeline.cues,key)) continue;
+      if(!used && (Object.hasOwn(resolved.timeline.cues,key) || Object.hasOwn(resolved.music.cues,key))) continue;
+      if(MUSIC_CUE.test(key)) continue;
       points.push({key,...resolved.evidence[key],...loc,range:resolved.cues[key],shot:shot.id});
     }
     return {...shot,wordFrames,wordPoints:points,renderStart:shot.startFrame/job.fps};

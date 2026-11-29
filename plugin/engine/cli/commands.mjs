@@ -42,6 +42,7 @@ export function commandsFor(context) {
     'clean': { preflight: 'film', lock: 'film', active: true, run: groups['media']['clean'] },
     'render': { preflight: 'film', lock: 'film', active: true, run: groups['media']['render'] },
     'align-voice': { preflight: 'film', lock: 'film', active: false, run: groups['audio']['align-voice'] },
+    'music': { preflight: 'film', lock: 'film', active: true, run: groups['audio']['music'] },
     'soundtrack': { preflight: 'film', lock: 'film', active: true, run: groups['audio']['soundtrack'] },
     'sfx': { preflight: 'film-unless-list', lock: 'none', active: false, run: groups['audio']['sfx'] },
     'final': { preflight: 'film', lock: 'film', active: true, run: groups['final']['final'] }

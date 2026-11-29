@@ -13,6 +13,7 @@ const expressionShape = source => shape(parseModule(`import(${source})`).body[0]
 const EXTENSIONS = [
   { file: 'core/registry.mjs', function: 'loadModule', purpose: 'registered pipeline/exporter slot', expression: 'pathToFileURL(item.entryPath).href' },
   { file: 'audio/soundtrack.mjs', function: 'mixSoundtrackFresh', purpose: 'user soundtrack build script', expression: 'pathToFileURL(path.join(ctx.filmDir, audio.build)).href + `?v=${Date.now()}`' },
+  { file: 'audio/music.mjs', function: 'runMusicScript', purpose: 'film music script (step 5)', expression: 'pathToFileURL(path.join(ctx.filmDir, music.build)).href + `?v=${Date.now()}`' },
 ].map(entry => ({ ...entry, shape: expressionShape(entry.expression) }));
 const INPUTS = new Set(['core/film-context.mjs', 'core/delivery-inputs.mjs', 'core/qc-config.mjs', 'core/command-args.mjs', 'core/qc-source.mjs']);
 const ORCHESTRATORS = new Set(['core/job.mjs', 'core/qc.mjs', 'core/delivery.mjs', 'core/final-delivery.mjs']);

@@ -43,7 +43,7 @@ function decode(video, w, h, fps, onFrame) {
 /**
  * @returns {Promise<{ok:boolean, shots:object[], issues:object[], contactSheet:string|null, report:string}>}
  */
-/** 景别检查只报告，不算进 QC 通过与否（签批第 5 道时才拦）。 */
+/** 景别检查只报告，不算进 QC 通过与否（签批第 6 道规划镜头时才拦）。 */
 function shotSizeLine(shots) {
   const problems = checkShotSizes(shots);
   return problems.length ? `  景别 ✗ ${problems.join('；')}` : `  景别 ${describeShotSizes(shots)}，相邻都不同 ✓`;

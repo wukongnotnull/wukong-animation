@@ -88,5 +88,5 @@ test('the complete tracked engine obeys the same graph and layer rules', async (
   const result = checkArchitecture();
   assert.equal(result.ok, true, result.errors.join('\n'));
   assert.ok(Object.keys(result.graph).length >= 60, 'scan cannot quietly omit the engine');
-  assert.equal(result.dynamicImports.length, 2);
+  assert.equal(result.dynamicImports.length, 3);
 });

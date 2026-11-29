@@ -20,6 +20,7 @@ import { ENGINE_ROOT } from '../core/paths.mjs';
 import { saveAudioReview,saveSfxReview } from '../core/review-evidence.mjs';
 import { rememberArtifacts } from '../core/operations.mjs';
 import { reviewFile } from '../core/layout.mjs';
+import { musicConfig } from './music.mjs';
 
 // 风格没写 style.json 的 loudness 时，声轨标准化到的整体响度（LUFS）
 const DEFAULT_LOUDNESS = -18;
@@ -142,7 +143,7 @@ function writeVoiceCues(ctx, lines, vo, log) {
 export async function mixSoundtrack(filmDir, { log = console.log } = {}) {
   applyVoiceAlignment(filmDir);
   const ctx=loadFilm(filmDir,{requireShots:false}),audio=ctx.film.audio||{};
-  const files=[...(audio.tracks||[]),...(audio.voices||[])].filter(t=>t.file).map(t=>path.resolve(ctx.filmDir,t.file));
+  const music=musicConfig(ctx.film),files=[...(audio.tracks||[]),...(audio.voices||[]),...(music?[music]:[])].filter(t=>t.file).map(t=>path.resolve(ctx.filmDir,t.file)).filter(file=>fs.existsSync(file));
   const signature=audio.build?null:digest({audio,shots:ctx.shots.map(s=>[s.id,s.duration]),style:ctx.style.loudness,files:files.map(file=>[file,fileDigest(file)]),engine:treeEvidence(path.join(ENGINE_ROOT,'audio'))});
   const value=await runStage(ctx.filmDir,{stage:'soundtrack',aspect:ctx.variant.aspect,signature,log,onReuse:()=>{if(audio.voices?.length)log('  · 声音同步点未变化（完整声轨与同步点文件已核对）');},run:async()=>{
     const value=await mixSoundtrackFresh(filmDir,{log});
@@ -188,6 +189,9 @@ async function mixSoundtrackFresh(filmDir, { log = console.log } = {}) {
   }
   for (const it of vo) tracks.push({ role: 'voice', file: it.file, start: it.at, duration: it.duration, gain: 2 });
   const voices = hasVoices ? audio.voices.map((l, i) => ({ text: l.text, at: l.at, duration: voiceDuration(l, vo[i]), estimated: !vo[i]?.duration })) : [];
+  // 第 5 道已批准的配乐直接混入，不重新生成；默认按人声闪避
+  const music = musicConfig(ctx.film);
+  if (music) tracks.push({ role: 'music', file: path.join(ctx.filmDir, music.file), start: 0, gain: music.gain || 0, duck: music.duck !== false });
   for (const t of audio.tracks || []) tracks.push({ start: 0, gain: 0, ...t, role: 'track', file: path.join(ctx.filmDir, t.file) });
 
   if (!tracks.length) {

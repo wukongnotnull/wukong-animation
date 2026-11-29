@@ -12,12 +12,12 @@ function fixture(t) { const dir=fs.mkdtempSync(path.join(os.tmpdir(),'wka-archiv
 function write(dir,file,value){const dest=path.join(dir,file);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest,typeof value==='string'?value:JSON.stringify(value));}
 function contents(dir){return fs.readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name)).map(e=>[e.name,e.isDirectory()?contents(path.join(dir,e.name)):fs.readFileSync(path.join(dir,e.name)).toString('base64')]);}
 
-test('新项目工作台十道工序，方案简报与分镜稿归属准确，没有旧固定产物门槛',t=>{
+test('新项目工作台十一道工序，方案简报与分镜稿归属准确，没有旧固定产物门槛',t=>{
   const dir=fixture(t);initializeProduction(dir);write(dir,'brief.md','方案简报');write(dir,'story.md','剧本');write(dir,'storyboard.md','分镜稿');
   write(dir,'stills/s01-0.png','process image');write(dir,'review/局部小样/s01.mp4','process clip');
-  const view=captureWorkbench(dir);assert.equal(view.readonly,false);assert.equal(view.stages.length,10);
+  const view=captureWorkbench(dir);assert.equal(view.readonly,false);assert.equal(view.stages.length,11);
   assert.equal(view.stages.find(s=>s.step===2).items.find(i=>i.relativePath==='brief.md').label,'方案简报');
-  assert.equal(view.stages.find(s=>s.step===5).items.find(i=>i.relativePath==='storyboard.md').label,'分镜稿');
+  assert.equal(view.stages.find(s=>s.step===6).items.find(i=>i.relativePath==='storyboard.md').label,'分镜稿');
   assert.ok(view.stages.flatMap(s=>s.items).filter(i=>/stills|局部小样/.test(i.relativePath||'')).every(i=>!i.required));
   assert.equal(view.stages.flatMap(s=>s.items).some(i=>/visual-direction|人声来源|接触表|动态分镜|subtitles/.test(i.relativePath||'')&&i.required),false);
 });

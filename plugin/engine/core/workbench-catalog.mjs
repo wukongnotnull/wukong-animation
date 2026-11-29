@@ -6,6 +6,10 @@ import { finalContract } from './final-delivery.mjs';
 import { pickCues } from './cues.mjs';
 import { aspectOf, suffixOf } from './variants.mjs';
 import { FINAL_DIR } from './layout.mjs';
+import { PRODUCTION_ROLES, skipsLocalStoryboard } from './state.mjs';
+import { readLocalStoryboard, LOCAL_STORYBOARD_CHECK } from './local-storyboard.mjs';
+
+const { voice: VOICE_STEP, localStoryboard: LOCAL_STORYBOARD_STEP, proxy: PROXY_STEP, final: FINAL_STEP, variant: VARIANT_STEP, draft: DRAFT_STEP } = PRODUCTION_ROLES;
 
 export function workbenchJson(file, fallback) {
   try { return JSON.parse(fs.readFileSync(file, 'utf8')); }
@@ -46,13 +50,14 @@ function walk(root, relative, track = () => {}) {
   return out;
 }
 
-// The main aspect also carries a suffix (局部小样-9x16/); only other aspects belong to step 8.
+// The main aspect also carries a suffix (局部小样-9x16/); only other aspects belong to the variant step.
 function inferredStep(file, mainSuffix) {
-  if (/台词定位|逐词时间表/.test(file)) return 4;
+  if (/台词定位|逐词时间表/.test(file)) return VOICE_STEP;
+  if (/(^|[/\\])局部分镜[/\\]/.test(file)) return LOCAL_STORYBOARD_STEP;
   const suffixes = [...file.matchAll(/[-./\\](\d+x\d+)(?=[./\\-]|$)/g)].map(match => match[1]);
-  if (suffixes.some(suffix => suffix !== mainSuffix)) return 8;
-  if (/QC报告(?!-proxy)|最终交付|主版不变/.test(file)) return 7;
-  return 6;
+  if (suffixes.some(suffix => suffix !== mainSuffix)) return VARIANT_STEP;
+  if (/QC报告(?!-proxy)|最终交付|主版不变/.test(file)) return FINAL_STEP;
+  return PROXY_STEP;
 }
 
 const withoutPlacement = value => Object.fromEntries(Object.entries(value || {}).filter(([key]) => key !== 'at'));
@@ -83,11 +88,16 @@ export function workbenchCatalog(dir, registrations = []) {
   add('brief.md', 2, { label: '方案简报' }); add('story.md', 3, { label: '剧本' }); add('storyboard.md', 5, { label: '分镜稿' });
   const noVoice = film.audio?.voice_source === 'none' && !(film.audio?.voices || []).length;
   if (!noVoice) {
-    for (const voice of film.audio?.voices || []) if (voice.file) add(voice.file, 4, { label: `完整录音：${voice.cue || path.basename(voice.file)}` });
-    add('review/台词/台词定位.md', 4, { label: '台词定位' });
+    for (const voice of film.audio?.voices || []) if (voice.file) add(voice.file, VOICE_STEP, { label: `完整录音：${voice.cue || path.basename(voice.file)}` });
+    add('review/台词/台词定位.md', VOICE_STEP, { label: '台词定位' });
   }
   const mainSuffix = Array.isArray(film.size) && film.size.length === 2 ? suffixOf(aspectOf(film.size)) : null;
-  if (mainSuffix) { add(`review/小样/小样-${mainSuffix}.mp4`, 6, { label: '小样视频' }); add(`review/QC/QC报告-${mainSuffix}-proxy.json`, 6, { label: '检查结果' }); }
+  const localStoryboard = readLocalStoryboard(dir);
+  if (localStoryboard) {
+    for (const shot of localStoryboard.shots) add(shot.file, LOCAL_STORYBOARD_STEP, { label: `局部分镜 ${shot.id}` });
+    add(LOCAL_STORYBOARD_CHECK, LOCAL_STORYBOARD_STEP, { label: '检查结果' });
+  }
+  if (mainSuffix) { add(`review/小样/小样-${mainSuffix}.mp4`, PROXY_STEP, { label: '小样视频' }); add(`review/QC/QC报告-${mainSuffix}-proxy.json`, PROXY_STEP, { label: '检查结果' }); }
   for (const file of walk(dir, 'review')) {
     if (!['text', 'image', 'audio', 'video'].includes(workbenchKind(file))) continue;
     if (/交付清单|交付审计|字幕|subtitles/.test(file)) continue;
@@ -98,7 +108,7 @@ export function workbenchCatalog(dir, registrations = []) {
       add(file, inferredStep(file, mainSuffix), { required: formal, ...(preview ? { label: `${preview[1]} ${preview[2]}` } : {}) });
     }
   }
-  for (const file of walk(dir, FINAL_DIR)) if (/\.(mp4|webm|gif)$/.test(file) && !/subtitles/.test(file)) add(file, mainSuffix && file.endsWith(`-${mainSuffix}${path.extname(file)}`) ? 7 : /-\d+x\d+/.test(file) ? 8 : 7, { required: false });
+  for (const file of walk(dir, FINAL_DIR)) if (/\.(mp4|webm|gif)$/.test(file) && !/subtitles/.test(file)) add(file, mainSuffix && file.endsWith(`-${mainSuffix}${path.extname(file)}`) ? FINAL_STEP : /-\d+x\d+/.test(file) ? VARIANT_STEP : FINAL_STEP, { required: false });
   for (const operation of Object.values(stages).filter(s => s.status === 'completed')) {
     if (operation.stage === 'encode:srt') continue;
     for (const output of operation.outputs || []) {
@@ -118,7 +128,7 @@ export function workbenchCatalog(dir, registrations = []) {
         const file = artifact?.path || operation?.outputs?.[0]?.file || slot.path;
         const label = slot.kind === 'subtitle' ? '备用字幕（SRT）' : slot.kind === 'draft' ? '剪映草稿' : slot.aspect === contract.mainAspect ? '成片视频' :
           Number(slot.aspect.split(':')[0]) > Number(slot.aspect.split(':')[1]) ? '横屏成片' : Number(slot.aspect.split(':')[0]) < Number(slot.aspect.split(':')[1]) ? '竖屏成片' : '画幅成片';
-        if (file) add(file, slot.kind === 'draft' ? 9 : slot.aspect === contract.mainAspect ? 7 : 8,
+        if (file) add(file, slot.kind === 'draft' ? DRAFT_STEP : slot.aspect === contract.mainAspect ? FINAL_STEP : VARIANT_STEP,
           { label, required: true, external: slot.kind === 'draft', kind: slot.kind === 'draft' ? 'directory' : workbenchKind(file), aspect: slot.aspect, technical: artifact?.technical || null });
       }
       warnings.push(...contract.errors);
@@ -128,10 +138,11 @@ export function workbenchCatalog(dir, registrations = []) {
   // A whole draft directory is an explicitly registered external deliverable, not an arbitrary browsing root.
   for (const item of items.values()) if (fs.existsSync(item.path) && fs.lstatSync(item.path).isDirectory()) item.kind = 'directory';
   const notApplicable = new Set();
-  if (noVoice) notApplicable.add(4);
-  if (configured && !Object.keys(film.variants || {}).length) notApplicable.add(8);
+  if (noVoice) notApplicable.add(VOICE_STEP);
+  if (configured && !Object.keys(film.variants || {}).length) notApplicable.add(VARIANT_STEP);
   const decisions = workbenchJson(scopedPath(dir, '.wka/decisions.json'), {});
-  if (decisions.delivery?.status === 'confirmed' && decisions.delivery.value === 'video') notApplicable.add(9);
+  if (skipsLocalStoryboard(decisions)) notApplicable.add(LOCAL_STORYBOARD_STEP);
+  if (decisions.delivery?.status === 'confirmed' && decisions.delivery.value === 'video') notApplicable.add(DRAFT_STEP);
   let start = 0;
   const shots = (film.shots || []).map(s => { const row = { id: s.id, start, duration: Number(s.duration) || 0 }; start += row.duration; return row; });
   return { film, items: [...items.values()], warnings, notApplicable, shots, duration: start, contract };
@@ -157,14 +168,19 @@ export function workbenchDependencies(dir, item, film, observation = null) {
       if (item.step === 5) projections.voicePlacement = (film.audio?.voices || []).map(({ cue, at }) => ({ cue, at }));
       for (const voice of film.audio?.voices || []) add(voice.file);
     }
-    const sound = [6, 7, 8, 9].includes(item.step) && item.kind !== 'image';
-    const picture = [6, 7, 8, 9].includes(item.step);
-    if (sound) {
+    const sound = item.step >= LOCAL_STORYBOARD_STEP && item.kind !== 'image';
+    const picture = item.step >= LOCAL_STORYBOARD_STEP;
+    if (sound && item.step === LOCAL_STORYBOARD_STEP) {
+      // 局部分镜只带人声，配乐与音效变化不影响它。
+      projections.audio = { voice_source: film.audio?.voice_source, voices: film.audio?.voices || [] };
+      add('.wka/voice-alignment.json'); add('.wka/word-timeline.json');
+      for (const voice of film.audio?.voices || []) add(voice.file);
+    } else if (sound) {
       projections.audio = film.audio || {}; add(film.audio?.build); add('.wka/voice-alignment.json'); add('.wka/word-timeline.json');
       for (const track of [...(film.audio?.tracks || []), ...(film.audio?.voices || [])]) add(track.file);
     }
     if (picture) {
-      const local = item.kind === 'image' || /局部小样|局部原画质/.test(item.path);
+      const local = item.kind === 'image' || /局部小样|局部原画质|局部分镜/.test(item.path);
       const selected = local ? (film.shots || []).find(s => path.basename(item.path).startsWith(s.id + '.') || path.basename(item.path).startsWith(s.id + '-')) : null;
       const shots = selected ? [selected] : film.shots || [];
       const seen = new Set();
@@ -186,7 +202,7 @@ export function workbenchDependencies(dir, item, film, observation = null) {
       for (const script of film.scripts || []) addScript(script);
       const start = selected ? (film.shots || []).slice(0, film.shots.indexOf(selected)).reduce((sum, shot) => sum + (Number(shot.duration) || 0), 0) : null;
       projections.picture = { style: film.style, size: film.size, fps: film.fps, seed: film.seed, shots, start,
-        cues: pickCues(film.cues || {}, [...seen].map(f => scopedPath(dir, f)), observation?.text), variants: item.step === 8 ? film.variants : undefined };
+        cues: pickCues(film.cues || {}, [...seen].map(f => scopedPath(dir, f)), observation?.text), variants: item.step === VARIANT_STEP ? film.variants : undefined };
       add('brief.md'); add('story.md'); add('storyboard.md');
     }
 

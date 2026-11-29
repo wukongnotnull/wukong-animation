@@ -2,6 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { render, preview, stills, animatic, writeReview } from '../../core/job.mjs';
 import { loadFilm } from '../../core/film-context.mjs';
+import { previewLocalStoryboard } from '../../core/local-storyboard-render.mjs';
+import { parseLocalStoryboardShots } from '../../core/local-storyboard.mjs';
 import { cleanRenderCache } from '../../core/cache.mjs';
 import { checkMainUnchanged } from '../../core/approval.mjs';
 import { generatedMixPadding } from '../../core/ffmpeg.mjs';
@@ -61,6 +63,12 @@ export function mediaCommands({ pos, opt, log, aspectOpt }) {
     'preview': async () => {
       if (!pos[0]) fail('用法：wka preview <片目录> [--only s01,s03] [--native]');
       return preview(pos[0], { only: opt('only') ? String(opt('only')).split(',') : null, proxy: !opt('native'), aspect: aspectOpt(), force: !!opt('force'), log });
+    },
+    'storyboard-preview': async () => {
+      if (!pos[0]) fail('用法：wka storyboard-preview <片目录> --only s01,s03 [--native]');
+      const only = parseLocalStoryboardShots(opt('only') === true ? '' : opt('only'));
+      const result = await previewLocalStoryboard(pos[0], { only, proxy: !opt('native'), log });
+      return result.ok ? 0 : 2;
     },
     'clean': async () => {
       if (!pos[0] || !(opt('render-cache') || opt('deep'))) fail('用法：wka clean <片目录> --render-cache [--aspect 9:16]');

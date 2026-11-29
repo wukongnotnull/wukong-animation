@@ -17,9 +17,10 @@ async function setup(t) {
 }
 const at = (report, step) => report.stages.find(s => s.step === step);
 
-test('all 9 active stages are visible before film.json exists', async t => {
+test('all 10 active stages are visible before film.json exists', async t => {
  const {api,dir}=await setup(t);const report=api.captureWorkbench(dir);
- assert.equal(report.stages.length,9);assert.equal(report.stages.filter(s=>s.gate).length,8);
+ assert.equal(report.stages.length,10);assert.equal(report.stages.filter(s=>s.gate).length,9);
+ assert.equal(at(report,6).label,'预览局部分镜');
  assert.equal(at(report,2).items[0].availability,'present');assert.equal(at(report,5).items[0].availability,'not-generated');
 });
 
@@ -29,7 +30,7 @@ test('automatic capture reuses unchanged snapshots and hashes each shared depend
   put('review/first.png', 'first image');
   put('review/second.png', 'second image');
   for (const name of ['first', 'second']) api.registerWorkbenchArtifact(dir, {
-    file: 'review/' + name + '.png', step: 6, depends: ['shared.bin'], required: false,
+    file: 'review/' + name + '.png', step: 7, depends: ['shared.bin'], required: false,
   });
   const autoCapture = () => {
     const release = lockProduction(dir);
@@ -42,16 +43,16 @@ test('automatic capture reuses unchanged snapshots and hashes each shared depend
     return open(file, flags, ...args);
   });
   put('shared.bin', 'a new shared dependency');
-  const first = at(autoCapture(), 6).items.find(i => i.path.endsWith('first.png'));
+  const first = at(autoCapture(), 7).items.find(i => i.path.endsWith('first.png'));
   assert.equal(reads.get('shared.bin'), 1);
   reads.clear();
   put('review/first.png', 'new image');
-  const secondPass = at(autoCapture(), 6).items;
+  const secondPass = at(autoCapture(), 7).items;
   assert.equal(secondPass.find(i => i.id === first.id).versions.length, first.versions.length + 1);
   assert.equal(reads.get('shared.bin') || 0, 0);
   assert.equal(reads.get('second.png') || 0, 0);
   reads.clear();
-  const unchanged = at(autoCapture(), 6).items;
+  const unchanged = at(autoCapture(), 7).items;
   assert.deepEqual(unchanged.map(i => i.current.id), secondPass.map(i => i.current.id));
   assert.equal(reads.get('first.png') || 0, 0);
   assert.equal(reads.get('second.png') || 0, 0);
@@ -62,14 +63,14 @@ test('automatic capture reuses unchanged snapshots and hashes each shared depend
   fs.writeFileSync(object, 'X'.repeat(fs.statSync(object).size));
   fs.utimesSync(object, mtime, mtime);
   assert.throws(autoCapture, /历史快照损坏/);
-  assert.equal(at(api.captureWorkbench(dir), 6).items.find(i => i.id === second.id).availability, 'unreadable');
+  assert.equal(at(api.captureWorkbench(dir), 7).items.find(i => i.id === second.id).availability, 'unreadable');
 });
 
 test('automatic capture retries once when a shared source changes during capture', async t => {
   const { api, dir, put } = await setup(t);
   put('shared.bin', 'old shared dependency');
   put('review/still.png', 'first frame');
-  api.registerWorkbenchArtifact(dir, { file: 'review/still.png', step: 6, depends: ['shared.bin'] });
+  api.registerWorkbenchArtifact(dir, { file: 'review/still.png', step: 7, depends: ['shared.bin'] });
   put('review/still.png', 'second frame');
   const open = fs.openSync;
   const frame = fs.realpathSync(path.join(dir, 'review/still.png'));
@@ -83,9 +84,9 @@ test('automatic capture retries once when a shared source changes during capture
   });
   const release = lockProduction(dir);
   let automated;
-  try { automated = at(api.captureWorkbenchLocked(dir, { incremental: true }), 6).items.find(i => i.path.endsWith('still.png')); }
+  try { automated = at(api.captureWorkbenchLocked(dir, { incremental: true }), 7).items.find(i => i.path.endsWith('still.png')); }
   finally { release(); }
-  const explicit = at(api.captureWorkbench(dir), 6).items.find(i => i.id === automated.id);
+  const explicit = at(api.captureWorkbench(dir), 7).items.find(i => i.id === automated.id);
   assert.equal(edited, true);
   assert.equal(automated.current.id, explicit.current.id);
   assert.equal(automated.current.dependencies, explicit.dependencies);
@@ -112,8 +113,8 @@ test('text, image and time annotations validate anchors and survive reopening', 
   api.addWorkbenchNote(dir, { artifactId: item.id, versionId: item.current.id, text: '这里', anchor: { type: 'image', x: 0.5, y: 0.2 } });
   assert.throws(() => api.addWorkbenchNote(dir, { artifactId: item.id, versionId: item.current.id, text: '越界', anchor: { type: 'image', x: 2, y: 0 } }), /位置/);
   put('review/test.mp4', 'video fixture');
-  api.registerWorkbenchArtifact(dir, { file: 'review/test.mp4', step: 6 });
-  item = at(api.captureWorkbench(dir), 6).items.find(i => i.path.endsWith('test.mp4'));
+  api.registerWorkbenchArtifact(dir, { file: 'review/test.mp4', step: 7 });
+  item = at(api.captureWorkbench(dir), 7).items.find(i => i.path.endsWith('test.mp4'));
   api.addWorkbenchNote(dir, { artifactId: item.id, versionId: item.current.id, text: '放慢', anchor: { type: 'time', start: 1, end: 2 } });
   assert.throws(() => api.addWorkbenchNote(dir, { artifactId: item.id, versionId: item.current.id, text: '倒序', anchor: { type: 'time', start: 2, end: 1 } }), /时间/);
   assert.equal(api.workbenchPending(dir).notes.length, 3);
@@ -148,22 +149,38 @@ test('changing one local shot leaves unrelated local previews current', async t 
   put('shots/s01.js', 'one'); put('shots/s02.js', 'two');
   put('review/局部小样/s01.mp4', 'first'); put('review/局部小样/s02.mp4', 'second');
   api.captureWorkbench(dir); put('shots/s01.js', 'changed');
-  const items = at(api.captureWorkbench(dir), 6).items;
+  const items = at(api.captureWorkbench(dir), 7).items;
   assert.equal(items.find(i => i.path.endsWith('s01.mp4')).freshness, 'needs-review');
   assert.equal(items.find(i => i.path.endsWith('s02.mp4')).freshness, 'current');
 });
 
-test('main-aspect local previews are listed under step 6 and alternate-aspect ones under step 8', async t => {
+test('main-aspect local previews are listed under step 7 and alternate-aspect ones under step 9', async t => {
   const { api, dir, put } = await setup(t);
   put('film.json', JSON.stringify({ title: '竖版', style: 'ink-wash', size: [18, 32], fps: 10, seed: 1, shots: [{ id: 's01', file: 'shots/s01.js', duration: 1 }], subtitles: { mode: 'none' } }));
   put('shots/s01.js', 'one');
   put('review/小样/局部小样-9x16/s01.mp4', 'main'); put('review/小样/局部小样-16x9/s01.mp4', 'alternate');
   const view = api.captureWorkbench(dir);
-  const main = at(view, 6).items.find(i => i.relativePath === 'review/小样/局部小样-9x16/s01.mp4');
+  const main = at(view, 7).items.find(i => i.relativePath === 'review/小样/局部小样-9x16/s01.mp4');
   assert.ok(main, '主画幅局部小样登记在制作小样');
   assert.equal(main.label, '局部小样 s01');
   assert.equal(main.required, false);
-  assert.ok(at(view, 8).items.some(i => i.relativePath === 'review/小样/局部小样-16x9/s01.mp4'));
+  assert.ok(at(view, 9).items.some(i => i.relativePath === 'review/小样/局部小样-16x9/s01.mp4'));
+});
+
+test('recorded local storyboard samples are formal step 6 deliverables; a declined stage is not applicable', async t => {
+  const { api, dir, put } = await setup(t);
+  put('film.json', JSON.stringify({ title: '局部分镜', style: 'ink-wash', size: [32, 18], fps: 10, seed: 1, shots: [{ id: 's01', file: 'shots/s01.js', duration: 1 }, { id: 's02', file: 'shots/s02.js', duration: 1 }] }));
+  put('shots/s01.js', 'one'); put('shots/s02.js', 'two');
+  put('review/局部分镜/s02.mp4', 'sample'); put('review/局部分镜/局部分镜检查.json', '{"ok":true}');
+  put('.wka/local-storyboard.json', JSON.stringify({ version: 1, proxy: true, shots: [{ id: 's02', file: 'review/局部分镜/s02.mp4', hash: 'h' }] }));
+  const stage = at(api.captureWorkbench(dir), 6);
+  const sample = stage.items.find(i => i.relativePath === 'review/局部分镜/s02.mp4');
+  assert.equal(sample.label, '局部分镜 s02'); assert.equal(sample.required, true);
+  assert.ok(stage.items.some(i => i.relativePath === 'review/局部分镜/局部分镜检查.json' && i.label === '检查结果'));
+  assert.equal(at(api.captureWorkbench(dir), 7).items.some(i => /局部分镜/.test(i.relativePath || '')), false);
+  fs.rmSync(path.join(dir, '.wka/local-storyboard.json')); fs.rmSync(path.join(dir, 'review/局部分镜'), { recursive: true });
+  put('.wka/decisions.json', JSON.stringify({ version: 1, localStoryboard: { status: 'confirmed', value: false, source: '简报' } }));
+  assert.equal(at(api.captureWorkbench(dir), 6).status, 'not-applicable');
 });
 
 test('failed signing never creates a successful workbench decision and releases the lock', async t => {
@@ -224,7 +241,7 @@ test('symlinked project storage and undeclared external source cannot escape pro
   const outside = fs.mkdtempSync(path.join(os.tmpdir(), 'outside-')); t.after(() => fs.rmSync(outside, { recursive: true, force: true }));
   fs.rmSync(path.join(dir,'.wka'),{recursive:true});fs.symlinkSync(outside, path.join(dir, '.wka'));
   assert.throws(() => api.captureWorkbench(dir), /链接|范围/); assert.deepEqual(fs.readdirSync(outside), []);
-  fs.unlinkSync(path.join(dir, '.wka')); put('.wka/state.json', JSON.stringify({flow:8,step:0,history:[]})); put('brief.md', 'safe');
+  fs.unlinkSync(path.join(dir, '.wka')); put('.wka/state.json', JSON.stringify({flow:9,step:0,history:[]})); put('brief.md', 'safe');
   fs.symlinkSync(outside, path.join(dir, 'review'));
   assert.throws(() => api.captureWorkbench(dir), /链接|范围/);
 });
@@ -239,11 +256,11 @@ test('an uncommitted deliverable cannot be approved', async t => {
 
 test('a changed generated byte removes approval for the saved commit', async t => {
   const { api, dir, put } = await setup(t);
-  put('review/交付/delivery-manifest.json', JSON.stringify({ version: 1, step: 6, tracked: [], generated: [{ path: 'review/小样.mp4', bytes: 1, sha256: 'a'.repeat(64) }] }));
+  put('review/交付/delivery-manifest.json', JSON.stringify({ version: 1, step: 7, tracked: [], generated: [{ path: 'review/小样.mp4', bytes: 1, sha256: 'a'.repeat(64) }] }));
   put('review/小样.mp4', 'changed');
-  const stage = at(api.captureWorkbench(dir), 6);
+  const stage = at(api.captureWorkbench(dir), 7);
   assert.equal(stage.reviewCommit.ready, false);
-  await assert.rejects(api.decideWorkbenchStage(dir, { step: 6, revision: stage.revision, decision: 'approved', note: '通过' }, async () => ({})), /已变化/);
+  await assert.rejects(api.decideWorkbenchStage(dir, { step: 7, revision: stage.revision, decision: 'approved', note: '通过' }, async () => ({})), /已变化/);
 });
 
 test('unchecked files and blocking notes still prevent approval', async t => {

@@ -8,19 +8,21 @@ import { loadFilm } from './film-context.mjs';
 import { fileLink, readDecisions, decisionConflicts } from './delivery-inputs.mjs';
 export { fileLink, readDecisions, decisionConflicts } from './delivery-inputs.mjs';
 import { aspectOf } from './variants.mjs';
-import { readProgress, assertActiveProduction } from './state.mjs';
+import { readProgress, assertActiveProduction, PRODUCTION_ROLES } from './state.mjs';
 import { parseArgs } from './command-args.mjs';
+import { readLocalStoryboard, localStoryboardDeliverables } from './local-storyboard.mjs';
 import { voiceReviewStatus } from './voice-review.mjs';
 import { scopedPath } from './workbench-catalog.mjs';
 export { finalDeliveryReport, writeFinalDelivery } from './final-delivery.mjs';
 
 function expectedFiles(dir,ctx,aspect) {
   const active=readJson(path.join(dir,'.cache/active-command.json'));
-  const {cmd,opt}=parseArgs(active?.argv||(readProgress(dir).step>=7?['final',dir]:[]));
+  const {cmd,opt}=parseArgs(active?.argv||(readProgress(dir).step>=PRODUCTION_ROLES.final?['final',dir]:[]));
   const proxy=!!opt('proxy'),review=name=>reviewFile(dir,ctx.variant.review(name));
   if(cmd==='soundtrack')return ctx.film.audio?.build||ctx.film.audio?.tracks?.length||(ctx.film.audio?.voice_source!=='none'&&ctx.film.audio?.voices?.length)?[reviewFile(dir,'声轨.m4a')]:[];
   if(cmd==='animatic')return [review('动态分镜.mp4'),review('接触表.jpg')];
   if(cmd==='render')return proxy?[review('小样.mp4')]:[];
+  if(cmd==='storyboard-preview')return localStoryboardDeliverables(readLocalStoryboard(dir)).map(file=>path.join(dir,file));
   if(cmd!=='final')return [];
   const raw=typeof opt('formats')==='string'?opt('formats').split(','):ctx.film.export?.formats||['mp4'];
   const visual=raw.filter(f=>f!=='jianying'),out=[];
@@ -57,7 +59,7 @@ function voiceDeliveryReport(dir, film, host, required) {
 export function deliveryReport(dir,{aspect=null,host='codex',required=[]}={}) {
   if(!['codex','claude','generic'].includes(host))throw new Error('host 应为 codex、claude 或 generic');
   dir=path.resolve(dir);const ctx=loadFilm(dir,{requireShots:false,requireTimeline:false,aspect:aspect==='all'?null:aspect});
-  if ((readProgress(dir).step === 4 || !ctx.shots.length) && ctx.film.audio?.voice_source !== 'none') return voiceDeliveryReport(dir, ctx.film, host, required);
+  if ((readProgress(dir).step === PRODUCTION_ROLES.voice || !ctx.shots.length) && ctx.film.audio?.voice_source !== 'none') return voiceDeliveryReport(dir, ctx.film, host, required);
   const selected=aspect==='all'?null:ctx.variant.aspect,items=[],seen=new Set();
   const add=(file,info={})=>{
     file=path.resolve(file);if(seen.has(file)||file.startsWith(path.join(dir,'.cache')+path.sep))return;seen.add(file);

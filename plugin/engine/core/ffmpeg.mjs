@@ -79,6 +79,14 @@ export function probeDuration(file) {
   return parseFloat(r.stdout) || 0;
 }
 
+/** 第一条音轨的时长（秒）；没有音轨时为 0。 */
+export function probeAudioDuration(file) {
+  const r = spawnSync('ffprobe', ['-v', 'error', '-select_streams', 'a:0', '-show_entries', 'stream=duration', '-of', 'csv=p=0', file], {
+    encoding: 'utf8',
+  });
+  return parseFloat(r.stdout) || 0;
+}
+
 /** 拼接前由调用方核对片段；量化PTS并按最大重排深度生成单调DTS，保持B帧顺序和全部视频帧。 */
 export async function concatVideo(segments, { fps, list, out }) {
   fs.writeFileSync(list, segments.map(file => `file '${file.replace(/'/g, "'\\''")}'`).join('\n'));

@@ -7,6 +7,7 @@ import { reviewFile, finalFile } from './layout.mjs';
 import { assertActiveProduction, LAST_STEP, PRODUCTION_ROLES } from './state.mjs';
 import { scopedPath } from './workbench-catalog.mjs';
 import { hasSubtitleVoice } from './subtitle-srt.mjs';
+import { readLocalStoryboard, localStoryboardDeliverables, LOCAL_STORYBOARD_RECORD } from './local-storyboard.mjs';
 
 const TEXT = {
   2: ['brief.md'],
@@ -73,6 +74,12 @@ export function buildManifest(dir, step) {
     const ctx = loadFilm(dir, { requireShots: false });
     tracked = [...TEXT[5].filter(file => exists(dir, file)), ...sourceFiles(dir, ctx.film)];
     media = stepNumber === PRODUCTION_ROLES.proxy ? generated(dir, ctx, true) : stepNumber === PRODUCTION_ROLES.final ? generated(dir, ctx, false) : [];
+    if (stepNumber === PRODUCTION_ROLES.localStoryboard) {
+      tracked.push(LOCAL_STORYBOARD_RECORD);
+      media = localStoryboardDeliverables(readLocalStoryboard(dir));
+    }
+    tracked = tracked.filter(file => exists(dir, file));
+    media = media.filter(file => exists(dir, file));
     if (stepNumber === PRODUCTION_ROLES.variant) {
       for (const aspect of Object.keys(ctx.film.variants || {})) {
         const variant = resolveVariant(ctx, aspect);

@@ -21,15 +21,16 @@ function rows(first) {
   return out;
 }
 
-test('独立人声使用新存储身份和九道工序，旧 flow 7 不复用签批', () => {
-  assert.equal(FLOW, 8);
-  assert.equal(LAST_STEP, 9);
+test('独立人声与局部分镜使用新存储身份和十道工序，旧 flow 8 不复用签批', () => {
+  assert.equal(FLOW, 9);
+  assert.equal(LAST_STEP, 10);
   assert.deepEqual(Object.values(PRODUCTION_STEPS), [
     '制作准备', '确定简报', '编写剧本', '制作人声', '规划镜头',
-    '制作小样', '制作成片', '调整画幅', '导出剪映草稿',
+    '预览局部分镜', '制作小样', '制作成片', '调整画幅', '导出剪映草稿',
   ]);
-  assert.equal(Object.keys(REVIEW_GATES).length, 8);
-  assert.match(SKILL, /flow 7.*只读/);
+  assert.equal(Object.keys(REVIEW_GATES).length, 9);
+  assert.match(SKILL, /flow 8.*只读/);
+  assert.match(SKILL, /wka storyboard-preview/);
 });
 
 test('标题写明工序数和最多审片节点数', () => {

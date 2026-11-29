@@ -24,7 +24,7 @@ test('日常预览只更新选定或变化的镜头，复用原片段，不拼�
     assert.deepEqual(Object.keys(manifest()),['s01-proxy']);
     assert.equal(fs.existsSync(path.join(dir,'.cache/16x9/video-proxy.mp4')),false);
     assert.equal(fs.existsSync(path.join(dir,'.cache/16x9/timing-proxy.json')),false);
-    assert.notEqual(wka('signoff',dir,'仅看过局部','--step','6').status,0,'局部预览不能代替完整小样验收');
+    assert.notEqual(wka('signoff',dir,'仅看过局部','--step','7').status,0,'局部预览不能代替完整小样验收');
     assert.ok(fs.existsSync(path.join(dir,'review/小样/局部小样-16x9/s01.mp4')));
     const first=manifest()['s01-proxy'];
     run('preview',dir);
@@ -50,7 +50,7 @@ test('日常预览只更新选定或变化的镜头，复用原片段，不拼�
     assert.ok(pcm.stdout.length>4000,'局部小样包含对应时段声轨');
     let peak=0;for(let i=0;i<pcm.stdout.length;i+=2) peak=Math.max(peak,Math.abs(pcm.stdout.readInt16LE(i)));
     assert.ok(peak<50,'s02对应静音段，不能错用s01的声音');
-    const retained={'.cache/mix.wav':'keep','.wka/approved/s01.mp4':'keep','.wka/state.json':JSON.stringify({flow:8,step:7,history:[],approved:{mainId:'keep'}}),'out.mp4':'keep','audio/voice.wav':'keep'};
+    const retained={'.cache/mix.wav':'keep','.wka/approved/s01.mp4':'keep','.wka/state.json':JSON.stringify({flow:9,step:8,history:[],approved:{mainId:'keep'}}),'out.mp4':'keep','audio/voice.wav':'keep'};
     for(const [f,bytes] of Object.entries(retained)) {
       fs.mkdirSync(path.dirname(path.join(dir,f)),{recursive:true});fs.writeFileSync(path.join(dir,f),bytes);
     }

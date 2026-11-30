@@ -198,7 +198,7 @@
       "familyId": "antigravity",
       "label": "Antigravity",
       "projectPath": ".agents/skills",
-      "globalPath": "~/.gemini/antigravity/skills",
+      "globalPath": "~/.gemini/config/skills",
       "scopes": [
         "project",
         "global"
@@ -214,13 +214,19 @@
       },
       "evidence": [
         {
-          "url": "https://github.com/vercel-labs/skills/blob/92a9a34ac3bf88e695e468b90c7bf32f163d32c8/docs/agents.md",
-          "revision": "92a9a34ac3bf88e695e468b90c7bf32f163d32c8",
-          "checkedAt": "2026-10-29",
-          "capability": "安装路径契约依据；不代表客户端发现或渲染实测"
+          "url": "https://antigravity.google/docs/skills",
+          "revision": null,
+          "checkedAt": "2026-11-30",
+          "capability": "Antigravity App、CLI、IDE 的项目级与全局技能目录"
+        },
+        {
+          "url": "https://antigravity.google/docs/build-plugins",
+          "revision": null,
+          "checkedAt": "2026-11-30",
+          "capability": "GitHub 插件安装、.antigravity-plugin/plugin.json 与自定义技能目录"
         }
       ],
-      "limitations": "需支持 Agent Skills 的版本，未确认数字下限；实际客户端未验证。"
+      "limitations": "目录和插件格式有官方文档支持；未在真实 Antigravity 客户端执行安装与加载验证。"
     },
     {
       "familyId": "cline",

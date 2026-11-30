@@ -1,6 +1,17 @@
 # Agent 安装指南
 
-正式发布包是 GitHub Release [v0.28.0](https://github.com/wukongnotnull/wukong-animation/releases/tag/v0.28.0) 的 `wukong-animation-agent-skills-v0.28.0.zip` 与同一次发布的 SHA256SUMS。源码也可运行 `npm run build:portable` 生成 dist。已有 Claude/Codex/ChatGPT 原生插件继续使用 README 原生安装方式。
+正式发布包是 GitHub Release [v0.28.0](https://github.com/wukongnotnull/wukong-animation/releases/tag/v0.28.0) 的 `wukong-animation-agent-skills-v0.28.0.zip` 与同一次发布的 SHA256SUMS。源码也可运行 `npm run build:portable` 生成 dist。Claude/Codex/ChatGPT 继续使用各自原生渠道；Antigravity 可用原生插件安装命令或 portable Agent Skills 安装器。
+
+## Antigravity 原生插件安装
+
+安装 Antigravity CLI 后，在终端运行：
+
+```text
+agy plugin install https://github.com/wukongnotnull/wukong-animation
+agy plugin list
+```
+
+该 GitHub 仓库包含 Antigravity 清单 `.antigravity-plugin/plugin.json`，并将现有 `plugin/skills` 注册为插件技能目录。原生插件会随 Antigravity 管理并更新；也可从已克隆的源码目录运行 `agy plugin install .`。只想安装一个可独立更新的 Agent Skill 包时，继续使用下方 portable 安装器。
 
 ## 升级诊断
 
@@ -25,7 +36,7 @@ node install-agent.mjs status --agent cursor --scope project --project "<已存�
 
 ## 工具与作用域
 
-表中的 portable 路径均追加 /wukong-animation；不同客户端/版本可能需要启用技能。minimumVersion 尚未确认数字下限，需使用支持 Agent Skills 的版本。下表是目录安装契约，实际发现、渲染和媒体打开结果见[验证记录](wukong-code-project/reports/2026-10-29-agent-installation-validation.md)，不能把该表当作全功能实测。
+表中的 portable 路径均追加 /wukong-animation；不同客户端/版本可能需要启用技能。Antigravity App、CLI、IDE 的原生插件与技能目录见[官方技能文档](https://antigravity.google/docs/skills)和[插件文档](https://antigravity.google/docs/build-plugins)。其他工具的 minimumVersion 尚未确认数字下限，需使用支持 Agent Skills 的版本。下表是目录安装契约，实际发现、渲染和媒体打开结果见[验证记录](wukong-code-project/reports/2026-10-29-agent-installation-validation.md)，不能把该表当作全功能实测。
 
 | ID | 工具族 | 项目目录 | 用户目录 | 状态 |
 | --- | --- | --- | --- | --- |
@@ -37,7 +48,7 @@ node install-agent.mjs status --agent cursor --scope project --project "<已存�
 | gemini-cli | Gemini CLI | .agents/skills | ~/.gemini/skills | 目录契约适配 |
 | opencode | OpenCode | .agents/skills | ~/.config/opencode/skills | 目录契约适配 |
 | cascade | Devin Desktop / Windsurf | .devin/skills | ~/.config/devin/skills | 目录契约适配 |
-| antigravity | Antigravity | .agents/skills | ~/.gemini/antigravity/skills | 目录契约适配 |
+| antigravity | Antigravity | .agents/skills | ~/.gemini/config/skills | 目录契约适配 |
 | cline | Cline | .agents/skills | ~/.agents/skills | 候选，禁止写入 |
 | roo | Roo Code | .roo/skills | ~/.roo/skills | 目录契约适配 |
 | kiro | Kiro | .kiro/skills | ~/.kiro/skills | 目录契约适配 |
@@ -63,7 +74,7 @@ node install-agent.mjs status --agent cursor --scope project --project "<已存�
 | --- | --- | --- |
 | cascade / devin | .devin/skills | ~/.config/devin/skills |
 | cascade / windsurf | .windsurf/skills | ~/.codeium/windsurf/skills |
-| antigravity / ide | .agents/skills | ~/.gemini/antigravity/skills |
+| antigravity / ide | .agents/skills | ~/.gemini/config/skills |
 | antigravity / cli | .agents/skills | ~/.gemini/antigravity-cli/skills |
 | trae / international | .trae/skills | ~/.trae/skills |
 | trae / cn | .trae/skills | ~/.trae-cn/skills |
@@ -91,4 +102,4 @@ node install-agent.mjs uninstall --agent cursor --scope project --project "<项�
 
 目录依据固定到 [skills 适配器源码 92a9a34](https://github.com/vercel-labs/skills/blob/92a9a34ac3bf88e695e468b90c7bf32f163d32c8/docs/agents.md)，Cascade 的当前目录补充[官方文档](https://docs.devin.ai/desktop/cascade/skills)。[调查报告](wukong-code-project/reports/2026-10-29-agent-installation-coverage.md)列出其他官方资料。
 
-只有合同测试通过的具名 family 才计安装适配数；地区版和 IDE/CLI 不重复计数。远程/云端不继承本地资源或预览能力，应在其实际工作区安装检查。第三方安装器只有通过完整目录复制测试后才可作为渠道，本指南不承诺 npx skills add 本仓库已可用。
+只有合同测试通过的具名 family 才计 portable 安装适配数；地区版和 IDE/CLI 不重复计数。远程/云端不继承本地资源或预览能力，应在其实际工作区安装检查。第三方安装器只有通过完整目录复制测试后才可作为渠道，本指南不承诺 npx skills add 本仓库已可用。

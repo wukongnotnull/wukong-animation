@@ -1,0 +1,21 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "wukong-animation",
+  "displayName": "wukong-animation · 代码七十二变",
+  "version": "0.28.0",
+  "description": "用代码逐帧制作动画短片，提供水墨写意与 Keynote 风格、本地渲染引擎和分阶段审阅流程。",
+  "skills": ["plugin/skills"],
+  "suggestedPrompts": [
+    "用 wukong-animation 检查本地动画制作环境",
+    "用 wukong-animation 推荐适合故事的动画风格",
+    "用 wukong-animation 开始制作一支动画短片"
+  ],
+  "author": {
+    "name": "悟空非空也",
+    "url": "https://github.com/wukongnotnull/wukong-animation"
+  },
+  "homepage": "https://github.com/wukongnotnull/wukong-animation",
+  "repository": "https://github.com/wukongnotnull/wukong-animation",
+  "license": "MIT",
+  "keywords": ["animation", "creative-coding", "video", "ink-wash", "remotion"]
+}

@@ -1,6 +1,6 @@
 # Agent 安装指南
 
-正式发布包是 GitHub Release [v0.29.0](https://github.com/wukongnotnull/wukong-animation/releases/tag/v0.29.0) 的 `wukong-animation-agent-skills-v0.29.0.zip` 与同一次发布的 SHA256SUMS。源码也可运行 `npm run build:portable` 生成 dist。Claude/Codex/ChatGPT 继续使用各自原生渠道；Antigravity 可用原生插件安装命令或 portable Agent Skills 安装器。
+正式发布包是 GitHub Release [v0.29.1](https://github.com/wukongnotnull/wukong-animation/releases/tag/v0.29.1) 的 `wukong-animation-agent-skills-v0.29.1.zip` 与同一次发布的 SHA256SUMS。源码也可运行 `npm run build:portable` 生成 dist。Claude/Codex/ChatGPT 继续使用各自原生渠道；Antigravity 可用原生插件安装命令或 portable Agent Skills 安装器。
 
 ## Antigravity 原生插件安装
 

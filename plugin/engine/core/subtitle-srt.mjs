@@ -15,8 +15,8 @@ export function buildSubtitleSrt(captions, duration) {
   const limit = Math.floor(duration * 1000 + 1e-6);
   const events = captions.flatMap(({ text, start, end }) => {
     const from = Math.round(start * 1000), to = Math.min(limit, Math.round(end * 1000));
-    // SRT 用空行划分片段，移除正文中的空行并保留有文字的换行。
-    const cue = text.split(/\r\n?|\n/u).map(line => line.trim()).filter(Boolean).join('\n');
+    // SRT 正文不带标点；剪映字幕也从这份 SRT 导入。时间码里的逗号保留。
+    const cue = text.split(/\r\n?|\n/u).map(line => line.replace(/\p{P}/gu, '').trim()).filter(Boolean).join('\n');
     if (to <= from || !cue) return [];
     const entry = { text: cue };
     return [{ at: from, entry, enters: true }, { at: to, entry, enters: false }];

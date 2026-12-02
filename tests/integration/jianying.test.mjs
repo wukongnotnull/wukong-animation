@@ -182,7 +182,7 @@ test('exports an editable 剪映 draft with one SRT track using the aligned spee
 
   const captions = byType(draft, 'text');
   assert.deepEqual(captions.map(track => track.name), ['字幕']);
-  assert.deepEqual(captionText(draft, captions[0]), ['第一句。', '还有一句。', '第二段']);
+  assert.deepEqual(captionText(draft, captions[0]), ['第一句', '还有一句', '第二段']);
   for (const segment of captions[0].segments) {
     assert.equal(segment.clip.transform.x, 0);
     assert.equal(Math.round(segment.clip.transform.y * draft.canvas_config.height), -788);
@@ -193,8 +193,8 @@ test('exports an editable 剪映 draft with one SRT track using the aligned spee
     { start: 1_300_000, duration: 400_000 },
   ]);
   assert.equal(fs.readFileSync(path.join(draftDir, 'subtitles.srt'), 'utf8'), [
-    '1\n00:00:00,240 --> 00:00:00,370\n第一句。\n',
-    '2\n00:00:00,410 --> 00:00:00,680\n还有一句。\n',
+    '1\n00:00:00,240 --> 00:00:00,370\n第一句\n',
+    '2\n00:00:00,410 --> 00:00:00,680\n还有一句\n',
     '3\n00:00:01,300 --> 00:00:01,700\n第二段\n',
   ].join('\n'));
   const receipt = JSON.parse(fs.readFileSync(path.join(draftDir, '.wka-complete.json')));

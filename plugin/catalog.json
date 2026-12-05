@@ -2,7 +2,11 @@
   "_generated": "由 tools/build-catalog.mjs 生成，请勿手改",
   "progress": {
     "done": 2,
-    "total": 72
+    "total": 72,
+    "extended": {
+      "done": 0,
+      "total": 68
+    }
   },
   "categories": {
     "dongfang": "东方神韵",
@@ -949,6 +953,842 @@
       "status": "planned",
       "pipeline": "remotion",
       "kits": []
+    },
+    {
+      "id": "blueprint",
+      "order": 73,
+      "name": "工程蓝图",
+      "category": "xinxi",
+      "categoryName": "信息叙事",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "canvas2d"
+      ]
+    },
+    {
+      "id": "risograph",
+      "order": 74,
+      "name": "孔版印刷",
+      "category": "shouhui",
+      "categoryName": "手绘绘画",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "canvas2d",
+        "film-post"
+      ]
+    },
+    {
+      "id": "halftone-dossier",
+      "order": 75,
+      "name": "网点档案",
+      "category": "pingmian",
+      "categoryName": "平面排版",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "canvas2d",
+        "film-post"
+      ]
+    },
+    {
+      "id": "woodcut",
+      "order": 76,
+      "name": "木刻版画",
+      "category": "shouhui",
+      "categoryName": "手绘绘画",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "canvas2d"
+      ]
+    },
+    {
+      "id": "engraving",
+      "order": 77,
+      "name": "铜版雕线",
+      "category": "shouhui",
+      "categoryName": "手绘绘画",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "canvas2d"
+      ]
+    },
+    {
+      "id": "scratchboard",
+      "order": 78,
+      "name": "刮版长镜头",
+      "category": "shouhui",
+      "categoryName": "手绘绘画",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "canvas2d"
+      ]
+    },
+    {
+      "id": "pop-art",
+      "order": 79,
+      "name": "波普网点",
+      "category": "pingmian",
+      "categoryName": "平面排版",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "canvas2d"
+      ]
+    },
+    {
+      "id": "art-deco",
+      "order": 80,
+      "name": "装饰艺术",
+      "category": "pingmian",
+      "categoryName": "平面排版",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "canvas2d"
+      ]
+    },
+    {
+      "id": "spy-titles",
+      "order": 81,
+      "name": "谍战片头",
+      "category": "dianying",
+      "categoryName": "电影年代",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "canvas2d"
+      ]
+    },
+    {
+      "id": "pictogram",
+      "order": 82,
+      "name": "象形图标动画",
+      "category": "pingmian",
+      "categoryName": "平面排版",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "canvas2d"
+      ]
+    },
+    {
+      "id": "scale-zoom",
+      "order": 83,
+      "name": "扁平尺度漫游",
+      "category": "xinxi",
+      "categoryName": "信息叙事",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "canvas2d"
+      ]
+    },
+    {
+      "id": "text-flash",
+      "order": 84,
+      "name": "文字闪切",
+      "category": "pingmian",
+      "categoryName": "平面排版",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "canvas2d"
+      ]
+    },
+    {
+      "id": "silhouette-rhythm",
+      "order": 85,
+      "name": "剪影律动",
+      "category": "pingmian",
+      "categoryName": "平面排版",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "canvas2d"
+      ]
+    },
+    {
+      "id": "iso-infographic",
+      "order": 86,
+      "name": "等距信息图",
+      "category": "xinxi",
+      "categoryName": "信息叙事",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "canvas2d"
+      ]
+    },
+    {
+      "id": "teardown",
+      "order": 87,
+      "name": "爆炸拆解",
+      "category": "xinxi",
+      "categoryName": "信息叙事",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "canvas2d"
+      ]
+    },
+    {
+      "id": "cutaway",
+      "order": 88,
+      "name": "线稿剖面",
+      "category": "xinxi",
+      "categoryName": "信息叙事",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "canvas2d"
+      ]
+    },
+    {
+      "id": "mechanism",
+      "order": 89,
+      "name": "分色机械图解",
+      "category": "xinxi",
+      "categoryName": "信息叙事",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "canvas2d"
+      ]
+    },
+    {
+      "id": "instruction-manual",
+      "order": 90,
+      "name": "说明书插画",
+      "category": "xinxi",
+      "categoryName": "信息叙事",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "canvas2d"
+      ]
+    },
+    {
+      "id": "pen-plotter",
+      "order": 91,
+      "name": "笔式绘图仪",
+      "category": "xinxi",
+      "categoryName": "信息叙事",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "canvas2d"
+      ]
+    },
+    {
+      "id": "assembly-line",
+      "order": 92,
+      "name": "流水线图解",
+      "category": "xinxi",
+      "categoryName": "信息叙事",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "canvas2d"
+      ]
+    },
+    {
+      "id": "urban-sketch",
+      "order": 93,
+      "name": "钢笔淡彩",
+      "category": "shouhui",
+      "categoryName": "手绘绘画",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "canvas2d",
+        "webgl"
+      ]
+    },
+    {
+      "id": "colored-pencil",
+      "order": 94,
+      "name": "彩铅科普",
+      "category": "shouhui",
+      "categoryName": "手绘绘画",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "canvas2d"
+      ]
+    },
+    {
+      "id": "sketchnote",
+      "order": 95,
+      "name": "视觉笔记",
+      "category": "shouhui",
+      "categoryName": "手绘绘画",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "canvas2d"
+      ]
+    },
+    {
+      "id": "tablet-sketch",
+      "order": 96,
+      "name": "平板速写讲解",
+      "category": "shouhui",
+      "categoryName": "手绘绘画",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "canvas2d"
+      ]
+    },
+    {
+      "id": "marker-paper",
+      "order": 97,
+      "name": "马克笔速写",
+      "category": "shouhui",
+      "categoryName": "手绘绘画",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "canvas2d"
+      ]
+    },
+    {
+      "id": "stained-glass",
+      "order": 98,
+      "name": "彩色玻璃窗",
+      "category": "caizhi",
+      "categoryName": "材质 3D",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "canvas2d",
+        "webgl"
+      ]
+    },
+    {
+      "id": "gilded",
+      "order": 99,
+      "name": "金箔彩绘",
+      "category": "shouhui",
+      "categoryName": "手绘绘画",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "canvas2d",
+        "webgl"
+      ]
+    },
+    {
+      "id": "paper-lantern",
+      "order": 100,
+      "name": "纸雕灯影",
+      "category": "dongfang",
+      "categoryName": "东方神韵",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "canvas2d",
+        "webgl"
+      ]
+    },
+    {
+      "id": "midcentury-toon",
+      "order": 101,
+      "name": "50 年代扁平卡通",
+      "category": "katong",
+      "categoryName": "卡通漫画",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "canvas2d"
+      ]
+    },
+    {
+      "id": "scifi-toon",
+      "order": 102,
+      "name": "科幻情景卡通",
+      "category": "katong",
+      "categoryName": "卡通漫画",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "canvas2d"
+      ]
+    },
+    {
+      "id": "comic-history",
+      "order": 103,
+      "name": "搞笑历史卡通",
+      "category": "katong",
+      "categoryName": "卡通漫画",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "canvas2d"
+      ]
+    },
+    {
+      "id": "hd-2d",
+      "order": 104,
+      "name": "2.5D 像素",
+      "category": "youxi",
+      "categoryName": "游戏数字",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "pixel",
+        "webgl"
+      ]
+    },
+    {
+      "id": "microgame",
+      "order": 105,
+      "name": "微游戏快闪",
+      "category": "youxi",
+      "categoryName": "游戏数字",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "pixel"
+      ]
+    },
+    {
+      "id": "game-show",
+      "order": 106,
+      "name": "节奏综艺",
+      "category": "youxi",
+      "categoryName": "游戏数字",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "canvas2d"
+      ]
+    },
+    {
+      "id": "ascii-crt",
+      "order": 107,
+      "name": "CRT 字符终端",
+      "category": "youxi",
+      "categoryName": "游戏数字",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "canvas2d",
+        "film-post"
+      ]
+    },
+    {
+      "id": "backrooms",
+      "order": 108,
+      "name": "后室录像带",
+      "category": "dianying",
+      "categoryName": "电影年代",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "three",
+        "film-post"
+      ]
+    },
+    {
+      "id": "scratch-film",
+      "order": 109,
+      "name": "胶片直刻",
+      "category": "dianying",
+      "categoryName": "电影年代",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "canvas2d",
+        "film-post"
+      ]
+    },
+    {
+      "id": "double-exposure",
+      "order": 110,
+      "name": "双重曝光",
+      "category": "dianying",
+      "categoryName": "电影年代",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "canvas2d",
+        "webgl"
+      ]
+    },
+    {
+      "id": "mascot-screencast",
+      "order": 111,
+      "name": "像素小人录屏",
+      "category": "xinxi",
+      "categoryName": "信息叙事",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "canvas2d",
+        "pixel"
+      ]
+    },
+    {
+      "id": "tabletop-flythrough",
+      "order": 112,
+      "name": "桌面卡片穿梭",
+      "category": "xinxi",
+      "categoryName": "信息叙事",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "three"
+      ]
+    },
+    {
+      "id": "spreadsheet",
+      "order": 113,
+      "name": "表格动画",
+      "category": "xinxi",
+      "categoryName": "信息叙事",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "canvas2d"
+      ]
+    },
+    {
+      "id": "one-bit-dither",
+      "order": 114,
+      "name": "1-bit 点阵",
+      "category": "youxi",
+      "categoryName": "游戏数字",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "pixel"
+      ]
+    },
+    {
+      "id": "circuit-board",
+      "order": 115,
+      "name": "电路板",
+      "category": "caizhi",
+      "categoryName": "材质 3D",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "canvas2d",
+        "webgl"
+      ]
+    },
+    {
+      "id": "firefly",
+      "order": 116,
+      "name": "萤火光点",
+      "category": "caizhi",
+      "categoryName": "材质 3D",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "webgl"
+      ]
+    },
+    {
+      "id": "flow-field",
+      "order": 117,
+      "name": "流场风线",
+      "category": "caizhi",
+      "categoryName": "材质 3D",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "canvas2d",
+        "webgl"
+      ]
+    },
+    {
+      "id": "oscilloscope",
+      "order": 118,
+      "name": "示波器数学",
+      "category": "caizhi",
+      "categoryName": "材质 3D",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "canvas2d",
+        "film-post"
+      ]
+    },
+    {
+      "id": "paper-popup",
+      "order": 119,
+      "name": "纸片立体书",
+      "category": "caizhi",
+      "categoryName": "材质 3D",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "three"
+      ]
+    },
+    {
+      "id": "tilt-shift",
+      "order": 120,
+      "name": "移轴微缩",
+      "category": "caizhi",
+      "categoryName": "材质 3D",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "three",
+        "film-post"
+      ]
+    },
+    {
+      "id": "caption-news",
+      "order": 121,
+      "name": "字幕新闻",
+      "category": "xinxi",
+      "categoryName": "信息叙事",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "canvas2d"
+      ]
+    },
+    {
+      "id": "countdown",
+      "order": 122,
+      "name": "倒计时分屏",
+      "category": "xinxi",
+      "categoryName": "信息叙事",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "canvas2d"
+      ]
+    },
+    {
+      "id": "city-symphony",
+      "order": 123,
+      "name": "城市交响曲",
+      "category": "dianying",
+      "categoryName": "电影年代",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "canvas2d",
+        "film-post"
+      ]
+    },
+    {
+      "id": "visual-investigation",
+      "order": 124,
+      "name": "视觉调查",
+      "category": "xinxi",
+      "categoryName": "信息叙事",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "canvas2d"
+      ]
+    },
+    {
+      "id": "kino-montage",
+      "order": 125,
+      "name": "构成主义蒙太奇",
+      "category": "dianying",
+      "categoryName": "电影年代",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "canvas2d",
+        "film-post"
+      ]
+    },
+    {
+      "id": "telestrator",
+      "order": 126,
+      "name": "体育战术板",
+      "category": "xinxi",
+      "categoryName": "信息叙事",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "canvas2d"
+      ]
+    },
+    {
+      "id": "news-package",
+      "order": 127,
+      "name": "电视新闻包装",
+      "category": "xinxi",
+      "categoryName": "信息叙事",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "canvas2d"
+      ]
+    },
+    {
+      "id": "archive-lighttable",
+      "order": 128,
+      "name": "档案灯箱",
+      "category": "xinxi",
+      "categoryName": "信息叙事",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "canvas2d",
+        "film-post"
+      ]
+    },
+    {
+      "id": "briefing-board",
+      "order": 129,
+      "name": "案情板",
+      "category": "xinxi",
+      "categoryName": "信息叙事",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "canvas2d"
+      ]
+    },
+    {
+      "id": "data-physical",
+      "order": 130,
+      "name": "实体数据",
+      "category": "caizhi",
+      "categoryName": "材质 3D",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "three"
+      ]
+    },
+    {
+      "id": "dark-documentary",
+      "order": 131,
+      "name": "暗调纪录",
+      "category": "dianying",
+      "categoryName": "电影年代",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "canvas2d",
+        "film-post"
+      ]
+    },
+    {
+      "id": "isometric-book",
+      "order": 132,
+      "name": "等距绘本",
+      "category": "katong",
+      "categoryName": "卡通漫画",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "three"
+      ]
+    },
+    {
+      "id": "lidar-survey",
+      "order": 133,
+      "name": "激光点云",
+      "category": "caizhi",
+      "categoryName": "材质 3D",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "webgl"
+      ]
+    },
+    {
+      "id": "microscope",
+      "order": 134,
+      "name": "显微镜",
+      "category": "caizhi",
+      "categoryName": "材质 3D",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "webgl"
+      ]
+    },
+    {
+      "id": "pip-simulation",
+      "order": 135,
+      "name": "画中画模拟",
+      "category": "xinxi",
+      "categoryName": "信息叙事",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "canvas2d"
+      ]
+    },
+    {
+      "id": "satellite-briefing",
+      "order": 136,
+      "name": "卫星简报",
+      "category": "xinxi",
+      "categoryName": "信息叙事",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "webgl"
+      ]
+    },
+    {
+      "id": "security-xray",
+      "order": 137,
+      "name": "安检 X 光",
+      "category": "caizhi",
+      "categoryName": "材质 3D",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "webgl"
+      ]
+    },
+    {
+      "id": "thermal-camera",
+      "order": 138,
+      "name": "热成像",
+      "category": "caizhi",
+      "categoryName": "材质 3D",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "webgl"
+      ]
+    },
+    {
+      "id": "transit-map",
+      "order": 139,
+      "name": "地铁线路图",
+      "category": "xinxi",
+      "categoryName": "信息叙事",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "canvas2d"
+      ]
+    },
+    {
+      "id": "white-model",
+      "order": 140,
+      "name": "白模",
+      "category": "caizhi",
+      "categoryName": "材质 3D",
+      "status": "planned",
+      "pipeline": "browser",
+      "kits": [
+        "three"
+      ]
     }
   ]
 }

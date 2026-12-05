@@ -26,7 +26,8 @@ function bestFor(dir) {
   return m ? m[1].split(/[、,，]/).map((s) => s.trim()).filter(Boolean) : [];
 }
 
-const entries = plan.styles.map(([id, name, category, pipeline, kits], i) => {
+const planned = [...plan.styles, ...(plan.extended || [])];
+const entries = planned.map(([id, name, category, pipeline, kits], i) => {
   const st = styles.get(id);
   if (!st) return { id, order: i + 1, name, category, categoryName: plan.categories[category], status: 'planned', pipeline, kits };
   const ok = resolveStyle(st, reg).errors.length === 0;
@@ -55,10 +56,12 @@ for (const st of styles.values()) {
   entries.push({ id: st.id, order: st.order, name: st.name, category: st.category, categoryName: plan.categories[st.category] || '其他', status: 'available', pipeline: st.pipeline, kits: Object.keys(st.kits), keywords: st.keywords, best_for: bestFor(st.dir), skill: `skills/${st.id}` });
 }
 
-const done = entries.filter((e) => e.status === 'available').length;
+const isAvailable = (e) => e.status === 'available';
+const done = entries.slice(0, plan.styles.length).filter(isAvailable).length;
+const extended = { done: entries.slice(plan.styles.length, planned.length).filter(isAvailable).length, total: planned.length - plan.styles.length };
 const catalog = {
   _generated: '由 tools/build-catalog.mjs 生成，请勿手改',
-  progress: { done, total: plan.styles.length },
+  progress: { done, total: plan.styles.length, extended },
   categories: plan.categories,
   styles: entries,
 };
@@ -66,7 +69,7 @@ const out = path.join(ROOT, 'plugin/catalog.json');
 const text = JSON.stringify(catalog, null, 2) + '\n';
 
 // README 片段
-const progress = `**已修成 ${done} / ${plan.styles.length} 变**`;
+const progress = `**已修成 ${done} / ${plan.styles.length} 变 · 扩展 ${extended.done} / ${extended.total}**`;
 const rows = Object.entries(plan.categories).map(([cat, cname]) => {
   const list = entries.filter((e) => e.category === cat).map((e) => (e.status === 'available' ? `**${e.name}**` : e.name));
   return `| ${cname} | ${list.join(' · ')} |`;
@@ -104,4 +107,4 @@ if (check && stale) {
   console.error('catalog.json 或 README 不是最新的，请运行 node tools/build-catalog.mjs');
   process.exit(1);
 }
-console.log(`${check ? '校验通过' : '已生成'} catalog.json：${done} / ${plan.styles.length} 变可用`);
+console.log(`${check ? '校验通过' : '已生成'} catalog.json：${done} / ${plan.styles.length} 变可用，扩展 ${extended.done} / ${extended.total}`);

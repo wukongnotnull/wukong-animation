@@ -1,0 +1,23 @@
+{
+  "title": "牡丹开",
+  "style": "gongbi",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 72,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4, "size": "全景", "note": "绢上勾线：枝、叶、花的轮廓" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "特写", "note": "推近花头，花瓣一遍遍染上胭脂" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.5, "size": "中景", "note": "移到枝头，小鸟勾线设色" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "全景", "note": "拉回整幅，题款落印" }
+  ],
+  "cues": { "落印": [13.6, 13.9] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "mudan" }
+}

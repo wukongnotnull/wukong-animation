@@ -1,7 +1,7 @@
 {
   "_generated": "由 tools/build-catalog.mjs 生成，请勿手改",
   "progress": {
-    "done": 2,
+    "done": 3,
     "total": 72,
     "extended": {
       "done": 0,
@@ -58,12 +58,36 @@
       "id": "gongbi",
       "order": 2,
       "name": "工笔重彩",
+      "name_en": "Gongbi Fine-line Color",
       "category": "dongfang",
       "categoryName": "东方神韵",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "canvas2d"
+      ],
+      "keywords": [
+        "工笔",
+        "重彩",
+        "花鸟",
+        "牡丹",
+        "勾线",
+        "设色",
+        "绢本",
+        "国风",
+        "gongbi",
+        "fine-line"
+      ],
+      "best_for": [
+        "国风花鸟",
+        "节庆贺图",
+        "文物与传统纹样讲解",
+        "品牌礼盒片头",
+        "慢节奏的诗意叙事"
+      ],
+      "skill": "skills/gongbi",
+      "examples": [
+        "skills/gongbi/examples/mudan"
       ]
     },
     {

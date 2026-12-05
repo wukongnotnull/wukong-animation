@@ -9,6 +9,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { aspectOf, suffixOf } from '../plugin/engine/core/variants.mjs';
+import { initializeProduction } from '../plugin/engine/core/state.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const WK = path.join(ROOT, 'plugin/engine/bin/wka.mjs');
@@ -28,7 +29,9 @@ for (const id of fs.readdirSync(skills)) {
   const name = films.reduce((a, b) => (filmLength(b) < filmLength(a) ? b : a));
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'wka-'));
   const film = path.join(tmp, name);
-  fs.cpSync(path.join(ex, name), film, { recursive: true });
+  // 新建制作进度再复制源文件：示范片只提交源文件，不带旧进度（否则会被当作只读旧项目）
+  initializeProduction(film);
+  fs.cpSync(path.join(ex, name), film, { recursive: true, filter: (f) => !['.wka', '.cache', 'review'].includes(path.basename(f)) });
   const fj = JSON.parse(fs.readFileSync(path.join(film, 'film.json'), 'utf8'));
   const last = fj.shots[fj.shots.length - 1];
   const r = spawnSync(process.execPath, [WK, 'still', film, '--at', `${last.id}:${(last.duration * 0.8).toFixed(2)}`], { stdio: 'inherit' });

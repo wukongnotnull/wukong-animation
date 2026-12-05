@@ -1,0 +1,38 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "gongbi",
+  "name": "工笔重彩",
+  "name_en": "Gongbi Fine-line Color",
+  "category": "dongfang",
+  "order": 2,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": {
+    "canvas2d": "^0.1"
+  },
+  "libs": [],
+  "scripts": [
+    "scripts/gongbi.js"
+  ],
+  "fonts": [
+    {
+      "family": "Ma Shan Zheng",
+      "fallback": ["Noto Serif CJK SC", "Songti SC", "STKaiti"]
+    }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["工笔", "重彩", "花鸟", "牡丹", "勾线", "设色", "绢本", "国风", "gongbi", "fine-line"],
+  "qc": {
+    "whitespace_min": 0.35,
+    "paper": "#D9C7A0",
+    "paper_tol": 30,
+    "accent": "#B8352B",
+    "accent_tol": 50,
+    "accent_max": 0.04,
+    "diff_max": 22,
+    "cuts_max": 1,
+    "skip_start": 0.5
+  }
+}

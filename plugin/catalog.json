@@ -1,7 +1,7 @@
 {
   "_generated": "由 tools/build-catalog.mjs 生成，请勿手改",
   "progress": {
-    "done": 34,
+    "done": 35,
     "total": 72,
     "extended": {
       "done": 16,
@@ -1003,12 +1003,36 @@
       "id": "comic-panels",
       "order": 31,
       "name": "漫画分镜",
+      "name_en": "Comic Panels",
       "category": "katong",
       "categoryName": "卡通漫画",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "canvas2d"
+      ],
+      "keywords": [
+        "漫画",
+        "分镜",
+        "分格",
+        "网点",
+        "集中线",
+        "拟声字",
+        "热血",
+        "黑白",
+        "comic",
+        "manga"
+      ],
+      "best_for": [
+        "热血的瞬间",
+        "有悬念的小故事",
+        "体育与竞技",
+        "产品或事件的漫画式讲述",
+        "预告片"
+      ],
+      "skill": "skills/comic-panels",
+      "examples": [
+        "skills/comic-panels/examples/zuihouyiqiu"
       ]
     },
     {

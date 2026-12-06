@@ -31,3 +31,11 @@ wukong-animation 用代码逐帧制作动画，不调用视频生成模型，也
 ## 收尾
 
 核对改动并完成必要验证后，为本次改动建立 commit，保留无关的未提交文件。任务结束时检查分支和 Git worktree：已合并且闲置的删除；正在使用、有独立提交或未提交工作的保留，并说明原因。
+
+## 内置风格与示范片
+
+- 风格库扩充按 `docs/wukong-code-project/plans/2026-12-06-0748-style-library-expansion.md` 分批推进，进度记在 issue #176。
+- 示范片只提交源文件（film.json、story.md、storyboard.md、shots/、audio/*.mjs）；`story.md` 需带模板的「人声文案」「自检与待确认」两节（templates-structure 测试会查）。
+- 示范片自查：在临时工程里先 `initializeProduction` 再复制源文件，依次 `wka music`、`wka soundtrack`、`wka render --proxy`、`wka qc --proxy`，看接触表；不需要签批。
+- 每个风格收尾：`npm run smoke -- <id>`（写 darwin 基准）、`node tools/render-stills.mjs <id>`、`node tools/build-catalog.mjs`，再跑 `npm test`、`npm run lint`。linux 基准需在 GitHub 手动运行 smoke workflow（勾选 update）后补交。
+- README 有用户未提交改动时，只暂存 progress / gallery 两个生成块。

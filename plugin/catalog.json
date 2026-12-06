@@ -1,7 +1,7 @@
 {
   "_generated": "由 tools/build-catalog.mjs 生成，请勿手改",
   "progress": {
-    "done": 9,
+    "done": 10,
     "total": 72,
     "extended": {
       "done": 0,
@@ -387,12 +387,37 @@
       "id": "charcoal",
       "order": 15,
       "name": "炭笔素描",
+      "name_en": "Charcoal Drawing",
       "category": "shouhui",
       "categoryName": "手绘绘画",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
-        "canvas2d"
+        "canvas2d",
+        "drymedia"
+      ],
+      "keywords": [
+        "炭笔",
+        "素描",
+        "有色纸",
+        "白粉笔",
+        "明暗",
+        "戏剧性",
+        "风景",
+        "手绘",
+        "charcoal",
+        "drawing"
+      ],
+      "best_for": [
+        "戏剧性的叙事",
+        "沉郁的风景",
+        "人物独白",
+        "历史与记忆",
+        "有力量感的品牌片"
+      ],
+      "skill": "skills/charcoal",
+      "examples": [
+        "skills/charcoal/examples/fengqi"
       ]
     },
     {

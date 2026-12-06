@@ -26,7 +26,7 @@
     ["impasto", "油画厚涂", "shouhui", "browser", ["webgl"]],
     ["crayon", "蜡笔童趣", "shouhui", "browser", ["canvas2d"]],
     ["chalkboard", "粉笔黑板", "shouhui", "browser", ["canvas2d"]],
-    ["charcoal", "炭笔素描", "shouhui", "browser", ["canvas2d"]],
+    ["charcoal", "炭笔素描", "shouhui", "browser", ["canvas2d", "drymedia"]],
     ["pointillism", "点彩派", "shouhui", "browser", ["canvas2d"]],
     ["ukiyo-e", "浮世绘", "shouhui", "browser", ["canvas2d", "palette"]],
     ["screen-print", "丝网版画", "shouhui", "browser", ["canvas2d", "film-post"]],

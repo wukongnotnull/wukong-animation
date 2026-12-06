@@ -1,0 +1,33 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "colored-pencil",
+  "name": "彩铅科普",
+  "name_en": "Colored Pencil Explainer",
+  "category": "shouhui",
+  "order": 94,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": {
+    "canvas2d": "^0.1",
+    "drymedia": "^0.1"
+  },
+  "libs": [],
+  "scripts": [
+    "scripts/cpencil.js"
+  ],
+  "fonts": [
+    { "family": "Long Cang", "fallback": ["Noto Serif CJK SC", "STKaiti"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["彩铅", "彩色铅笔", "科普", "自然笔记", "图鉴", "植物", "手绘", "标注", "colored pencil", "nature journal"],
+  "qc": {
+    "whitespace_min": 0.5,
+    "paper": "#F7F2E6",
+    "paper_tol": 24,
+    "diff_max": 18,
+    "cuts_max": 0,
+    "skip_start": 0.5
+  }
+}

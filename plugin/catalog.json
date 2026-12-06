@@ -1,7 +1,7 @@
 {
   "_generated": "由 tools/build-catalog.mjs 生成，请勿手改",
   "progress": {
-    "done": 24,
+    "done": 25,
     "total": 72,
     "extended": {
       "done": 16,
@@ -681,13 +681,38 @@
       "id": "kinetic-type",
       "order": 21,
       "name": "动态字体",
+      "name_en": "Kinetic Typography",
       "category": "pingmian",
       "categoryName": "平面排版",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "canvas2d",
         "svg-gsap"
+      ],
+      "keywords": [
+        "动态字体",
+        "文字动画",
+        "金句",
+        "歌词",
+        "节奏",
+        "标语",
+        "排版",
+        "宣言",
+        "kinetic type",
+        "lyric video"
+      ],
+      "best_for": [
+        "金句与标语",
+        "歌词",
+        "宣言",
+        "开场白",
+        "品牌口号",
+        "知识卡片"
+      ],
+      "skill": "skills/kinetic-type",
+      "examples": [
+        "skills/kinetic-type/examples/manyidian"
       ]
     },
     {

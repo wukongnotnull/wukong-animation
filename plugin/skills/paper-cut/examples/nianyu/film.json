@@ -1,0 +1,23 @@
+{
+  "title": "年年有余",
+  "style": "paper-cut",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 72,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4, "size": "全景", "note": "窗前一张折好的红纸展开成团花" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "特写", "note": "剪刀沿鱼形剪开，鳞片一片片剪出" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.5, "size": "中景", "note": "两条鱼相对游来" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "全景", "note": "拉开成整幅窗花：福字斗方、双鱼、年年有余" }
+  ],
+  "cues": { "福": [12.0, 12.8] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "nianyu" }
+}

@@ -1,7 +1,7 @@
 {
   "_generated": "由 tools/build-catalog.mjs 生成，请勿手改",
   "progress": {
-    "done": 3,
+    "done": 4,
     "total": 72,
     "extended": {
       "done": 0,
@@ -120,12 +120,37 @@
       "id": "paper-cut",
       "order": 5,
       "name": "剪纸",
+      "name_en": "Chinese Paper-cut",
       "category": "dongfang",
       "categoryName": "东方神韵",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "canvas2d"
+      ],
+      "keywords": [
+        "剪纸",
+        "窗花",
+        "红纸",
+        "团花",
+        "年画",
+        "春节",
+        "喜庆",
+        "民俗",
+        "paper-cut",
+        "chinese new year"
+      ],
+      "best_for": [
+        "春节",
+        "民俗",
+        "喜庆祝福",
+        "非遗手艺",
+        "品牌节庆贺卡",
+        "儿童故事"
+      ],
+      "skill": "skills/paper-cut",
+      "examples": [
+        "skills/paper-cut/examples/nianyu"
       ]
     },
     {

@@ -1,0 +1,35 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "paper-cut",
+  "name": "剪纸",
+  "name_en": "Chinese Paper-cut",
+  "category": "dongfang",
+  "order": 5,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": {
+    "canvas2d": "^0.1"
+  },
+  "libs": [],
+  "scripts": [
+    "scripts/jianzhi.js"
+  ],
+  "fonts": [
+    {
+      "family": "Ma Shan Zheng",
+      "fallback": ["Noto Serif CJK SC", "Songti SC", "STKaiti"]
+    }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["剪纸", "窗花", "红纸", "团花", "年画", "春节", "喜庆", "民俗", "paper-cut", "chinese new year"],
+  "qc": {
+    "whitespace_min": 0.3,
+    "paper": "#F2E4C8",
+    "paper_tol": 34,
+    "diff_max": 30,
+    "cuts_max": 0,
+    "skip_start": 0.5
+  }
+}

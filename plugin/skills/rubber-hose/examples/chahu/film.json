@@ -1,0 +1,23 @@
+{
+  "title": "茶壶圆舞",
+  "style": "rubber-hose",
+  "size": [1920, 1080],
+  "fps": 24,
+  "seed": 72,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 3.5, "size": "全景", "note": "茶壶先生踩着节拍走进来" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "近景", "note": "原地一压一弹，掀一下壶盖" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.5, "size": "特写", "note": "眨眼、吹口哨，壶嘴冒音符" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 4, "size": "全景", "note": "甩手跳舞，圈出收场" }
+  ],
+  "cues": {},
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "chahu" }
+}

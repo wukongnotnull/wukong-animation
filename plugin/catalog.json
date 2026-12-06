@@ -1,7 +1,7 @@
 {
   "_generated": "由 tools/build-catalog.mjs 生成，请勿手改",
   "progress": {
-    "done": 30,
+    "done": 31,
     "total": 72,
     "extended": {
       "done": 16,
@@ -917,13 +917,38 @@
       "id": "rubber-hose",
       "order": 30,
       "name": "橡皮管卡通",
+      "name_en": "Rubber Hose Cartoon",
       "category": "katong",
       "categoryName": "卡通漫画",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "canvas2d",
-        "rig2d"
+        "rig2d",
+        "film-post"
+      ],
+      "keywords": [
+        "橡皮管",
+        "老动画",
+        "黑白卡通",
+        "30年代",
+        "律动",
+        "复古",
+        "搞怪",
+        "节拍",
+        "rubber hose",
+        "vintage cartoon"
+      ],
+      "best_for": [
+        "复古搞怪短片",
+        "音乐律动",
+        "吉祥物登场",
+        "怀旧品牌",
+        "节日祝福"
+      ],
+      "skill": "skills/rubber-hose",
+      "examples": [
+        "skills/rubber-hose/examples/chahu"
       ]
     },
     {

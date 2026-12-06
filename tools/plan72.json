@@ -43,7 +43,7 @@
 
     ["cel", "赛璐璐动画", "katong", "browser", ["canvas2d"]],
     ["chibi", "Q 版萌系", "katong", "browser", ["canvas2d", "rig2d"]],
-    ["rubber-hose", "橡皮管卡通", "katong", "browser", ["canvas2d", "rig2d"]],
+    ["rubber-hose", "橡皮管卡通", "katong", "browser", ["canvas2d", "rig2d", "film-post"]],
     ["comic-panels", "漫画分镜", "katong", "browser", ["canvas2d"]],
     ["lianhuanhua", "小人书连环画", "katong", "browser", ["canvas2d"]],
     ["sticker", "表情包贴纸", "katong", "browser", ["canvas2d"]],

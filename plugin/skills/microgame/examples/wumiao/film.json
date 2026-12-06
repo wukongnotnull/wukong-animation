@@ -1,0 +1,23 @@
+{
+  "title": "五秒挑战",
+  "style": "microgame",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 72,
+  "scripts": [],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 3, "size": "全景", "note": "准备！生命与关卡" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4.5, "size": "中景", "note": "小游戏一：接住！" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 4, "size": "特写", "note": "小游戏二：按下！" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "全景", "note": "过关！加速！" }
+  ],
+  "cues": { "接住": [6.4, 6.6], "按下": [9.9, 10.1] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "wumiao" }
+}

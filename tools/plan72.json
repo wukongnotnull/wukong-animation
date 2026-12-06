@@ -125,7 +125,7 @@
     ["scifi-toon", "科幻情景卡通", "katong", "browser", ["canvas2d"]],
     ["comic-history", "搞笑历史卡通", "katong", "browser", ["canvas2d"]],
     ["hd-2d", "2.5D 像素", "youxi", "browser", ["pixel", "webgl"]],
-    ["microgame", "微游戏快闪", "youxi", "browser", ["pixel"]],
+    ["microgame", "微游戏快闪", "youxi", "browser", ["canvas2d", "pixel"]],
     ["game-show", "节奏综艺", "youxi", "browser", ["canvas2d"]],
     ["ascii-crt", "CRT 字符终端", "youxi", "browser", ["canvas2d", "film-post"]],
     ["backrooms", "后室录像带", "dianying", "browser", ["three", "film-post"]],

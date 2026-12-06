@@ -1,0 +1,19 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "microgame",
+  "name": "微游戏快闪",
+  "name_en": "Microgame Rush",
+  "category": "youxi",
+  "order": 105,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "canvas2d": "^0.1", "pixel": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/micro.js"],
+  "fonts": [{ "family": "Noto Sans SC", "fallback": ["PingFang SC", "sans-serif"] }],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["微游戏", "快闪", "挑战", "倒计时", "像素", "热闹", "短视频", "游戏化", "microgame", "rapid"],
+  "qc": { "diff_max": 34, "cuts_max": 0, "skip_start": 0.5 }
+}

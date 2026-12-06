@@ -4,7 +4,7 @@
     "done": 22,
     "total": 72,
     "extended": {
-      "done": 13,
+      "done": 14,
       "total": 68
     }
   },
@@ -2082,12 +2082,36 @@
       "id": "microgame",
       "order": 105,
       "name": "微游戏快闪",
+      "name_en": "Microgame Rush",
       "category": "youxi",
       "categoryName": "游戏数字",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
+        "canvas2d",
         "pixel"
+      ],
+      "keywords": [
+        "微游戏",
+        "快闪",
+        "挑战",
+        "倒计时",
+        "像素",
+        "热闹",
+        "短视频",
+        "游戏化",
+        "microgame",
+        "rapid"
+      ],
+      "best_for": [
+        "短视频快节奏",
+        "挑战与互动",
+        "游戏化营销",
+        "热闹的清单与盘点"
+      ],
+      "skill": "skills/microgame",
+      "examples": [
+        "skills/microgame/examples/wumiao"
       ]
     },
     {

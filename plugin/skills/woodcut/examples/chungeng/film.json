@@ -1,0 +1,23 @@
+{
+  "title": "春耕",
+  "style": "woodcut",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 76,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4, "size": "全景", "note": "整版拓印：远山、田垄、牛与人的黑影；刻出天光与山坡" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "中景", "note": "牛与犁：一刀刀刻出牛背、肋与斗笠" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.5, "size": "特写", "note": "扶犁的手与翻起的泥浪" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "全景", "note": "红日升起，刻字「春耕」" }
+  ],
+  "cues": { "日出": [12.3, 14.0], "刻字": [13.3, 14.4] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "chungeng" }
+}

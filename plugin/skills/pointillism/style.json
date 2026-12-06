@@ -1,0 +1,29 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "pointillism",
+  "name": "点彩派",
+  "name_en": "Pointillism",
+  "category": "shouhui",
+  "order": 16,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": {
+    "canvas2d": "^0.1"
+  },
+  "libs": [],
+  "scripts": [
+    "scripts/pointillism.js"
+  ],
+  "fonts": [
+    { "family": "ZCOOL XiaoWei", "fallback": ["Noto Serif CJK SC", "Songti SC"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["点彩", "圆点", "纯色", "光色", "印象", "花园", "阳光", "艺术", "pointillism", "dots"],
+  "qc": {
+    "diff_max": 38,
+    "cuts_max": 0,
+    "skip_start": 0.5
+  }
+}

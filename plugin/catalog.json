@@ -1,7 +1,7 @@
 {
   "_generated": "由 tools/build-catalog.mjs 生成，请勿手改",
   "progress": {
-    "done": 14,
+    "done": 15,
     "total": 72,
     "extended": {
       "done": 0,
@@ -522,12 +522,35 @@
       "id": "pointillism",
       "order": 16,
       "name": "点彩派",
+      "name_en": "Pointillism",
       "category": "shouhui",
       "categoryName": "手绘绘画",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "canvas2d"
+      ],
+      "keywords": [
+        "点彩",
+        "圆点",
+        "纯色",
+        "光色",
+        "印象",
+        "花园",
+        "阳光",
+        "艺术",
+        "pointillism",
+        "dots"
+      ],
+      "best_for": [
+        "阳光明媚的风景与花园",
+        "艺术感的品牌片",
+        "色彩与视觉原理的科普",
+        "轻快的季节片"
+      ],
+      "skill": "skills/pointillism",
+      "examples": [
+        "skills/pointillism/examples/huayuan"
       ]
     },
     {

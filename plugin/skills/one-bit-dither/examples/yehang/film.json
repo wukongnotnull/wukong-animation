@@ -1,0 +1,23 @@
+{
+  "title": "夜航",
+  "style": "one-bit-dither",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 72,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4, "size": "全景", "note": "夜海、月亮与星，片名" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "中景", "note": "灯塔亮起，光束扫过海面" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.5, "size": "特写", "note": "小船与灯笼，光束扫到船上" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "全景", "note": "天色渐亮，船靠近灯塔" }
+  ],
+  "cues": { "亮灯": [4.4, 5.0] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "yehang" }
+}

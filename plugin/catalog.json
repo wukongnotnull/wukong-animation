@@ -4,7 +4,7 @@
     "done": 22,
     "total": 72,
     "extended": {
-      "done": 12,
+      "done": 13,
       "total": 68
     }
   },
@@ -2243,12 +2243,37 @@
       "id": "one-bit-dither",
       "order": 114,
       "name": "1-bit 点阵",
+      "name_en": "1-bit Dither",
       "category": "youxi",
       "categoryName": "游戏数字",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
+        "canvas2d",
         "pixel"
+      ],
+      "keywords": [
+        "1-bit",
+        "点阵",
+        "抖动",
+        "黑白",
+        "独立游戏",
+        "极简",
+        "像素",
+        "复古电脑",
+        "1bit",
+        "dither"
+      ],
+      "best_for": [
+        "独立游戏感",
+        "极简复古电脑",
+        "安静抒情",
+        "夜景与光影",
+        "诗意短片"
+      ],
+      "skill": "skills/one-bit-dither",
+      "examples": [
+        "skills/one-bit-dither/examples/yehang"
       ]
     },
     {

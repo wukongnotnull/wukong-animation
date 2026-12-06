@@ -134,7 +134,7 @@
     ["mascot-screencast", "像素小人录屏", "xinxi", "browser", ["canvas2d", "pixel"]],
     ["tabletop-flythrough", "桌面卡片穿梭", "xinxi", "browser", ["three"]],
     ["spreadsheet", "表格动画", "xinxi", "browser", ["canvas2d"]],
-    ["one-bit-dither", "1-bit 点阵", "youxi", "browser", ["pixel"]],
+    ["one-bit-dither", "1-bit 点阵", "youxi", "browser", ["canvas2d", "pixel"]],
     ["circuit-board", "电路板", "caizhi", "browser", ["canvas2d", "webgl"]],
     ["firefly", "萤火光点", "caizhi", "browser", ["webgl"]],
     ["flow-field", "流场风线", "caizhi", "browser", ["canvas2d", "webgl"]],

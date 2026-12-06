@@ -1,0 +1,24 @@
+{
+  "title": "怎样睡个好觉",
+  "style": "sketchnote",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 95,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 3, "size": "中景", "note": "标题横幅、月亮、睡不着的小人" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4.4, "size": "近景", "note": "要点一固定时间、要点二少看屏幕" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3, "size": "特写", "note": "要点三房间暗一点：夜晚的窗" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3, "size": "中景", "note": "三个箭头汇到结论：一觉到天亮" },
+    { "id": "s05", "file": "shots/s05.js", "duration": 3.2, "size": "全景", "note": "拉回全页：投影、对勾、强调线" }
+  ],
+  "cues": { "结论": [11.9, 12.5] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 16.6 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "shuigehaojiao" }
+}

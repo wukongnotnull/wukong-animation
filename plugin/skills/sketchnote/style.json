@@ -1,0 +1,35 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "sketchnote",
+  "name": "视觉笔记",
+  "name_en": "Sketchnote",
+  "category": "shouhui",
+  "order": 95,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": {
+    "canvas2d": "^0.1"
+  },
+  "libs": [],
+  "scripts": [
+    "scripts/sketchnote.js"
+  ],
+  "fonts": [
+    { "family": "Long Cang", "fallback": ["Noto Serif CJK SC", "STKaiti"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["视觉笔记", "手绘笔记", "读书笔记", "会议记录", "知识卡片", "图标", "火柴人", "荧光笔", "sketchnote", "visual notes"],
+  "qc": {
+    "whitespace_min": 0.6,
+    "paper": "#FBFAF5",
+    "paper_tol": 20,
+    "accent": "#FFD83A",
+    "accent_tol": 60,
+    "accent_max": 0.1,
+    "diff_max": 40,
+    "cuts_max": 0,
+    "skip_start": 0.5
+  }
+}

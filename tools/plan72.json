@@ -93,7 +93,7 @@
   ],
   "_extended": "扩展风格（第 73 变起）：参考公开风格选题、原创撰写，见 docs/wukong-code-project/specs/2026-12-06-0748-style-library-expansion-design.md。id 一旦公开就不要再改。",
   "extended": [
-    ["blueprint", "工程蓝图", "xinxi", "browser", ["canvas2d"]],
+    ["blueprint", "工程蓝图", "xinxi", "browser", ["canvas2d", "lineart"]],
     ["risograph", "孔版印刷", "shouhui", "browser", ["canvas2d", "film-post"]],
     ["halftone-dossier", "网点档案", "pingmian", "browser", ["canvas2d", "film-post"]],
     ["woodcut", "木刻版画", "shouhui", "browser", ["canvas2d"]],
@@ -106,7 +106,7 @@
     ["scale-zoom", "扁平尺度漫游", "xinxi", "browser", ["canvas2d"]],
     ["text-flash", "文字闪切", "pingmian", "browser", ["canvas2d"]],
     ["silhouette-rhythm", "剪影律动", "pingmian", "browser", ["canvas2d"]],
-    ["iso-infographic", "等距信息图", "xinxi", "browser", ["canvas2d"]],
+    ["iso-infographic", "等距信息图", "xinxi", "browser", ["canvas2d", "lineart"]],
     ["teardown", "爆炸拆解", "xinxi", "browser", ["canvas2d"]],
     ["cutaway", "线稿剖面", "xinxi", "browser", ["canvas2d"]],
     ["mechanism", "分色机械图解", "xinxi", "browser", ["canvas2d"]],

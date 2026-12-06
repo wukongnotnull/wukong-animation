@@ -1,0 +1,23 @@
+{
+  "title": "一杯咖啡的旅程",
+  "style": "iso-infographic",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 72,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4, "size": "全景", "note": "四块地块升起，标题出现" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "近景", "note": "咖啡园长出树，烘焙坊立起来" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.5, "size": "中景", "note": "货车沿路线开往咖啡馆" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "全景", "note": "四个站点的编号与说明" }
+  ],
+  "cues": { "到店": [11.4, 11.8] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "kafei" }
+}

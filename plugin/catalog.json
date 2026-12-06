@@ -4,7 +4,7 @@
     "done": 15,
     "total": 72,
     "extended": {
-      "done": 1,
+      "done": 2,
       "total": 68
     }
   },
@@ -1455,12 +1455,37 @@
       "id": "iso-infographic",
       "order": 86,
       "name": "等距信息图",
+      "name_en": "Isometric Infographic",
       "category": "xinxi",
       "categoryName": "信息叙事",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
-        "canvas2d"
+        "canvas2d",
+        "lineart"
+      ],
+      "keywords": [
+        "等距",
+        "信息图",
+        "流程",
+        "供应链",
+        "小城",
+        "科普",
+        "数据",
+        "2.5D",
+        "isometric",
+        "infographic"
+      ],
+      "best_for": [
+        "流程与供应链",
+        "产业与城市讲解",
+        "产品旅程",
+        "科普原理",
+        "企业介绍"
+      ],
+      "skill": "skills/iso-infographic",
+      "examples": [
+        "skills/iso-infographic/examples/kafei"
       ]
     },
     {

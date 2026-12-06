@@ -1,0 +1,22 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "iso-infographic",
+  "name": "等距信息图",
+  "name_en": "Isometric Infographic",
+  "category": "xinxi",
+  "order": 86,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "canvas2d": "^0.1", "lineart": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/iso.js"],
+  "fonts": [
+    { "family": "Noto Sans SC", "fallback": ["PingFang SC", "sans-serif"] },
+    { "family": "Inter", "fallback": ["Helvetica", "sans-serif"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["等距", "信息图", "流程", "供应链", "小城", "科普", "数据", "2.5D", "isometric", "infographic"],
+  "qc": { "whitespace_min": 0.45, "paper": "#F3F1EC", "paper_tol": 20, "diff_max": 22, "cuts_max": 0, "skip_start": 0.5 }
+}

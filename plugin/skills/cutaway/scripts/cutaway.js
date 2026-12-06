@@ -123,7 +123,7 @@
   };
 
   /** 引线标注（墨色、细）。参数同 wk.line.callout，另收 u。 */
-  K.callout = (ctx, from, to, o) => L.callout(ctx, from, to, { color: P.ink, width: 1.3 * o.u, size: 24 * o.u, family: 'Noto Sans SC', ...o });
+  K.callout = (ctx, from, to, o) => L.callout(ctx, from, to, { color: P.ink, width: 1.3 * o.u, size: 30 * o.u, family: 'Noto Sans SC', ...o });
 
   /** 标题与结论：左上角标题、下方一行结论（可用颜色强调关键词）。 */
   K.title = function (ctx, text, o) {

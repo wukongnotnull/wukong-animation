@@ -2,7 +2,7 @@
 (function () {
   const K = wk.cutaway, L = wk.line, P = wk.cutaway.palette;
   function geo(s) {
-    const u = s.u, cx = 0.36 * s.W, R = 200 * u, top = 0.32 * s.H, bot = 0.93 * s.H, t1 = 8 * u, gap = 22 * u, t2 = 8 * u;
+    const u = s.u, cx = 0.4 * s.W, R = 200 * u, top = 0.32 * s.H, bot = 0.93 * s.H, t1 = 8 * u, gap = 22 * u, t2 = 8 * u;
     const body = (r, y0, y1, rb) => [[cx - r, y0], [cx + r, y0], [cx + r, y1 - rb], [cx + r - rb * 0.3, y1 - rb * 0.3], [cx + r - rb, y1], [cx - r + rb, y1], [cx - r + rb * 0.3, y1 - rb * 0.3], [cx - r, y1 - rb]];
     return {
       u, cx, R, top, bot, t1, gap, t2,
@@ -61,13 +61,13 @@
         K.flow(ctx, [[g.cx + g.R + 140 * u, g.bot - 120 * u], [g.cx + g.R + 30 * u, g.bot - 120 * u]], { color: P.cold, t: t + 0.5, speed: 50, size: 13, gap: 44, u, alpha: kf });
       }
       const kc = st.callouts ?? 0;
-      K.callout(ctx, [g.cx + g.R - g.t1 / 2, g.top + 200 * u], [g.cx + g.R + 230 * u, g.top + 160 * u], { u, text: '外壁 不锈钢', progress: wk.stagger(kc, 0, 4, 0, 1, 0.5) });
-      K.callout(ctx, [g.cx + g.R - g.t1 - g.gap / 2, g.top + 300 * u], [g.cx + g.R + 230 * u, g.top + 260 * u], { u, text: '真空层：热传不过去', progress: wk.stagger(kc, 1, 4, 0, 1, 0.5) });
-      K.callout(ctx, [g.cx + g.R - g.t1 - g.gap - g.t2 / 2, g.top + 400 * u], [g.cx + g.R + 230 * u, g.top + 360 * u], { u, text: '内壁 不锈钢', progress: wk.stagger(kc, 2, 4, 0, 1, 0.5) });
-      K.callout(ctx, [g.cx + g.R - 30 * u, g.top - 12 * u], [g.cx + g.R + 230 * u, g.top - 60 * u], { u, text: '硅胶密封圈', progress: wk.stagger(kc, 3, 4, 0, 1, 0.5) });
+      K.callout(ctx, [g.cx + g.R - g.t1 / 2, g.top + 200 * u], [g.cx + g.R + 200 * u, g.top + 150 * u], { u, text: '外壁 不锈钢', progress: wk.stagger(kc, 0, 4, 0, 1, 0.5) });
+      K.callout(ctx, [g.cx + g.R - g.t1 - g.gap / 2, g.top + 300 * u], [g.cx + g.R + 200 * u, g.top + 260 * u], { u, text: '真空层：热传不过去', progress: wk.stagger(kc, 1, 4, 0, 1, 0.5) });
+      K.callout(ctx, [g.cx + g.R - g.t1 - g.gap - g.t2 / 2, g.top + 400 * u], [g.cx + g.R + 200 * u, g.top + 370 * u], { u, text: '内壁 不锈钢', progress: wk.stagger(kc, 2, 4, 0, 1, 0.5) });
+      K.callout(ctx, [g.cx + g.R - 30 * u, g.top - 12 * u], [g.cx + g.R + 200 * u, g.top - 60 * u], { u, text: '硅胶密封圈', progress: wk.stagger(kc, 3, 4, 0, 1, 0.5) });
       ctx.restore();
       K.title(ctx, '保温杯为什么保温', { x: 0.06 * s.W, y: 0.1 * s.H, size: 56 * u, progress: st.title ?? 0 });
-      K.text(ctx, '热靠"接触"和"流动"传递，真空里两样都没有。', { x: 0.06 * s.W, y: 0.17 * s.H, size: 26 * u, color: P.soft, progress: st.text ?? 0 });
+      K.text(ctx, '热靠"接触"和"流动"传递，真空里两样都没有。', { x: 0.06 * s.W, y: 0.175 * s.H, size: 32 * u, color: P.soft, progress: st.text ?? 0 });
     },
   };
 })();

@@ -1,0 +1,23 @@
+{
+  "title": "城里通电车了",
+  "style": "newsreel",
+  "size": [1920, 1080],
+  "fps": 24,
+  "seed": 72,
+  "scripts": [],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 3.5, "size": "全景", "note": "片头标题卡" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "特写", "note": "报纸头版旋转飞来" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 4, "size": "中景", "note": "第一辆电车驶过街口" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "全景", "note": "人群挥帽欢呼" }
+  ],
+  "cues": { "头条": [5.6, 6.0] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "dianche" }
+}

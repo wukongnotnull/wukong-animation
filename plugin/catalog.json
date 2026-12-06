@@ -1,7 +1,7 @@
 {
   "_generated": "由 tools/build-catalog.mjs 生成，请勿手改",
   "progress": {
-    "done": 16,
+    "done": 17,
     "total": 72,
     "extended": {
       "done": 8,
@@ -1005,12 +1005,37 @@
       "id": "newsreel",
       "order": 51,
       "name": "老新闻片",
+      "name_en": "Vintage Newsreel",
       "category": "dianying",
       "categoryName": "电影年代",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
+        "canvas2d",
         "film-post"
+      ],
+      "keywords": [
+        "新闻片",
+        "复古",
+        "褐色",
+        "报纸",
+        "号外",
+        "历史",
+        "纪录",
+        "胶片",
+        "newsreel",
+        "vintage news"
+      ],
+      "best_for": [
+        "历史回顾",
+        "复古播报",
+        "品牌周年与里程碑",
+        "城市变迁",
+        "怀旧宣传"
+      ],
+      "skill": "skills/newsreel",
+      "examples": [
+        "skills/newsreel/examples/dianche"
       ]
     },
     {

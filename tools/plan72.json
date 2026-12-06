@@ -66,7 +66,7 @@
     ["noir", "黑色电影", "dianying", "browser", ["three", "film-post"]],
     ["hk-neon", "90 年代港片霓虹", "dianying", "browser", ["three", "film-post"]],
     ["western", "西部宽银幕", "dianying", "browser", ["canvas2d", "film-post"]],
-    ["newsreel", "老新闻片", "dianying", "browser", ["film-post"]],
+    ["newsreel", "老新闻片", "dianying", "browser", ["canvas2d", "film-post"]],
     ["wuxia", "武侠片", "dianying", "browser", ["canvas2d", "webgl", "film-post"]],
     ["scifi-title", "科幻片头", "dianying", "browser", ["three", "film-post"]],
     ["road-movie", "公路片", "dianying", "browser", ["three", "film-post"]],

@@ -1,0 +1,19 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "chibi",
+  "name": "Q 版萌系",
+  "name_en": "Chibi",
+  "category": "katong",
+  "order": 29,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "canvas2d": "^0.1", "rig2d": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/chibi.js"],
+  "fonts": [{ "family": "Noto Sans SC", "fallback": ["PingFang SC", "sans-serif"] }],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["Q版", "萌", "可爱", "大头", "粉嫩", "治愈", "吉祥物", "日常", "chibi", "kawaii"],
+  "qc": { "diff_max": 22, "cuts_max": 0, "skip_start": 0.5 }
+}

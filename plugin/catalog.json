@@ -1,7 +1,7 @@
 {
   "_generated": "由 tools/build-catalog.mjs 生成，请勿手改",
   "progress": {
-    "done": 31,
+    "done": 32,
     "total": 72,
     "extended": {
       "done": 16,
@@ -904,13 +904,37 @@
       "id": "chibi",
       "order": 29,
       "name": "Q 版萌系",
+      "name_en": "Chibi",
       "category": "katong",
       "categoryName": "卡通漫画",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "canvas2d",
         "rig2d"
+      ],
+      "keywords": [
+        "Q版",
+        "萌",
+        "可爱",
+        "大头",
+        "粉嫩",
+        "治愈",
+        "吉祥物",
+        "日常",
+        "chibi",
+        "kawaii"
+      ],
+      "best_for": [
+        "可爱日常",
+        "吉祥物",
+        "治愈问候",
+        "节日祝福",
+        "轻松的品牌内容"
+      ],
+      "skill": "skills/chibi",
+      "examples": [
+        "skills/chibi/examples/zaoan"
       ]
     },
     {

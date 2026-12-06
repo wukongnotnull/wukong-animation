@@ -4,7 +4,7 @@
     "done": 19,
     "total": 72,
     "extended": {
-      "done": 9,
+      "done": 10,
       "total": 68
     }
   },
@@ -1407,13 +1407,37 @@
       "id": "risograph",
       "order": 74,
       "name": "孔版印刷",
+      "name_en": "Risograph",
       "category": "shouhui",
       "categoryName": "手绘绘画",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "canvas2d",
         "film-post"
+      ],
+      "keywords": [
+        "孔版",
+        "Riso",
+        "荧光",
+        "独立出版",
+        "zine",
+        "叠印",
+        "颗粒",
+        "插画",
+        "risograph",
+        "zine"
+      ],
+      "best_for": [
+        "独立出版与 zine",
+        "文创与展览",
+        "年轻品牌",
+        "插画故事",
+        "音乐与活动海报"
+      ],
+      "skill": "skills/risograph",
+      "examples": [
+        "skills/risograph/examples/zhiwu"
       ]
     },
     {

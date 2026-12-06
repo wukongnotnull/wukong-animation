@@ -4,7 +4,7 @@
     "done": 15,
     "total": 72,
     "extended": {
-      "done": 0,
+      "done": 1,
       "total": 68
     }
   },
@@ -1272,12 +1272,37 @@
       "id": "blueprint",
       "order": 73,
       "name": "工程蓝图",
+      "name_en": "Blueprint",
       "category": "xinxi",
       "categoryName": "信息叙事",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
-        "canvas2d"
+        "canvas2d",
+        "lineart"
+      ],
+      "keywords": [
+        "蓝图",
+        "工程图",
+        "专利",
+        "机械",
+        "尺寸",
+        "设计",
+        "发明",
+        "技术",
+        "blueprint",
+        "technical drawing"
+      ],
+      "best_for": [
+        "发明构想",
+        "产品结构与原理",
+        "机械与建筑设计",
+        "专利说明",
+        "工程类品牌片"
+      ],
+      "skill": "skills/blueprint",
+      "examples": [
+        "skills/blueprint/examples/shuiche"
       ]
     },
     {

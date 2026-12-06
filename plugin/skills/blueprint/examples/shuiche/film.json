@@ -1,0 +1,23 @@
+{
+  "title": "集雨水车",
+  "style": "blueprint",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 72,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4, "size": "全景", "note": "图框、中心线、水车外轮廓" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "特写", "note": "轮辐、水斗与直径尺寸" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.5, "size": "中景", "note": "侧视图与编号标注" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "全景", "note": "水车转起来，注释与盖章" }
+  ],
+  "cues": { "盖章": [13.2, 13.6] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "shuiche" }
+}

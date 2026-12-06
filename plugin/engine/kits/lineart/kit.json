@@ -1,0 +1,11 @@
+{
+  "name": "lineart",
+  "version": "0.1.0",
+  "description": "线稿图解：按进度画出的线 / 折线 / 圆弧、等距投影与立方体、尺寸线、引线标注、剖面排线、箭头、网格、等宽标签；技术图、说明书、信息图共用。",
+  "entry": "index.js",
+  "status": "experimental",
+  "kits": {
+    "canvas2d": "^0.1"
+  },
+  "libs": []
+}

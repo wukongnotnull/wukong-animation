@@ -1,0 +1,22 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "blueprint",
+  "name": "工程蓝图",
+  "name_en": "Blueprint",
+  "category": "xinxi",
+  "order": 73,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "canvas2d": "^0.1", "lineart": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/blueprint.js"],
+  "fonts": [
+    { "family": "JetBrains Mono", "fallback": ["Menlo", "monospace"] },
+    { "family": "Noto Sans SC", "fallback": ["PingFang SC", "sans-serif"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["蓝图", "工程图", "专利", "机械", "尺寸", "设计", "发明", "技术", "blueprint", "technical drawing"],
+  "qc": { "whitespace_min": 0.6, "paper": "#1E4F8A", "paper_tol": 34, "diff_max": 20, "cuts_max": 0, "skip_start": 0.5 }
+}

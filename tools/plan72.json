@@ -107,7 +107,7 @@
     ["text-flash", "文字闪切", "pingmian", "browser", ["canvas2d"]],
     ["silhouette-rhythm", "剪影律动", "pingmian", "browser", ["canvas2d"]],
     ["iso-infographic", "等距信息图", "xinxi", "browser", ["canvas2d", "lineart"]],
-    ["teardown", "爆炸拆解", "xinxi", "browser", ["canvas2d"]],
+    ["teardown", "爆炸拆解", "xinxi", "browser", ["canvas2d", "lineart"]],
     ["cutaway", "线稿剖面", "xinxi", "browser", ["canvas2d"]],
     ["mechanism", "分色机械图解", "xinxi", "browser", ["canvas2d"]],
     ["instruction-manual", "说明书插画", "xinxi", "browser", ["canvas2d"]],

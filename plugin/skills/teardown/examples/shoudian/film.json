@@ -1,0 +1,23 @@
+{
+  "title": "手电筒拆开看",
+  "style": "teardown",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 72,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4, "size": "近景", "note": "一支手电筒的侧视线稿" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "全景", "note": "零件沿轴线一个个拉开" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.5, "size": "特写", "note": "灯头：透镜、反光杯、灯板" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "全景", "note": "全部编号与零件表" }
+  ],
+  "cues": { "拆开": [4.3, 6.6] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "shoudian" }
+}

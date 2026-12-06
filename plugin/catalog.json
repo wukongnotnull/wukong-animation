@@ -4,7 +4,7 @@
     "done": 15,
     "total": 72,
     "extended": {
-      "done": 2,
+      "done": 3,
       "total": 68
     }
   },
@@ -1492,12 +1492,37 @@
       "id": "teardown",
       "order": 87,
       "name": "爆炸拆解",
+      "name_en": "Exploded Teardown",
       "category": "xinxi",
       "categoryName": "信息叙事",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
-        "canvas2d"
+        "canvas2d",
+        "lineart"
+      ],
+      "keywords": [
+        "拆解",
+        "爆炸图",
+        "零件",
+        "结构",
+        "产品",
+        "硬件",
+        "工业设计",
+        "评测",
+        "teardown",
+        "exploded view"
+      ],
+      "best_for": [
+        "产品结构",
+        "硬件评测",
+        "工业设计展示",
+        "维修与组装说明",
+        "科普“它里面有什么”"
+      ],
+      "skill": "skills/teardown",
+      "examples": [
+        "skills/teardown/examples/shoudian"
       ]
     },
     {

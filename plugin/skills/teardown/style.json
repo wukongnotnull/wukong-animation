@@ -1,0 +1,22 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "teardown",
+  "name": "爆炸拆解",
+  "name_en": "Exploded Teardown",
+  "category": "xinxi",
+  "order": 87,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "canvas2d": "^0.1", "lineart": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/teardown.js"],
+  "fonts": [
+    { "family": "Noto Sans SC", "fallback": ["PingFang SC", "sans-serif"] },
+    { "family": "Inter", "fallback": ["Helvetica", "sans-serif"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["拆解", "爆炸图", "零件", "结构", "产品", "硬件", "工业设计", "评测", "teardown", "exploded view"],
+  "qc": { "whitespace_min": 0.55, "paper": "#F6F6F3", "paper_tol": 22, "diff_max": 22, "cuts_max": 0, "skip_start": 0.5 }
+}

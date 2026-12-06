@@ -1,0 +1,23 @@
+{
+  "title": "周末派对",
+  "style": "memphis",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 72,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 3.5, "size": "全景", "note": "彩纸小图形一个个弹出" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "特写", "note": "圆变星、星变三角，波浪线扭动" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 4, "size": "中景", "note": "标题「周末派对」逐字弹出" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "全景", "note": "全体跳动，时间地点" }
+  ],
+  "cues": {},
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "paidui" }
+}

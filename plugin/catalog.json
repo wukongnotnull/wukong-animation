@@ -1,7 +1,7 @@
 {
   "_generated": "由 tools/build-catalog.mjs 生成，请勿手改",
   "progress": {
-    "done": 26,
+    "done": 27,
     "total": 72,
     "extended": {
       "done": 16,
@@ -756,13 +756,37 @@
       "id": "memphis",
       "order": 23,
       "name": "孟菲斯",
+      "name_en": "Memphis Design",
       "category": "pingmian",
       "categoryName": "平面排版",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "canvas2d",
         "svg-gsap"
+      ],
+      "keywords": [
+        "孟菲斯",
+        "糖果色",
+        "波点",
+        "波浪线",
+        "俏皮",
+        "派对",
+        "潮流",
+        "80年代",
+        "memphis",
+        "playful"
+      ],
+      "best_for": [
+        "派对与活动",
+        "潮流品牌",
+        "年轻向营销",
+        "音乐节",
+        "儿童与文创"
+      ],
+      "skill": "skills/memphis",
+      "examples": [
+        "skills/memphis/examples/paidui"
       ]
     },
     {

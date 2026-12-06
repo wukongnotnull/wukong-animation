@@ -1,0 +1,19 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "8bit",
+  "name": "8-bit 像素",
+  "name_en": "8-bit Pixel",
+  "category": "youxi",
+  "order": 37,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "canvas2d": "^0.1", "pixel": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/eightbit.js"],
+  "fonts": [],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["像素", "8-bit", "红白机", "复古游戏", "横版", "闯关", "芯片音乐", "怀旧", "pixel art", "8bit"],
+  "qc": { "diff_max": 30, "cuts_max": 0, "skip_start": 0.5 }
+}

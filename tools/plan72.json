@@ -51,7 +51,7 @@
     ["claymation", "黏土定格", "katong", "browser", ["three"]],
     ["paper-puppet", "纸偶动画", "katong", "browser", ["canvas2d", "rig2d"]],
 
-    ["8bit", "8-bit 像素", "youxi", "browser", ["pixel"]],
+    ["8bit", "8-bit 像素", "youxi", "browser", ["canvas2d", "pixel"]],
     ["16bit-rpg", "16-bit RPG", "youxi", "browser", ["pixel"]],
     ["isometric", "等距视角", "youxi", "browser", ["three"]],
     ["low-poly", "低多边形", "youxi", "browser", ["three"]],

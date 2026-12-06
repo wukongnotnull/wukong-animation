@@ -1,9 +1,11 @@
 {
   "name": "pixel",
-  "version": "0.0.1",
-  "description": "像素类：低分辨率缓冲、限色调色板、最近邻放大、抖动（dithering）。",
+  "version": "0.1.0",
+  "description": "像素类：低分辨率缓冲、最近邻整数倍放大（可推拉）、限色调色板与有序抖动、1-bit 抖动、Bresenham 线与圆、字符画精灵、5×7 点阵字、中文硬边像素字、像素对话框、帧动画选帧。",
   "entry": "index.js",
-  "status": "planned",
-  "kits": {},
+  "status": "experimental",
+  "kits": {
+    "canvas2d": "^0.1"
+  },
   "libs": []
 }

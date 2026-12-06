@@ -1,7 +1,7 @@
 {
   "_generated": "由 tools/build-catalog.mjs 生成，请勿手改",
   "progress": {
-    "done": 19,
+    "done": 20,
     "total": 72,
     "extended": {
       "done": 12,
@@ -830,12 +830,36 @@
       "id": "8bit",
       "order": 37,
       "name": "8-bit 像素",
+      "name_en": "8-bit Pixel",
       "category": "youxi",
       "categoryName": "游戏数字",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
+        "canvas2d",
         "pixel"
+      ],
+      "keywords": [
+        "像素",
+        "8-bit",
+        "红白机",
+        "复古游戏",
+        "横版",
+        "闯关",
+        "芯片音乐",
+        "怀旧",
+        "pixel art",
+        "8bit"
+      ],
+      "best_for": [
+        "复古游戏感",
+        "闯关与成长故事",
+        "轻松幽默的产品介绍",
+        "程序员与玩家向内容"
+      ],
+      "skill": "skills/8bit",
+      "examples": [
+        "skills/8bit/examples/chufa"
       ]
     },
     {

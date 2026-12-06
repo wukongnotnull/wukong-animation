@@ -1,0 +1,23 @@
+{
+  "title": "三步建日程",
+  "style": "mascot-screencast",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 72,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 3.5, "size": "全景", "note": "日历软件界面，小机器人跳出来打招呼" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "中景", "note": "走到「新建日程」按钮，按下" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 4, "size": "特写", "note": "对话框里输入：周五下午三点 喝咖啡" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "全景", "note": "日程出现在周五，小机器人跳起来" }
+  ],
+  "cues": { "按下": [5.9, 6.2], "保存": [10.9, 11.2] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "richeng" }
+}

@@ -4,7 +4,7 @@
     "done": 22,
     "total": 72,
     "extended": {
-      "done": 14,
+      "done": 15,
       "total": 68
     }
   },
@@ -2230,13 +2230,37 @@
       "id": "mascot-screencast",
       "order": 111,
       "name": "像素小人录屏",
+      "name_en": "Pixel Mascot Screencast",
       "category": "xinxi",
       "categoryName": "信息叙事",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "canvas2d",
         "pixel"
+      ],
+      "keywords": [
+        "录屏",
+        "教程",
+        "软件",
+        "吉祥物",
+        "像素",
+        "产品演示",
+        "上手",
+        "界面",
+        "screencast",
+        "mascot"
+      ],
+      "best_for": [
+        "软件教程",
+        "产品上手",
+        "功能演示",
+        "SaaS 营销",
+        "内部培训"
+      ],
+      "skill": "skills/mascot-screencast",
+      "examples": [
+        "skills/mascot-screencast/examples/richeng"
       ]
     },
     {

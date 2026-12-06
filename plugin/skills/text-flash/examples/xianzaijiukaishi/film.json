@@ -1,0 +1,24 @@
+{
+  "title": "现在就开始",
+  "style": "text-flash",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 84,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4.533333, "size": "特写", "note": "白底黑字：别、等撑满；明天、灵感缩在角上被划掉" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 3.2, "size": "近景", "note": "黑底白字：想到、就、做，做字铺满" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.2, "size": "中景", "note": "高亮底：一步一步落进三个格子，箭头" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.2, "size": "全景", "note": "白底整句：慢也算，错也算，不动不算" },
+    { "id": "s05", "file": "shots/s05.js", "duration": 3.2, "size": "特写", "note": "黑底：现在、就、开始，开始定住" }
+  ],
+  "cues": { "划掉一": [1.867, 2.4], "划掉二": [4.0, 4.533], "开始": [15.2, 17.333] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 17.333333 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "xianzaijiukaishi" }
+}

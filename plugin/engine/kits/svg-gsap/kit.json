@@ -1,9 +1,11 @@
 {
   "name": "svg-gsap",
-  "version": "0.0.1",
-  "description": "SVG + GSAP：可 seek 的时间轴、文字拆分动画、矢量排版。依赖 gsap。",
+  "version": "0.1.0",
+  "description": "矢量排版与可 seek 时间轴（不引入 gsap）：关键帧轨道、进出场、回弹与弹性缓动、SVG 路径（Path2D）、几何形与形变插值、逐字拆分动画、整行升起与段落换行、网格、遮罩揭示、进度弧、推拉。",
   "entry": "index.js",
-  "status": "planned",
-  "kits": {},
-  "libs": ["gsap"]
+  "status": "experimental",
+  "kits": {
+    "canvas2d": "^0.1"
+  },
+  "libs": []
 }

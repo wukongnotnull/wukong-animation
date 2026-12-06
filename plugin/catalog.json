@@ -1,7 +1,7 @@
 {
   "_generated": "由 tools/build-catalog.mjs 生成，请勿手改",
   "progress": {
-    "done": 22,
+    "done": 23,
     "total": 72,
     "extended": {
       "done": 16,
@@ -607,12 +607,37 @@
       "id": "swiss",
       "order": 19,
       "name": "瑞士国际主义",
+      "name_en": "Swiss International Style",
       "category": "pingmian",
       "categoryName": "平面排版",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
+        "canvas2d",
         "svg-gsap"
+      ],
+      "keywords": [
+        "瑞士",
+        "国际主义",
+        "网格",
+        "无衬线",
+        "排版",
+        "极简",
+        "海报",
+        "理性",
+        "swiss",
+        "grid"
+      ],
+      "best_for": [
+        "品牌宣言",
+        "数据要点",
+        "城市与交通",
+        "理性克制的发布",
+        "展览与讲座海报"
+      ],
+      "skill": "skills/swiss",
+      "examples": [
+        "skills/swiss/examples/zhunshi"
       ]
     },
     {
@@ -624,6 +649,7 @@
       "status": "planned",
       "pipeline": "browser",
       "kits": [
+        "canvas2d",
         "svg-gsap"
       ]
     },
@@ -636,8 +662,8 @@
       "status": "planned",
       "pipeline": "browser",
       "kits": [
-        "svg-gsap",
-        "glyph"
+        "canvas2d",
+        "svg-gsap"
       ]
     },
     {
@@ -649,6 +675,7 @@
       "status": "planned",
       "pipeline": "browser",
       "kits": [
+        "canvas2d",
         "svg-gsap"
       ]
     },
@@ -661,8 +688,8 @@
       "status": "planned",
       "pipeline": "browser",
       "kits": [
-        "svg-gsap",
-        "morph"
+        "canvas2d",
+        "svg-gsap"
       ]
     },
     {
@@ -674,6 +701,7 @@
       "status": "planned",
       "pipeline": "browser",
       "kits": [
+        "canvas2d",
         "svg-gsap"
       ]
     },
@@ -698,6 +726,7 @@
       "status": "planned",
       "pipeline": "browser",
       "kits": [
+        "canvas2d",
         "svg-gsap"
       ]
     },

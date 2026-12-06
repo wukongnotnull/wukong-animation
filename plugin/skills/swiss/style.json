@@ -1,0 +1,22 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "swiss",
+  "name": "瑞士国际主义",
+  "name_en": "Swiss International Style",
+  "category": "pingmian",
+  "order": 19,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "canvas2d": "^0.1", "svg-gsap": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/swiss.js"],
+  "fonts": [
+    { "family": "Noto Sans SC", "fallback": ["PingFang SC", "sans-serif"] },
+    { "family": "Inter", "fallback": ["Helvetica", "sans-serif"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["瑞士", "国际主义", "网格", "无衬线", "排版", "极简", "海报", "理性", "swiss", "grid"],
+  "qc": { "whitespace_min": 0.55, "paper": "#F2F0EB", "paper_tol": 14, "accent": "#E1251B", "accent_max": 0.12, "diff_max": 22, "cuts_max": 0, "skip_start": 0.5 }
+}

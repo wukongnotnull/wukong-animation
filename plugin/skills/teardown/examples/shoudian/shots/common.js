@@ -46,7 +46,7 @@
         const ox = x0 + p.at + p.gap, w = p.spring ? 36 * u : p.profile[p.profile.length - 1][0];
         const r = p.spring ? 22 * u : Math.max(...p.profile.map((q) => q[1]));
         // 每个编号的引线去向：上或下、文字朝左或朝右、离零件多远；相邻零件错开方向，文字互不相压
-        const [up, left, far] = { 1: [1, 1, 120], 2: [0, 1, 120], 3: [1, 0, 120], 4: [0, 0, 160], 5: [1, 0, 110], 6: [0, 0, 110], 7: [1, 0, 110], 8: [1, 1, 190] }[p.n];
+        const [up, left, far] = { 1: [1, 0, 130], 2: [0, 1, 120], 3: [1, 0, 90], 4: [0, 0, 160], 5: [1, 0, 110], 6: [0, 0, 110], 7: [1, 0, 110], 8: [1, 1, 190] }[p.n];
         const from = [ox + w / 2, cy + (up ? -r : r)];
         const to = [ox + w / 2 + (left ? -40 : 40) * u, cy + (up ? -1 : 1) * (r + far * u)];
         T.callout(ctx, from, to, { u, num: p.n, text: p.name, progress: kc[p.n - 1] ?? 0 });

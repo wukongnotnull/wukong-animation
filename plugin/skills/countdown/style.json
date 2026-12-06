@@ -1,0 +1,22 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "countdown",
+  "name": "倒计时分屏",
+  "name_en": "Countdown Split Screen",
+  "category": "xinxi",
+  "order": 122,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "canvas2d": "^0.1", "svg-gsap": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/countdown.js"],
+  "fonts": [
+    { "family": "Noto Sans SC", "fallback": ["PingFang SC", "sans-serif"] },
+    { "family": "Inter", "fallback": ["Helvetica", "sans-serif"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["倒计时", "榜单", "盘点", "排行", "分屏", "大数字", "清单", "小贴士", "countdown", "split screen"],
+  "qc": { "diff_max": 30, "cuts_max": 0, "skip_start": 0.5 }
+}

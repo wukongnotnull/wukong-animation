@@ -1,0 +1,23 @@
+{
+  "title": "四个让书桌更整洁的小办法",
+  "style": "countdown",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 72,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4, "size": "中景", "note": "第 4 条：把线理成一束" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "近景", "note": "第 3 条：文件竖着放" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 4, "size": "特写", "note": "第 2 条：只留一支笔" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 5, "size": "全景", "note": "第 1 条：每天清一次桌面，放大收尾" }
+  ],
+  "cues": { "理线": [1.7, 3.2], "归档": [5.6, 7.3], "收笔": [9.6, 11.4], "擦桌": [13.6, 14.8], "放大": [14.9, 16.5] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 17 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "shuzhuo" }
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "mechanism",
+  "name": "分色机械图解",
+  "name_en": "Color-Coded Mechanism",
+  "category": "xinxi",
+  "order": 89,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "canvas2d": "^0.1", "lineart": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/mechanism.js"],
+  "fonts": [{ "family": "Noto Sans SC", "fallback": ["PingFang SC", "sans-serif"] }],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["机械", "齿轮", "传动", "原理", "分色", "系统", "工程", "科普", "mechanism", "gears"],
+  "qc": { "whitespace_min": 0.5, "paper": "#FAFAF8", "paper_tol": 20, "diff_max": 22, "cuts_max": 0, "skip_start": 0.5 }
+}

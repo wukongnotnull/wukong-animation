@@ -109,7 +109,7 @@
     ["iso-infographic", "等距信息图", "xinxi", "browser", ["canvas2d", "lineart"]],
     ["teardown", "爆炸拆解", "xinxi", "browser", ["canvas2d", "lineart"]],
     ["cutaway", "线稿剖面", "xinxi", "browser", ["canvas2d", "lineart"]],
-    ["mechanism", "分色机械图解", "xinxi", "browser", ["canvas2d"]],
+    ["mechanism", "分色机械图解", "xinxi", "browser", ["canvas2d", "lineart"]],
     ["instruction-manual", "说明书插画", "xinxi", "browser", ["canvas2d"]],
     ["pen-plotter", "笔式绘图仪", "xinxi", "browser", ["canvas2d"]],
     ["assembly-line", "流水线图解", "xinxi", "browser", ["canvas2d"]],

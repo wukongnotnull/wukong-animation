@@ -4,7 +4,7 @@
     "done": 15,
     "total": 72,
     "extended": {
-      "done": 4,
+      "done": 5,
       "total": 68
     }
   },
@@ -1567,12 +1567,37 @@
       "id": "mechanism",
       "order": 89,
       "name": "分色机械图解",
+      "name_en": "Color-Coded Mechanism",
       "category": "xinxi",
       "categoryName": "信息叙事",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
-        "canvas2d"
+        "canvas2d",
+        "lineart"
+      ],
+      "keywords": [
+        "机械",
+        "齿轮",
+        "传动",
+        "原理",
+        "分色",
+        "系统",
+        "工程",
+        "科普",
+        "mechanism",
+        "gears"
+      ],
+      "best_for": [
+        "机械原理",
+        "变速与传动",
+        "钟表与发动机",
+        "工业设备讲解",
+        "STEM 教育"
+      ],
+      "skill": "skills/mechanism",
+      "examples": [
+        "skills/mechanism/examples/tache"
       ]
     },
     {

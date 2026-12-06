@@ -1,0 +1,23 @@
+{
+  "title": "一脚踩下去",
+  "style": "mechanism",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 72,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4, "size": "全景", "note": "自行车传动系统的灰色线稿" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "特写", "note": "动力（红）：踏板与牙盘转起来" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.5, "size": "中景", "note": "传动（蓝）：链条带动飞轮，转得更快" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "全景", "note": "输出（绿）：后轮转动，图例出现" }
+  ],
+  "cues": { "踩下": [4.4, 4.8] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "tache" }
+}

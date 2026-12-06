@@ -28,7 +28,7 @@
 | B4 | film-post 工具包 + 电影年代/版画类 | film-post |
 | B5 | pixel 工具包 + 游戏数字类 | pixel |
 | B6 | svg-gsap（无 gsap）+ 平面排版与信息叙事 | svg-gsap |
-| B7 | 卡通类（rig2d 视需要） | rig2d? |
+| B7 | rig2d 工具包 + 卡通类：火柴人、橡皮管卡通、Q 版萌系、纸偶动画、赛璐璐、漫画分镜、小人书连环画、表情包贴纸（黏土定格用 three，留到 B9；50 年代扁平卡通、科幻情景卡通、搞笑历史卡通另排） | rig2d |
 | B8 | WebGL 材质类：玻璃、液态金属、流体、光线行进、晶体、显微、热成像、X 光、点云 | particles? |
 | B9 | three 工具包 + 3D 类 | three |
 | B10 | d3 / remotion 类：数据、地图、时间线、纪录片字幕、竖屏 | d3 |

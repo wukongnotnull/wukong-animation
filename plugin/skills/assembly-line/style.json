@@ -1,0 +1,22 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "assembly-line",
+  "name": "流水线图解",
+  "name_en": "Assembly-Line Diagram",
+  "category": "xinxi",
+  "order": 92,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "canvas2d": "^0.1", "lineart": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/factory.js"],
+  "fonts": [
+    { "family": "Noto Sans SC", "fallback": ["PingFang SC", "sans-serif"] },
+    { "family": "Inter", "fallback": ["Helvetica", "sans-serif"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["流水线", "生产", "工厂", "流程", "工序", "制造", "科普", "侧视", "assembly line", "process"],
+  "qc": { "whitespace_min": 0.4, "paper": "#F2F0EB", "paper_tol": 18, "diff_max": 22, "cuts_max": 0, "skip_start": 0.5 }
+}

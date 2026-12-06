@@ -4,7 +4,7 @@
     "done": 15,
     "total": 72,
     "extended": {
-      "done": 7,
+      "done": 8,
       "total": 68
     }
   },
@@ -1678,12 +1678,37 @@
       "id": "assembly-line",
       "order": 92,
       "name": "流水线图解",
+      "name_en": "Assembly-Line Diagram",
       "category": "xinxi",
       "categoryName": "信息叙事",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
-        "canvas2d"
+        "canvas2d",
+        "lineart"
+      ],
+      "keywords": [
+        "流水线",
+        "生产",
+        "工厂",
+        "流程",
+        "工序",
+        "制造",
+        "科普",
+        "侧视",
+        "assembly line",
+        "process"
+      ],
+      "best_for": [
+        "生产流程",
+        "工序拆解",
+        "从原料到成品",
+        "物流与服务流程",
+        "科普“它是怎么做出来的”"
+      ],
+      "skill": "skills/assembly-line",
+      "examples": [
+        "skills/assembly-line/examples/mianbao"
       ]
     },
     {

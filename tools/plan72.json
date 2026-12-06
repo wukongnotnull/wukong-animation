@@ -112,7 +112,7 @@
     ["mechanism", "分色机械图解", "xinxi", "browser", ["canvas2d", "lineart"]],
     ["instruction-manual", "说明书插画", "xinxi", "browser", ["canvas2d", "lineart"]],
     ["pen-plotter", "笔式绘图仪", "xinxi", "browser", ["canvas2d", "lineart"]],
-    ["assembly-line", "流水线图解", "xinxi", "browser", ["canvas2d"]],
+    ["assembly-line", "流水线图解", "xinxi", "browser", ["canvas2d", "lineart"]],
     ["urban-sketch", "钢笔淡彩", "shouhui", "browser", ["canvas2d", "webgl"]],
     ["colored-pencil", "彩铅科普", "shouhui", "browser", ["canvas2d"]],
     ["sketchnote", "视觉笔记", "shouhui", "browser", ["canvas2d"]],

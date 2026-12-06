@@ -1,0 +1,22 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "screen-print",
+  "name": "丝网版画",
+  "name_en": "Screen Print",
+  "category": "shouhui",
+  "order": 18,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "canvas2d": "^0.1", "film-post": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/screenprint.js"],
+  "fonts": [
+    { "family": "Noto Sans SC", "fallback": ["PingFang SC", "sans-serif"] },
+    { "family": "Inter", "fallback": ["Helvetica", "sans-serif"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["丝网", "版画", "海报", "波普", "专色", "套色", "复古", "印刷", "screen print", "poster"],
+  "qc": { "diff_max": 26, "cuts_max": 0, "skip_start": 0.5 }
+}

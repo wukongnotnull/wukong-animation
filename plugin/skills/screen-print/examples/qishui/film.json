@@ -1,0 +1,23 @@
+{
+  "title": "夏日汽水",
+  "style": "screen-print",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 72,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4, "size": "全景", "note": "第一版：黄色太阳与橙色光芒" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "近景", "note": "第二版：红色汽水瓶" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.5, "size": "中景", "note": "第三版：蓝色海浪" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "全景", "note": "黑版：轮廓、网点与标题" }
+  ],
+  "cues": {},
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "qishui" }
+}

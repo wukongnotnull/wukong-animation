@@ -1,7 +1,7 @@
 {
   "_generated": "由 tools/build-catalog.mjs 生成，请勿手改",
   "progress": {
-    "done": 18,
+    "done": 19,
     "total": 72,
     "extended": {
       "done": 9,
@@ -570,13 +570,37 @@
       "id": "screen-print",
       "order": 18,
       "name": "丝网版画",
+      "name_en": "Screen Print",
       "category": "shouhui",
       "categoryName": "手绘绘画",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "canvas2d",
         "film-post"
+      ],
+      "keywords": [
+        "丝网",
+        "版画",
+        "海报",
+        "波普",
+        "专色",
+        "套色",
+        "复古",
+        "印刷",
+        "screen print",
+        "poster"
+      ],
+      "best_for": [
+        "海报感短片",
+        "波普风宣传",
+        "复古广告",
+        "音乐节与活动预告",
+        "产品主视觉"
+      ],
+      "skill": "skills/screen-print",
+      "examples": [
+        "skills/screen-print/examples/qishui"
       ]
     },
     {

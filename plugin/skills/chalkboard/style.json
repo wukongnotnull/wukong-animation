@@ -1,0 +1,33 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "chalkboard",
+  "name": "粉笔黑板",
+  "name_en": "Chalkboard",
+  "category": "shouhui",
+  "order": 14,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": {
+    "canvas2d": "^0.1",
+    "drymedia": "^0.1"
+  },
+  "libs": [],
+  "scripts": [
+    "scripts/chalkboard.js"
+  ],
+  "fonts": [
+    { "family": "Long Cang", "fallback": ["Noto Serif CJK SC", "STKaiti"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["黑板", "粉笔", "讲解", "课堂", "科普", "板书", "教育", "示意图", "chalkboard", "explainer"],
+  "qc": {
+    "whitespace_min": 0.55,
+    "paper": "#24392F",
+    "paper_tol": 28,
+    "diff_max": 20,
+    "cuts_max": 0,
+    "skip_start": 0.5
+  }
+}

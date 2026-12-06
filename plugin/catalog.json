@@ -1,7 +1,7 @@
 {
   "_generated": "由 tools/build-catalog.mjs 生成，请勿手改",
   "progress": {
-    "done": 10,
+    "done": 11,
     "total": 72,
     "extended": {
       "done": 0,
@@ -375,12 +375,37 @@
       "id": "chalkboard",
       "order": 14,
       "name": "粉笔黑板",
+      "name_en": "Chalkboard",
       "category": "shouhui",
       "categoryName": "手绘绘画",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
-        "canvas2d"
+        "canvas2d",
+        "drymedia"
+      ],
+      "keywords": [
+        "黑板",
+        "粉笔",
+        "讲解",
+        "课堂",
+        "科普",
+        "板书",
+        "教育",
+        "示意图",
+        "chalkboard",
+        "explainer"
+      ],
+      "best_for": [
+        "科普讲解",
+        "课堂知识",
+        "原理说明",
+        "数学与物理",
+        "怀旧的校园故事"
+      ],
+      "skill": "skills/chalkboard",
+      "examples": [
+        "skills/chalkboard/examples/lantian"
       ]
     },
     {

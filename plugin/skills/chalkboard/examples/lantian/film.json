@@ -1,0 +1,23 @@
+{
+  "title": "天为什么是蓝的",
+  "style": "chalkboard",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 72,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4, "size": "全景", "note": "写下问题，画出太阳与一束白光" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "特写", "note": "空气分子把蓝光散向四面八方，红光直穿" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.5, "size": "中景", "note": "散射的蓝光进了眼睛" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "全景", "note": "写下结论并圈出重点" }
+  ],
+  "cues": { "结论": [12.0, 13.6] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "lantian" }
+}

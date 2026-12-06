@@ -1,0 +1,33 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "blue-white",
+  "name": "青花瓷",
+  "name_en": "Blue-and-White Porcelain",
+  "category": "dongfang",
+  "order": 7,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": {
+    "canvas2d": "^0.1"
+  },
+  "libs": [],
+  "scripts": [
+    "scripts/qinghua.js"
+  ],
+  "fonts": [
+    { "family": "Zhi Mang Xing", "fallback": ["Noto Serif CJK SC", "STXingkai"] },
+    { "family": "Ma Shan Zheng", "fallback": ["Noto Serif CJK SC", "Songti SC", "STKaiti"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["青花", "青花瓷", "瓷器", "钴蓝", "缠枝莲", "回纹", "文物", "国潮", "blue and white", "porcelain"],
+  "qc": {
+    "whitespace_min": 0.4,
+    "paper": "#E3E7E1",
+    "paper_tol": 26,
+    "diff_max": 24,
+    "cuts_max": 0,
+    "skip_start": 0.5
+  }
+}

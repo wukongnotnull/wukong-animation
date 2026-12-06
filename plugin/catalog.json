@@ -1,7 +1,7 @@
 {
   "_generated": "由 tools/build-catalog.mjs 生成，请勿手改",
   "progress": {
-    "done": 4,
+    "done": 5,
     "total": 72,
     "extended": {
       "done": 0,
@@ -169,13 +169,36 @@
       "id": "blue-white",
       "order": 7,
       "name": "青花瓷",
+      "name_en": "Blue-and-White Porcelain",
       "category": "dongfang",
       "categoryName": "东方神韵",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
-        "canvas2d",
-        "webgl"
+        "canvas2d"
+      ],
+      "keywords": [
+        "青花",
+        "青花瓷",
+        "瓷器",
+        "钴蓝",
+        "缠枝莲",
+        "回纹",
+        "文物",
+        "国潮",
+        "blue and white",
+        "porcelain"
+      ],
+      "best_for": [
+        "瓷器与文物讲解",
+        "国潮品牌",
+        "茶与器物",
+        "清雅的东方意境",
+        "博物馆导览"
+      ],
+      "skill": "skills/blue-white",
+      "examples": [
+        "skills/blue-white/examples/qinghua"
       ]
     },
     {

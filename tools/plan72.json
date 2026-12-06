@@ -17,7 +17,7 @@
     ["shadow-puppet", "皮影戏", "dongfang", "browser", ["canvas2d", "rig2d"]],
     ["paper-cut", "剪纸", "dongfang", "browser", ["canvas2d"]],
     ["nianhua", "木版年画", "dongfang", "browser", ["canvas2d"]],
-    ["blue-white", "青花瓷", "dongfang", "browser", ["canvas2d", "webgl"]],
+    ["blue-white", "青花瓷", "dongfang", "browser", ["canvas2d"]],
     ["zoumadeng", "走马灯", "dongfang", "browser", ["canvas2d"]],
     ["calligraphy", "书法笔势", "dongfang", "browser", ["canvas2d", "glyph"]],
 

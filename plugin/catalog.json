@@ -4,7 +4,7 @@
     "done": 22,
     "total": 72,
     "extended": {
-      "done": 15,
+      "done": 16,
       "total": 68
     }
   },
@@ -2069,13 +2069,37 @@
       "id": "hd-2d",
       "order": 104,
       "name": "2.5D 像素",
+      "name_en": "HD-2D Pixel Diorama",
       "category": "youxi",
       "categoryName": "游戏数字",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
+        "canvas2d",
         "pixel",
-        "webgl"
+        "film-post"
+      ],
+      "keywords": [
+        "2.5D",
+        "像素",
+        "景深",
+        "移轴",
+        "光影",
+        "布景",
+        "RPG",
+        "电影感",
+        "hd-2d",
+        "diorama"
+      ],
+      "best_for": [
+        "电影感的像素故事",
+        "RPG 氛围片",
+        "游戏预告",
+        "怀旧又精致的品牌片"
+      ],
+      "skill": "skills/hd-2d",
+      "examples": [
+        "skills/hd-2d/examples/gucheng"
       ]
     },
     {

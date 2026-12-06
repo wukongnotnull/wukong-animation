@@ -1,0 +1,23 @@
+{
+  "title": "古城黄昏",
+  "style": "hd-2d",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 72,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4, "size": "全景", "note": "黄昏古城，光束与片名" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "中景", "note": "旅人走过街道，三层视差" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.5, "size": "特写", "note": "路灯在旅人身边亮起" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "全景", "note": "窗户一盏盏亮起，夜色降临" }
+  ],
+  "cues": { "点灯": [9.0, 9.4] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "gucheng" }
+}

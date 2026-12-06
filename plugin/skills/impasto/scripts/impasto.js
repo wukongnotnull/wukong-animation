@@ -237,7 +237,7 @@
    * 签名：右下角一行颜料写的小字（画笔蘸深色写出）。
    * @param {CanvasRenderingContext2D} ctx
    * @param {string} text
-   * @param {{x:number, y:number, size:number, color?:string, progress?:number}} o 右对齐，y 为基线
+   * @param {{x:number, y:number, size:number, color?:string, outline?:string, progress?:number}} o 右对齐，y 为基线；outline 为垫在字下的深色
    */
   I.signature = function (ctx, text, o) {
     ctx.save();
@@ -246,8 +246,13 @@
     ctx.textBaseline = 'alphabetic';
     const w = ctx.measureText(text).width;
     ctx.beginPath();
-    ctx.rect(o.x - w - 4, o.y - o.size, (w + 8) * wk.clamp(o.progress ?? 1), o.size * 1.4);
+    ctx.rect(o.x - w - o.size * 0.2, o.y - o.size * 1.1, (w + o.size * 0.4) * wk.clamp(o.progress ?? 1), o.size * 1.6);
     ctx.clip();
+    // 先用深褐垫一道，再写颜料色：压在深浅不一的笔触上也读得清
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = o.size * 0.16;
+    ctx.strokeStyle = o.outline || P.trunk;
+    ctx.strokeText(text, o.x, o.y);
     ctx.fillStyle = o.color || P.crimson;
     ctx.fillText(text, o.x, o.y);
     ctx.restore();

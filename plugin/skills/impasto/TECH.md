@@ -38,7 +38,7 @@ wk.impasto.layer(ctx, sky, { progress: k, relief: 0.8, u: s.u });
 铺底、刮刀。
 
 ### `wk.impasto.signature(ctx, text, { x, y, size, color, progress })`
-右下签名（右对齐，`y` 为基线）。
+右下签名（右对齐，`y` 为基线）；另收 `color`、`outline`（垫在字下的深色）。
 
 ### `wk.impasto.view(ctx, s, { cx, cy, zoom })` / `wk.impasto.blendView(a, b, k)`
 取景与插值。

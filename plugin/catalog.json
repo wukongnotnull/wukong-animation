@@ -1,7 +1,7 @@
 {
   "_generated": "由 tools/build-catalog.mjs 生成，请勿手改",
   "progress": {
-    "done": 17,
+    "done": 18,
     "total": 72,
     "extended": {
       "done": 8,
@@ -954,12 +954,37 @@
       "id": "film-70s",
       "order": 47,
       "name": "70 年代胶片",
+      "name_en": "1970s Film",
       "category": "dianying",
       "categoryName": "电影年代",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
+        "canvas2d",
         "film-post"
+      ],
+      "keywords": [
+        "70年代",
+        "胶片",
+        "复古",
+        "公路",
+        "暖调",
+        "褪色",
+        "宽银幕",
+        "怀旧",
+        "1970s",
+        "film look"
+      ],
+      "best_for": [
+        "公路片",
+        "怀旧青春",
+        "复古品牌",
+        "旅行回忆",
+        "黄昏抒情"
+      ],
+      "skill": "skills/film-70s",
+      "examples": [
+        "skills/film-70s/examples/gonglu"
       ]
     },
     {

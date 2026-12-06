@@ -1,0 +1,23 @@
+{
+  "title": "公路",
+  "style": "film-70s",
+  "size": [1920, 1080],
+  "fps": 24,
+  "seed": 72,
+  "scripts": [],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4, "size": "全景", "note": "黄昏的荒原公路，片名浮现" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "中景", "note": "旅行车驶入画面，沿公路远去" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.5, "size": "特写", "note": "车尾与车牌，扬尘里的光斑" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "全景", "note": "车变成地平线上的一个点" }
+  ],
+  "cues": { "片名": [1.2, 2.6] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "gonglu" }
+}

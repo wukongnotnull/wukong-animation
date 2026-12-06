@@ -62,7 +62,7 @@
     ["vaporwave", "蒸汽波", "youxi", "browser", ["webgl", "film-post"]],
 
     ["silent-film", "黑白默片", "dianying", "browser", ["canvas2d", "film-post"]],
-    ["film-70s", "70 年代胶片", "dianying", "browser", ["film-post"]],
+    ["film-70s", "70 年代胶片", "dianying", "browser", ["canvas2d", "film-post"]],
     ["noir", "黑色电影", "dianying", "browser", ["three", "film-post"]],
     ["hk-neon", "90 年代港片霓虹", "dianying", "browser", ["three", "film-post"]],
     ["western", "西部宽银幕", "dianying", "browser", ["canvas2d", "film-post"]],

@@ -4,7 +4,7 @@
     "done": 18,
     "total": 72,
     "extended": {
-      "done": 8,
+      "done": 9,
       "total": 68
     }
   },
@@ -1988,13 +1988,37 @@
       "id": "scratch-film",
       "order": 109,
       "name": "胶片直刻",
+      "name_en": "Scratch Film",
       "category": "dianying",
       "categoryName": "电影年代",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "canvas2d",
         "film-post"
+      ],
+      "keywords": [
+        "直刻",
+        "刻痕",
+        "实验",
+        "抽象",
+        "音乐",
+        "节拍",
+        "胶片",
+        "手作",
+        "scratch film",
+        "direct animation"
+      ],
+      "best_for": [
+        "实验影像",
+        "音乐可视化",
+        "抽象节奏片",
+        "艺术片头",
+        "手作感品牌"
+      ],
+      "skill": "skills/scratch-film",
+      "examples": [
+        "skills/scratch-film/examples/jiepai"
       ]
     },
     {

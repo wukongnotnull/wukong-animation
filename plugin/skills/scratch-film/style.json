@@ -1,0 +1,19 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "scratch-film",
+  "name": "胶片直刻",
+  "name_en": "Scratch Film",
+  "category": "dianying",
+  "order": 109,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "canvas2d": "^0.1", "film-post": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/scratch.js"],
+  "fonts": [{ "family": "ZCOOL XiaoWei", "fallback": ["Noto Serif CJK SC", "Songti SC"] }],
+  "fps": 24,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["直刻", "刻痕", "实验", "抽象", "音乐", "节拍", "胶片", "手作", "scratch film", "direct animation"],
+  "qc": { "diff_max": 40, "cuts_max": 0, "skip_start": 0.5 }
+}

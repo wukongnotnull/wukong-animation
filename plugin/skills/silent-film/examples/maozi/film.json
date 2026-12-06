@@ -1,0 +1,23 @@
+{
+  "title": "帽子",
+  "style": "silent-film",
+  "size": [1920, 1080],
+  "fps": 24,
+  "seed": 72,
+  "scripts": [],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 3.5, "size": "全景", "note": "字幕卡：起风了" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4.5, "size": "中景", "note": "街上的绅士，帽子被风吹走" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.5, "size": "特写", "note": "圈里：帽子落进水洼" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "全景", "note": "字幕卡：完" }
+  ],
+  "cues": { "吹走": [5.0, 5.4] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "maozi" }
+}

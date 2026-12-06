@@ -1,7 +1,7 @@
 {
   "_generated": "由 tools/build-catalog.mjs 生成，请勿手改",
   "progress": {
-    "done": 15,
+    "done": 16,
     "total": 72,
     "extended": {
       "done": 8,
@@ -917,13 +917,37 @@
       "id": "silent-film",
       "order": 46,
       "name": "黑白默片",
+      "name_en": "Silent Film",
       "category": "dianying",
       "categoryName": "电影年代",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "canvas2d",
         "film-post"
+      ],
+      "keywords": [
+        "默片",
+        "黑白",
+        "复古",
+        "喜剧",
+        "字幕卡",
+        "胶片",
+        "怀旧",
+        "老电影",
+        "silent film",
+        "vintage"
+      ],
+      "best_for": [
+        "复古喜剧",
+        "怀旧故事",
+        "老派幽默",
+        "品牌复古广告",
+        "历史题材"
+      ],
+      "skill": "skills/silent-film",
+      "examples": [
+        "skills/silent-film/examples/maozi"
       ]
     },
     {

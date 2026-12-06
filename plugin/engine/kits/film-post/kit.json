@@ -1,9 +1,11 @@
 {
   "name": "film-post",
-  "version": "0.0.1",
-  "description": "通用后期：胶片颗粒、LUT 调色、遮幅、暗角、CRT 扫描线、bloom。",
+  "version": "0.1.0",
+  "description": "通用后期：调色（黑白、褐色、褪色、冷调）、胶片颗粒、划痕尘点、亮度闪烁、片门抖动、暗角、遮幅、CRT 扫描线与荧光、网点、套色错位、纸纹。",
   "entry": "index.js",
-  "status": "planned",
-  "kits": {},
+  "status": "experimental",
+  "kits": {
+    "canvas2d": "^0.1"
+  },
   "libs": []
 }

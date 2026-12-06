@@ -1,7 +1,7 @@
 {
   "_generated": "由 tools/build-catalog.mjs 生成，请勿手改",
   "progress": {
-    "done": 33,
+    "done": 34,
     "total": 72,
     "extended": {
       "done": 16,
@@ -892,12 +892,36 @@
       "id": "cel",
       "order": 28,
       "name": "赛璐璐动画",
+      "name_en": "Cel Animation",
       "category": "katong",
       "categoryName": "卡通漫画",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "canvas2d"
+      ],
+      "keywords": [
+        "赛璐璐",
+        "动画",
+        "平涂",
+        "二次元",
+        "青春",
+        "蓝天",
+        "少女",
+        "清新",
+        "cel",
+        "anime"
+      ],
+      "best_for": [
+        "青春清新的短片",
+        "角色登场",
+        "片头片尾",
+        "情绪小品",
+        "品牌的二次元表达"
+      ],
+      "skill": "skills/cel",
+      "examples": [
+        "skills/cel/examples/qifeng"
       ]
     },
     {

@@ -1,0 +1,23 @@
+{
+  "title": "起风的山坡",
+  "style": "cel",
+  "size": [1920, 1080],
+  "fps": 24,
+  "seed": 72,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 3.5, "size": "全景", "note": "蓝天白云下的草坡，围巾少女站在坡顶" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "近景", "note": "头发和围巾在风里飘，她掷出纸飞机" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.5, "size": "特写", "note": "眼睛：视线跟着飞机，眨了一下" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 4, "size": "全景", "note": "纸飞机乘风飞远，速度线，片名" }
+  ],
+  "cues": { "掷出": [5.6, 5.8] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "qifeng" }
+}

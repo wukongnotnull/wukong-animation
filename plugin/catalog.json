@@ -4,7 +4,7 @@
     "done": 19,
     "total": 72,
     "extended": {
-      "done": 11,
+      "done": 12,
       "total": 68
     }
   },
@@ -2034,13 +2034,37 @@
       "id": "ascii-crt",
       "order": 107,
       "name": "CRT 字符终端",
+      "name_en": "ASCII CRT Terminal",
       "category": "youxi",
       "categoryName": "游戏数字",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "canvas2d",
         "film-post"
+      ],
+      "keywords": [
+        "终端",
+        "字符画",
+        "ASCII",
+        "复古电脑",
+        "黑客",
+        "绿屏",
+        "程序员",
+        "极客",
+        "terminal",
+        "ascii art"
+      ],
+      "best_for": [
+        "极客与程序员内容",
+        "复古电脑",
+        "黑客与解密",
+        "产品启动与倒计时",
+        "技术发布会片头"
+      ],
+      "skill": "skills/ascii-crt",
+      "examples": [
+        "skills/ascii-crt/examples/qidong"
       ]
     },
     {

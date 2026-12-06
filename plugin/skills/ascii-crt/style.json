@@ -1,0 +1,22 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "ascii-crt",
+  "name": "CRT 字符终端",
+  "name_en": "ASCII CRT Terminal",
+  "category": "youxi",
+  "order": 107,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "canvas2d": "^0.1", "film-post": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/terminal.js"],
+  "fonts": [
+    { "family": "JetBrains Mono", "fallback": ["Menlo", "monospace"] },
+    { "family": "Inter", "fallback": ["Helvetica", "sans-serif"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["终端", "字符画", "ASCII", "复古电脑", "黑客", "绿屏", "程序员", "极客", "terminal", "ascii art"],
+  "qc": { "diff_max": 26, "cuts_max": 0, "skip_start": 0.5 }
+}

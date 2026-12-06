@@ -1,0 +1,23 @@
+{
+  "title": "启动",
+  "style": "ascii-crt",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 72,
+  "scripts": [],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4, "size": "全景", "note": "开机自检，一行行打出" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "特写", "note": "字符拼出一颗旋转的星球" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.5, "size": "中景", "note": "载入进度条" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "全景", "note": "字符大字 HELLO 与光标" }
+  ],
+  "cues": {},
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "qidong" }
+}

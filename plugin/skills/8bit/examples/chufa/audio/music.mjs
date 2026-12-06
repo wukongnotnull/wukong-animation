@@ -1,9 +1,9 @@
-// 配乐：芯片感的跳跃旋律，C 大调，150 BPM；顶块与过关处有上行琶音。
+// 配乐：芯片感的跳跃旋律，C 大调，150 BPM；过关处有上行琶音。
 export default async function ({ synth, out, duration }) {
   const bgm = synth.buffer(duration);
-  const grid = { bpm: 150, meter: [4, 4], offset: 0.1, sections: [{ name: '标题', start: 0.1, end: 3.5 }, { name: '奔跑', start: 3.5, end: 8 }, { name: '顶块', start: 8, end: 11.5 }, { name: '过关', start: 11.5, end: duration }], hits: [{ name: '顶块', at: 9.0 }, { name: '过关', at: 12.2 }] };
+  const grid = { bpm: 150, meter: [4, 4], offset: 0.1, sections: [{ name: '标题', start: 0.1, end: 3.5 }, { name: '奔跑', start: 3.5, end: 8 }, { name: '敲铃', start: 8, end: 11.5 }, { name: '过关', start: 11.5, end: duration }], hits: [{ name: '敲铃', at: 9.0 }, { name: '过关', at: 12.2 }] };
   const { beats } = synth.grid({ ...grid, duration });
-  const tune = ['E5', 'E5', 'C5', 'E5', 'G5', 'G4', 'C5', 'G4', 'E4', 'A4', 'B4', 'A#4', 'A4', 'G4', 'E5', 'G5'];
+  const tune = ['C5', 'E5', 'G5', 'E5', 'A5', 'G5', 'E5', 'D5', 'C5', 'D5', 'E5', 'G5', 'A5', 'C6', 'A5', 'G5'];
   beats.forEach((at, i) => {
     if (at > 12.1) return;
     synth.qin(bgm, { at, note: tune[i % tune.length], dur: 0.25, gain: 0.12, bright: 1, vibrato: 0 });

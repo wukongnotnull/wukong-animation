@@ -1,26 +1,42 @@
-// 全片同一关：卷动量是全片时间的纯函数；关卡物件按世界坐标摆放。
+// 全片同一关：主角位置与卷动量是全片时间的纯函数；关卡物件按世界坐标摆放。
 (function () {
   const B = wk.eightbit, X = wk.px, P = wk.eightbit.palette;
   const SPEED = 60; // 像素格/秒
+  const RUN1 = [3.8, 8.6], RUN2 = [10.3, 12.05]; // 两段奔跑（全片时间）
+  const L = { gems: [202, 216, 230, 244], rock: 216, platforms: [[92, 70, 32], [272, 62, 48], [500, 68, 48]], bell: 354, beacon: 468 };
+  const run = (gt, [a, b]) => (Math.min(Math.max(gt, a), b) - a) * SPEED;
   wk.film = {
-    // 关卡世界：x 为世界坐标
-    level: { bricks: [[300, 64], [316, 64], [348, 64], [364, 64]], block: [332, 64], gap: [460, 500], flag: 640 },
+    level: L, SPEED,
+    /** 主角左边的世界坐标。 */
+    heroX: (gt) => 60 + run(gt, RUN1) + run(gt, RUN2),
+    /** 卷动量：第一段跟着主角，第二段镜头放慢，让烽火台留在画面里。 */
+    scroll: (gt) => run(gt, RUN1) + run(gt, RUN2) / 3,
+    running: (gt) => (gt > RUN1[0] && gt < RUN1[1]) || (gt > RUN2[0] && gt < RUN2[1]),
+    /** 第 i 颗宝石离地的高度：摆成主角跳起的弧线。 */
+    gemY: (i) => B.GROUND - 14 - [9, 31, 29, 5][i],
+    /** o: { jump（离地高度）, got（已吃到的宝石数）, gems, points, swing, pop（铃里弹出的宝石 0..1）, plus（+100 上飘 0..1）, lit（烽火 0..1）, title } */
     world(s, o) {
-      const g = X.buffer(B.W, B.H, P.sky).ctx;
-      const scroll = o.scroll;
-      B.backdrop(g, scroll);
+      const F = wk.film, gt = s.gt, scroll = Math.round(F.scroll(gt));
+      const buf = X.buffer(B.W, B.H, P.sky), g = buf.ctx;
+      B.backdrop(g, scroll, gt);
       B.ground(g, scroll);
-      const L = wk.film.level;
-      L.bricks.forEach(([x, y]) => B.brick(g, Math.round(x - scroll), y));
-      B.block(g, Math.round(L.block[0] - scroll), L.block[1], o.bump ?? 0, (o.bump ?? 0) > 0.5);
-      if ((o.coin ?? 0) > 0 && (o.coin ?? 0) < 1) { const k = o.coin; B.coin(g, L.block[0] - scroll + 4, L.block[1] - 16 - Math.sin(Math.PI * k) * 28, s.gt); }
-      if ((o.score ?? 0) > 0) X.text(g, '+100', L.block[0] - scroll - 2, L.block[1] - 28 - o.score * 10, { color: P.white, count: 4 });
-      B.flagpole(g, Math.round(L.flag - scroll), 24, 88, o.flag ?? 0);
-      for (let i = 0; i < 4; i++) { const cx = 220 + i * 20 - scroll; if (cx > -10 && !(o.got && i < o.got)) B.coin(g, cx, 90, s.gt + i * 0.1); }
-      B.hero(g, Math.round(o.heroX - scroll), Math.round(o.heroY), o.pose, false);
-      B.hud(g, o.points ?? 0, o.coins ?? 0, 300 - Math.floor(s.gt * 2));
-      return X.buffer.last = { canvas: g.canvas, w: B.W, h: B.H };
+      L.platforms.forEach(([x, y, w]) => B.platform(g, x - scroll, y, w));
+      B.rock(g, L.rock - scroll);
+      B.bell(g, L.bell - scroll, o.swing ?? 0);
+      B.beacon(g, L.beacon - scroll, o.lit ?? 0, gt);
+      L.gems.forEach((x, i) => { if (i >= (o.got ?? 0)) B.gem(g, x - scroll, F.gemY(i), gt + i * 0.15); });
+      const pop = o.pop ?? 0;
+      if (pop > 0 && pop < 1) B.gem(g, L.bell - 3 - scroll, B.GROUND - B.BELL_H - 22 - Math.sin(Math.PI * Math.min(pop * 1.2, 1) * 0.5) * 30, gt);
+      if ((o.plus ?? 0) > 0 && o.plus < 1) X.text(g, '+100', L.bell - scroll, B.GROUND - B.BELL_H - 34 - o.plus * 12, { color: P.white, shadow: P.navy, align: 'center' });
+      const jump = o.jump ?? 0;
+      B.hero(g, Math.round(F.heroX(gt)) - scroll, Math.round(B.GROUND - 16 - jump), jump > 0 ? 'jump' : F.running(gt) ? X.frame(['run1', 'run2'], gt, 10) : 'run2');
+      if (!o.title) B.hud(g, o.points ?? 0, o.gems ?? 0);
+      return buf;
     },
-    SPEED,
+    /** 推近时把镜头中心夹在缓冲里，四周不露黑边。 */
+    view(cx, cy, zoom) {
+      const hw = B.W / (2 * zoom), hh = B.H / (2 * zoom);
+      return { cx: wk.clamp(cx, hw, B.W - hw), cy: wk.clamp(cy, hh, B.H - hh), zoom };
+    },
   };
 })();

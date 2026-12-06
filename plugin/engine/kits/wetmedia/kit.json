@@ -1,0 +1,11 @@
+{
+  "name": "wetmedia",
+  "version": "0.1.0",
+  "description": "湿画材（水彩、淡彩）：冷压水彩纸、带水迹边与颗粒沉淀的透明晕染、渐变平涂、水花回流、洒点；颜色以 multiply 层层罩染。",
+  "entry": "index.js",
+  "status": "experimental",
+  "kits": {
+    "canvas2d": "^0.1"
+  },
+  "libs": []
+}

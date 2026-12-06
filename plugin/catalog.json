@@ -1,7 +1,7 @@
 {
   "_generated": "由 tools/build-catalog.mjs 生成，请勿手改",
   "progress": {
-    "done": 12,
+    "done": 13,
     "total": 72,
     "extended": {
       "done": 0,
@@ -338,13 +338,37 @@
       "id": "watercolor",
       "order": 11,
       "name": "水彩晕染",
+      "name_en": "Watercolor",
       "category": "shouhui",
       "categoryName": "手绘绘画",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
-        "webgl",
-        "canvas2d"
+        "canvas2d",
+        "wetmedia"
+      ],
+      "keywords": [
+        "水彩",
+        "晕染",
+        "透明",
+        "湿画",
+        "风景",
+        "旅行",
+        "清新",
+        "手绘",
+        "watercolor",
+        "wash"
+      ],
+      "best_for": [
+        "旅行风景",
+        "清新抒情",
+        "自然与城市写生",
+        "季节与天气",
+        "温柔的品牌片"
+      ],
+      "skill": "skills/watercolor",
+      "examples": [
+        "skills/watercolor/examples/dengta"
       ]
     },
     {

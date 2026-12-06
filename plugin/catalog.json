@@ -4,7 +4,7 @@
     "done": 15,
     "total": 72,
     "extended": {
-      "done": 6,
+      "done": 7,
       "total": 68
     }
   },
@@ -1641,12 +1641,37 @@
       "id": "pen-plotter",
       "order": 91,
       "name": "笔式绘图仪",
+      "name_en": "Pen Plotter",
       "category": "xinxi",
       "categoryName": "信息叙事",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
-        "canvas2d"
+        "canvas2d",
+        "lineart"
+      ],
+      "keywords": [
+        "绘图仪",
+        "等高线",
+        "生成艺术",
+        "单线",
+        "地图",
+        "数据",
+        "机械",
+        "极简",
+        "pen plotter",
+        "generative"
+      ],
+      "best_for": [
+        "地图与地形",
+        "数据可视化",
+        "生成艺术",
+        "工程与精密制造",
+        "极简品牌片"
+      ],
+      "skill": "skills/pen-plotter",
+      "examples": [
+        "skills/pen-plotter/examples/dengaoxian"
       ]
     },
     {

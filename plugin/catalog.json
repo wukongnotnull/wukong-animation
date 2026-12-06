@@ -1,7 +1,7 @@
 {
   "_generated": "由 tools/build-catalog.mjs 生成，请勿手改",
   "progress": {
-    "done": 6,
+    "done": 7,
     "total": 72,
     "extended": {
       "done": 0,
@@ -229,12 +229,36 @@
       "id": "zoumadeng",
       "order": 8,
       "name": "走马灯",
+      "name_en": "Revolving Shadow Lantern",
       "category": "dongfang",
       "categoryName": "东方神韵",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "canvas2d"
+      ],
+      "keywords": [
+        "走马灯",
+        "灯笼",
+        "元宵",
+        "剪影",
+        "转影",
+        "夜",
+        "怀旧",
+        "民俗",
+        "lantern",
+        "shadow"
+      ],
+      "best_for": [
+        "元宵灯会",
+        "怀旧往事",
+        "时光流转",
+        "循环与轮回的意象",
+        "夜景节庆"
+      ],
+      "skill": "skills/zoumadeng",
+      "examples": [
+        "skills/zoumadeng/examples/dengying"
       ]
     },
     {

@@ -1,0 +1,23 @@
+{
+  "title": "灯影",
+  "style": "zoumadeng",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 72,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4, "size": "全景", "note": "夜里点亮一盏走马灯，剪影开始转" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "特写", "note": "灯纸上奔马与骑手绕灯而过" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.5, "size": "中景", "note": "灯帽流苏，远处两盏灯也亮了" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "全景", "note": "三盏灯一起转，题字" }
+  ],
+  "cues": { "点灯": [0.3, 1.5] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "dengying" }
+}

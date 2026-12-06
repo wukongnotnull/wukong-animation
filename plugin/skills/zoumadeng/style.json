@@ -1,0 +1,32 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "zoumadeng",
+  "name": "走马灯",
+  "name_en": "Revolving Shadow Lantern",
+  "category": "dongfang",
+  "order": 8,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": {
+    "canvas2d": "^0.1"
+  },
+  "libs": [],
+  "scripts": [
+    "scripts/zoumadeng.js"
+  ],
+  "fonts": [
+    { "family": "Zhi Mang Xing", "fallback": ["Noto Serif CJK SC", "STXingkai"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["走马灯", "灯笼", "元宵", "剪影", "转影", "夜", "怀旧", "民俗", "lantern", "shadow"],
+  "qc": {
+    "whitespace_min": 0.3,
+    "paper": "#140D0A",
+    "paper_tol": 30,
+    "diff_max": 24,
+    "cuts_max": 0,
+    "skip_start": 0.5
+  }
+}

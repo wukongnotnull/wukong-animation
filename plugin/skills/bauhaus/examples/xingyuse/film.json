@@ -1,0 +1,23 @@
+{
+  "title": "形与色",
+  "style": "bauhaus",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 72,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4, "size": "全景", "note": "圆、方、三角依次落下" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "特写", "note": "圆滚动、方旋转、三角立起" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.5, "size": "中景", "note": "形重新排列，拼成一个人" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "全景", "note": "标题：形与色" }
+  ],
+  "cues": { "落定": [2.6, 3.0] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "xingyuse" }
+}

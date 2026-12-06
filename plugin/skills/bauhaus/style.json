@@ -1,0 +1,22 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "bauhaus",
+  "name": "包豪斯几何",
+  "name_en": "Bauhaus Geometry",
+  "category": "pingmian",
+  "order": 20,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "canvas2d": "^0.1", "svg-gsap": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/bauhaus.js"],
+  "fonts": [
+    { "family": "Inter", "fallback": ["Helvetica", "sans-serif"] },
+    { "family": "Noto Sans SC", "fallback": ["PingFang SC", "sans-serif"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["包豪斯", "几何", "三原色", "构成", "设计", "现代主义", "积木", "抽象", "bauhaus", "geometric"],
+  "qc": { "whitespace_min": 0.4, "paper": "#EFE7D6", "paper_tol": 14, "diff_max": 24, "cuts_max": 0, "skip_start": 0.5 }
+}

@@ -1,7 +1,7 @@
 {
   "_generated": "由 tools/build-catalog.mjs 生成，请勿手改",
   "progress": {
-    "done": 23,
+    "done": 24,
     "total": 72,
     "extended": {
       "done": 16,
@@ -644,13 +644,37 @@
       "id": "bauhaus",
       "order": 20,
       "name": "包豪斯几何",
+      "name_en": "Bauhaus Geometry",
       "category": "pingmian",
       "categoryName": "平面排版",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "canvas2d",
         "svg-gsap"
+      ],
+      "keywords": [
+        "包豪斯",
+        "几何",
+        "三原色",
+        "构成",
+        "设计",
+        "现代主义",
+        "积木",
+        "抽象",
+        "bauhaus",
+        "geometric"
+      ],
+      "best_for": [
+        "设计感品牌片",
+        "教育与启蒙",
+        "产品理念",
+        "抽象概念视觉化",
+        "展览片头"
+      ],
+      "skill": "skills/bauhaus",
+      "examples": [
+        "skills/bauhaus/examples/xingyuse"
       ]
     },
     {

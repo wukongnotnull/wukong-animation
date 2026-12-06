@@ -23,8 +23,8 @@
 ### `bullet(g, x, y0, y1, k, color)` · `boom(g, x, y, k, size)` · `hud(g, score, hi, t)` · `lives(g, n)`
 子弹、爆炸、分数栏、剩余战机。
 
-### `finish(ctx, s)`
-街机后期（放大之后调用）。
+### `finish(ctx, s, { bezel = true })`
+街机后期（放大之后调用）：荧光屏暗底、`film-post` 的 `crt` 与颗粒，再画玻璃反光与圆角屏框；`bezel: false` 时不画屏框与反光。
 
 ```js
 const buf = wk.px.buffer(320, 180, '#000');

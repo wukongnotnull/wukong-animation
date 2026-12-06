@@ -80,9 +80,45 @@
     for (let i = 0; i < n; i++) A.ship(g, 14 + i * 14, 168);
   };
 
-  /** 街机后期：荧光发光、扫描线、暗角、轻微颗粒。 */
-  A.finish = function (ctx, s) {
+  /**
+   * 街机后期：荧光屏的暗底、荧光发光、扫描线、暗角、轻微颗粒，再加玻璃反光与圆角屏框。
+   * @param {CanvasRenderingContext2D} ctx
+   * @param {{W:number,H:number,u:number}} s
+   * @param {{bezel?:boolean}} [o] bezel 为 false 时不画屏框与玻璃反光
+   */
+  A.finish = function (ctx, s, o = {}) {
+    const u = s.u;
+    // 荧光屏不发光的地方也不是纯黑：整屏抬一点带蓝的暗底
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.fillStyle = '#05070E';
+    ctx.fillRect(0, 0, s.W, s.H);
+    ctx.restore();
     wk.post.crt(ctx, s, { lines: 0.4, glow: 0.6, spacing: 4 });
     wk.post.grain(ctx, s, { amount: 0.06, size: 1.2 });
+    if (o.bezel === false) return;
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    // 玻璃屏面：左上角一片很淡的反光
+    const gl = ctx.createRadialGradient(0.2 * s.W, -0.1 * s.H, 0, 0.2 * s.W, -0.1 * s.H, 0.75 * s.H);
+    gl.addColorStop(0, 'rgba(255,255,255,0.09)');
+    gl.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = gl;
+    ctx.fillRect(0, 0, s.W, s.H);
+    // 屏框：圆角屏面之外是机壳，屏面边上一圈压暗、一道细亮线
+    const m = 14 * u, r = 70 * u;
+    ctx.fillStyle = '#17171F';
+    ctx.beginPath();
+    ctx.rect(0, 0, s.W, s.H);
+    ctx.roundRect(m, m, s.W - 2 * m, s.H - 2 * m, r);
+    ctx.fill('evenodd');
+    ctx.lineWidth = 10 * u;
+    ctx.strokeStyle = 'rgba(0,0,0,0.55)';
+    ctx.beginPath(); ctx.roundRect(m + 5 * u, m + 5 * u, s.W - 2 * m - 10 * u, s.H - 2 * m - 10 * u, r - 5 * u); ctx.stroke();
+    ctx.lineWidth = 2 * u;
+    ctx.strokeStyle = 'rgba(255,255,255,0.1)';
+    ctx.beginPath(); ctx.roundRect(m, m, s.W - 2 * m, s.H - 2 * m, r); ctx.stroke();
+    ctx.restore();
   };
 })();

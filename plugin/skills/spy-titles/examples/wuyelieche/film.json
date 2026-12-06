@@ -1,0 +1,23 @@
+{
+  "title": "午夜列车",
+  "style": "spy-titles",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 81,
+  "scripts": [],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4, "size": "远景", "note": "色条切开黑幕，露出伸向远方的铁轨" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "中景", "note": "车窗里的礼帽人影，立柱掠过后不见了" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 4, "size": "全景", "note": "俯视旋梯，一黑一红两个人影追逐" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 4, "size": "特写", "note": "片名定格，钥匙孔里的人影" }
+  ],
+  "cues": { "片名": [12.25, 13.3] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 16 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "wuyelieche" }
+}

@@ -1,0 +1,23 @@
+{
+  "title": "我的家",
+  "style": "crayon",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 72,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4, "size": "全景", "note": "画纸上涂出草地和笑脸太阳" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "特写", "note": "描出房子，再涂满颜色" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.5, "size": "中景", "note": "画上爸爸妈妈和我，大树长出来" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "全景", "note": "彩虹、小花和标题" }
+  ],
+  "cues": { "标题": [13.1, 14.3] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "wodejia" }
+}

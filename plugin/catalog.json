@@ -1,7 +1,7 @@
 {
   "_generated": "由 tools/build-catalog.mjs 生成，请勿手改",
   "progress": {
-    "done": 11,
+    "done": 12,
     "total": 72,
     "extended": {
       "done": 0,
@@ -363,12 +363,37 @@
       "id": "crayon",
       "order": 13,
       "name": "蜡笔童趣",
+      "name_en": "Crayon Doodle",
       "category": "shouhui",
       "categoryName": "手绘绘画",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
-        "canvas2d"
+        "canvas2d",
+        "drymedia"
+      ],
+      "keywords": [
+        "蜡笔",
+        "儿童画",
+        "童趣",
+        "涂鸦",
+        "绘本",
+        "亲子",
+        "可爱",
+        "手绘",
+        "crayon",
+        "kids"
+      ],
+      "best_for": [
+        "儿童故事",
+        "亲子与早教内容",
+        "童年回忆",
+        "公益暖心片",
+        "轻松可爱的讲解"
+      ],
+      "skill": "skills/crayon",
+      "examples": [
+        "skills/crayon/examples/wodejia"
       ]
     },
     {

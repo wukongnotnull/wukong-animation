@@ -57,7 +57,7 @@
     ["low-poly", "低多边形", "youxi", "browser", ["three"]],
     ["voxel", "体素", "youxi", "browser", ["three"]],
     ["cyber-hud", "赛博朋克 HUD", "youxi", "browser", ["svg-gsap", "webgl"]],
-    ["arcade-crt", "复古街机 CRT", "youxi", "browser", ["pixel", "film-post"]],
+    ["arcade-crt", "复古街机 CRT", "youxi", "browser", ["canvas2d", "pixel", "film-post"]],
     ["ascii-rain", "ASCII 代码雨", "youxi", "browser", ["canvas2d"]],
     ["vaporwave", "蒸汽波", "youxi", "browser", ["webgl", "film-post"]],
 

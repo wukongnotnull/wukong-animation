@@ -1,7 +1,7 @@
 {
   "_generated": "由 tools/build-catalog.mjs 生成，请勿手改",
   "progress": {
-    "done": 21,
+    "done": 22,
     "total": 72,
     "extended": {
       "done": 12,
@@ -951,13 +951,37 @@
       "id": "arcade-crt",
       "order": 43,
       "name": "复古街机 CRT",
+      "name_en": "Retro Arcade CRT",
       "category": "youxi",
       "categoryName": "游戏数字",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
+        "canvas2d",
         "pixel",
         "film-post"
+      ],
+      "keywords": [
+        "街机",
+        "CRT",
+        "射击",
+        "像素",
+        "复古游戏",
+        "霓虹",
+        "扫描线",
+        "投币",
+        "arcade",
+        "shmup"
+      ],
+      "best_for": [
+        "游戏感发布与倒计时",
+        "挑战与竞赛",
+        "电竞与霓虹复古",
+        "程序员与玩家向内容"
+      ],
+      "skill": "skills/arcade-crt",
+      "examples": [
+        "skills/arcade-crt/examples/fangxian"
       ]
     },
     {

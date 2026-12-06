@@ -1,0 +1,19 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "arcade-crt",
+  "name": "复古街机 CRT",
+  "name_en": "Retro Arcade CRT",
+  "category": "youxi",
+  "order": 43,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "canvas2d": "^0.1", "pixel": "^0.1", "film-post": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/arcade.js"],
+  "fonts": [],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["街机", "CRT", "射击", "像素", "复古游戏", "霓虹", "扫描线", "投币", "arcade", "shmup"],
+  "qc": { "diff_max": 26, "cuts_max": 0, "skip_start": 0.5 }
+}

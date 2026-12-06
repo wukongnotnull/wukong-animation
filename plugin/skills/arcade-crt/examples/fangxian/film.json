@@ -1,0 +1,23 @@
+{
+  "title": "星际防线",
+  "style": "arcade-crt",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 72,
+  "scripts": [],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 3.5, "size": "全景", "note": "待机画面：标题与 INSERT COIN" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4.5, "size": "中景", "note": "敌机编队摆动，战机连射" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.5, "size": "特写", "note": "击中一架，像素爆炸，分数跳" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "全景", "note": "排行榜，输入名字 WKG" }
+  ],
+  "cues": { "命中": [9.0, 9.3] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "fangxian" }
+}

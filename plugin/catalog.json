@@ -1,7 +1,7 @@
 {
   "_generated": "由 tools/build-catalog.mjs 生成，请勿手改",
   "progress": {
-    "done": 8,
+    "done": 9,
     "total": 72,
     "extended": {
       "done": 0,
@@ -301,12 +301,37 @@
       "id": "pencil-sketch",
       "order": 10,
       "name": "铅笔速写",
+      "name_en": "Pencil Sketch",
       "category": "shouhui",
       "categoryName": "手绘绘画",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
-        "canvas2d"
+        "canvas2d",
+        "drymedia"
+      ],
+      "keywords": [
+        "铅笔",
+        "速写",
+        "素描",
+        "写生",
+        "线稿",
+        "排线",
+        "手绘",
+        "日记",
+        "pencil",
+        "sketch"
+      ],
+      "best_for": [
+        "写生日记",
+        "设计草图",
+        "产品构思",
+        "建筑与静物",
+        "安静的回忆叙事"
+      ],
+      "skill": "skills/pencil-sketch",
+      "examples": [
+        "skills/pencil-sketch/examples/wuhou"
       ]
     },
     {

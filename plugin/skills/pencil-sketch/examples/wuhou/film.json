@@ -1,0 +1,23 @@
+{
+  "title": "午后",
+  "style": "pencil-sketch",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 72,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4, "size": "全景", "note": "辅助线、外形线：桌上的茶壶、杯碟、苹果" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "特写", "note": "茶壶的暗部排线、投影、擦亮" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.5, "size": "中景", "note": "杯碟与苹果上明暗" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "全景", "note": "整幅速写与落款" }
+  ],
+  "cues": { "落款": [12.0, 13.4] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "wuhou" }
+}

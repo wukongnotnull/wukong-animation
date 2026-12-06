@@ -1,0 +1,11 @@
+{
+  "name": "drymedia",
+  "version": "0.1.0",
+  "description": "干性画材：纸面齿纹、带颗粒的笔触（铅笔 / 炭笔 / 粉笔 / 蜡笔）、排线、涂抹、擦亮；一组笔触在同一层上画完再统一上纹理叠到画面。",
+  "entry": "index.js",
+  "status": "experimental",
+  "kits": {
+    "canvas2d": "^0.1"
+  },
+  "libs": []
+}

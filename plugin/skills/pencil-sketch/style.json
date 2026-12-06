@@ -1,0 +1,33 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "pencil-sketch",
+  "name": "铅笔速写",
+  "name_en": "Pencil Sketch",
+  "category": "shouhui",
+  "order": 10,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": {
+    "canvas2d": "^0.1",
+    "drymedia": "^0.1"
+  },
+  "libs": [],
+  "scripts": [
+    "scripts/pencil.js"
+  ],
+  "fonts": [
+    { "family": "Long Cang", "fallback": ["Noto Serif CJK SC", "STKaiti"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["铅笔", "速写", "素描", "写生", "线稿", "排线", "手绘", "日记", "pencil", "sketch"],
+  "qc": {
+    "whitespace_min": 0.5,
+    "paper": "#F2EFE7",
+    "paper_tol": 26,
+    "diff_max": 22,
+    "cuts_max": 0,
+    "skip_start": 0.5
+  }
+}

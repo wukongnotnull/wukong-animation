@@ -1,0 +1,22 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "caption-news",
+  "name": "字幕新闻",
+  "name_en": "Caption News",
+  "category": "xinxi",
+  "order": 121,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "canvas2d": "^0.1", "svg-gsap": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/caption.js"],
+  "fonts": [
+    { "family": "Noto Sans SC", "fallback": ["PingFang SC", "sans-serif"] },
+    { "family": "Inter", "fallback": ["Helvetica", "sans-serif"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["字幕新闻", "短新闻", "静音", "大字幕", "社交媒体", "资讯", "快讯", "扁平插画", "caption", "news"],
+  "qc": { "diff_max": 24, "cuts_max": 0, "skip_start": 0.5 }
+}

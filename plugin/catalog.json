@@ -1,7 +1,7 @@
 {
   "_generated": "由 tools/build-catalog.mjs 生成，请勿手改",
   "progress": {
-    "done": 28,
+    "done": 29,
     "total": 72,
     "extended": {
       "done": 16,
@@ -842,13 +842,37 @@
       "id": "magazine",
       "order": 26,
       "name": "杂志版式",
+      "name_en": "Magazine Layout",
       "category": "pingmian",
       "categoryName": "平面排版",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "canvas2d",
         "svg-gsap"
+      ],
+      "keywords": [
+        "杂志",
+        "版式",
+        "跨页",
+        "专题",
+        "编辑设计",
+        "旅行",
+        "人物",
+        "生活方式",
+        "magazine",
+        "editorial"
+      ],
+      "best_for": [
+        "专题报道",
+        "人物与旅行故事",
+        "品牌画册",
+        "生活方式",
+        "读书与文化内容"
+      ],
+      "skill": "skills/magazine",
+      "examples": [
+        "skills/magazine/examples/mancheng"
       ]
     },
     {

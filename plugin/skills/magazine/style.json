@@ -1,0 +1,23 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "magazine",
+  "name": "杂志版式",
+  "name_en": "Magazine Layout",
+  "category": "pingmian",
+  "order": 26,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "canvas2d": "^0.1", "svg-gsap": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/magazine.js"],
+  "fonts": [
+    { "family": "ZCOOL XiaoWei", "fallback": ["Noto Serif CJK SC", "Songti SC"] },
+    { "family": "Noto Sans SC", "fallback": ["PingFang SC", "sans-serif"] },
+    { "family": "Inter", "fallback": ["Helvetica", "sans-serif"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["杂志", "版式", "跨页", "专题", "编辑设计", "旅行", "人物", "生活方式", "magazine", "editorial"],
+  "qc": { "diff_max": 24, "cuts_max": 0, "skip_start": 0.5 }
+}

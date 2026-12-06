@@ -21,7 +21,7 @@
 ### `wk.dunhuang.wall(ctx, s, seed = 21)` / `wk.dunhuang.age(ctx, s, { amount = 1, seed = 33 })`
 墙底与岁月层（都缓存）。两者都画在取景变换之内：墙最先画，岁月层在形象之后、灯照与榜题之前。
 
-### `wk.dunhuang.apsara(ctx, { x, y, S, angle = 0, flip = false, t = 0, ribbonA, ribbonB, u })`
+### `wk.dunhuang.apsara(ctx, { x, y, S, angle = 0, flip = false, t = 0, ribbonA, ribbonB, skirt, wrap, u })`
 一身飞天，`(x, y)` 是胸口，`S` 约为头到腰的长度；默认头朝左，`flip` 朝右。`t` 用全片时间。
 
 ### `wk.dunhuang.ribbon(g, spine, { width, color, t, amp, phase = 0, u })`
@@ -46,7 +46,7 @@
 ctx.save();
 wk.dunhuang.view(ctx, s, { cx: 0.36 * s.W, cy: 0.38 * s.H, zoom: 1.9 });
 wk.dunhuang.wall(ctx, s);
-wk.dunhuang.apsara(ctx, { x: 0.4 * s.W, y: 0.42 * s.H, S: 250 * s.u, angle: -0.32, t: s.gt, u: s.u });
+wk.dunhuang.apsara(ctx, { x: 0.36 * s.W, y: 0.42 * s.H, S: 220 * s.u, angle: -0.3, t: s.gt, u: s.u });
 wk.dunhuang.age(ctx, s);
 ctx.restore();
 ```

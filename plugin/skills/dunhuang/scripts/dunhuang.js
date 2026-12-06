@@ -151,10 +151,38 @@
     g.strokeStyle = P.line;
     g.lineWidth = 1.6 * (o.u ?? 1);
     g.stroke();
+    // 带子中间一道粉白的翻折线
+    g.beginPath();
+    for (let i = 2; i < n - 2; i++) { const x = (L[i][0] + R[n - 1 - i][0]) / 2, y = (L[i][1] + R[n - 1 - i][1]) / 2; i === 2 ? g.moveTo(x, y) : g.lineTo(x, y); }
+    g.strokeStyle = C.rgba(P.white, 0.55);
+    g.lineWidth = 1.4 * (o.u ?? 1);
+    g.stroke();
   };
 
   /**
-   * 一身飞天：侧身横飞（头朝左），一手托花、一手上扬，长裙与两条飘带向后飘。
+   * 变宽的带状形（躯干、手臂、长裙）：沿平滑中线两侧按 widths 展开（widths 沿中线等分插值）。
+   * @returns {{L:number[][], R:number[][]}} 两侧轮廓点，画衣褶用
+   */
+  function band(g, spine, widths, st) {
+    const path = C.smoothPath(spine, 4), n = path.pts.length, L = [], R = [];
+    for (let i = 0; i < n; i++) {
+      const f = (path.len[i] / (path.total || 1)) * (widths.length - 1), k = Math.min(widths.length - 2, Math.floor(f));
+      const w = wk.lerp(widths[k], widths[k + 1], f - k) / 2;
+      const [x, y] = path.pts[i], [x2, y2] = path.pts[Math.min(n - 1, i + 1)], [x1, y1] = path.pts[Math.max(0, i - 1)];
+      const d = Math.hypot(x2 - x1, y2 - y1) || 1, nx = -(y2 - y1) / d, ny = (x2 - x1) / d;
+      L.push([x + nx * w, y + ny * w]); R.push([x - nx * w, y - ny * w]);
+    }
+    g.beginPath();
+    [...L, ...R.slice().reverse()].forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
+    g.closePath();
+    if (st.fill) { g.fillStyle = st.fill; g.fill(); }
+    if (st.line) { g.strokeStyle = st.line; g.lineWidth = st.width; g.lineJoin = 'round'; g.stroke(); }
+    return { L, R };
+  }
+
+  /**
+   * 一身飞天：侧身横飞（头朝左），身体成一道弯：胸口抬起、长裙向后上方飘；一手前伸托花、一手在身后上扬，
+   * 高髻金冠、头光、项圈臂钏、斜披的青金帔帛，两条长飘带向后飘。
    * @param {CanvasRenderingContext2D} ctx
    * @param {object} o
    * @param {number} o.x @param {number} o.y @param {number} o.S  胸口位置与尺度（S ≈ 头到腰的长度）
@@ -162,6 +190,8 @@
    * @param {boolean} [o.flip=false] 头朝右
    * @param {number} [o.t=0]       时间（飘带与裙摆起伏）
    * @param {string} [o.ribbonA] @param {string} [o.ribbonB] 两条飘带的颜色
+   * @param {string} [o.skirt]     长裙颜色（默认石绿）
+   * @param {string} [o.wrap]      腰裙颜色（默认土红）
    * @param {number} [o.u=1]
    */
   D.apsara = function (ctx, o) {
@@ -171,58 +201,94 @@
     ctx.rotate(o.angle ?? 0);
     if (o.flip) ctx.scale(-1, 1);
     const T = (px, py) => [px * S, py * S];
-    const lw = 2.4 * u;
-    // 飘带（在身后）
-    const ribA = [T(-0.7, -0.1), T(0.2, -0.75), T(1.2, -0.95), T(2.2, -0.6), T(3.2, -0.9), T(4.0, -0.5)];
-    const ribB = [T(-0.5, 0.05), T(0.4, 0.55), T(1.4, 0.9), T(2.4, 0.7), T(3.3, 1.05), T(4.1, 0.8)];
-    D.ribbon(ctx, ribA, { width: 0.22 * S, color: o.ribbonA || P.red, t, amp: 0.35 * S, u });
-    D.ribbon(ctx, ribB, { width: 0.19 * S, color: o.ribbonB || P.lapis, t, amp: 0.3 * S, phase: 1.7, u });
-    // 长裙：随时间轻摆
-    const sw = Math.sin(t * 2.4) * 0.06;
-    shape(ctx, [T(-0.25, -0.2), T(0.5, -0.26), T(1.1, -0.36 + sw), T(1.7, -0.58 + sw * 1.5), T(1.72, -0.24 + sw), T(1.05, 0.1), T(0.3, 0.42), T(-0.3, 0.26)], { fill: P.green, line: P.line, width: lw });
-    // 裙上一道土红带与褶线
-    shape(ctx, [T(-0.22, -0.08), T(0.15, -0.06), T(0.1, 0.32), T(-0.26, 0.2)], { fill: P.red, line: P.line, width: lw * 0.8 });
-    ctx.strokeStyle = P.line;
-    ctx.lineWidth = 1.3 * u;
-    for (const k of [0.45, 0.8, 1.15]) {
-      ctx.beginPath();
-      ctx.moveTo(...T(k, -0.2 - (k - 0.45) * 0.4 + sw * k));
-      ctx.quadraticCurveTo(...T(k + 0.15, 0.0 - (k - 0.45) * 0.3 + sw * k), ...T(k + 0.1, 0.36 - (k - 0.45) * 0.5));
-      ctx.stroke();
-    }
-    // 脚
-    shape(ctx, [T(1.66, -0.42 + sw), T(1.9, -0.5 + sw), T(1.94, -0.4 + sw), T(1.7, -0.32 + sw)], { fill: P.ochre, line: P.line, width: lw * 0.8 });
-    // 上扬的手臂（在身后）
-    shape(ctx, [T(-0.58, -0.15), T(-0.45, -0.62), T(-0.38, -0.66), T(-0.46, -0.14)], { fill: P.ochre, line: P.line, width: lw * 0.8 });
-    // 身躯
-    shape(ctx, [T(-0.84, -0.17), T(-0.24, -0.2), T(-0.2, 0.18), T(-0.8, 0.16)], { fill: P.ochre, line: P.line, width: lw });
-    // 项圈与璎珞
-    ctx.strokeStyle = P.gold;
-    ctx.lineWidth = 3 * u;
-    ctx.beginPath();
-    ctx.arc(...T(-0.78, -0.02), 0.13 * S, -1.2, 1.2);
-    ctx.stroke();
+    const lw = 2.2 * u, ink = { line: P.line, width: lw };
+    const sw = Math.sin(t * 2.4) * 0.05, arm = Math.sin(t * 1.6) * 0.02;
+    const dot = (x, y, r, c) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x * S, y * S, r * S, 0, TAU); ctx.fill(); };
+    const stroke = (pts, c, w) => { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.beginPath(); pts.forEach(([x, y], i) => (i ? ctx.lineTo(x * S, y * S) : ctx.moveTo(x * S, y * S))); ctx.stroke(); };
+    // 飘带（在身后）：一条从身后上扬的手里飘出，一条从前臂下绕过
+    D.ribbon(ctx, [T(-0.6, -0.2), T(-0.44, -0.74 + arm), T(0.3, -1.0), T(1.2, -0.82), T(2.1, -1.0), T(2.9, -0.78), T(3.6, -0.95)], { width: 0.2 * S, color: o.ribbonA || P.red, t, amp: 0.33 * S, u });
+    D.ribbon(ctx, [T(-0.8, 0.05), T(-0.3, 0.46), T(0.5, 0.62), T(1.4, 0.48), T(2.2, 0.66), T(2.9, 0.46), T(3.5, 0.6)], { width: 0.18 * S, color: o.ribbonB || P.lapis, t, amp: 0.3 * S, phase: 1.7, u });
+    // 身后上扬的手臂
+    dot(-0.45, -0.75 + arm, 0.042, P.ochre); ctx.strokeStyle = P.line; ctx.lineWidth = lw * 0.8; ctx.stroke();
+    band(ctx, [T(-0.72, -0.12), T(-0.36, -0.36 + arm * 0.5), T(-0.44, -0.72 + arm)], [0.1 * S, 0.085 * S, 0.055 * S], { fill: P.ochre, ...ink, width: lw * 0.8 });
+    stroke([[-0.47, -0.6 + arm], [-0.38, -0.61 + arm]], P.gold, 3.5 * u);
     // 头光
-    ctx.strokeStyle = P.lapis;
-    ctx.lineWidth = 0.06 * S;
     ctx.fillStyle = '#93A986';
+    ctx.strokeStyle = P.lapis;
+    ctx.lineWidth = 0.05 * S;
     ctx.beginPath();
-    ctx.arc(...T(-1.05, -0.12), 0.36 * S, 0, TAU);
+    ctx.arc(...T(-1.12, -0.3), 0.34 * S, 0, TAU);
     ctx.fill();
     ctx.stroke();
-    // 头、发髻
-    shape(ctx, [T(-1.25, -0.12), T(-1.18, -0.32), T(-1.0, -0.36), T(-0.88, -0.2), T(-0.9, 0.0), T(-1.05, 0.08), T(-1.22, 0.02)], { fill: P.ochre, line: P.line, width: lw });
-    shape(ctx, [T(-1.18, -0.3), T(-1.12, -0.48), T(-0.98, -0.5), T(-0.92, -0.34)], { fill: P.line });
-    // 五官：几道墨线
-    ctx.strokeStyle = P.white;
-    ctx.lineWidth = 1.4 * u;
+    ctx.strokeStyle = P.red;
+    ctx.lineWidth = 2 * u;
     ctx.beginPath();
-    ctx.moveTo(...T(-1.17, -0.15)); ctx.lineTo(...T(-1.09, -0.16));
-    ctx.moveTo(...T(-1.18, -0.02)); ctx.lineTo(...T(-1.12, -0.02));
+    ctx.arc(...T(-1.12, -0.3), 0.27 * S, 0, TAU);
     ctx.stroke();
-    // 前伸托花的手臂
-    shape(ctx, [T(-0.76, 0.0), T(-1.3, 0.22), T(-1.38, 0.3), T(-1.3, 0.33), T(-0.72, 0.12)], { fill: P.ochre, line: P.line, width: lw * 0.8 });
-    D.flower(ctx, ...T(-1.45, 0.24), 0.12 * S, t * 0.3, P.red, u);
+    // 裙的后摆
+    band(ctx, [T(1.1, 0.02), T(1.7, -0.1 + sw * 1.4), T(2.2, -0.08 + sw * 2.6)], [0.24 * S, 0.17 * S, 0.02 * S], { fill: o.skirt || P.green, ...ink });
+    // 长裙：从腰到向后上方飘起的裙尾
+    const skirt = band(ctx, [T(-0.3, 0.06), T(0.1, 0.2), T(0.7, 0.16), T(1.3, -0.08 + sw), T(1.85, -0.4 + sw * 1.6), T(2.4, -0.5 + sw * 2.4)], [0.3 * S, 0.42 * S, 0.4 * S, 0.33 * S, 0.27 * S, 0.02 * S], { fill: o.skirt || P.green, ...ink });
+    const n = skirt.L.length;
+    ctx.strokeStyle = P.line;
+    ctx.lineWidth = 1.2 * u;
+    for (const [f, a, b] of [[0.26, 0.2, 0.9], [0.52, 0.28, 0.82], [0.76, 0.2, 0.92]]) {
+      ctx.beginPath();
+      for (let i = Math.round(n * a); i < n * b; i++) { const x = wk.lerp(skirt.L[i][0], skirt.R[i][0], f), y = wk.lerp(skirt.L[i][1], skirt.R[i][1], f); i === Math.round(n * a) ? ctx.moveTo(x, y) : ctx.lineTo(x, y); }
+      ctx.stroke();
+    }
+    // 身躯、斜披的帔帛
+    band(ctx, [T(-0.94, -0.11), T(-0.6, -0.02), T(-0.26, 0.07)], [0.25 * S, 0.3 * S, 0.25 * S], { fill: P.ochre, ...ink });
+    band(ctx, [T(-0.86, -0.19), T(-0.62, -0.03), T(-0.4, 0.17)], [0.09 * S, 0.1 * S, 0.09 * S], { fill: o.ribbonB || P.lapis, ...ink, width: lw * 0.7 });
+    // 腰裙与金腰带
+    const wrap = band(ctx, [T(-0.32, 0.05), T(0.0, 0.17), T(0.36, 0.21)], [0.31 * S, 0.44 * S, 0.43 * S], { fill: o.wrap || P.red, ...ink });
+    ctx.strokeStyle = P.gold; ctx.lineWidth = 5 * u; ctx.lineCap = 'butt';
+    ctx.beginPath(); ctx.moveTo(...wrap.L[1]); ctx.lineTo(...wrap.R[1]); ctx.stroke();
+    ctx.strokeStyle = P.white; ctx.lineWidth = 2 * u;
+    ctx.beginPath(); ctx.moveTo(...wrap.L[wrap.L.length - 3]); ctx.lineTo(...wrap.R[wrap.R.length - 3]); ctx.stroke();
+    // 颈、项圈
+    band(ctx, [T(-0.93, -0.12), T(-1.04, -0.2)], [0.1 * S, 0.1 * S], { fill: P.ochre, ...ink, width: lw * 0.8 });
+    ctx.strokeStyle = P.gold; ctx.lineWidth = 4 * u; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(...T(-0.95, -0.22)); ctx.quadraticCurveTo(...T(-0.8, -0.1), ...T(-0.9, 0.05)); ctx.stroke();
+    dot(-0.83, -0.08, 0.022, P.red);
+    // 头：脸、耳、发、高髻、金冠
+    ctx.save();
+    ctx.translate(...T(-1.12, -0.3));
+    ctx.rotate(-0.22);
+    ctx.fillStyle = P.ochre; ctx.strokeStyle = P.line; ctx.lineWidth = lw;
+    ctx.beginPath(); ctx.ellipse(0, 0, 0.15 * S, 0.185 * S, 0, 0, TAU); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = P.line;
+    ctx.beginPath(); ctx.ellipse(0.02 * S, -0.02 * S, 0.158 * S, 0.19 * S, 0, -Math.PI * 0.98, -Math.PI * 0.02); ctx.quadraticCurveTo(0.09 * S, -0.1 * S, 0.0, -0.11 * S); ctx.quadraticCurveTo(-0.08 * S, -0.12 * S, -0.138 * S, -0.03 * S); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(0.17 * S, 0.02 * S, 0.035 * S, 0.11 * S, 0.1, 0, TAU); ctx.fill();
+    ctx.beginPath(); ctx.arc(-0.02 * S, -0.27 * S, 0.075 * S, 0, TAU); ctx.arc(0.08 * S, -0.25 * S, 0.062 * S, 0, TAU); ctx.fill();
+    ctx.strokeStyle = P.gold; ctx.lineWidth = 5 * u; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-0.11 * S, -0.165 * S); ctx.quadraticCurveTo(0.02 * S, -0.22 * S, 0.14 * S, -0.15 * S); ctx.stroke();
+    for (const [x, y] of [[-0.05, -0.215], [0.03, -0.225], [0.1, -0.2]]) { ctx.fillStyle = P.red; ctx.beginPath(); ctx.arc(x * S, y * S, 0.018 * S, 0, TAU); ctx.fill(); }
+    ctx.fillStyle = P.ochre; ctx.strokeStyle = P.line; ctx.lineWidth = lw * 0.7;
+    ctx.beginPath(); ctx.ellipse(0.115 * S, 0.02 * S, 0.028 * S, 0.05 * S, 0, 0, TAU); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = P.gold; ctx.beginPath(); ctx.arc(0.115 * S, 0.085 * S, 0.02 * S, 0, TAU); ctx.fill();
+    // 五官：肤色氧化变深后，留下来的是墨线的细眉和粉白提过的眼、鼻梁、下颏
+    ctx.strokeStyle = P.line; ctx.lineWidth = 1.5 * u; ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(-0.115 * S, -0.035 * S); ctx.quadraticCurveTo(-0.085 * S, -0.06 * S, -0.05 * S, -0.04 * S);
+    ctx.moveTo(-0.01 * S, -0.04 * S); ctx.quadraticCurveTo(0.03 * S, -0.06 * S, 0.065 * S, -0.035 * S);
+    ctx.stroke();
+    ctx.strokeStyle = P.white; ctx.lineWidth = 2.2 * u;
+    ctx.beginPath();
+    ctx.moveTo(-0.105 * S, 0.01 * S); ctx.quadraticCurveTo(-0.08 * S, 0.026 * S, -0.055 * S, 0.01 * S);
+    ctx.moveTo(-0.005 * S, 0.01 * S); ctx.quadraticCurveTo(0.025 * S, 0.026 * S, 0.055 * S, 0.01 * S);
+    ctx.moveTo(-0.03 * S, -0.02 * S); ctx.lineTo(-0.036 * S, 0.06 * S);
+    ctx.moveTo(-0.06 * S, 0.145 * S); ctx.quadraticCurveTo(-0.03 * S, 0.16 * S, 0.0, 0.145 * S);
+    ctx.stroke();
+    ctx.fillStyle = P.red; ctx.strokeStyle = P.line; ctx.lineWidth = 1 * u;
+    ctx.beginPath(); ctx.ellipse(-0.035 * S, 0.104 * S, 0.028 * S, 0.013 * S, 0, 0, TAU); ctx.fill(); ctx.stroke();
+    ctx.restore();
+    // 前伸托花的手臂、臂钏、手里的花
+    dot(-1.53, 0.08 + arm, 0.042, P.ochre); ctx.strokeStyle = P.line; ctx.lineWidth = lw * 0.8; ctx.stroke();
+    band(ctx, [T(-0.86, -0.02), T(-1.15, 0.2 + arm), T(-1.5, 0.1 + arm)], [0.1 * S, 0.085 * S, 0.055 * S], { fill: P.ochre, ...ink, width: lw * 0.8 });
+    stroke([[-0.96, 0.02], [-1.02, 0.11]], P.gold, 3.5 * u);
+    stroke([[-1.4, 0.09 + arm], [-1.38, 0.17 + arm]], P.gold, 3.5 * u);
+    D.flower(ctx, ...T(-1.62, 0.0 + arm), 0.13 * S, t * 0.3, P.red, u);
     ctx.restore();
   };
 

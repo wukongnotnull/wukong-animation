@@ -1,0 +1,19 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "lianhuanhua",
+  "name": "小人书连环画",
+  "name_en": "Lianhuanhua Picture-Story Book",
+  "category": "katong",
+  "order": 32,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "canvas2d": "^0.1", "lineart": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/lianhuanhua.js"],
+  "fonts": [{ "family": "ZCOOL XiaoWei", "fallback": ["Noto Serif CJK SC", "Songti SC"] }],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["小人书", "连环画", "白描", "线描", "怀旧", "历史故事", "成语", "图文", "lianhuanhua", "picture story"],
+  "qc": { "whitespace_min": 0.6, "paper": "#F1E7CC", "paper_tol": 26, "diff_max": 16, "cuts_max": 0, "skip_start": 0.5 }
+}

@@ -1,7 +1,7 @@
 {
   "_generated": "由 tools/build-catalog.mjs 生成，请勿手改",
   "progress": {
-    "done": 35,
+    "done": 36,
     "total": 72,
     "extended": {
       "done": 16,
@@ -1039,12 +1039,37 @@
       "id": "lianhuanhua",
       "order": 32,
       "name": "小人书连环画",
+      "name_en": "Lianhuanhua Picture-Story Book",
       "category": "katong",
       "categoryName": "卡通漫画",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
-        "canvas2d"
+        "canvas2d",
+        "lineart"
+      ],
+      "keywords": [
+        "小人书",
+        "连环画",
+        "白描",
+        "线描",
+        "怀旧",
+        "历史故事",
+        "成语",
+        "图文",
+        "lianhuanhua",
+        "picture story"
+      ],
+      "best_for": [
+        "历史故事",
+        "成语典故",
+        "民间传说",
+        "怀旧叙事",
+        "图文并茂的小科普"
+      ],
+      "skill": "skills/lianhuanhua",
+      "examples": [
+        "skills/lianhuanhua/examples/chengxiang"
       ]
     },
     {

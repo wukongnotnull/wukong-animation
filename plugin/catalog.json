@@ -1,7 +1,7 @@
 {
   "_generated": "由 tools/build-catalog.mjs 生成，请勿手改",
   "progress": {
-    "done": 27,
+    "done": 28,
     "total": 72,
     "extended": {
       "done": 16,
@@ -793,13 +793,37 @@
       "id": "minimal-line",
       "order": 24,
       "name": "极简线条",
+      "name_en": "Minimal Line Art",
       "category": "pingmian",
       "categoryName": "平面排版",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "canvas2d",
         "svg-gsap"
+      ],
+      "keywords": [
+        "极简",
+        "一笔画",
+        "线条",
+        "留白",
+        "安静",
+        "生活方式",
+        "品牌",
+        "治愈",
+        "minimal",
+        "one line"
+      ],
+      "best_for": [
+        "安静的品牌片",
+        "生活方式",
+        "治愈与冥想",
+        "极简片头片尾",
+        "高端产品的留白表达"
+      ],
+      "skill": "skills/minimal-line",
+      "examples": [
+        "skills/minimal-line/examples/yibeicha"
       ]
     },
     {

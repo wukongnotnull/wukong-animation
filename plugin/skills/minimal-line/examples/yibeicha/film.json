@@ -1,0 +1,23 @@
+{
+  "title": "一杯茶",
+  "style": "minimal-line",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 72,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4, "size": "全景", "note": "一根线从左边走来，画出一只茶杯" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "特写", "note": "线升起，画出袅袅热气" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.5, "size": "中景", "note": "线落到桌面，长出一片茶叶" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "全景", "note": "橙色的小太阳，一行小字" }
+  ],
+  "cues": {},
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "yibeicha" }
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "minimal-line",
+  "name": "极简线条",
+  "name_en": "Minimal Line Art",
+  "category": "pingmian",
+  "order": 24,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "canvas2d": "^0.1", "svg-gsap": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/minimal.js"],
+  "fonts": [{ "family": "Noto Sans SC", "fallback": ["PingFang SC", "sans-serif"] }],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["极简", "一笔画", "线条", "留白", "安静", "生活方式", "品牌", "治愈", "minimal", "one line"],
+  "qc": { "whitespace_min": 0.85, "paper": "#FAFAF7", "paper_tol": 10, "accent": "#E8743B", "accent_max": 0.04, "diff_max": 12, "cuts_max": 0, "skip_start": 0.5 }
+}

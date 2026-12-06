@@ -23,7 +23,7 @@
 
     ["pencil-sketch", "铅笔速写", "shouhui", "browser", ["canvas2d", "drymedia"]],
     ["watercolor", "水彩晕染", "shouhui", "browser", ["canvas2d", "wetmedia"]],
-    ["impasto", "油画厚涂", "shouhui", "browser", ["webgl"]],
+    ["impasto", "油画厚涂", "shouhui", "browser", ["canvas2d"]],
     ["crayon", "蜡笔童趣", "shouhui", "browser", ["canvas2d", "drymedia"]],
     ["chalkboard", "粉笔黑板", "shouhui", "browser", ["canvas2d", "drymedia"]],
     ["charcoal", "炭笔素描", "shouhui", "browser", ["canvas2d", "drymedia"]],

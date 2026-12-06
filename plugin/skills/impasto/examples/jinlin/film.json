@@ -1,0 +1,23 @@
+{
+  "title": "金色树林",
+  "style": "impasto",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 72,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4, "size": "全景", "note": "褐色铺底，天空与远山一笔笔堆出" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "特写", "note": "一棵树的金色树冠，刮刀压亮" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.5, "size": "中景", "note": "小路与草地，其余的树长出来" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "全景", "note": "夕阳亮起，签名" }
+  ],
+  "cues": { "签名": [12.6, 13.6] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "jinlin" }
+}

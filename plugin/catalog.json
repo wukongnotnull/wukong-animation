@@ -1,7 +1,7 @@
 {
   "_generated": "由 tools/build-catalog.mjs 生成，请勿手改",
   "progress": {
-    "done": 13,
+    "done": 14,
     "total": 72,
     "extended": {
       "done": 0,
@@ -375,12 +375,36 @@
       "id": "impasto",
       "order": 12,
       "name": "油画厚涂",
+      "name_en": "Impasto Oil Painting",
       "category": "shouhui",
       "categoryName": "手绘绘画",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
-        "webgl"
+        "canvas2d"
+      ],
+      "keywords": [
+        "油画",
+        "厚涂",
+        "笔触",
+        "刮刀",
+        "印象",
+        "风景",
+        "浓烈",
+        "艺术",
+        "impasto",
+        "oil painting"
+      ],
+      "best_for": [
+        "艺术感强的风景",
+        "季节与自然",
+        "文艺叙事",
+        "画展与艺术教育",
+        "情绪浓烈的品牌片"
+      ],
+      "skill": "skills/impasto",
+      "examples": [
+        "skills/impasto/examples/jinlin"
       ]
     },
     {

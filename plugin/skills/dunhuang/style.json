@@ -1,0 +1,32 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "dunhuang",
+  "name": "敦煌壁画",
+  "name_en": "Dunhuang Mural",
+  "category": "dongfang",
+  "order": 3,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": {
+    "canvas2d": "^0.1"
+  },
+  "libs": [],
+  "scripts": [
+    "scripts/dunhuang.js"
+  ],
+  "fonts": [
+    { "family": "Ma Shan Zheng", "fallback": ["Noto Serif CJK SC", "Songti SC", "STKaiti"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["敦煌", "壁画", "飞天", "飘带", "石窟", "矿物色", "丝路", "文物", "dunhuang", "mural"],
+  "qc": {
+    "whitespace_min": 0.25,
+    "paper": "#D7B58A",
+    "paper_tol": 36,
+    "diff_max": 28,
+    "cuts_max": 0,
+    "skip_start": 2.0
+  }
+}

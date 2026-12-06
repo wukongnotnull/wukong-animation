@@ -13,7 +13,7 @@
   "styles": [
     ["ink-wash", "水墨写意", "dongfang", "browser", ["canvas2d", "webgl"]],
     ["gongbi", "工笔重彩", "dongfang", "browser", ["canvas2d"]],
-    ["dunhuang", "敦煌壁画", "dongfang", "browser", ["canvas2d", "webgl"]],
+    ["dunhuang", "敦煌壁画", "dongfang", "browser", ["canvas2d"]],
     ["shadow-puppet", "皮影戏", "dongfang", "browser", ["canvas2d", "rig2d"]],
     ["paper-cut", "剪纸", "dongfang", "browser", ["canvas2d"]],
     ["nianhua", "木版年画", "dongfang", "browser", ["canvas2d"]],

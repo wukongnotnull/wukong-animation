@@ -4,7 +4,7 @@
 > 每一帧画面都由代码"画"出来，不用任何 AI 视频生成模型。
 
 <!-- progress -->
-**已修成 7 / 72 变 · 扩展 0 / 68**
+**已修成 8 / 72 变 · 扩展 0 / 68**
 <!-- /progress -->
 
 ## 它能帮你做什么
@@ -148,7 +148,7 @@ Cursor、Copilot、Gemini CLI、OpenCode、Roo Code 等工具使用同一份完�
 <!-- gallery -->
 | 分类 | 风格（加粗 = 已可用） |
 |---|---|
-| 东方神韵 | **水墨写意** · **工笔重彩** · 敦煌壁画 · 皮影戏 · **剪纸** · **木版年画** · **青花瓷** · **走马灯** · 书法笔势 · 纸雕灯影 |
+| 东方神韵 | **水墨写意** · **工笔重彩** · **敦煌壁画** · 皮影戏 · **剪纸** · **木版年画** · **青花瓷** · **走马灯** · 书法笔势 · 纸雕灯影 |
 | 手绘绘画 | 铅笔速写 · 水彩晕染 · 油画厚涂 · 蜡笔童趣 · 粉笔黑板 · 炭笔素描 · 点彩派 · 浮世绘 · 丝网版画 · 孔版印刷 · 木刻版画 · 铜版雕线 · 刮版长镜头 · 钢笔淡彩 · 彩铅科普 · 视觉笔记 · 平板速写讲解 · 马克笔速写 · 金箔彩绘 |
 | 平面排版 | 瑞士国际主义 · 包豪斯几何 · 动态字体 · 构成主义海报 · 孟菲斯 · 极简线条 · 拼贴 · 杂志版式 · 霓虹招牌 · 网点档案 · 波普网点 · 装饰艺术 · 象形图标动画 · 文字闪切 · 剪影律动 |
 | 卡通漫画 | 赛璐璐动画 · Q 版萌系 · 橡皮管卡通 · 漫画分镜 · 小人书连环画 · 表情包贴纸 · 火柴人 · 黏土定格 · 纸偶动画 · 50 年代扁平卡通 · 科幻情景卡通 · 搞笑历史卡通 · 等距绘本 |
@@ -158,8 +158,8 @@ Cursor、Copilot、Gemini CLI、OpenCode、Roo Code 等工具使用同一份完�
 | 信息叙事 | 数据可视化 · 产品发布 · 科普讲解 · 地图路线 · 时间线 · 白板讲解 · **发布会 Keynote** · 纪录片字幕 · 竖屏短视频 · 工程蓝图 · 扁平尺度漫游 · 等距信息图 · 爆炸拆解 · 线稿剖面 · 分色机械图解 · 说明书插画 · 笔式绘图仪 · 流水线图解 · 像素小人录屏 · 桌面卡片穿梭 · 表格动画 · 字幕新闻 · 倒计时分屏 · 视觉调查 · 体育战术板 · 电视新闻包装 · 档案灯箱 · 案情板 · 画中画模拟 · 卫星简报 · 地铁线路图 |
 
 <table>
-<tr><td align="center"><img src="docs/gallery/gongbi.jpg" width="400" alt="工笔重彩"><br>工笔重彩</td><td align="center"><img src="docs/gallery/paper-cut.jpg" width="400" alt="剪纸"><br>剪纸</td><td align="center"><img src="docs/gallery/nianhua.jpg" width="400" alt="木版年画"><br>木版年画</td></tr>
-<tr><td align="center"><img src="docs/gallery/blue-white.jpg" width="400" alt="青花瓷"><br>青花瓷</td><td align="center"><img src="docs/gallery/zoumadeng.jpg" width="400" alt="走马灯"><br>走马灯</td></tr>
+<tr><td align="center"><img src="docs/gallery/gongbi.jpg" width="400" alt="工笔重彩"><br>工笔重彩</td><td align="center"><img src="docs/gallery/dunhuang.jpg" width="400" alt="敦煌壁画"><br>敦煌壁画</td><td align="center"><img src="docs/gallery/paper-cut.jpg" width="400" alt="剪纸"><br>剪纸</td></tr>
+<tr><td align="center"><img src="docs/gallery/nianhua.jpg" width="400" alt="木版年画"><br>木版年画</td><td align="center"><img src="docs/gallery/blue-white.jpg" width="400" alt="青花瓷"><br>青花瓷</td><td align="center"><img src="docs/gallery/zoumadeng.jpg" width="400" alt="走马灯"><br>走马灯</td></tr>
 </table>
 <!-- /gallery -->
 

@@ -1,0 +1,19 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "instruction-manual",
+  "name": "说明书插画",
+  "name_en": "Instruction Manual Art",
+  "category": "xinxi",
+  "order": 90,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "canvas2d": "^0.1", "lineart": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/manual.js"],
+  "fonts": [{ "family": "Inter", "fallback": ["Helvetica", "sans-serif"] }],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["说明书", "组装", "步骤", "无字", "家具", "安装", "教程", "线稿", "instruction", "assembly"],
+  "qc": { "whitespace_min": 0.55, "paper": "#FFFFFF", "paper_tol": 12, "diff_max": 22, "cuts_max": 0, "skip_start": 0.5 }
+}

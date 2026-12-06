@@ -1,0 +1,23 @@
+{
+  "title": "装一张凳子",
+  "style": "instruction-manual",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 72,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4, "size": "全景", "note": "四格步骤框，第 1 格：零件清点" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "特写", "note": "第 2 格：凳腿插进凳面" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.5, "size": "中景", "note": "第 3 格：手拧紧，×4" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "全景", "note": "第 4 格：翻过来，完成" }
+  ],
+  "cues": { "完成": [13.0, 13.6] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "dengzi" }
+}

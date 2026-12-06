@@ -110,7 +110,7 @@
     ["teardown", "爆炸拆解", "xinxi", "browser", ["canvas2d", "lineart"]],
     ["cutaway", "线稿剖面", "xinxi", "browser", ["canvas2d", "lineart"]],
     ["mechanism", "分色机械图解", "xinxi", "browser", ["canvas2d", "lineart"]],
-    ["instruction-manual", "说明书插画", "xinxi", "browser", ["canvas2d"]],
+    ["instruction-manual", "说明书插画", "xinxi", "browser", ["canvas2d", "lineart"]],
     ["pen-plotter", "笔式绘图仪", "xinxi", "browser", ["canvas2d"]],
     ["assembly-line", "流水线图解", "xinxi", "browser", ["canvas2d"]],
     ["urban-sketch", "钢笔淡彩", "shouhui", "browser", ["canvas2d", "webgl"]],

@@ -4,7 +4,7 @@
     "done": 15,
     "total": 72,
     "extended": {
-      "done": 5,
+      "done": 6,
       "total": 68
     }
   },
@@ -1604,12 +1604,37 @@
       "id": "instruction-manual",
       "order": 90,
       "name": "说明书插画",
+      "name_en": "Instruction Manual Art",
       "category": "xinxi",
       "categoryName": "信息叙事",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
-        "canvas2d"
+        "canvas2d",
+        "lineart"
+      ],
+      "keywords": [
+        "说明书",
+        "组装",
+        "步骤",
+        "无字",
+        "家具",
+        "安装",
+        "教程",
+        "线稿",
+        "instruction",
+        "assembly"
+      ],
+      "best_for": [
+        "组装教程",
+        "安装与维修步骤",
+        "产品上手指南",
+        "安全须知",
+        "跨语言的流程说明"
+      ],
+      "skill": "skills/instruction-manual",
+      "examples": [
+        "skills/instruction-manual/examples/dengzi"
       ]
     },
     {

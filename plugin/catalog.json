@@ -4,7 +4,7 @@
     "done": 19,
     "total": 72,
     "extended": {
-      "done": 10,
+      "done": 11,
       "total": 68
     }
   },
@@ -1444,13 +1444,37 @@
       "id": "halftone-dossier",
       "order": 75,
       "name": "网点档案",
+      "name_en": "Halftone Dossier",
       "category": "pingmian",
       "categoryName": "平面排版",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "canvas2d",
         "film-post"
+      ],
+      "keywords": [
+        "档案",
+        "卷宗",
+        "网点",
+        "解密",
+        "悬疑",
+        "调查",
+        "打字机",
+        "机密",
+        "dossier",
+        "halftone"
+      ],
+      "best_for": [
+        "悬疑调查",
+        "历史揭秘",
+        "案件复盘",
+        "品牌“机密档案”式发布",
+        "纪录片片头"
+      ],
+      "skill": "skills/halftone-dossier",
+      "examples": [
+        "skills/halftone-dossier/examples/qixiangzhan"
       ]
     },
     {

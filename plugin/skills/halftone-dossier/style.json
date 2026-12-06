@@ -1,0 +1,22 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "halftone-dossier",
+  "name": "网点档案",
+  "name_en": "Halftone Dossier",
+  "category": "pingmian",
+  "order": 75,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "canvas2d": "^0.1", "film-post": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/dossier.js"],
+  "fonts": [
+    { "family": "Noto Sans SC", "fallback": ["PingFang SC", "sans-serif"] },
+    { "family": "JetBrains Mono", "fallback": ["Menlo", "monospace"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["档案", "卷宗", "网点", "解密", "悬疑", "调查", "打字机", "机密", "dossier", "halftone"],
+  "qc": { "diff_max": 24, "cuts_max": 0, "skip_start": 0.5 }
+}

@@ -1,0 +1,23 @@
+{
+  "title": "村口",
+  "style": "16bit-rpg",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 72,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 3.5, "size": "全景", "note": "村庄俯视全景与地名牌" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "中景", "note": "勇者沿小路走向村长" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 4, "size": "特写", "note": "村长对话框逐字出现" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "全景", "note": "打开宝箱，获得木剑" }
+  ],
+  "cues": { "开箱": [12.4, 12.8] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "cunkou" }
+}

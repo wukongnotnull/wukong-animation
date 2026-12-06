@@ -1,0 +1,19 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "16bit-rpg",
+  "name": "16-bit RPG",
+  "name_en": "16-bit RPG",
+  "category": "youxi",
+  "order": 38,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "canvas2d": "^0.1", "pixel": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/rpg.js"],
+  "fonts": [{ "family": "Noto Sans SC", "fallback": ["PingFang SC", "sans-serif"] }],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["RPG", "像素", "16-bit", "冒险", "对话框", "村庄", "复古游戏", "剧情", "jrpg", "pixel rpg"],
+  "qc": { "diff_max": 28, "cuts_max": 0, "skip_start": 0.5 }
+}

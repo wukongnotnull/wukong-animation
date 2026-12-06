@@ -1,7 +1,7 @@
 {
   "_generated": "由 tools/build-catalog.mjs 生成，请勿手改",
   "progress": {
-    "done": 20,
+    "done": 21,
     "total": 72,
     "extended": {
       "done": 12,
@@ -866,12 +866,36 @@
       "id": "16bit-rpg",
       "order": 38,
       "name": "16-bit RPG",
+      "name_en": "16-bit RPG",
       "category": "youxi",
       "categoryName": "游戏数字",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
+        "canvas2d",
         "pixel"
+      ],
+      "keywords": [
+        "RPG",
+        "像素",
+        "16-bit",
+        "冒险",
+        "对话框",
+        "村庄",
+        "复古游戏",
+        "剧情",
+        "jrpg",
+        "pixel rpg"
+      ],
+      "best_for": [
+        "冒险与任务剧情",
+        "成长故事",
+        "游戏化教学与品牌",
+        "玩家向内容"
+      ],
+      "skill": "skills/16bit-rpg",
+      "examples": [
+        "skills/16bit-rpg/examples/cunkou"
       ]
     },
     {

@@ -15,15 +15,16 @@ pixel 工具包 —— 挂在 wk.px 下。依赖 wk.c2d（canvas2d）。
 
 ## API
 
-### `px.buffer(w, h, bg)`
+### `px.buffer(w, h, bg, key = '')`
 
-取一张低分辨率缓冲（按尺寸复用），清成 bg。
+取一张低分辨率缓冲（按尺寸与 key 复用），清成 bg（不给 bg 则透明）。 需要同尺寸的第二张（如屏幕层的对话框、界面）时传不同的 key。
 
 | 参数 | 类型 | 说明 |
 |---|---|---|
 | `w` | `number` |  |
 | `h` | `number` |  |
 | `[bg]` | `string` |  |
+| `[key]` | `string` |  |
 
 返回：`{canvas:HTMLCanvasElement, ctx:CanvasRenderingContext2D, w:number, h:number}`
 
@@ -36,7 +37,7 @@ pixel 工具包 —— 挂在 wk.px 下。依赖 wk.c2d（canvas2d）。
 | `ctx` | `CanvasRenderingContext2D` |  |
 | `s` | `{W:number,H:number}` |  |
 | `buf` | `{canvas:HTMLCanvasElement, w:number, h:number}` |  |
-| `[o]` | `{bg?:string, integer?:boolean, view?:{cx:number, cy:number, zoom:number}}` | view 以缓冲坐标为中心放大（推拉），放大后仍是硬像素 |
+| `[o]` | `{bg?:string, integer?:boolean, view?:{cx:number, cy:number, zoom:number}, overlay?:boolean}` | view 以缓冲坐标为中心放大（推拉），放大后仍是硬像素；overlay 为 true 时不填底色（叠加屏幕层） |
 
 ### `px.quantize(buf, palette, o = {})`
 

@@ -10,12 +10,13 @@
 
   const bufs = {};
   /**
-   * 取一张低分辨率缓冲（按尺寸复用），清成 bg。
-   * @param {number} w @param {number} h @param {string} [bg]
+   * 取一张低分辨率缓冲（按尺寸与 key 复用），清成 bg（不给 bg 则透明）。
+   * 需要同尺寸的第二张（如屏幕层的对话框、界面）时传不同的 key。
+   * @param {number} w @param {number} h @param {string} [bg] @param {string} [key]
    * @returns {{canvas:HTMLCanvasElement, ctx:CanvasRenderingContext2D, w:number, h:number}}
    */
-  px.buffer = function (w, h, bg) {
-    const k = `${w}x${h}`;
+  px.buffer = function (w, h, bg, key = '') {
+    const k = `${w}x${h}:${key}`;
     if (!bufs[k]) bufs[k] = C.offscreen(w, h);
     const b = bufs[k], g = b.ctx;
     g.setTransform(1, 0, 0, 1, 0, 0);
@@ -31,7 +32,7 @@
    * @param {CanvasRenderingContext2D} ctx
    * @param {{W:number,H:number}} s
    * @param {{canvas:HTMLCanvasElement, w:number, h:number}} buf
-   * @param {{bg?:string, integer?:boolean, view?:{cx:number, cy:number, zoom:number}}} [o] view 以缓冲坐标为中心放大（推拉），放大后仍是硬像素
+   * @param {{bg?:string, integer?:boolean, view?:{cx:number, cy:number, zoom:number}, overlay?:boolean}} [o] view 以缓冲坐标为中心放大（推拉），放大后仍是硬像素；overlay 为 true 时不填底色（叠加屏幕层）
    */
   px.present = function (ctx, s, buf, o = {}) {
     let k = Math.min(s.W / buf.w, s.H / buf.h);
@@ -41,8 +42,7 @@
     const cx = o.view ? o.view.cx : buf.w / 2, cy = o.view ? o.view.cy : buf.h / 2;
     ctx.save();
     ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.fillStyle = o.bg || '#000';
-    ctx.fillRect(0, 0, s.W, s.H);
+    if (!o.overlay) { ctx.fillStyle = o.bg || '#000'; ctx.fillRect(0, 0, s.W, s.H); }
     ctx.imageSmoothingEnabled = false;
     const sc = k * z;
     ctx.drawImage(buf.canvas, Math.round(s.W / 2 - cx * sc), Math.round(s.H / 2 - cy * sc), Math.round(buf.w * sc), Math.round(buf.h * sc));

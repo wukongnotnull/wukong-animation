@@ -1,7 +1,7 @@
 {
   "_generated": "由 tools/build-catalog.mjs 生成，请勿手改",
   "progress": {
-    "done": 29,
+    "done": 30,
     "total": 72,
     "extended": {
       "done": 16,
@@ -966,13 +966,37 @@
       "id": "stick-figure",
       "order": 34,
       "name": "火柴人",
+      "name_en": "Stick Figure",
       "category": "katong",
       "categoryName": "卡通漫画",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "canvas2d",
         "rig2d"
+      ],
+      "keywords": [
+        "火柴人",
+        "简笔",
+        "笔记本",
+        "搞笑",
+        "动作",
+        "极简",
+        "讲道理",
+        "涂鸦",
+        "stick figure",
+        "doodle"
+      ],
+      "best_for": [
+        "讲道理的小故事",
+        "搞笑短片",
+        "动作与流程演示",
+        "比喻式科普",
+        "课堂与培训"
+      ],
+      "skill": "skills/stick-figure",
+      "examples": [
+        "skills/stick-figure/examples/tiaoguoqu"
       ]
     },
     {

@@ -1,7 +1,7 @@
 {
   "_generated": "由 tools/build-catalog.mjs 生成，请勿手改",
   "progress": {
-    "done": 32,
+    "done": 33,
     "total": 72,
     "extended": {
       "done": 16,
@@ -1064,13 +1064,37 @@
       "id": "paper-puppet",
       "order": 36,
       "name": "纸偶动画",
+      "name_en": "Paper Puppet",
       "category": "katong",
       "categoryName": "卡通漫画",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "canvas2d",
         "rig2d"
+      ],
+      "keywords": [
+        "纸偶",
+        "剪纸",
+        "定格",
+        "手工",
+        "铜扣",
+        "童话",
+        "温暖",
+        "舞台",
+        "paper puppet",
+        "cutout"
+      ],
+      "best_for": [
+        "手工感童话",
+        "温暖的小故事",
+        "节日与公益",
+        "儿童内容",
+        "品牌的手作表达"
+      ],
+      "skill": "skills/paper-puppet",
+      "examples": [
+        "skills/paper-puppet/examples/youchai"
       ]
     },
     {

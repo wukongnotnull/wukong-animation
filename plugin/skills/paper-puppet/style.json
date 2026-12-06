@@ -1,0 +1,19 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "paper-puppet",
+  "name": "纸偶动画",
+  "name_en": "Paper Puppet",
+  "category": "katong",
+  "order": 36,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "canvas2d": "^0.1", "rig2d": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/puppet.js"],
+  "fonts": [{ "family": "Noto Sans SC", "fallback": ["PingFang SC", "sans-serif"] }],
+  "fps": 24,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["纸偶", "剪纸", "定格", "手工", "铜扣", "童话", "温暖", "舞台", "paper puppet", "cutout"],
+  "qc": { "diff_max": 28, "cuts_max": 0, "skip_start": 0.5 }
+}

@@ -1,0 +1,23 @@
+{
+  "title": "吉庆有余",
+  "style": "nianhua",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 72,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4, "size": "全景", "note": "空纸上刷出墨线版，再套第一版大红" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "特写", "note": "娃娃的脸：槐黄、桃红、品绿逐版刷上" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.5, "size": "中景", "note": "怀里的鲤鱼与祥云：刷青紫" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "全景", "note": "整幅：横批字、画坊印" }
+  ],
+  "cues": { "落印": [13.2, 13.5] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "jiqing" }
+}

@@ -1,7 +1,7 @@
 {
   "_generated": "由 tools/build-catalog.mjs 生成，请勿手改",
   "progress": {
-    "done": 5,
+    "done": 6,
     "total": 72,
     "extended": {
       "done": 0,
@@ -157,12 +157,36 @@
       "id": "nianhua",
       "order": 6,
       "name": "木版年画",
+      "name_en": "Woodblock New Year Print",
       "category": "dongfang",
       "categoryName": "东方神韵",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "canvas2d"
+      ],
+      "keywords": [
+        "年画",
+        "木版",
+        "套色",
+        "门神",
+        "娃娃",
+        "春节",
+        "民俗",
+        "喜庆",
+        "woodblock",
+        "new year print"
+      ],
+      "best_for": [
+        "春节年味",
+        "民俗故事",
+        "吉祥寓意",
+        "非遗手艺",
+        "节庆品牌贺岁"
+      ],
+      "skill": "skills/nianhua",
+      "examples": [
+        "skills/nianhua/examples/jiqing"
       ]
     },
     {

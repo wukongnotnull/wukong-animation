@@ -1,0 +1,33 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "nianhua",
+  "name": "木版年画",
+  "name_en": "Woodblock New Year Print",
+  "category": "dongfang",
+  "order": 6,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": {
+    "canvas2d": "^0.1"
+  },
+  "libs": [],
+  "scripts": [
+    "scripts/nianhua.js"
+  ],
+  "fonts": [
+    { "family": "ZCOOL XiaoWei", "fallback": ["Noto Serif CJK SC", "Songti SC"] },
+    { "family": "Ma Shan Zheng", "fallback": ["Noto Serif CJK SC", "Songti SC", "STKaiti"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["年画", "木版", "套色", "门神", "娃娃", "春节", "民俗", "喜庆", "woodblock", "new year print"],
+  "qc": {
+    "whitespace_min": 0.25,
+    "paper": "#ECDDBC",
+    "paper_tol": 34,
+    "diff_max": 30,
+    "cuts_max": 0,
+    "skip_start": 0.5
+  }
+}

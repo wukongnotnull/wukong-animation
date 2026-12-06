@@ -4,7 +4,7 @@
 > 每一帧画面都由代码"画"出来，不用任何 AI 视频生成模型。
 
 <!-- progress -->
-**已修成 25 / 72 变 · 扩展 16 / 68**
+**已修成 26 / 72 变 · 扩展 16 / 68**
 <!-- /progress -->
 
 ## 它能帮你做什么
@@ -150,7 +150,7 @@ Cursor、Copilot、Gemini CLI、OpenCode、Roo Code 等工具使用同一份完�
 |---|---|
 | 东方神韵 | **水墨写意** · **工笔重彩** · **敦煌壁画** · 皮影戏 · **剪纸** · **木版年画** · **青花瓷** · **走马灯** · 书法笔势 · 纸雕灯影 |
 | 手绘绘画 | **铅笔速写** · **水彩晕染** · **油画厚涂** · **蜡笔童趣** · **粉笔黑板** · **炭笔素描** · **点彩派** · 浮世绘 · **丝网版画** · **孔版印刷** · 木刻版画 · 铜版雕线 · 刮版长镜头 · 钢笔淡彩 · 彩铅科普 · 视觉笔记 · 平板速写讲解 · 马克笔速写 · 金箔彩绘 |
-| 平面排版 | **瑞士国际主义** · **包豪斯几何** · **动态字体** · 构成主义海报 · 孟菲斯 · 极简线条 · 拼贴 · 杂志版式 · 霓虹招牌 · **网点档案** · 波普网点 · 装饰艺术 · 象形图标动画 · 文字闪切 · 剪影律动 |
+| 平面排版 | **瑞士国际主义** · **包豪斯几何** · **动态字体** · **构成主义海报** · 孟菲斯 · 极简线条 · 拼贴 · 杂志版式 · 霓虹招牌 · **网点档案** · 波普网点 · 装饰艺术 · 象形图标动画 · 文字闪切 · 剪影律动 |
 | 卡通漫画 | 赛璐璐动画 · Q 版萌系 · 橡皮管卡通 · 漫画分镜 · 小人书连环画 · 表情包贴纸 · 火柴人 · 黏土定格 · 纸偶动画 · 50 年代扁平卡通 · 科幻情景卡通 · 搞笑历史卡通 · 等距绘本 |
 | 游戏数字 | **8-bit 像素** · **16-bit RPG** · 等距视角 · 低多边形 · 体素 · 赛博朋克 HUD · **复古街机 CRT** · ASCII 代码雨 · 蒸汽波 · **2.5D 像素** · **微游戏快闪** · 节奏综艺 · **CRT 字符终端** · **1-bit 点阵** |
 | 电影年代 | **黑白默片** · **70 年代胶片** · 黑色电影 · 90 年代港片霓虹 · 西部宽银幕 · **老新闻片** · 武侠片 · 科幻片头 · 公路片 · 谍战片头 · 后室录像带 · **胶片直刻** · 双重曝光 · 城市交响曲 · 构成主义蒙太奇 · 暗调纪录 |
@@ -163,14 +163,15 @@ Cursor、Copilot、Gemini CLI、OpenCode、Roo Code 等工具使用同一份完�
 <tr><td align="center"><img src="docs/gallery/pencil-sketch.jpg" width="400" alt="铅笔速写"><br>铅笔速写</td><td align="center"><img src="docs/gallery/watercolor.jpg" width="400" alt="水彩晕染"><br>水彩晕染</td><td align="center"><img src="docs/gallery/impasto.jpg" width="400" alt="油画厚涂"><br>油画厚涂</td></tr>
 <tr><td align="center"><img src="docs/gallery/crayon.jpg" width="400" alt="蜡笔童趣"><br>蜡笔童趣</td><td align="center"><img src="docs/gallery/chalkboard.jpg" width="400" alt="粉笔黑板"><br>粉笔黑板</td><td align="center"><img src="docs/gallery/charcoal.jpg" width="400" alt="炭笔素描"><br>炭笔素描</td></tr>
 <tr><td align="center"><img src="docs/gallery/pointillism.jpg" width="400" alt="点彩派"><br>点彩派</td><td align="center"><img src="docs/gallery/screen-print.jpg" width="400" alt="丝网版画"><br>丝网版画</td><td align="center"><img src="docs/gallery/swiss.jpg" width="400" alt="瑞士国际主义"><br>瑞士国际主义</td></tr>
-<tr><td align="center"><img src="docs/gallery/bauhaus.jpg" width="400" alt="包豪斯几何"><br>包豪斯几何</td><td align="center"><img src="docs/gallery/kinetic-type.jpg" width="400" alt="动态字体"><br>动态字体</td><td align="center"><img src="docs/gallery/8bit.jpg" width="400" alt="8-bit 像素"><br>8-bit 像素</td></tr>
-<tr><td align="center"><img src="docs/gallery/16bit-rpg.jpg" width="400" alt="16-bit RPG"><br>16-bit RPG</td><td align="center"><img src="docs/gallery/arcade-crt.jpg" width="400" alt="复古街机 CRT"><br>复古街机 CRT</td><td align="center"><img src="docs/gallery/silent-film.jpg" width="400" alt="黑白默片"><br>黑白默片</td></tr>
-<tr><td align="center"><img src="docs/gallery/film-70s.jpg" width="400" alt="70 年代胶片"><br>70 年代胶片</td><td align="center"><img src="docs/gallery/newsreel.jpg" width="400" alt="老新闻片"><br>老新闻片</td><td align="center"><img src="docs/gallery/blueprint.jpg" width="400" alt="工程蓝图"><br>工程蓝图</td></tr>
-<tr><td align="center"><img src="docs/gallery/risograph.jpg" width="400" alt="孔版印刷"><br>孔版印刷</td><td align="center"><img src="docs/gallery/halftone-dossier.jpg" width="400" alt="网点档案"><br>网点档案</td><td align="center"><img src="docs/gallery/iso-infographic.jpg" width="400" alt="等距信息图"><br>等距信息图</td></tr>
-<tr><td align="center"><img src="docs/gallery/teardown.jpg" width="400" alt="爆炸拆解"><br>爆炸拆解</td><td align="center"><img src="docs/gallery/cutaway.jpg" width="400" alt="线稿剖面"><br>线稿剖面</td><td align="center"><img src="docs/gallery/mechanism.jpg" width="400" alt="分色机械图解"><br>分色机械图解</td></tr>
-<tr><td align="center"><img src="docs/gallery/instruction-manual.jpg" width="400" alt="说明书插画"><br>说明书插画</td><td align="center"><img src="docs/gallery/pen-plotter.jpg" width="400" alt="笔式绘图仪"><br>笔式绘图仪</td><td align="center"><img src="docs/gallery/assembly-line.jpg" width="400" alt="流水线图解"><br>流水线图解</td></tr>
-<tr><td align="center"><img src="docs/gallery/hd-2d.jpg" width="400" alt="2.5D 像素"><br>2.5D 像素</td><td align="center"><img src="docs/gallery/microgame.jpg" width="400" alt="微游戏快闪"><br>微游戏快闪</td><td align="center"><img src="docs/gallery/ascii-crt.jpg" width="400" alt="CRT 字符终端"><br>CRT 字符终端</td></tr>
-<tr><td align="center"><img src="docs/gallery/scratch-film.jpg" width="400" alt="胶片直刻"><br>胶片直刻</td><td align="center"><img src="docs/gallery/mascot-screencast.jpg" width="400" alt="像素小人录屏"><br>像素小人录屏</td><td align="center"><img src="docs/gallery/one-bit-dither.jpg" width="400" alt="1-bit 点阵"><br>1-bit 点阵</td></tr>
+<tr><td align="center"><img src="docs/gallery/bauhaus.jpg" width="400" alt="包豪斯几何"><br>包豪斯几何</td><td align="center"><img src="docs/gallery/kinetic-type.jpg" width="400" alt="动态字体"><br>动态字体</td><td align="center"><img src="docs/gallery/constructivism.jpg" width="400" alt="构成主义海报"><br>构成主义海报</td></tr>
+<tr><td align="center"><img src="docs/gallery/8bit.jpg" width="400" alt="8-bit 像素"><br>8-bit 像素</td><td align="center"><img src="docs/gallery/16bit-rpg.jpg" width="400" alt="16-bit RPG"><br>16-bit RPG</td><td align="center"><img src="docs/gallery/arcade-crt.jpg" width="400" alt="复古街机 CRT"><br>复古街机 CRT</td></tr>
+<tr><td align="center"><img src="docs/gallery/silent-film.jpg" width="400" alt="黑白默片"><br>黑白默片</td><td align="center"><img src="docs/gallery/film-70s.jpg" width="400" alt="70 年代胶片"><br>70 年代胶片</td><td align="center"><img src="docs/gallery/newsreel.jpg" width="400" alt="老新闻片"><br>老新闻片</td></tr>
+<tr><td align="center"><img src="docs/gallery/blueprint.jpg" width="400" alt="工程蓝图"><br>工程蓝图</td><td align="center"><img src="docs/gallery/risograph.jpg" width="400" alt="孔版印刷"><br>孔版印刷</td><td align="center"><img src="docs/gallery/halftone-dossier.jpg" width="400" alt="网点档案"><br>网点档案</td></tr>
+<tr><td align="center"><img src="docs/gallery/iso-infographic.jpg" width="400" alt="等距信息图"><br>等距信息图</td><td align="center"><img src="docs/gallery/teardown.jpg" width="400" alt="爆炸拆解"><br>爆炸拆解</td><td align="center"><img src="docs/gallery/cutaway.jpg" width="400" alt="线稿剖面"><br>线稿剖面</td></tr>
+<tr><td align="center"><img src="docs/gallery/mechanism.jpg" width="400" alt="分色机械图解"><br>分色机械图解</td><td align="center"><img src="docs/gallery/instruction-manual.jpg" width="400" alt="说明书插画"><br>说明书插画</td><td align="center"><img src="docs/gallery/pen-plotter.jpg" width="400" alt="笔式绘图仪"><br>笔式绘图仪</td></tr>
+<tr><td align="center"><img src="docs/gallery/assembly-line.jpg" width="400" alt="流水线图解"><br>流水线图解</td><td align="center"><img src="docs/gallery/hd-2d.jpg" width="400" alt="2.5D 像素"><br>2.5D 像素</td><td align="center"><img src="docs/gallery/microgame.jpg" width="400" alt="微游戏快闪"><br>微游戏快闪</td></tr>
+<tr><td align="center"><img src="docs/gallery/ascii-crt.jpg" width="400" alt="CRT 字符终端"><br>CRT 字符终端</td><td align="center"><img src="docs/gallery/scratch-film.jpg" width="400" alt="胶片直刻"><br>胶片直刻</td><td align="center"><img src="docs/gallery/mascot-screencast.jpg" width="400" alt="像素小人录屏"><br>像素小人录屏</td></tr>
+<tr><td align="center"><img src="docs/gallery/one-bit-dither.jpg" width="400" alt="1-bit 点阵"><br>1-bit 点阵</td></tr>
 </table>
 <!-- /gallery -->
 

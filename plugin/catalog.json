@@ -1,7 +1,7 @@
 {
   "_generated": "由 tools/build-catalog.mjs 生成，请勿手改",
   "progress": {
-    "done": 25,
+    "done": 26,
     "total": 72,
     "extended": {
       "done": 16,
@@ -719,13 +719,37 @@
       "id": "constructivism",
       "order": 22,
       "name": "构成主义海报",
+      "name_en": "Constructivist Poster",
       "category": "pingmian",
       "categoryName": "平面排版",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "canvas2d",
         "svg-gsap"
+      ],
+      "keywords": [
+        "构成主义",
+        "海报",
+        "对角线",
+        "红黑",
+        "工业",
+        "号召",
+        "力量",
+        "复古",
+        "constructivism",
+        "propaganda poster"
+      ],
+      "best_for": [
+        "号召与动员",
+        "品牌口号",
+        "工业与建造",
+        "体育与竞赛",
+        "力量感的发布"
+      ],
+      "skill": "skills/constructivism",
+      "examples": [
+        "skills/constructivism/examples/xiangqian"
       ]
     },
     {

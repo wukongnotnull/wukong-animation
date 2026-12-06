@@ -1,0 +1,19 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "constructivism",
+  "name": "构成主义海报",
+  "name_en": "Constructivist Poster",
+  "category": "pingmian",
+  "order": 22,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "canvas2d": "^0.1", "svg-gsap": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/constructivism.js"],
+  "fonts": [{ "family": "Noto Sans SC", "fallback": ["PingFang SC", "sans-serif"] }],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["构成主义", "海报", "对角线", "红黑", "工业", "号召", "力量", "复古", "constructivism", "propaganda poster"],
+  "qc": { "whitespace_min": 0.35, "paper": "#EDE3CC", "paper_tol": 20, "diff_max": 26, "cuts_max": 0, "skip_start": 0.5 }
+}

@@ -1,0 +1,23 @@
+{
+  "title": "向前",
+  "style": "constructivism",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 72,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4, "size": "全景", "note": "红色楔形与黑条沿对角线冲入" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "特写", "note": "斜排大字「向前」冲出" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.5, "size": "中景", "note": "圆环转动，箭头放射，工厂升起" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "全景", "note": "整张海报与标语" }
+  ],
+  "cues": { "冲出": [4.4, 5.6] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "xiangqian" }
+}

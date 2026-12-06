@@ -1,7 +1,7 @@
 {
   "_generated": "由 tools/build-catalog.mjs 生成，请勿手改",
   "progress": {
-    "done": 36,
+    "done": 37,
     "total": 72,
     "extended": {
       "done": 16,
@@ -1076,12 +1076,36 @@
       "id": "sticker",
       "order": 33,
       "name": "表情包贴纸",
+      "name_en": "Sticker Pack",
       "category": "katong",
       "categoryName": "卡通漫画",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "canvas2d"
+      ],
+      "keywords": [
+        "表情包",
+        "贴纸",
+        "动图",
+        "可爱",
+        "聊天",
+        "社交",
+        "吉祥物",
+        "魔性",
+        "sticker",
+        "emoji"
+      ],
+      "best_for": [
+        "聊天表情",
+        "社交媒体互动",
+        "吉祥物周边",
+        "轻松的通知与祝福",
+        "直播与弹幕贴片"
+      ],
+      "skill": "skills/sticker",
+      "examples": [
+        "skills/sticker/examples/biaoqing"
       ]
     },
     {

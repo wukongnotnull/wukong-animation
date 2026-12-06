@@ -1,0 +1,19 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "sticker",
+  "name": "表情包贴纸",
+  "name_en": "Sticker Pack",
+  "category": "katong",
+  "order": 33,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "canvas2d": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/sticker.js"],
+  "fonts": [{ "family": "Noto Sans SC", "fallback": ["PingFang SC", "sans-serif"] }],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["表情包", "贴纸", "动图", "可爱", "聊天", "社交", "吉祥物", "魔性", "sticker", "emoji"],
+  "qc": { "diff_max": 24, "cuts_max": 0, "skip_start": 0.5 }
+}

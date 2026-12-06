@@ -17,11 +17,17 @@
 ### `wk.silent.palette`
 见 STYLE.md「2. 色彩」。
 
-### `street(ctx, s)` · `gent(ctx, { x, y, h, walk, hat, lean, flip, u })` · `hat(ctx, x, y, size, rot)` · `wind(ctx, s, t, alpha)`
-布景、人物、帽子、风。
+### `street(ctx, s)` · `gent(ctx, { x, y, h, walk, hat, lean, flip, reach, u })` · `hat(ctx, x, y, size, rot)` · `wind(ctx, s, t, alpha)`
+布景、人物、帽子、风。`gent` 不给 `walk` 时站定；`reach` 0..1 前臂向前上方伸出。`hat` 的 `(x, y)` 是帽檐中心，`size` 是帽檐半宽。
+
+### `cobbles(ctx, s)` · `puddle(ctx, cx, cy, rx, ry, u)`
+特写用的卵石地面（缓存）与水洼。
 
 ### `card(ctx, s, lines, { progress, size })`
 字幕卡（铺满画面）。
+
+### `endTitle(ctx, s, text, { x, y, progress, size })`
+片尾字，画在 `iris` 之后（留在圈外的黑处）。
 
 ### `iris(ctx, s, k, at)`
 圈入圈出，`k` 0 为最小、1 为全开。

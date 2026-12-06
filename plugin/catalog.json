@@ -4,7 +4,7 @@
     "done": 15,
     "total": 72,
     "extended": {
-      "done": 3,
+      "done": 4,
       "total": 68
     }
   },
@@ -1529,12 +1529,38 @@
       "id": "cutaway",
       "order": 88,
       "name": "线稿剖面",
+      "name_en": "Line-Art Cutaway",
       "category": "xinxi",
       "categoryName": "信息叙事",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
-        "canvas2d"
+        "canvas2d",
+        "lineart"
+      ],
+      "keywords": [
+        "剖面",
+        "剖视",
+        "线稿",
+        "原理",
+        "内部结构",
+        "科普",
+        "工作原理",
+        "图解",
+        "cutaway",
+        "cross section"
+      ],
+      "best_for": [
+        "工作原理讲解（保温",
+        "制冷",
+        "发动机",
+        "建筑构造）",
+        "产品卖点",
+        "科普“里面发生了什么”"
+      ],
+      "skill": "skills/cutaway",
+      "examples": [
+        "skills/cutaway/examples/baowen"
       ]
     },
     {

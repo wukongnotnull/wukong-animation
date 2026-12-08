@@ -4,7 +4,7 @@
     "done": 37,
     "total": 72,
     "extended": {
-      "done": 16,
+      "done": 24,
       "total": 68
     }
   },
@@ -1921,24 +1921,74 @@
       "id": "woodcut",
       "order": 76,
       "name": "木刻版画",
+      "name_en": "Woodcut",
       "category": "shouhui",
       "categoryName": "手绘绘画",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "canvas2d"
+      ],
+      "keywords": [
+        "木刻",
+        "版画",
+        "黑白",
+        "刀痕",
+        "拓印",
+        "乡土",
+        "劳作",
+        "woodcut",
+        "linocut",
+        "print"
+      ],
+      "best_for": [
+        "乡土劳作",
+        "山海自然",
+        "纪念与致敬",
+        "诗歌与歌谣配画",
+        "有力量感的黑白片头"
+      ],
+      "skill": "skills/woodcut",
+      "examples": [
+        "skills/woodcut/examples/chungeng"
       ]
     },
     {
       "id": "engraving",
       "order": 77,
       "name": "铜版雕线",
+      "name_en": "Engraving",
       "category": "shouhui",
       "categoryName": "手绘绘画",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
-        "canvas2d"
+        "canvas2d",
+        "lineart"
+      ],
+      "keywords": [
+        "铜版",
+        "雕线",
+        "排线",
+        "交叉排线",
+        "图版",
+        "百科",
+        "器物",
+        "博物",
+        "engraving",
+        "etching",
+        "crosshatch"
+      ],
+      "best_for": [
+        "器物图解",
+        "博物与科普",
+        "钟表与机械",
+        "植物与标本",
+        "复古票据与证书感的片头"
+      ],
+      "skill": "skills/engraving",
+      "examples": [
+        "skills/engraving/examples/huaibiao"
       ]
     },
     {
@@ -1981,12 +2031,37 @@
       "id": "spy-titles",
       "order": 81,
       "name": "谍战片头",
+      "name_en": "Spy Title Sequence",
       "category": "dianying",
       "categoryName": "电影年代",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
-        "canvas2d"
+        "canvas2d",
+        "svg-gsap"
+      ],
+      "keywords": [
+        "谍战",
+        "片头",
+        "悬疑",
+        "剪影",
+        "色条",
+        "限色",
+        "演职员表",
+        "复古",
+        "title sequence",
+        "spy",
+        "thriller"
+      ],
+      "best_for": [
+        "悬疑与谍战题材的片头",
+        "演职员表",
+        "侦探故事预告",
+        "复古感的栏目包装与活动开场"
+      ],
+      "skill": "skills/spy-titles",
+      "examples": [
+        "skills/spy-titles/examples/wuyelieche"
       ]
     },
     {
@@ -2017,12 +2092,36 @@
       "id": "text-flash",
       "order": 84,
       "name": "文字闪切",
+      "name_en": "Text Flash",
       "category": "pingmian",
       "categoryName": "平面排版",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "canvas2d"
+      ],
+      "keywords": [
+        "文字闪切",
+        "闪切",
+        "大字",
+        "节拍",
+        "一拍一词",
+        "口号",
+        "快剪",
+        "卡点",
+        "text flash",
+        "typography cut"
+      ],
+      "best_for": [
+        "口号与行动号召",
+        "活动倒计时与开场",
+        "预告片式字卡",
+        "卡点快剪",
+        "课程与产品的一句话主张"
+      ],
+      "skill": "skills/text-flash",
+      "examples": [
+        "skills/text-flash/examples/xianzaijiukaishi"
       ]
     },
     {
@@ -2314,24 +2413,74 @@
       "id": "colored-pencil",
       "order": 94,
       "name": "彩铅科普",
+      "name_en": "Colored Pencil Explainer",
       "category": "shouhui",
       "categoryName": "手绘绘画",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
-        "canvas2d"
+        "canvas2d",
+        "drymedia"
+      ],
+      "keywords": [
+        "彩铅",
+        "彩色铅笔",
+        "科普",
+        "自然笔记",
+        "图鉴",
+        "植物",
+        "手绘",
+        "标注",
+        "colored pencil",
+        "nature journal"
+      ],
+      "best_for": [
+        "自然笔记",
+        "科普图鉴",
+        "植物与动物的结构讲解",
+        "儿童科学",
+        "生活小知识"
+      ],
+      "skill": "skills/colored-pencil",
+      "examples": [
+        "skills/colored-pencil/examples/yilizhongzi"
       ]
     },
     {
       "id": "sketchnote",
       "order": 95,
       "name": "视觉笔记",
+      "name_en": "Sketchnote",
       "category": "shouhui",
       "categoryName": "手绘绘画",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "canvas2d"
+      ],
+      "keywords": [
+        "视觉笔记",
+        "手绘笔记",
+        "读书笔记",
+        "会议记录",
+        "知识卡片",
+        "图标",
+        "火柴人",
+        "荧光笔",
+        "sketchnote",
+        "visual notes"
+      ],
+      "best_for": [
+        "读书笔记",
+        "会议纪要",
+        "方法清单",
+        "知识卡片",
+        "流程与步骤",
+        "课程小结"
+      ],
+      "skill": "skills/sketchnote",
+      "examples": [
+        "skills/sketchnote/examples/shuigehaojiao"
       ]
     },
     {
@@ -2796,24 +2945,73 @@
       "id": "caption-news",
       "order": 121,
       "name": "字幕新闻",
+      "name_en": "Caption News",
       "category": "xinxi",
       "categoryName": "信息叙事",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
-        "canvas2d"
+        "canvas2d",
+        "svg-gsap"
+      ],
+      "keywords": [
+        "字幕新闻",
+        "短新闻",
+        "静音",
+        "大字幕",
+        "社交媒体",
+        "资讯",
+        "快讯",
+        "扁平插画",
+        "caption",
+        "news"
+      ],
+      "best_for": [
+        "社交媒体快讯",
+        "民生与政务通知",
+        "活动预告",
+        "一分钟读懂类短内容"
+      ],
+      "skill": "skills/caption-news",
+      "examples": [
+        "skills/caption-news/examples/yejiangongjiao"
       ]
     },
     {
       "id": "countdown",
       "order": 122,
       "name": "倒计时分屏",
+      "name_en": "Countdown Split Screen",
       "category": "xinxi",
       "categoryName": "信息叙事",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
-        "canvas2d"
+        "canvas2d",
+        "svg-gsap"
+      ],
+      "keywords": [
+        "倒计时",
+        "榜单",
+        "盘点",
+        "排行",
+        "分屏",
+        "大数字",
+        "清单",
+        "小贴士",
+        "countdown",
+        "split screen"
+      ],
+      "best_for": [
+        "「N 个办法」",
+        "排行榜",
+        "年度盘点",
+        "购物与旅行清单",
+        "知识点速览"
+      ],
+      "skill": "skills/countdown",
+      "examples": [
+        "skills/countdown/examples/shuzhuo"
       ]
     },
     {

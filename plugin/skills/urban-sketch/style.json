@@ -1,0 +1,19 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "urban-sketch",
+  "name": "钢笔淡彩",
+  "name_en": "Urban Sketch",
+  "category": "shouhui",
+  "order": 93,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "canvas2d": "^0.1", "wetmedia": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/urban.js"],
+  "fonts": [{ "family": "Long Cang", "fallback": ["STKaiti", "cursive"] }],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["钢笔淡彩", "速写", "写生", "街景", "城市", "旅行", "淡彩", "钢笔", "urban sketch", "pen and wash"],
+  "qc": { "whitespace_min": 0.2, "paper": "#F6F2E7", "paper_tol": 22, "diff_max": 28, "cuts_max": 0, "skip_start": 0.5 }
+}

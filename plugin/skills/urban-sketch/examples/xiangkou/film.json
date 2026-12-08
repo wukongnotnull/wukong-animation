@@ -1,0 +1,23 @@
+{
+  "title": "巷口",
+  "style": "urban-sketch",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 93,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4, "size": "全景", "note": "空纸上钢笔线勾出巷口的房子与电线" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "中景", "note": "墙面与遮阳棚刷上淡彩" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.5, "size": "特写", "note": "窗台上一盆花的点彩" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 4, "size": "全景", "note": "天空一抹蓝，角落写上日期与地名" }
+  ],
+  "cues": { "落款": [13.6, 14.7] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15.5 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "xiangkou" }
+}

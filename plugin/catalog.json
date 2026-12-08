@@ -4,7 +4,7 @@
     "done": 42,
     "total": 72,
     "extended": {
-      "done": 19,
+      "done": 20,
       "total": 68
     }
   },
@@ -3063,12 +3063,36 @@
       "id": "lidar-survey",
       "order": 133,
       "name": "激光点云",
+      "name_en": "LiDAR Survey",
       "category": "caizhi",
       "categoryName": "材质 3D",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
-        "webgl"
+        "canvas2d"
+      ],
+      "keywords": [
+        "激光雷达",
+        "点云",
+        "三维扫描",
+        "测绘",
+        "数字孪生",
+        "文物保护",
+        "工程",
+        "科技",
+        "lidar",
+        "point cloud"
+      ],
+      "best_for": [
+        "测绘与工程",
+        "文物与古建数字化",
+        "数字孪生与智慧城市",
+        "自动驾驶感知",
+        "地质与林业调查"
+      ],
+      "skill": "skills/lidar-survey",
+      "examples": [
+        "skills/lidar-survey/examples/guqiao"
       ]
     },
     {

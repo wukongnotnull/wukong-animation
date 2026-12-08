@@ -1,0 +1,23 @@
+{
+  "title": "古桥",
+  "style": "lidar-survey",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 72,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 3.5, "size": "全景", "note": "黑暗里扫描仪启动，点云一圈圈扫出河岸" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "近景", "note": "扫到古桥：拱券、桥面、栏板一点点浮现" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.5, "size": "中景", "note": "绕到桥侧，测出跨度与拱高" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 4, "size": "全景", "note": "升高俯瞰整座桥与两岸，片名" }
+  ],
+  "cues": {},
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "guqiao" }
+}

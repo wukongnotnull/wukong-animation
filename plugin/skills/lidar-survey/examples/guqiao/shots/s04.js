@@ -1,0 +1,2 @@
+// s04 —— 升高俯瞰，片名
+wk.shot({ render(ctx, t, s) { const F = wk.film, C = F.cams(s.gt); F.scene(ctx, s, F.blend(C.side, C.top, wk.seg(t, 0, 2.6, 'sineInOut'))); const u = s.u; wk.lidar.title(ctx, '激光点云', { x: 70 * u, y: 0.84 * s.H, size: 64 * u, alpha: wk.seg(t, 2.2, 3.0) }); wk.lidar.title(ctx, '一座古桥，一百二十八万个点', { x: 70 * u, y: 0.91 * s.H, size: 28 * u, weight: '400', color: wk.lidar.palette.hudDim, alpha: wk.seg(t, 2.6, 3.4) }); } });

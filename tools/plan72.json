@@ -153,7 +153,7 @@
     ["data-physical", "实体数据", "caizhi", "browser", ["three"]],
     ["dark-documentary", "暗调纪录", "dianying", "browser", ["canvas2d", "film-post"]],
     ["isometric-book", "等距绘本", "katong", "browser", ["three"]],
-    ["lidar-survey", "激光点云", "caizhi", "browser", ["webgl"]],
+    ["lidar-survey", "激光点云", "caizhi", "browser", ["canvas2d"]],
     ["microscope", "显微镜", "caizhi", "browser", ["webgl"]],
     ["pip-simulation", "画中画模拟", "xinxi", "browser", ["canvas2d"]],
     ["satellite-briefing", "卫星简报", "xinxi", "browser", ["webgl"]],

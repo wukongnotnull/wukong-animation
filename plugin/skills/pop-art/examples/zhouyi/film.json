@@ -1,0 +1,23 @@
+{
+  "title": "周一早晨",
+  "style": "pop-art",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 79,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4, "size": "特写", "note": "闹钟特写：放射线背景上网点铺开，爆炸框「叮铃铃」弹出" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "中景", "note": "一只手从右上角拍下闹钟，爆炸框与「啪！」" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.5, "size": "近景", "note": "咖啡杯冒热气，黄网点从杯子向外铺开，旁白框「七点零一分。」" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "全景", "note": "窗外的太阳，背影说「早！」，旁白框「周一早晨」，定格" }
+  ],
+  "cues": { "啪": [5.6, 5.9], "早": [12.7, 13.1] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "zhouyi" }
+}

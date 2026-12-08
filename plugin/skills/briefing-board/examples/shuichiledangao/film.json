@@ -1,0 +1,23 @@
+{
+  "title": "谁吃了蛋糕",
+  "style": "briefing-board",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 72,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 3.5, "size": "中景", "note": "空板上钉上「现场」照片：少了一块的蛋糕，便签与问号" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4.5, "size": "全景", "note": "拉开看整块板：三张嫌疑人照片、便签、平面图，红线连到三人" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.5, "size": "特写", "note": "推近：钉上奶油爪印的证物照片，红线从现场拉过来" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 4, "size": "全景", "note": "拉回全貌：红线从爪印连到猫，红笔圈出猫" }
+  ],
+  "cues": { "钉现场": [0.3, 0.75], "钉便签": [1.9, 2.35], "钉猫": [4.6, 5.05], "钉小孩": [5.0, 5.45], "钉爸爸": [5.4, 5.85], "拉线": [6.6, 7.8], "钉证物": [8.8, 9.24], "拉证物线": [10.1, 10.85], "拉猫线": [12.8, 13.5], "圈出": [13.4, 14.2] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15.5 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "shuichiledangao" }
+}

@@ -1,0 +1,23 @@
+{
+  "title": "三秒抢答",
+  "style": "game-show",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 106,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 3.5, "size": "全景", "note": "舞台光束里弹出节目名「三秒抢答」，跑马灯按拍跑动" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "中景", "note": "题目卡与四个选项按拍出现，倒计时圆环转动" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.5, "size": "近景", "note": "锁定「B」，按钮高亮；时间到，揭晓答对" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 4, "size": "全景", "note": "分数牌翻到 100，彩带与星星爆开，定格" }
+  ],
+  "cues": { "片名": [1.0, 2.0], "锁定": [8.5, 8.85], "时间到": [9.5, 9.8], "揭晓": [10.0, 10.5], "翻牌": [11.5, 12.0], "彩带": [12.0, 14.0] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "sanmiao" }
+}

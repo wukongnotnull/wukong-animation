@@ -1,0 +1,22 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "game-show",
+  "name": "节奏综艺",
+  "name_en": "Game Show",
+  "category": "youxi",
+  "order": 106,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "canvas2d": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/gameshow.js"],
+  "fonts": [
+    { "family": "Noto Sans SC", "fallback": ["PingFang SC", "Heiti SC", "sans-serif"] },
+    { "family": "Inter", "fallback": ["Helvetica Neue", "Arial", "sans-serif"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["综艺", "答题", "抢答", "闯关", "跑马灯", "霓虹", "倒计时", "记分板", "彩带", "节拍", "game show", "quiz", "marquee"],
+  "qc": { "diff_max": 32, "cuts_max": 0, "skip_start": 0.5 }
+}

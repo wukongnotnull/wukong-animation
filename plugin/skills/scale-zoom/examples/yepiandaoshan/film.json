@@ -1,0 +1,23 @@
+{
+  "title": "从一片叶子到一座山",
+  "style": "scale-zoom",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 83,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 3.8, "size": "大特写", "note": "叶脉：叶面上的网眼与气孔，镜头开始拉远" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 3.7, "size": "特写", "note": "叶子：整片叶子缩进一根树枝" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 2.9, "size": "中景", "note": "树：树枝缩进一棵树，树脚下是草" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 2.1, "size": "全景", "note": "林子：一棵树缩进一片林子" },
+    { "id": "s05", "file": "shots/s05.js", "duration": 3.5, "size": "大远景", "note": "山：林子缩成山坡上的一块，停住" }
+  ],
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 16 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "yepiandaoshan" }
+}

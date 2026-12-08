@@ -72,7 +72,7 @@
     ["road-movie", "公路片", "dianying", "browser", ["three", "film-post"]],
 
     ["glass", "玻璃折射", "caizhi", "browser", ["canvas2d", "webgl"]],
-    ["liquid-metal", "液态金属", "caizhi", "browser", ["webgl"]],
+    ["liquid-metal", "液态金属", "caizhi", "browser", ["canvas2d", "webgl"]],
     ["felt", "毛毡", "caizhi", "browser", ["three"]],
     ["origami", "折纸", "caizhi", "browser", ["three"]],
     ["particles", "粒子", "caizhi", "browser", ["webgl", "particles"]],

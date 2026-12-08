@@ -1,7 +1,7 @@
 {
   "_generated": "由 tools/build-catalog.mjs 生成，请勿手改",
   "progress": {
-    "done": 38,
+    "done": 39,
     "total": 72,
     "extended": {
       "done": 16,
@@ -1607,12 +1607,36 @@
       "id": "liquid-metal",
       "order": 56,
       "name": "液态金属",
+      "name_en": "Liquid Metal",
       "category": "caizhi",
       "categoryName": "材质 3D",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
+        "canvas2d",
         "webgl"
+      ],
+      "keywords": [
+        "液态金属",
+        "水银",
+        "铬",
+        "镜面",
+        "融合",
+        "流动",
+        "科技",
+        "高级感",
+        "liquid metal",
+        "chrome"
+      ],
+      "best_for": [
+        "品牌标识演绎",
+        "科技与汽车类片头",
+        "高级感的产品预告",
+        "「融合」「汇聚」「流动」这类抽象概念"
+      ],
+      "skill": "skills/liquid-metal",
+      "examples": [
+        "skills/liquid-metal/examples/huiliu"
       ]
     },
     {

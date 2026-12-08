@@ -1,0 +1,23 @@
+{
+  "title": "分裂",
+  "style": "microscope",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 72,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 3.5, "size": "全景", "note": "目镜视野从模糊对焦到清晰：一片染色细胞" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "近景", "note": "倍率换到 ×400，对准中间一个细胞，标出细胞核与胞膜" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.5, "size": "特写", "note": "染色体排成一线，细胞从中间缢开" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 4, "size": "全景", "note": "退回 ×100，一个变成两个，片名" }
+  ],
+  "cues": { "换倍率": [3.6, 3.9] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "fenlie" }
+}

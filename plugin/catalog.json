@@ -4,7 +4,7 @@
     "done": 42,
     "total": 72,
     "extended": {
-      "done": 16,
+      "done": 17,
       "total": 68
     }
   },
@@ -3075,12 +3075,35 @@
       "id": "microscope",
       "order": 134,
       "name": "显微镜",
+      "name_en": "Microscope",
       "category": "caizhi",
       "categoryName": "材质 3D",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "webgl"
+      ],
+      "keywords": [
+        "显微镜",
+        "细胞",
+        "染色",
+        "生物",
+        "医学",
+        "科普",
+        "实验室",
+        "微观",
+        "microscope",
+        "cell"
+      ],
+      "best_for": [
+        "生物与医学科普",
+        "实验室与研发",
+        "健康与制药品牌",
+        "「微观世界」「细节」等概念"
+      ],
+      "skill": "skills/microscope",
+      "examples": [
+        "skills/microscope/examples/fenlie"
       ]
     },
     {

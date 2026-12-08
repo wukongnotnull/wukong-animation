@@ -1,0 +1,22 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "particles",
+  "name": "粒子",
+  "name_en": "Particles",
+  "category": "caizhi",
+  "order": 59,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "canvas2d": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/particle.js"],
+  "fonts": [
+    { "family": "Noto Sans SC", "fallback": ["PingFang SC", "sans-serif"] },
+    { "family": "JetBrains Mono", "fallback": ["Menlo", "monospace"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["粒子", "聚合", "爆散", "星云", "科技", "片头", "Logo 演绎", "发布会", "数据", "形变", "particles", "tech"],
+  "qc": { "diff_max": 12, "cuts_max": 0, "paper": "#06122A", "paper_tol": 36, "whitespace_min": 0.55, "accent": "#FFB54A", "accent_tol": 60, "accent_max": 0.03, "skip_start": 0.5 }
+}

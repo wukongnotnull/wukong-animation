@@ -1,0 +1,23 @@
+{
+  "title": "点亮",
+  "style": "particles",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 59,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4, "size": "全景", "note": "黑暗中散乱的粒子缓慢漂浮" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "中景", "note": "粒子聚成一个灯泡轮廓" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.5, "size": "近景", "note": "灯泡亮起，粒子爆散成旋转的星云" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 4, "size": "全景", "note": "星云收拢成片名「点亮」" }
+  ],
+  "cues": { "聚合": [3.3, 7.0], "点亮": [7.5, 8.3], "爆散": [8.8, 11.6], "收拢": [11.6, 14.6] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15.5 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "dianliang" }
+}

@@ -1,0 +1,23 @@
+{
+  "title": "夜间巡航",
+  "style": "vaporwave",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 45,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4, "size": "全景", "note": "网格地面与切缝落日，片名" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "中景", "note": "石膏柱缓慢旋转，背后棕榈" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.5, "size": "近景", "note": "老式电脑窗口弹出：欢迎回来" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "全景", "note": "窗口最小化，网格继续向远方滚动" }
+  ],
+  "cues": { "片名": [0.6, 1.6], "弹窗": [8.3, 8.7], "点击": [10.35, 10.55], "最小化": [12.4, 13.5] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "yejianxunhang" }
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "paper-lantern",
+  "name": "纸雕灯影",
+  "name_en": "Paper-cut Lightbox",
+  "category": "dongfang",
+  "order": 100,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "canvas2d": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/lantern.js"],
+  "fonts": [
+    { "family": "Ma Shan Zheng", "fallback": ["Noto Serif CJK SC", "STKaiti", "serif"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["纸雕", "灯箱", "纸雕灯", "剪纸", "层叠", "镂空", "景深", "视差", "月夜", "山水", "paper-cut lightbox", "shadow box", "layered paper"],
+  "qc": { "diff_max": 20, "cuts_max": 0, "skip_start": 0.5 }
+}

@@ -1,0 +1,23 @@
+{
+  "title": "月下归舟",
+  "style": "paper-lantern",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 100,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 3.5, "size": "特写", "note": "灯未亮，最前一层的草叶剪影；灯在后面一点点亮起来" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "全景", "note": "前景划过：整只灯箱，灯亮起，层层山水由后往前显现，屋窗亮了" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 4, "size": "中景", "note": "前景划过：镜头横移，层间视差，小船沿水面穿过桥下" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "全景", "note": "前景划过：月亮那一层慢慢变亮，归鸟飞过，底座上的片名亮起" }
+  ],
+  "cues": { "定版": [13.8, 15] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "yuexiaguizhou" }
+}

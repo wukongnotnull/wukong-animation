@@ -1,6 +1,6 @@
 /* 双重曝光 · 风格积木 —— 挂在 wk.dexp 下。依赖 wk.c2d（canvas2d）、wk.post（film-post）。
  * 一张人像的剪影（侧脸或半身）当作窗口，里面叠着另一幅风景。做法和底片叠印一样：
- *   人像层：剪影内部是由深到浅的影调（脸前最深、后脑与肩膀淡到背景色），剪影外是浅底；
+ *   人像层：侧脸、颈肩与长发的剪影（贝塞尔轮廓），内部由深到浅（脸前最深、后脑与长发中灰、发梢与肩膀淡到底色），剪影外是浅底；
  *   风景层：森林、夜海……画在离屏层上，按剪影裁出，以「滤色」（screen）叠到人像上——
  *   人像越暗处风景越清楚，风景越亮处越融进浅底。最后加一层胶片颗粒与漏光。
  * 规则：随机性只来自 seed；所有函数是 t 的纯函数（时间由调用方给出，跨镜头连续的运动用 s.gt）。长度都已乘 s.u。
@@ -19,8 +19,8 @@
     title: '#2B2E33', // 片名
     mist: '#E3E5E1', // 林雾
     pine: ['#A3AEB1', '#84939A', '#5F6F75', '#34413F', '#1B2325'], // 由远到近的林
-    night: '#0F1A33', // 夜空
-    sea: '#0B1426', // 夜海
+    night: '#1C2639', // 夜空（灰蓝）
+    sea: '#1A2233', // 近处的夜海
     moon: '#F3EEDC', // 月
     leak: '#F2A25C', // 漏光
   };
@@ -43,28 +43,138 @@
 
   // ───────────── 剪影 ─────────────
 
-  // 侧脸到肩的轮廓（朝右），1000×1000 的单位框；后脑挽着一个低发髻
-  const PROFILE = [
-    [455, 70], [560, 92], [640, 150], [688, 228], [702, 300], [706, 338], [700, 362], [722, 398], [752, 440], [758, 458], [738, 472], [716, 482],
-    [722, 500], [732, 516], [718, 530], [710, 542], [724, 558], [718, 578], [700, 598], [706, 622], [714, 650], [694, 680], [654, 700], [612, 716],
-    [596, 760], [594, 820], [610, 880], [660, 930], [760, 970], [860, 1000], [140, 1000], [168, 930], [236, 868], [300, 820], [318, 770],
-    [300, 724], [232, 702], [188, 650], [196, 586], [246, 548], [262, 500], [248, 420], [256, 320], [296, 214], [362, 122],
+  // 1000×1000 的单位框，朝右。每段是三次贝塞尔 [c1x, c1y, c2x, c2y, x, y]，两个数为直线。
+  // 脸、颈、肩：额 → 眉骨 → 鼻 → 唇 → 下巴 → 颈 → 肩，后脑与颈后被头发盖住。
+  const BODY = [[640, 150],
+    [680, 185, 700, 240, 706, 300], // 额
+    [709, 318, 712, 333, 704, 349], // 眉骨 → 鼻根
+    [716, 382, 748, 424, 761, 447], // 鼻梁 → 鼻尖
+    [767, 459, 757, 471, 742, 472], // 鼻尖下
+    [734, 473, 727, 478, 726, 487], // 鼻底
+    [729, 497, 741, 503, 742, 514], // 上唇
+    [742, 522, 733, 527, 727, 530], // 唇缝
+    [735, 537, 739, 549, 731, 560], // 下唇
+    [721, 570, 714, 579, 716, 593], // 唇下
+    [720, 615, 716, 641, 697, 652], // 下巴
+    [676, 665, 646, 668, 624, 678], // 下颌底
+    [608, 691, 603, 723, 604, 761], // 喉
+    [605, 803, 613, 843, 630, 871], // 颈前
+    [682, 919, 780, 961, 890, 1000], // 肩前
+    [120, 1000],
+    [160, 940, 236, 884, 316, 846], // 背
+    [346, 806, 356, 750, 350, 700], // 颈后
+    [300, 640, 238, 520, 252, 390], // 后脑
+    [272, 250, 400, 142, 640, 150],
+  ];
+  // 长发：额上的发际蓬起，盖过头顶与后脑，从颈后垂下，被风吹向身后，分成三绺。
+  const HAIR = [[676, 200],
+    [668, 136, 616, 86, 536, 72],
+    [436, 58, 318, 96, 258, 178],
+    [208, 248, 190, 336, 192, 428],
+    [194, 520, 178, 604, 156, 684],
+    [136, 762, 96, 822, 44, 872], // 发绺一
+    [92, 852, 128, 830, 158, 800],
+    [148, 862, 118, 912, 78, 952], // 发绺二
+    [138, 928, 188, 884, 214, 834],
+    [220, 884, 214, 934, 194, 978], // 发绺三
+    [252, 932, 300, 872, 332, 830],
+    [352, 790, 364, 720, 384, 660],
+    [520, 420],
+  ];
+  // 飘出的细发：[起点, c1, c2, 终点, 根部宽]（单位框）
+  const STRANDS = [
+    [[420, 84], [370, 82], [318, 100], [284, 128], 2.4], // 头顶贴着发顶翘起的一根
+    [[330, 120], [290, 120], [252, 140], [224, 172], 2.4],
+    [[196, 330], [150, 350], [120, 330], [70, 372], 4], // 后脑被风吹出的几缕
+    [[186, 540], [130, 560], [100, 600], [30, 612], 5],
+    [[164, 660], [110, 710], [60, 720], [-20, 770], 6],
+    [[100, 840], [50, 872], [20, 880], [-40, 930], 5],
+    [[120, 910], [90, 950], [60, 968], [16, 1004], 4],
   ];
 
+  function bezPath(segs, map) {
+    const p = new Path2D(), [x0, y0] = map(...segs[0]);
+    p.moveTo(x0, y0);
+    for (let i = 1; i < segs.length; i++) {
+      const g = segs[i];
+      if (g.length === 2) p.lineTo(...map(g[0], g[1]));
+      else p.bezierCurveTo(...map(g[0], g[1]), ...map(g[2], g[3]), ...map(g[4], g[5]));
+    }
+    p.closePath();
+    return p;
+  }
+  const bez = (a, b, c, d, q) => { const m = 1 - q; return m * m * m * a + 3 * m * m * q * b + 3 * m * q * q * c + q * q * q * d; };
+
   /**
-   * 剪影的点列（平滑后，缓存）。box：x, y 为单位框左上角，h 为单位框边长（像素）。
-   * 同时返回几个特征点：eye（闭着的眼）、brow、nose、chin、nape。
+   * 剪影（缓存）。box：x, y 为单位框左上角，h 为单位框边长（像素）。
+   * body 为脸到肩的路径，hair 为长发的路径（均为 Path2D，贝塞尔）；另给几个特征点。
    * @param {{x:number, y:number, h:number}} box
-   * @returns {{pts:number[][], eye:number[], nose:number[], chin:number[], crown:number[], nape:number[], front:number, back:number, map:(x:number,y:number)=>number[]}}
+   * @returns {{body:Path2D, hair:Path2D, eye:number[], nose:number[], chin:number[], crown:number[], nape:number[], front:number, back:number, map:(x:number,y:number)=>number[], k:number}}
    */
   D.profile = function (box) {
     const key = `${box.x}:${box.y}:${box.h}`;
     D._prof = D._prof || {};
     if (D._prof[key]) return D._prof[key];
     const k = box.h / 1000, map = (x, y) => [box.x + x * k, box.y + y * k];
-    const ring = PROFILE.map(([x, y]) => map(x, y));
-    const sm = C.smoothPath([...ring, ring[0], ring[1]], 3).pts;
-    return (D._prof[key] = { pts: sm, eye: map(642, 336), nose: map(756, 452), chin: map(712, 650), crown: map(455, 70), nape: map(300, 724), front: map(740, 0)[0], back: map(190, 0)[0], map, k });
+    return (D._prof[key] = {
+      body: bezPath(BODY, map), hair: bezPath(HAIR, map),
+      eye: map(648, 338), nose: map(761, 447), chin: map(697, 652), crown: map(536, 72), nape: map(350, 700),
+      front: map(760, 0)[0], back: map(60, 0)[0], map, k,
+    });
+  };
+
+  /**
+   * 飘出的细发：一根根由根部渐细的弧，末端随风缓慢摆动（t 为全片时间）。画在当前变换下。
+   * @param {CanvasRenderingContext2D} g
+   * @param {ReturnType<typeof D.profile>} pr
+   * @param {number} t
+   */
+  D.strands = function (g, pr, t) {
+    STRANDS.forEach(([a, c1, c2, d, w0], i) => {
+      const sw = Math.sin(t * 0.8 + i * 1.7), sx = 4 * sw, sy = 7 * sw;
+      const P = [a, [c1[0] + sx * 0.3, c1[1] + sy * 0.3], [c2[0] + sx * 0.6, c2[1] + sy * 0.6], [d[0] + sx, d[1] + sy]];
+      const n = 22, L = [], R = [];
+      for (let j = 0; j <= n; j++) {
+        const q = j / n, x = bez(P[0][0], P[1][0], P[2][0], P[3][0], q), y = bez(P[0][1], P[1][1], P[2][1], P[3][1], q);
+        const q2 = Math.min(1, q + 0.01), x2 = bez(P[0][0], P[1][0], P[2][0], P[3][0], q2), y2 = bez(P[0][1], P[1][1], P[2][1], P[3][1], q2);
+        const q1 = Math.max(0, q - 0.01), x1 = bez(P[0][0], P[1][0], P[2][0], P[3][0], q1), y1 = bez(P[0][1], P[1][1], P[2][1], P[3][1], q1);
+        const len = Math.hypot(x2 - x1, y2 - y1) || 1, nx = -(y2 - y1) / len, ny = (x2 - x1) / len, hw = (w0 * Math.pow(1 - q, 0.9) + 0.35) / 2;
+        L.push(pr.map(x + nx * hw, y + ny * hw));
+        R.push(pr.map(x - nx * hw, y - ny * hw));
+      }
+      g.fill(pathOf([...L, ...R.reverse()]));
+    });
+  };
+
+  /**
+   * 剪影遮罩（每帧一张）：脸与肩 + 长发与细发；头发朝发梢（左下）渐隐。view 为取景变换。
+   * @param {{W:number,H:number}} s
+   * @param {ReturnType<typeof D.profile>} pr
+   * @param {number} t 全片时间（细发摆动）
+   * @param {Function} [view]
+   * @returns {HTMLCanvasElement}
+   */
+  D.mask = function (s, pr, t, view) {
+    const hl = layer('hair', s.W, s.H), h = hl.ctx;
+    if (view) view(h);
+    h.fillStyle = '#000';
+    h.fill(pr.hair);
+    D.strands(h, pr, t);
+    const [ax, ay] = pr.map(330, 640), [bx, by] = pr.map(60, 960), fade = h.createLinearGradient(ax, ay, bx, by);
+    fade.addColorStop(0, 'rgba(0,0,0,1)');
+    fade.addColorStop(0.35, 'rgba(0,0,0,0.85)');
+    fade.addColorStop(1, 'rgba(0,0,0,0)');
+    h.globalCompositeOperation = 'destination-in';
+    h.fillStyle = fade;
+    const [rx0, ry0] = pr.map(-600, -400), [rx1, ry1] = pr.map(1600, 1400);
+    h.fillRect(rx0, ry0, rx1 - rx0, ry1 - ry0);
+    const ml = layer('mask', s.W, s.H), m = ml.ctx;
+    if (view) view(m);
+    m.fillStyle = '#000';
+    m.fill(pr.body);
+    m.setTransform(1, 0, 0, 1, 0, 0);
+    m.drawImage(hl.canvas, 0, 0);
+    return ml.canvas;
   };
 
   /** 浅底（缓存）：暖白，四周略深。 */
@@ -80,63 +190,104 @@
   };
 
   /**
-   * 人像影调：剪影内由脸前的深色过渡到后脑、肩膀的浅色（接近底色），k 0..1 为浮现程度。
+   * 人像影调：剪影内由脸前的深色过渡到后脑与长发的中灰，肩膀往下淡到底色；k 0..1 为浮现程度。
+   * 画在整张画布上（不受 ctx 当前变换影响），取景由 view 给出。
    * @param {CanvasRenderingContext2D} ctx
    * @param {{W:number,H:number,u:number}} s
    * @param {ReturnType<typeof D.profile>} pr
-   * @param {{k?:number}} [o]
+   * @param {{k?:number, view?:Function, mask?:HTMLCanvasElement, t?:number}} [o]
    */
   D.portrait = function (ctx, s, pr, o = {}) {
     const k = wk.clamp(o.k ?? 1);
     if (k <= 0) return;
-    const path = pathOf(pr.pts);
-    ctx.save();
-    ctx.clip(path);
-    ctx.globalAlpha = k;
-    const g1 = ctx.createLinearGradient(pr.front, 0, pr.back, 0);
+    const mask = o.mask || D.mask(s, pr, o.t ?? 0, o.view);
+    const l = layer('tone', s.W, s.H), g = l.ctx;
+    if (o.view) o.view(g);
+    const g1 = g.createLinearGradient(pr.front, 0, pr.back, 0);
     g1.addColorStop(0, P.portrait);
-    g1.addColorStop(0.45, '#3A3D42');
-    g1.addColorStop(0.8, '#8F8C88');
-    g1.addColorStop(1, P.ground);
-    ctx.fillStyle = g1;
-    ctx.fillRect(0, 0, s.W, s.H);
-    // 肩膀往下淡到底色；颈侧一点暗
+    g1.addColorStop(0.4, '#33363B');
+    g1.addColorStop(0.75, '#5C5E62');
+    g1.addColorStop(1, '#8A8885');
+    g.fillStyle = g1;
+    const [rx0, ry0] = pr.map(-600, -400), [rx1, ry1] = pr.map(1600, 1400);
+    g.fillRect(rx0, ry0, rx1 - rx0, ry1 - ry0);
+    // 肩膀往下淡到底色
     const [, yb] = pr.map(0, 850), [, ye] = pr.map(0, 1000);
-    const g2 = ctx.createLinearGradient(0, yb, 0, ye);
+    const g2 = g.createLinearGradient(0, yb, 0, ye);
     g2.addColorStop(0, C.rgba(P.ground, 0));
     g2.addColorStop(1, C.rgba(P.ground, 0.95));
-    ctx.fillStyle = g2;
-    ctx.fillRect(0, yb, s.W, ye - yb + 4);
+    g.fillStyle = g2;
+    g.fillRect(rx0, yb, rx1 - rx0, ry1 - yb);
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.globalCompositeOperation = 'destination-in';
+    g.drawImage(mask, 0, 0);
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = k;
+    ctx.drawImage(l.canvas, 0, 0);
     ctx.restore();
   };
 
   /**
-   * 叠印：把 draw(g) 画出的风景裁进剪影，以滤色叠到人像上。k 0..1 为风景的显影程度。
+   * 叠印：把 draw(g) 画出的风景裁进剪影（含头发），以滤色叠到人像上。k 0..1 为风景的显影程度。
    * view 为取景变换（风景与人像同在画内坐标）。
    * @param {CanvasRenderingContext2D} ctx
    * @param {{W:number,H:number,u:number}} s
    * @param {ReturnType<typeof D.profile>} pr
    * @param {(g:CanvasRenderingContext2D)=>void} draw
-   * @param {{k?:number, view?:Function, feather?:number}} [o] feather 剪影边缘羽化（像素）
+   * @param {{k?:number, view?:Function, feather?:number, mask?:HTMLCanvasElement, t?:number}} [o] feather 剪影边缘羽化（像素）
    */
   D.expose = function (ctx, s, pr, draw, o = {}) {
     const k = wk.clamp(o.k ?? 1);
     if (k <= 0) return;
+    const mask = o.mask || D.mask(s, pr, o.t ?? 0, o.view);
     const l = layer('scene', s.W, s.H), g = l.ctx;
     g.save();
     if (o.view) o.view(g);
     draw(g);
-    g.globalCompositeOperation = 'destination-in';
-    g.fillStyle = '#000';
-    if (o.feather) g.filter = `blur(${o.feather}px)`;
-    g.fill(pathOf(pr.pts));
     g.restore();
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.globalCompositeOperation = 'destination-in';
+    if (o.feather) g.filter = `blur(${o.feather}px)`;
+    g.drawImage(mask, 0, 0);
+    g.filter = 'none';
     ctx.save();
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.globalCompositeOperation = 'screen';
     ctx.globalAlpha = k;
     ctx.drawImage(l.canvas, 0, 0);
     ctx.restore();
+  };
+
+  /**
+   * 潮汐式叠化：先画 drawA，drawB 从内景底部向上漫过（边缘柔和），k 0..1。两幅在过程中都看得清。
+   * @param {CanvasRenderingContext2D} g 已带取景变换的离屏层
+   * @param {{W:number,H:number}} s
+   * @param {{x0:number, x1:number, y0:number, y1:number}} b
+   * @param {number} k
+   * @param {(g:CanvasRenderingContext2D)=>void} drawA
+   * @param {(g:CanvasRenderingContext2D)=>void} drawB
+   * @param {{soft?:number}} [o] soft 柔边占内景高度的比例
+   */
+  D.tide = function (g, s, b, k, drawA, drawB, o = {}) {
+    if (k <= 0) return drawA(g);
+    if (k >= 1) return drawB(g);
+    drawA(g);
+    const l = layer('tide', s.W, s.H), h = l.ctx, m = g.getTransform();
+    h.setTransform(m);
+    drawB(h);
+    const hh = b.y1 - b.y0, soft = hh * (o.soft ?? 0.35), e = wk.lerp(b.y1 + soft, b.y0, k), gr = h.createLinearGradient(0, e - soft, 0, e);
+    gr.addColorStop(0, 'rgba(0,0,0,0)');
+    gr.addColorStop(1, 'rgba(0,0,0,1)');
+    h.globalCompositeOperation = 'destination-in';
+    h.fillStyle = gr;
+    h.fillRect(b.x0 - hh, b.y0 - hh, b.x1 - b.x0 + 2 * hh, 3 * hh);
+    g.save();
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.globalAlpha = 1;
+    g.globalCompositeOperation = 'source-over';
+    g.drawImage(l.canvas, 0, 0);
+    g.restore();
   };
 
   /** 闭着的眼：一道上眼睑的弧与几根睫毛（画在叠印之后，很淡）。 */
@@ -235,13 +386,13 @@
   D.forest = function (g, s, t, b) {
     const u = s.u, w = b.x1 - b.x0, h = b.y1 - b.y0;
     const sky = g.createLinearGradient(0, b.y0, 0, b.y0 + h * 0.55);
-    sky.addColorStop(0, '#F1EFEA');
-    sky.addColorStop(0.5, '#C9D0D0');
-    sky.addColorStop(1, '#A4B0B2');
+    sky.addColorStop(0, '#D8DCD9');
+    sky.addColorStop(0.5, '#C3CBCB');
+    sky.addColorStop(1, '#A0ACAE');
     g.fillStyle = sky;
     g.fillRect(b.x0, b.y0, w, h);
     const sun = g.createRadialGradient(b.x0 + w * 0.62, b.y0 + h * 0.18, 0, b.x0 + w * 0.62, b.y0 + h * 0.18, h * 0.3);
-    sun.addColorStop(0, 'rgba(255,250,236,0.9)');
+    sun.addColorStop(0, 'rgba(255,250,236,0.6)');
     sun.addColorStop(1, 'rgba(255,250,236,0)');
     g.fillStyle = sun;
     g.fillRect(b.x0, b.y0, w, h);
@@ -272,65 +423,115 @@
   };
 
   /**
-   * 夜海与月：深蓝的夜空与星、半空的月与光晕、远处一道海平线、海面的波纹与月光碎影。
+   * 夜海与月：灰蓝的夜空与星点、带两层光晕的月、海平线上的薄雾与岬角；
+   * 海面由远到近几层涌浪（越近越深、浪脊有浅色反光），波光短线，月下一条竖向的亮带与碎影。
    * @param {CanvasRenderingContext2D} g
    * @param {{W:number,H:number,u:number}} s
    * @param {number} t 全片时间（秒）
    * @param {{x0:number, x1:number, y0:number, y1:number}} b
-   * @param {{moon?:number[], horizon?:number, rise?:number}} [o] moon 月的位置（比例，相对 b），rise 月升的进度 0..1
+   * @param {{moon?:number[], horizon?:number, rise?:number}} [o] moon 月的位置（比例，相对 b），horizon 海平线（比例），rise 月升的进度 0..1
    */
   D.nightSea = function (g, s, t, b, o = {}) {
-    const u = s.u, w = b.x1 - b.x0, h = b.y1 - b.y0, hz = b.y0 + h * (o.horizon ?? 0.56);
+    const u = s.u, w = b.x1 - b.x0, h = b.y1 - b.y0, hz = b.y0 + h * (o.horizon ?? 0.5), sh = b.y1 - hz;
+    g.save();
     const sky = g.createLinearGradient(0, b.y0, 0, hz);
-    sky.addColorStop(0, '#0A1228');
-    sky.addColorStop(0.7, P.night);
-    sky.addColorStop(1, '#2C3C5E');
+    sky.addColorStop(0, P.night);
+    sky.addColorStop(0.6, '#2B3750');
+    sky.addColorStop(1, '#5D6982');
     g.fillStyle = sky;
     g.fillRect(b.x0, b.y0, w, hz - b.y0 + 1);
+    const [mx, my] = o.moon || [0.5, 0.24], rise = o.rise ?? 1;
+    const mR = h * 0.042, mX = b.x0 + w * mx, mY = b.y0 + h * my + (1 - wk.ease.sineOut(rise)) * h * 0.05;
+    // 星点：避开月的光晕，少数几颗大一点、带十字微光
     const r = wk.rng(71);
-    for (let i = 0; i < 90; i++) {
-      const x = b.x0 + r() * w, y = b.y0 + r() * (hz - b.y0) * 0.9, tw = 0.5 + 0.5 * Math.sin(t * r.range(1, 2.5) + i), sz = r.range(1.2, 3) * u;
-      g.fillStyle = `rgba(245,245,255,${0.5 + 0.5 * tw * r()})`;
-      g.fillRect(x, y, sz, sz);
+    for (let i = 0; i < 110; i++) {
+      const x = b.x0 + r() * w, y = b.y0 + r() * (hz - b.y0) * 0.82, a0 = r.range(0.35, 0.85), sp = r.range(0.8, 2), big = i % 9 === 0;
+      if (Math.hypot(x - mX, y - mY) < mR * 3.2) continue;
+      const a = a0 * (0.7 + 0.3 * Math.sin(t * sp + i));
+      g.fillStyle = `rgba(236,238,246,${a})`;
+      const rr = (big ? 2.2 : r.range(0.9, 1.6)) * u;
+      g.beginPath(); g.arc(x, y, rr, 0, TAU); g.fill();
+      if (big) { g.fillStyle = `rgba(236,238,246,${a * 0.5})`; g.fillRect(x - rr * 3.5, y - 0.4 * u, rr * 7, 0.8 * u); g.fillRect(x - 0.4 * u, y - rr * 3.5, 0.8 * u, rr * 7); }
     }
-    const [mx, my0] = o.moon || [0.55, 0.26], rise = o.rise ?? 1;
-    const mX = b.x0 + w * mx, mY = b.y0 + h * my0 + (1 - wk.ease.sineOut(rise)) * h * 0.06, mR = h * 0.055;
-    const halo = g.createRadialGradient(mX, mY, mR * 0.8, mX, mY, mR * 5);
-    halo.addColorStop(0, 'rgba(243,238,220,0.35)');
-    halo.addColorStop(1, 'rgba(243,238,220,0)');
+    // 月：大而淡的光晕 + 贴着月的亮晕 + 月面
+    const halo = g.createRadialGradient(mX, mY, mR, mX, mY, mR * 7);
+    halo.addColorStop(0, 'rgba(236,232,216,0.34)');
+    halo.addColorStop(0.35, 'rgba(236,232,216,0.12)');
+    halo.addColorStop(1, 'rgba(236,232,216,0)');
     g.fillStyle = halo;
     g.fillRect(b.x0, b.y0, w, hz - b.y0);
-    g.fillStyle = P.moon;
+    const corona = g.createRadialGradient(mX, mY, mR * 0.9, mX, mY, mR * 1.9);
+    corona.addColorStop(0, 'rgba(246,242,228,0.5)');
+    corona.addColorStop(1, 'rgba(246,242,228,0)');
+    g.fillStyle = corona;
+    g.beginPath(); g.arc(mX, mY, mR * 1.9, 0, TAU); g.fill();
+    const disc = g.createRadialGradient(mX - mR * 0.3, mY - mR * 0.3, 0, mX, mY, mR);
+    disc.addColorStop(0, '#FAF6EA');
+    disc.addColorStop(1, '#E6E0CC');
+    g.fillStyle = disc;
     g.beginPath(); g.arc(mX, mY, mR, 0, TAU); g.fill();
-    g.fillStyle = 'rgba(180,175,160,0.25)';
-    [[-0.3, -0.2, 0.25], [0.25, 0.15, 0.18], [-0.05, 0.35, 0.12]].forEach(([dx, dy, rr]) => { g.beginPath(); g.arc(mX + dx * mR, mY + dy * mR, rr * mR, 0, TAU); g.fill(); });
-    // 远处一道低低的岬角
+    g.fillStyle = 'rgba(170,166,150,0.22)';
+    [[-0.3, -0.2, 0.25], [0.25, 0.15, 0.18], [-0.05, 0.38, 0.12], [0.35, -0.35, 0.1]].forEach(([dx, dy, rr]) => { g.beginPath(); g.arc(mX + dx * mR, mY + dy * mR, rr * mR, 0, TAU); g.fill(); });
+    // 海平线上的薄雾与远处一道低低的岬角
+    const haze = g.createLinearGradient(0, hz - h * 0.07, 0, hz);
+    haze.addColorStop(0, 'rgba(178,186,204,0)');
+    haze.addColorStop(1, 'rgba(178,186,204,0.3)');
+    g.fillStyle = haze;
+    g.fillRect(b.x0, hz - h * 0.07, w, h * 0.07);
     const n = wk.noise(73), cape = [[b.x0, hz + 1]];
-    for (let i = 0; i <= 20; i++) { const q = i / 20; cape.push([b.x0 + w * 0.5 * q, hz - h * (0.035 * Math.sin(Math.PI * Math.pow(q, 0.8)) + 0.006 * n.n1(q * 9))]); }
-    cape.push([b.x0 + w * 0.5, hz + 1]);
-    g.fillStyle = '#0A1122';
+    for (let i = 0; i <= 24; i++) { const q = i / 24; cape.push([b.x0 + w * 0.42 * q, hz - h * (0.03 * Math.sin(Math.PI * Math.pow(q, 0.8)) + 0.005 * n.n1(q * 9))]); }
+    cape.push([b.x0 + w * 0.42, hz + 1]);
+    g.fillStyle = '#26304A';
     g.fill(pathOf(cape));
+    // 海面底色：近海平线浅、往前变深
     const sea = g.createLinearGradient(0, hz, 0, b.y1);
-    sea.addColorStop(0, '#1C2A48');
+    sea.addColorStop(0, '#56627C');
+    sea.addColorStop(0.3, '#38445E');
     sea.addColorStop(1, P.sea);
     g.fillStyle = sea;
-    g.fillRect(b.x0, hz, w, b.y1 - hz + 10 * u);
-    // 波纹：水平短线，越近越长越稀
+    g.fillRect(b.x0, hz, w, sh + 10 * u);
+    // 涌浪：由远到近 7 层，每层一道起伏的浪脊，脊下压一层深色，脊上一线浅色反光
+    const wn = wk.noise(74);
+    for (let j = 0; j < 7; j++) {
+      const q = (j + 1) / 8, y0 = hz + Math.pow(q, 1.5) * sh, amp = (1.5 + q * 9) * u, len = (60 + q * 200) * u, ph = j * 1.9 + t * (0.25 + q * 0.35);
+      const crest = [];
+      for (let x = b.x0 - 20 * u; x <= b.x1 + 20 * u; x += 8 * u) crest.push([x, y0 + amp * Math.sin(x / len + ph) + amp * 0.6 * wn.n1(x / (len * 2.3) + j * 3)]);
+      g.fillStyle = `rgba(14,20,34,${0.1 + q * 0.1})`;
+      g.fill(pathOf([...crest, [b.x1 + 20 * u, b.y1 + 20 * u], [b.x0 - 20 * u, b.y1 + 20 * u]]));
+      g.strokeStyle = `rgba(200,210,228,${0.24 + 0.2 * (1 - q)})`;
+      g.lineWidth = (0.8 + q * 1.4) * u;
+      g.beginPath(); crest.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.stroke();
+    }
+    // 波光：水平短线，越近越长越稀
     const wr = wk.rng(72);
     g.lineCap = 'round';
-    for (let i = 0; i < 70; i++) {
-      const q = wr() ** 1.6, y = hz + q * (b.y1 - hz), len = (10 + q * 60) * u, x = b.x0 + wr() * w + Math.sin(t * 0.6 + i) * 6 * u;
-      g.strokeStyle = `rgba(160,180,220,${0.22 + 0.2 * (1 - q)})`;
-      g.lineWidth = (0.8 + q * 1.6) * u;
+    for (let i = 0; i < 150; i++) {
+      const q = wr() ** 1.5, y = hz + 3 * u + q * (sh - 3 * u), len = (8 + q * 70) * u, x = b.x0 + wr() * w + Math.sin(t * 0.5 + i) * 6 * u, f = 0.6 + 0.4 * Math.sin(t * wr.range(1, 2.2) + i * 2.1);
+      g.strokeStyle = `rgba(210,218,232,${(0.3 + 0.4 * (1 - q)) * f})`;
+      g.lineWidth = (0.8 + q * 1.8) * u;
       g.beginPath(); g.moveTo(x, y); g.lineTo(x + len, y); g.stroke();
     }
-    // 月光碎影：月下方一条竖向的亮片带，亮片宽窄随时间闪动
-    for (let i = 0; i < 26; i++) {
-      const q = i / 26, y = hz + 4 * u + q * (b.y1 - hz) * 0.8, ww = (8 + q * 50) * u * (0.4 + 0.6 * Math.abs(Math.sin(t * 1.3 + i * 1.9)));
-      g.strokeStyle = `rgba(243,238,220,${0.9 - q * 0.45})`;
-      g.lineWidth = (1.2 + q * 2) * u;
-      g.beginPath(); g.moveTo(mX - ww / 2 + Math.sin(i * 2.3) * q * 20 * u, y); g.lineTo(mX + ww / 2 + Math.sin(i * 2.3) * q * 20 * u, y); g.stroke();
+    // 月光亮带：月正下方一道竖向的柔光（越近越宽），带里一串闪动的碎影
+    g.save();
+    g.translate(mX, hz + sh * 0.45);
+    g.scale(1, (sh * 0.6) / (mR * 2.6));
+    const col = g.createRadialGradient(0, 0, 0, 0, 0, mR * 2.6);
+    col.addColorStop(0, 'rgba(240,236,222,0.4)');
+    col.addColorStop(0.5, 'rgba(240,236,222,0.16)');
+    col.addColorStop(1, 'rgba(240,236,222,0)');
+    g.fillStyle = col;
+    g.beginPath(); g.arc(0, 0, mR * 2.6, 0, TAU); g.fill();
+    g.restore();
+    for (let i = 0; i < 44; i++) {
+      const q = i / 44, y = hz + 3 * u + Math.pow(q, 1.2) * sh * 0.92, ww = (6 + q * 64) * u * (0.35 + 0.65 * Math.abs(Math.sin(t * 1.1 + i * 1.9))), dx = Math.sin(i * 2.3) * (4 + q * 26) * u;
+      g.strokeStyle = `rgba(246,242,228,${0.92 - q * 0.4})`;
+      g.lineWidth = (1.2 + q * 2.4) * u;
+      g.beginPath(); g.moveTo(mX + dx - ww / 2, y); g.lineTo(mX + dx + ww / 2, y); g.stroke();
     }
+    // 海平线
+    g.fillStyle = 'rgba(214,220,232,0.45)';
+    g.fillRect(b.x0, hz - 0.6 * u, w, 1.2 * u);
+    g.restore();
   };
 
   // ───────────── 后期与文字 ─────────────

@@ -1,9 +1,9 @@
-// 全片同一张叠印：浅底上一个朝右的侧脸剪影，剪影里先是雾中松林，后叠化成夜海与月。
+// 全片同一张叠印：浅底上一个朝右的女子侧脸剪影（长发被风吹向身后），剪影里先是雾中松林，后由下往上叠化成夜海与月。
 (function () {
   const D = wk.dexp;
   function parts(s) {
     const pr = D.profile({ x: 0.17 * s.W, y: 0.06 * s.H, h: 0.95 * s.H });
-    const [x0] = pr.map(100, 0), [x1] = pr.map(900, 0), [, y0] = pr.map(0, 0), [, y1] = pr.map(0, 1000);
+    const [x0] = pr.map(-150, 0), [x1] = pr.map(950, 0), [, y0] = pr.map(0, 0), [, y1] = pr.map(0, 1000);
     return { pr, b: { x0, x1, y0, y1 } };
   }
   wk.film = {
@@ -22,13 +22,12 @@
       ctx.save();
       view(ctx);
       D.ground(ctx, s);
-      D.portrait(ctx, s, pr, { k: st.portrait ?? 0 });
       ctx.restore();
+      const mask = D.mask(s, pr, gt, view);
+      D.portrait(ctx, s, pr, { k: st.portrait ?? 0, view, mask });
       const fk = st.forest ?? 0, sk = st.sea ?? 0;
-      D.expose(ctx, s, pr, (g) => {
-        if (sk < 1) { g.globalAlpha = 1; D.forest(g, s, gt, b); }
-        if (sk > 0) { g.globalAlpha = sk; D.nightSea(g, s, gt, b, { moon: [0.56, 0.24], rise: wk.seg(sk, 0.3, 1) }); g.globalAlpha = 1; }
-      }, { k: Math.max(fk, sk), view, feather: 1.5 * u });
+      // 月在后脑偏上（不压额头），月下的亮带落在颈与肩上
+      D.expose(ctx, s, pr, (g) => D.tide(g, s, b, sk, (h) => D.forest(h, s, gt, b), (h) => D.nightSea(h, s, gt, b, { moon: [0.527, 0.24], horizon: 0.5, rise: wk.seg(sk, 0.5, 1) })), { k: Math.max(fk, sk), view, feather: 1.5 * u, mask });
       ctx.save();
       view(ctx);
       D.eye(ctx, pr, { k: st.eye ?? 0, u });

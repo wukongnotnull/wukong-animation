@@ -2,6 +2,6 @@
 wk.shot({
   render(ctx, t, s) {
     const V = wk.film.views(s);
-    wk.film.scene(ctx, s, V.full, { portrait: 1, forest: 1, sea: wk.seg(t, 0.2, 2.4, 'sineInOut'), eye: 1, title: wk.seg(t, s.cueIn('片名'), s.cueOut('片名')) });
+    wk.film.scene(ctx, s, V.full, { portrait: 1, forest: 1, sea: wk.seg(t, 0.2, 2.6, 'sineInOut'), eye: 1, title: wk.seg(t, s.cueIn('片名'), s.cueOut('片名')) });
   },
 });

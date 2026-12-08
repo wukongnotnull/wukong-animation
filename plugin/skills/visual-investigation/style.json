@@ -1,0 +1,22 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "visual-investigation",
+  "name": "视觉调查",
+  "name_en": "Visual Investigation",
+  "category": "xinxi",
+  "order": 124,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "canvas2d": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/vinv.js"],
+  "fonts": [
+    { "family": "Noto Sans SC", "fallback": ["PingFang SC", "sans-serif"] },
+    { "family": "JetBrains Mono", "fallback": ["Menlo", "monospace"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["视觉调查", "开源调查", "画面分析", "航拍", "框选", "方位线", "交汇", "时间轴", "对应点", "visual investigation"],
+  "qc": { "accent": "#35D2E2", "accent_tol": 40, "accent_max": 0.02, "diff_max": 20, "cuts_max": 0, "skip_start": 0.5 }
+}

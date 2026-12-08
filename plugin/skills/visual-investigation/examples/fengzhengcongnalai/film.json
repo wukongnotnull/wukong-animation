@@ -1,0 +1,24 @@
+{
+  "title": "风筝从哪来",
+  "style": "visual-investigation",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 124,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 3.5, "size": "全景", "note": "分析界面载入：街区航拍示意、网格与比例尺，时间轴播放到 K1 暂停" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 3.5, "size": "中景", "note": "推近风筝：框选、放大镜、沿风筝线拉出方位线与角度" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.5, "size": "近景", "note": "左右分屏对比画面 A 与 B：四个参照点连线，B 里读出第二条方位线" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "中景", "note": "拖动时间轴到 K3，风筝随之移动；三条方位线延长交汇" },
+    { "id": "s05", "file": "shots/s05.js", "duration": 3.5, "size": "全景", "note": "拉回全景：交点落在 7 号楼天台，测距、视线锥、放大看见天台上的人" }
+  ],
+  "cues": { "扫描": [0.2, 1.5], "检测": [2.3, 2.9], "框选": [4.7, 5.3], "拉线1": [5.7, 6.3], "分屏": [7.0, 7.7], "对齐": [7.9, 9.1], "拉线2": [9.3, 9.9], "按下": [11.15, 11.25], "拖动": [11.25, 12.3], "拉线3": [12.5, 13.0], "交汇": [13.4, 13.9], "定位": [15.0, 15.6], "放大": [16.0, 16.8] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 17.5 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "fengzhengcongnalai" }
+}

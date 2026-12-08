@@ -4,7 +4,7 @@
     "done": 42,
     "total": 72,
     "extended": {
-      "done": 17,
+      "done": 18,
       "total": 68
     }
   },
@@ -3146,12 +3146,37 @@
       "id": "thermal-camera",
       "order": 138,
       "name": "热成像",
+      "name_en": "Thermal Camera",
       "category": "caizhi",
       "categoryName": "材质 3D",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
+        "canvas2d",
         "webgl"
+      ],
+      "keywords": [
+        "热成像",
+        "红外",
+        "温度",
+        "铁红",
+        "夜视",
+        "节能",
+        "安防",
+        "科普",
+        "thermal",
+        "infrared"
+      ],
+      "best_for": [
+        "节能与保温科普",
+        "安防与搜救",
+        "医疗与体温",
+        "「看见看不见的东西」",
+        "冬日温情短片"
+      ],
+      "skill": "skills/thermal-camera",
+      "examples": [
+        "skills/thermal-camera/examples/dongye"
       ]
     },
     {

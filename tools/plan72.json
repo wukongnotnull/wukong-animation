@@ -158,7 +158,7 @@
     ["pip-simulation", "画中画模拟", "xinxi", "browser", ["canvas2d"]],
     ["satellite-briefing", "卫星简报", "xinxi", "browser", ["webgl"]],
     ["security-xray", "安检 X 光", "caizhi", "browser", ["webgl"]],
-    ["thermal-camera", "热成像", "caizhi", "browser", ["webgl"]],
+    ["thermal-camera", "热成像", "caizhi", "browser", ["canvas2d", "webgl"]],
     ["transit-map", "地铁线路图", "xinxi", "browser", ["canvas2d"]],
     ["white-model", "白模", "caizhi", "browser", ["three"]]
   ]

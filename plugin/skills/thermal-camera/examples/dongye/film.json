@@ -1,0 +1,23 @@
+{
+  "title": "冬夜",
+  "style": "thermal-camera",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 72,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 3.5, "size": "全景", "note": "冬夜的小屋：窗、门缝、烟囱在发热" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "近景", "note": "推到窗前：窗台上蹲着一只猫，准星读出体温" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.5, "size": "中景", "note": "一个人端着热咖啡走过，雪地留下慢慢变凉的脚印" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 4, "size": "全景", "note": "切到白热模式，片名" }
+  ],
+  "cues": { "切换": [11.6, 11.8] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "dongye" }
+}

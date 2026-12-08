@@ -1,0 +1,26 @@
+{
+  "title": "永",
+  "style": "calligraphy",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 9,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 3.5, "size": "特写", "note": "洒金笺特写，一点落下" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 5.5, "size": "中景", "note": "「永」字其余七笔依次写出" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 4, "size": "特写", "note": "最后一捺写出，推近看飞白" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 4.5, "size": "全景", "note": "拉回整张，落款与印章" }
+  ],
+  "cues": {
+    "笔1": [1.0, 1.5], "笔2": [4.0, 4.4], "笔3": [4.52, 5.35], "笔4": [5.37, 5.62], "笔5": [6.0, 6.35], "笔6": [6.4, 7.15], "笔7": [7.5, 7.85], "笔8": [9.9, 11.2],
+    "落款": [14.4, 15.8], "印章": [16.1, 16.4]
+  },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 17.5 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "yong" }
+}

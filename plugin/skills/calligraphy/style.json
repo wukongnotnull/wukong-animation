@@ -1,0 +1,22 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "calligraphy",
+  "name": "书法笔势",
+  "name_en": "Calligraphy Brushwork",
+  "category": "dongfang",
+  "order": 9,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "canvas2d": "^0.1", "film-post": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/shufa.js"],
+  "fonts": [
+    { "family": "Zhi Mang Xing", "fallback": ["Noto Serif CJK SC", "STXingkai", "STKaiti"] },
+    { "family": "Ma Shan Zheng", "fallback": ["Noto Serif CJK SC", "Songti SC", "STKaiti"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["书法", "毛笔", "笔顺", "写字", "永字八法", "国风", "飞白", "题字", "calligraphy", "brush"],
+  "qc": { "paper": "#EFE2C4", "paper_tol": 24, "whitespace_min": 0.45, "accent": "#B22C22", "accent_tol": 60, "accent_max": 0.01, "diff_max": 18, "cuts_max": 0, "skip_start": 0.5 }
+}

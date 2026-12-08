@@ -1,10 +1,10 @@
 {
   "_generated": "由 tools/build-catalog.mjs 生成，请勿手改",
   "progress": {
-    "done": 39,
+    "done": 44,
     "total": 72,
     "extended": {
-      "done": 43,
+      "done": 48,
       "total": 68
     }
   },
@@ -130,13 +130,39 @@
       "id": "shadow-puppet",
       "order": 4,
       "name": "皮影戏",
+      "name_en": "Shadow Puppetry",
       "category": "dongfang",
       "categoryName": "东方神韵",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "canvas2d",
-        "rig2d"
+        "rig2d",
+        "film-post"
+      ],
+      "keywords": [
+        "皮影",
+        "皮影戏",
+        "影戏",
+        "影人",
+        "镂空",
+        "幕布",
+        "民俗",
+        "戏曲",
+        "操纵杆",
+        "shadow puppet",
+        "shadow play"
+      ],
+      "best_for": [
+        "民俗故事",
+        "传统节庆",
+        "非遗与手艺主题",
+        "寓言小品",
+        "品牌的国风叙事"
+      ],
+      "skill": "skills/shadow-puppet",
+      "examples": [
+        "skills/shadow-puppet/examples/ganji"
       ]
     },
     {
@@ -288,13 +314,36 @@
       "id": "calligraphy",
       "order": 9,
       "name": "书法笔势",
+      "name_en": "Calligraphy Brushwork",
       "category": "dongfang",
       "categoryName": "东方神韵",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "canvas2d",
-        "glyph"
+        "film-post"
+      ],
+      "keywords": [
+        "书法",
+        "毛笔",
+        "笔顺",
+        "写字",
+        "永字八法",
+        "国风",
+        "飞白",
+        "题字",
+        "calligraphy",
+        "brush"
+      ],
+      "best_for": [
+        "国风片头与题字",
+        "传统文化与书法教学",
+        "节令祝福",
+        "品牌的「一字」标识演绎"
+      ],
+      "skill": "skills/calligraphy",
+      "examples": [
+        "skills/calligraphy/examples/yong"
       ]
     },
     {
@@ -557,13 +606,36 @@
       "id": "ukiyo-e",
       "order": 17,
       "name": "浮世绘",
+      "name_en": "Ukiyo-e Woodblock",
       "category": "shouhui",
       "categoryName": "手绘绘画",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "canvas2d",
-        "palette"
+        "film-post"
+      ],
+      "keywords": [
+        "浮世绘",
+        "木版画",
+        "套色",
+        "和风",
+        "日式",
+        "浪花",
+        "远山",
+        "江户",
+        "ukiyo-e",
+        "woodblock"
+      ],
+      "best_for": [
+        "日式古风与旅途风物",
+        "季节与节令短片",
+        "民间故事开场",
+        "地方文化介绍"
+      ],
+      "skill": "skills/ukiyo-e",
+      "examples": [
+        "skills/ukiyo-e/examples/dukou"
       ]
     },
     {
@@ -830,12 +902,39 @@
       "id": "collage",
       "order": 25,
       "name": "拼贴",
+      "name_en": "Collage",
       "category": "pingmian",
       "categoryName": "平面排版",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
-        "canvas2d"
+        "canvas2d",
+        "film-post"
+      ],
+      "keywords": [
+        "拼贴",
+        "剪贴",
+        "撕纸",
+        "牛皮纸",
+        "报纸",
+        "胶带",
+        "手账",
+        "网点",
+        "混合媒介",
+        "定格",
+        "collage",
+        "mixed media",
+        "cut paper"
+      ],
+      "best_for": [
+        "手账与生活记录",
+        "旅行与周末回顾",
+        "活动海报式的开场",
+        "带点手作温度的品牌短片"
+      ],
+      "skill": "skills/collage",
+      "examples": [
+        "skills/collage/examples/zhoumo"
       ]
     },
     {
@@ -1356,12 +1455,36 @@
       "id": "ascii-rain",
       "order": 44,
       "name": "ASCII 代码雨",
+      "name_en": "ASCII Rain",
       "category": "youxi",
       "categoryName": "游戏数字",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
-        "canvas2d"
+        "canvas2d",
+        "film-post"
+      ],
+      "keywords": [
+        "代码雨",
+        "字符雨",
+        "数字雨",
+        "ASCII",
+        "黑客",
+        "赛博",
+        "程序",
+        "数据",
+        "浮现",
+        "code rain"
+      ],
+      "best_for": [
+        "科技与数据主题片头",
+        "解密与「看见隐藏信息」的段落",
+        "程序与算法讲解的开场",
+        "发布会倒数前的氛围镜头"
+      ],
+      "skill": "skills/ascii-rain",
+      "examples": [
+        "skills/ascii-rain/examples/fuxian"
       ]
     },
     {
@@ -2805,36 +2928,113 @@
       "id": "midcentury-toon",
       "order": 101,
       "name": "50 年代扁平卡通",
+      "name_en": "Mid-century Flat Toon",
       "category": "katong",
       "categoryName": "卡通漫画",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
-        "canvas2d"
+        "canvas2d",
+        "film-post"
+      ],
+      "keywords": [
+        "50年代",
+        "中世纪现代",
+        "扁平卡通",
+        "复古",
+        "有限动画",
+        "几何",
+        "星芒",
+        "原子时代",
+        "mid-century",
+        "limited animation"
+      ],
+      "best_for": [
+        "复古广告",
+        "轻松科普",
+        "生活小品",
+        "产品功能演示",
+        "节日问候"
+      ],
+      "skill": "skills/midcentury-toon",
+      "examples": [
+        "skills/midcentury-toon/examples/kafeiji"
       ]
     },
     {
       "id": "scifi-toon",
       "order": 102,
       "name": "科幻情景卡通",
+      "name_en": "Sci-fi Sitcom Toon",
       "category": "katong",
       "categoryName": "卡通漫画",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
-        "canvas2d"
+        "canvas2d",
+        "rig2d"
+      ],
+      "keywords": [
+        "科幻",
+        "情景喜剧",
+        "成人动画",
+        "太空站",
+        "外星人",
+        "卡通",
+        "搞笑",
+        "反应镜头",
+        "sci-fi",
+        "sitcom",
+        "toon"
+      ],
+      "best_for": [
+        "科幻搞笑短剧",
+        "职场 / 团队吐槽",
+        "产品翻车小品",
+        "品牌吉祥物的情景短片",
+        "技术梗科普"
+      ],
+      "skill": "skills/scifi-toon",
+      "examples": [
+        "skills/scifi-toon/examples/xiuhaole"
       ]
     },
     {
       "id": "comic-history",
       "order": 103,
       "name": "搞笑历史卡通",
+      "name_en": "Comic History Toon",
       "category": "katong",
       "categoryName": "卡通漫画",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
-        "canvas2d"
+        "canvas2d",
+        "rig2d"
+      ],
+      "keywords": [
+        "历史",
+        "科普",
+        "Q版",
+        "小人",
+        "搞笑",
+        "时间轴",
+        "年代",
+        "发明",
+        "历史书",
+        "comic history",
+        "chibi"
+      ],
+      "best_for": [
+        "发明史",
+        "生活史",
+        "器物与习俗的小知识",
+        "博物馆与文化科普",
+        "课堂导入"
+      ],
+      "skill": "skills/comic-history",
+      "examples": [
+        "skills/comic-history/examples/zhishizenmelaide"
       ]
     },
     {
@@ -2914,12 +3114,39 @@
       "id": "game-show",
       "order": 106,
       "name": "节奏综艺",
+      "name_en": "Game Show",
       "category": "youxi",
       "categoryName": "游戏数字",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "canvas2d"
+      ],
+      "keywords": [
+        "综艺",
+        "答题",
+        "抢答",
+        "闯关",
+        "跑马灯",
+        "霓虹",
+        "倒计时",
+        "记分板",
+        "彩带",
+        "节拍",
+        "game show",
+        "quiz",
+        "marquee"
+      ],
+      "best_for": [
+        "互动问答",
+        "知识小测",
+        "抽奖与揭晓",
+        "活动开场",
+        "带悬念的「猜一猜」短片"
+      ],
+      "skill": "skills/game-show",
+      "examples": [
+        "skills/game-show/examples/sanmiao"
       ]
     },
     {
@@ -3075,12 +3302,37 @@
       "id": "spreadsheet",
       "order": 113,
       "name": "表格动画",
+      "name_en": "Spreadsheet Animation",
       "category": "xinxi",
       "categoryName": "信息叙事",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "canvas2d"
+      ],
+      "keywords": [
+        "表格",
+        "电子表格",
+        "单元格",
+        "公式",
+        "填充柄",
+        "条件格式",
+        "色阶",
+        "柱状图",
+        "数据故事",
+        "spreadsheet",
+        "formula",
+        "fill handle"
+      ],
+      "best_for": [
+        "个人记账与小数据复盘",
+        "办公技巧演示",
+        "把一组数字讲成一个小故事",
+        "产品里的「数据视图」示意"
+      ],
+      "skill": "skills/spreadsheet",
+      "examples": [
+        "skills/spreadsheet/examples/kafeiqian"
       ]
     },
     {

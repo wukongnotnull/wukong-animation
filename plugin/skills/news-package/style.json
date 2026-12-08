@@ -1,0 +1,22 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "news-package",
+  "name": "电视新闻包装",
+  "name_en": "TV News Package",
+  "category": "xinxi",
+  "order": 127,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "canvas2d": "^0.1", "svg-gsap": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/newspack.js"],
+  "fonts": [
+    { "family": "Noto Sans SC", "fallback": ["PingFang SC", "sans-serif"] },
+    { "family": "Inter", "fallback": ["Helvetica", "sans-serif"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["新闻", "电视包装", "栏目包装", "片头", "字幕条", "滚动条", "播报", "天气预报", "news", "lower third"],
+  "qc": { "diff_max": 36, "cuts_max": 0, "skip_start": 0.5 }
+}

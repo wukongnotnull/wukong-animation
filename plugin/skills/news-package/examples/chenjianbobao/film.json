@@ -1,0 +1,23 @@
+{
+  "title": "晨间播报",
+  "style": "news-package",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 72,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 3.5, "size": "全景", "note": "片头：条带扫过，栏目名定版" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 5, "size": "远景", "note": "主画面：城市清晨示意，字幕条与滚动条" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 4, "size": "近景", "note": "全屏天气图表卡" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "全景", "note": "收尾定版" }
+  ],
+  "cues": { "字幕条": [4.5, 5.7], "柱状": [9.7, 11.2] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 16 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "chenjianbobao" }
+}

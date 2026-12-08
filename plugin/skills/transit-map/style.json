@@ -1,0 +1,22 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "transit-map",
+  "name": "地铁线路图",
+  "name_en": "Transit Map",
+  "category": "xinxi",
+  "order": 139,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "canvas2d": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/transit.js"],
+  "fonts": [
+    { "family": "Noto Sans SC", "fallback": ["PingFang SC", "sans-serif"] },
+    { "family": "Inter", "fallback": ["Helvetica", "sans-serif"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["地铁", "线路图", "轨道交通", "换乘", "示意图", "路线", "网络图", "transit map", "subway", "metro"],
+  "qc": { "whitespace_min": 0.55, "paper": "#F7F5EF", "paper_tol": 14, "diff_max": 18, "cuts_max": 0, "skip_start": 0.5 }
+}

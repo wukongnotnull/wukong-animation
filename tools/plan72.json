@@ -76,7 +76,7 @@
     ["felt", "毛毡", "caizhi", "browser", ["three"]],
     ["origami", "折纸", "caizhi", "browser", ["three"]],
     ["particles", "粒子", "caizhi", "browser", ["webgl", "particles"]],
-    ["fluid", "流体", "caizhi", "browser", ["webgl"]],
+    ["fluid", "流体", "caizhi", "browser", ["canvas2d", "webgl"]],
     ["raymarch", "光线行进抽象", "caizhi", "browser", ["webgl"]],
     ["crystal", "晶体宝石", "caizhi", "browser", ["webgl"]],
     ["bricks", "积木", "caizhi", "browser", ["three", "physics"]],

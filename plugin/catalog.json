@@ -1,7 +1,7 @@
 {
   "_generated": "由 tools/build-catalog.mjs 生成，请勿手改",
   "progress": {
-    "done": 39,
+    "done": 40,
     "total": 72,
     "extended": {
       "done": 16,
@@ -1680,12 +1680,36 @@
       "id": "fluid",
       "order": 60,
       "name": "流体",
+      "name_en": "Fluid",
       "category": "caizhi",
       "categoryName": "材质 3D",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
+        "canvas2d",
         "webgl"
+      ],
+      "keywords": [
+        "流体",
+        "颜料",
+        "晕开",
+        "水中墨",
+        "混色",
+        "流动",
+        "抽象",
+        "治愈",
+        "fluid",
+        "ink in water"
+      ],
+      "best_for": [
+        "舒缓治愈的片头片尾",
+        "「融合」「扩散」「影响」等抽象概念",
+        "香氛茶饮与艺术类品牌",
+        "冥想与睡前内容"
+      ],
+      "skill": "skills/fluid",
+      "examples": [
+        "skills/fluid/examples/yidi"
       ]
     },
     {

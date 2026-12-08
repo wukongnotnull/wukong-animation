@@ -1,0 +1,22 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "circuit-board",
+  "name": "电路板",
+  "name_en": "Circuit Board",
+  "category": "caizhi",
+  "order": 115,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "canvas2d": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/pcb.js"],
+  "fonts": [
+    { "family": "JetBrains Mono", "fallback": ["Menlo", "monospace"] },
+    { "family": "Noto Sans SC", "fallback": ["PingFang SC", "sans-serif"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["电路板", "PCB", "走线", "芯片", "焊盘", "电流", "硬件", "电子", "科技", "circuit board", "printed circuit", "electronics"],
+  "qc": { "diff_max": 16, "cuts_max": 0, "skip_start": 0.5 }
+}

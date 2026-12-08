@@ -1,0 +1,23 @@
+{
+  "title": "一次按键",
+  "style": "circuit-board",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 115,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4, "size": "全景", "note": "俯视整块板，铜箔走线由板心向外逐条布出，过孔随后打上" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 3.5, "size": "近景", "note": "扫描线：推近按键，按下，一个亮点沿走线出发" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 4, "size": "特写", "note": "扫描线：芯片特写，亮点跑进左 10 脚，引脚依次亮起，刻字微亮，走线向外点亮" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "全景", "note": "扫描线：拉回全板，走线一片片点亮，指示灯依次亮起，电流流动，片名印出" }
+  ],
+  "cues": { "定版": [13.6, 15] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "yicianjian" }
+}

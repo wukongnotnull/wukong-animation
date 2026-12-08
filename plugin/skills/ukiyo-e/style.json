@@ -1,0 +1,21 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "ukiyo-e",
+  "name": "浮世绘",
+  "name_en": "Ukiyo-e Woodblock",
+  "category": "shouhui",
+  "order": 17,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "canvas2d": "^0.1", "film-post": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/ukiyo.js"],
+  "fonts": [
+    { "family": "Ma Shan Zheng", "fallback": ["Noto Serif CJK SC", "Songti SC", "STKaiti"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["浮世绘", "木版画", "套色", "和风", "日式", "浪花", "远山", "江户", "ukiyo-e", "woodblock"],
+  "qc": { "accent": "#C8452C", "accent_tol": 60, "accent_max": 0.03, "diff_max": 23, "cuts_max": 0, "skip_start": 0.5 }
+}

@@ -1,0 +1,23 @@
+{
+  "title": "渡口",
+  "style": "ukiyo-e",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 17,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4, "size": "全景", "note": "和纸上墨线版勾出河岸、松、栈桥与小舟" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "中景", "note": "色版逐层印上，天空渐变自上而下刷出" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 4, "size": "特写", "note": "船头浪花翻卷" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 4, "size": "全景", "note": "云带移开，远山与夕阳，题签与印章" }
+  ],
+  "cues": { "题签": [14.2, 14.7], "印章": [15.0, 15.3] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 16 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "dukou" }
+}

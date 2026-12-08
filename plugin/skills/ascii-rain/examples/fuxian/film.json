@@ -1,0 +1,23 @@
+{
+  "title": "浮现",
+  "style": "ascii-rain",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 44,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4, "size": "全景", "note": "满屏代码雨，字符流越落越密" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 3.5, "size": "特写", "note": "推近一列，列首字符不停变换" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 4, "size": "中景", "note": "雨中浮现一把几何钥匙" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 4, "size": "全景", "note": "钥匙散回雨中，浮现片名" }
+  ],
+  "cues": { "钥匙": [8.0, 10.2], "散开": [11.7, 12.9], "片名": [12.4, 14.0] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15.5 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "fuxian" }
+}

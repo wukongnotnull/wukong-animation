@@ -324,15 +324,18 @@
    * @param {number} v
    */
   Q.profile = function (v) {
-    const k = [[0, 0.085], [0.05, 0.075], [0.11, 0.07], [0.17, 0.12], [0.28, 0.25], [0.4, 0.29], [0.55, 0.26], [0.72, 0.2], [0.88, 0.15], [0.96, 0.155], [1, 0.16]];
-    for (let i = 1; i < k.length; i++) {
-      if (v <= k[i][0]) {
-        const q = wk.smoothstep(k[i - 1][0], k[i][0], v);
-        return wk.lerp(k[i - 1][1], k[i][1], q);
-      }
-    }
-    return k[k.length - 1][1];
+    // 控制点之间用三次埃尔米特插值（切线取相邻两段斜率的平均），轮廓处处圆顺，没有折角
+    const k = PROFILE, n = k.length;
+    v = wk.clamp(v);
+    let i = 1;
+    while (i < n - 1 && v > k[i][0]) i++;
+    const slope = (a, b) => (k[b][1] - k[a][1]) / (k[b][0] - k[a][0]);
+    const tan = (j) => (j === 0 ? slope(0, 1) : j === n - 1 ? slope(n - 2, n - 1) : (slope(j - 1, j) + slope(j, j + 1)) / 2);
+    const h = k[i][0] - k[i - 1][0], q = (v - k[i - 1][0]) / h, q2 = q * q, q3 = q2 * q;
+    return (2 * q3 - 3 * q2 + 1) * k[i - 1][1] + (q3 - 2 * q2 + q) * h * tan(i - 1) + (-2 * q3 + 3 * q2) * k[i][1] + (q3 - q2) * h * tan(i);
   };
+  // 梅瓶：外撇的小口、短颈、丰肩、向下收敛的长腹、微撇的足
+  const PROFILE = [[0, 0.088], [0.025, 0.078], [0.06, 0.066], [0.1, 0.07], [0.15, 0.125], [0.22, 0.215], [0.31, 0.27], [0.4, 0.278], [0.52, 0.245], [0.66, 0.19], [0.8, 0.15], [0.9, 0.138], [0.96, 0.146], [1, 0.156]];
 
   function silhouette(x, top, H) {
     const p = new Path2D();
@@ -385,8 +388,10 @@
    * @param {number} o.x @param {number} o.top @param {number} o.h  瓶中轴、瓶口 y、瓶高
    * @param {number} [o.rot=0]  转角（弧度），用 t 线性给出即匀速转动
    * @param {{kind:'lotus'|'fret'|'ruyi'|'waves', v0:number, v1:number, n?:number, progress?:number}[]} [o.bands]
+   * @param {number[][]} [o.rings]  弦纹 [[v, 线宽, 是否浓线], …]，默认 Q.RINGS
    * @param {number} [o.alpha=1]
    */
+  Q.RINGS = [[0.018, 3, 1], [0.035, 1.5, 0], [0.132, 1.5, 0], [0.145, 3, 1], [0.162, 1.5, 0], [0.338, 1.5, 0], [0.348, 3, 1], [0.752, 3, 1], [0.764, 1.5, 0], [0.782, 1.5, 0], [0.952, 3, 1], [0.968, 1.5, 0]];
   Q.vase = function (ctx, s, o) {
     const H = o.h, x = o.x, top = o.top, u = s.u;
     const sil = silhouette(x, top, H);
@@ -403,21 +408,38 @@
     ctx.fillStyle = P.glaze;
     ctx.fill(sil);
     ctx.clip(sil);
-    // 纹样带
+    // 纹样带：先按"单位圆柱"把一整圈的纹理投到一张等宽的图上（越靠边越挤），
+    // 再一小条一小条地按该高度的瓶身半径横向缩放贴上去，纹样就贴着轮廓收放、一直铺到瓶边
     for (const band of o.bands || []) {
-      const { img, tw, th, rMid } = bandTexture(band, H, u, s);
-      const y0 = top + band.v0 * H;
-      const colW = Math.max(1, Math.round(2 * u));
-      for (let dx = -rMid; dx < rMid; dx += colW) {
-        const th0 = Math.asin(wk.clamp(dx / rMid, -1, 1));
-        const th1 = Math.asin(wk.clamp((dx + colW) / rMid, -1, 1));
+      const { img, tw, th } = bandTexture(band, H, u, s);
+      const y0 = Math.round(top + band.v0 * H); // 取整：小条之间既不留缝也不重叠（纹理半透明，重叠处会出深线）
+      let rMax = 0;
+      for (let i = 0; i <= 8; i++) rMax = Math.max(rMax, Q.profile(wk.lerp(band.v0, band.v1, i / 8)) * H);
+      const pw = Math.ceil(2 * rMax), colW = Math.max(1, Math.round(2 * u));
+      const slot = `proj:${pw}x${th}`;
+      if (!texCache.has(slot)) texCache.set(slot, C.offscreen(pw, th));
+      const pj = texCache.get(slot);
+      pj.ctx.clearRect(0, 0, pw, th);
+      for (let px = 0; px < pw; px += colW) {
+        const th0 = Math.asin(wk.clamp((px - rMax) / rMax, -1, 1));
+        const th1 = Math.asin(wk.clamp((px + colW - rMax) / rMax, -1, 1));
         let u0 = (((o.rot ?? 0) + th0) / TAU) * tw;
         const du = Math.max(0.5, ((th1 - th0) / TAU) * tw);
         u0 = ((u0 % tw) + tw) % tw;
         const w1 = Math.min(du, tw - u0);
-        ctx.drawImage(img, u0, 0, w1, th, x + dx, y0, colW * (w1 / du), th);
-        if (w1 < du) ctx.drawImage(img, 0, 0, du - w1, th, x + dx + colW * (w1 / du), y0, colW * ((du - w1) / du), th);
+        pj.ctx.drawImage(img, u0, 0, w1, th, px, 0, colW * (w1 / du), th);
+        if (w1 < du) pj.ctx.drawImage(img, 0, 0, du - w1, th, px + colW * (w1 / du), 0, colW * ((du - w1) / du), th);
       }
+      const sl = Math.max(1, Math.round(3 * u));
+      for (let y = 0; y < th; y += sl) {
+        const hh = Math.min(sl, th - y), r = Q.profile(band.v0 + (y + hh / 2) / H) * H;
+        ctx.drawImage(pj.canvas, 0, y, pw, hh, x - r, y0 + y, 2 * r, hh);
+      }
+    }
+    // 弦纹：纹样带之间的两道细蓝线，把瓶身分成几段
+    for (const [v, w, c] of o.rings ?? Q.RINGS) {
+      ctx.fillStyle = c ? P.cobalt1 : P.cobalt2;
+      ctx.fillRect(x - H * 0.3, Math.round(top + v * H), H * 0.6, Math.max(1, w * u));
     }
     // 釉光：左右明暗 + 一条竖向高光
     const R = Q.profile(0.4) * H;
@@ -434,6 +456,11 @@
     hl.addColorStop(1, C.rgba(P.sheen, 0));
     ctx.fillStyle = hl;
     ctx.fillRect(x - R * 0.5, top, R * 0.3, H);
+    // 肩上一小块窗形高光
+    ctx.fillStyle = C.rgba(P.sheen, 0.5);
+    ctx.beginPath();
+    ctx.ellipse(x - R * 0.42, top + 0.27 * H, R * 0.07, H * 0.045, 0.35, 0, TAU);
+    ctx.fill();
     ctx.restore();
     // 轮廓：极淡一圈
     ctx.save();

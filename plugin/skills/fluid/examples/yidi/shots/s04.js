@@ -1,0 +1,2 @@
+// s04 —— 拉回全景：颜色淡下去，墨聚成字
+wk.shot({ render(ctx, t, s) { const F = wk.film, V = F.views(s); F.scene(ctx, s, F.blend(V.mid, V.full, wk.seg(t, 0, 1.6, 'sineInOut'))); } });

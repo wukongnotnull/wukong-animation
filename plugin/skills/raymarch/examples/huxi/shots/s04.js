@@ -1,0 +1,2 @@
+// s04 —— 拉远绕转半圈，整体呼吸起伏，片名
+wk.shot({ render(ctx, t, s) { const F = wk.film, C = F.cams(s.gt); F.scene(ctx, s, F.blend(C.mid, C.end, wk.seg(t, 0, 1.6, 'sineInOut'))); wk.ray.title(ctx, '呼吸', { x: 0.1 * s.W, y: 0.42 * s.H, size: 84 * s.u, align: 'left', alpha: wk.seg(t, 1.6, 2.6) }); wk.ray.title(ctx, 'RAYMARCHED  FORMS', { x: 0.1 * s.W, y: 0.51 * s.H, size: 26 * s.u, align: 'left', family: 'Inter', weight: '500', tracking: 0.4, alpha: 0.7 * wk.seg(t, 2.0, 3.0) }); } });

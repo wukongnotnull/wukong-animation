@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // 为每个风格渲染画廊图：取最短的示范片（标准示范片 10–20 秒，更长的是示范特定做法的特例）
-// 里最"完整"的一帧（最后一镜的 80% 处），
+// 里最"完整"的一帧（最后一镜的 80% 处；以字幕卡收尾的片子在 tools/gallery-frames.json 里指定「镜号:秒」），
 // 输出 docs/gallery/<id>.jpg（1280 宽），可选 --gif 同时输出预览 GIF。
 // 用法：node tools/render-stills.mjs [风格id…] [--gif]
 import fs from 'node:fs';
@@ -16,6 +16,7 @@ const WK = path.join(ROOT, 'plugin/engine/bin/wka.mjs');
 const only = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const gif = process.argv.includes('--gif');
 const out = path.join(ROOT, 'docs/gallery');
+const frames = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/gallery-frames.json'), 'utf8'));
 fs.mkdirSync(out, { recursive: true });
 
 const skills = path.join(ROOT, 'plugin/skills');
@@ -34,7 +35,7 @@ for (const id of fs.readdirSync(skills)) {
   fs.cpSync(path.join(ex, name), film, { recursive: true, filter: (f) => !['.wka', '.cache', 'review'].includes(path.basename(f)) });
   const fj = JSON.parse(fs.readFileSync(path.join(film, 'film.json'), 'utf8'));
   const last = fj.shots[fj.shots.length - 1];
-  const r = spawnSync(process.execPath, [WK, 'still', film, '--at', `${last.id}:${(last.duration * 0.8).toFixed(2)}`], { stdio: 'inherit' });
+  const r = spawnSync(process.execPath, [WK, 'still', film, '--at', frames[id] || `${last.id}:${(last.duration * 0.8).toFixed(2)}`], { stdio: 'inherit' });
   if (r.status !== 0) process.exit(r.status);
   const stillsDir = path.join(film, 'review', '静帧', suffixOf(aspectOf(fj.size)));
   const png = fs.readdirSync(stillsDir).find((f) => f.endsWith('.png'));

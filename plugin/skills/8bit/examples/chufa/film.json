@@ -7,11 +7,11 @@
   "scripts": ["shots/common.js"],
   "shots": [
     { "id": "s01", "file": "shots/s01.js", "duration": 3.5, "size": "全景", "note": "标题画面，PRESS START 闪烁" },
-    { "id": "s02", "file": "shots/s02.js", "duration": 4.5, "size": "中景", "note": "勇者奔跑、关卡卷动、跳过砖块" },
-    { "id": "s03", "file": "shots/s03.js", "duration": 3.5, "size": "特写", "note": "顶问号块，金币弹出 +100" },
-    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "全景", "note": "到达旗杆，STAGE CLEAR" }
+    { "id": "s02", "file": "shots/s02.js", "duration": 4.5, "size": "中景", "note": "勇者奔跑、关卡卷动、跳过石头吃到宝石" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.5, "size": "特写", "note": "跳起敲铃，宝石弹出 +100" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "全景", "note": "点燃烽火台，STAGE CLEAR" }
   ],
-  "cues": { "顶块": [9.0, 9.3], "过关": [12.2, 12.6] },
+  "cues": { "敲铃": [9.0, 9.3], "过关": [12.2, 12.6] },
   "audio": {
     "voice_source": "none",
     "voices": [],

@@ -1,0 +1,2 @@
+// s04 —— 退回低倍：一个变成两个，片名
+wk.shot({ render(ctx, t, s) { const F = wk.film, V = F.views(s); F.scene(ctx, s, F.blend(V.top, V.low, wk.seg(t, 0.3, 2.2, 'sineInOut'))); const u = s.u; wk.scope.title(ctx, '细胞分裂', { x: 90 * u, y: 0.84 * s.H, size: 56 * u, alpha: wk.seg(t, 2.0, 2.8) }); wk.scope.title(ctx, 'MITOSIS', { x: 90 * u, y: 0.91 * s.H, size: 24 * u, family: 'JetBrains Mono', tracking: 0.4, alpha: 0.7 * wk.seg(t, 2.3, 3.1) }); } });

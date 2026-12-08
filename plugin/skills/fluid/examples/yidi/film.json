@@ -1,0 +1,23 @@
+{
+  "title": "一滴",
+  "style": "fluid",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 72,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 3.5, "size": "全景", "note": "一池清水，一滴靛蓝落进去，卷着晕开" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "特写", "note": "凑近看颜料的丝缕；一滴朱红落在旁边" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.5, "size": "中景", "note": "两色相遇，混成更深的一色；又落下一滴金黄" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 4, "size": "全景", "note": "颜色淡下去，墨聚成一个「融」字" }
+  ],
+  "cues": { "靛蓝": [0.6, 0.8], "朱红": [5.0, 5.2], "金黄": [8.2, 8.4] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "yidi" }
+}

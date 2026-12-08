@@ -37,14 +37,15 @@
    * @param {number} [o.spacing=9]    点距（1080p 像素）
    * @param {number} [o.size=4.2]     点半径（1080p 像素）
    * @param {number} [o.seed=1]
+   * @param {number} [o.map=4]        区域图的缩小倍数；区域里有细笔画（文字）时用 2
    * @returns {{dots: {x:number,y:number,r:number,c:string,region:number,order:number}[], byRegion: Map<number, any[]>}}
    */
   const memo = {};
   K.build = function (s, o) {
-    const key = `${o.key}:${s.W}x${s.H}:${o.spacing ?? 9}:${o.seed ?? 1}`;
+    const key = `${o.key}:${s.W}x${s.H}:${o.spacing ?? 9}:${o.seed ?? 1}:${o.map ?? 4}`;
     if (memo[key]) return memo[key];
     const u = s.u, sp = (o.spacing ?? 9) * u, rad = (o.size ?? 4.2) * u;
-    const q = 4; // 区域图 1/4 分辨率
+    const q = o.map ?? 4; // 区域图按 1/q 分辨率画；有细笔画（文字）时用 2
     const mw = Math.ceil(s.W / q), mh = Math.ceil(s.H / q);
     const m = C.offscreen(mw, mh);
     m.ctx.imageSmoothingEnabled = false;
@@ -53,6 +54,12 @@
     m.ctx.fillRect(0, 0, s.W, s.H);
     o.paint(m.ctx, s.W, s.H);
     const data = m.ctx.getImageData(0, 0, mw, mh).data;
+    // 取回某格的区域编号；形状边缘抗锯齿混出来的中间值不是任何区域（红绿两个通道对不上），返回 -1
+    const idAt = (mx, my) => {
+      if (mx < 0 || my < 0 || mx >= mw || my >= mh) return -1;
+      const i = (my * mw + mx) * 4, id = Math.round(data[i] / 16);
+      return Math.abs(data[i] - id * 16) <= 1 && Math.abs(data[i + 1] - ((id * 97) % 256)) <= 1 ? id : -1;
+    };
     const r = wk.rng(o.seed ?? 1);
     const dots = [];
     for (let y = sp * 0.5; y < s.H; y += sp * 0.87) {
@@ -60,7 +67,18 @@
       for (let x = (row % 2) * sp * 0.5; x < s.W + sp; x += sp) {
         const px = x + r.range(-0.3, 0.3) * sp, py = y + r.range(-0.3, 0.3) * sp;
         const mx = Math.min(mw - 1, Math.max(0, Math.floor(px / q))), my = Math.min(mh - 1, Math.max(0, Math.floor(py / q)));
-        const region = Math.round(data[(my * mw + mx) * 4] / 20);
+        // 落在边缘混色格上的点：只在周围两格内真实出现的区域里挑，选红色通道最接近的那个，
+        // 免得在两个区域的交界冒出第三个区域的颜色
+        let region = idAt(mx, my);
+        if (region < 0) {
+          const red = data[(my * mw + mx) * 4];
+          let best = Infinity;
+          for (let ay = -2; ay <= 2; ay++) for (let ax = -2; ax <= 2; ax++) {
+            const id = idAt(mx + ax, my + ay);
+            if (id >= 0 && Math.abs(red - id * 16) < best) { best = Math.abs(red - id * 16); region = id; }
+          }
+          if (region < 0) region = 0;
+        }
         const set = o.sets[region] ?? o.sets[0];
         if (!set || !set.length) continue;
         dots.push({ x: px, y: py, r: rad * r.range(0.75, 1.15), c: set[Math.floor(r() * set.length)], region, order: r() });
@@ -72,8 +90,8 @@
     return (memo[key] = { dots, byRegion });
   };
 
-  /** 区域编号（0..12）→ 区域图里的颜色：编号 ×20 存在红色通道，边缘抗锯齿的中间值按最近的编号取回。 */
-  K.region = (id) => `rgb(${id * 20},0,0)`;
+  /** 区域编号（0..15）→ 区域图里的颜色：编号 ×16 存在红色通道，绿色通道存一个校验值，用来认出边缘抗锯齿混出来的中间值。 */
+  K.region = (id) => `rgb(${id * 16},${(id * 97) % 256},0)`;
 
   /**
    * 点出一个区域：progress 0→1 按随机顺序一个个点上（每个点从小到大"点"下去）。

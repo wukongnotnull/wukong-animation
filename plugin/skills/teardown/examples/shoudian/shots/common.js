@@ -45,14 +45,15 @@
         seen.add(p.n);
         const ox = x0 + p.at + p.gap, w = p.spring ? 36 * u : p.profile[p.profile.length - 1][0];
         const r = p.spring ? 22 * u : Math.max(...p.profile.map((q) => q[1]));
-        const up = p.n % 2 === 1 || p.n === 8;
+        // 每个编号的引线去向：上或下、文字朝左或朝右、离零件多远；相邻零件错开方向，文字互不相压
+        const [up, left, far] = { 1: [1, 0, 130], 2: [0, 1, 120], 3: [1, 0, 90], 4: [0, 0, 160], 5: [1, 0, 110], 6: [0, 0, 110], 7: [1, 0, 110], 8: [1, 1, 190] }[p.n];
         const from = [ox + w / 2, cy + (up ? -r : r)];
-        const to = [ox + w / 2 + (p.n < 5 || p.n === 8 ? -40 : 40) * u, cy + (up ? -1 : 1) * (r + (p.n === 8 ? 190 : 110) * u)];
+        const to = [ox + w / 2 + (left ? -40 : 40) * u, cy + (up ? -1 : 1) * (r + far * u)];
         T.callout(ctx, from, to, { u, num: p.n, text: p.name, progress: kc[p.n - 1] ?? 0 });
       });
       ctx.restore();
       T.title(ctx, '手电筒拆开看', '8 种零件 · 9 个部件', { x: 0.05 * s.W, y: 0.1 * s.H, size: 54 * s.u, progress: st.title ?? 0 });
-      T.table(ctx, { x: 0.78 * s.W, y: 0.64 * s.H, rows: [[1, '灯头罩', '1'], [2, '透镜', '1'], [3, '反光杯', '1'], [4, 'LED 灯板', '1'], [5, '筒身', '1'], [6, '电池', '2'], [7, '弹簧', '1'], [8, '尾盖', '1']].slice(0, 8), progress: st.table ?? 0, u: s.u * 0.95 });
+      T.table(ctx, { x: 0.76 * s.W, y: 0.63 * s.H, rows: [[1, '灯头罩', '1'], [2, '透镜', '1'], [3, '反光杯', '1'], [4, 'LED 灯板', '1'], [5, '筒身', '1'], [6, '电池', '2'], [7, '弹簧', '1'], [8, '尾盖', '1']].slice(0, 8), progress: st.table ?? 0, u: s.u * 1.15 });
     },
   };
 })();

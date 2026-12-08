@@ -1,0 +1,23 @@
+{
+  "title": "看见",
+  "style": "glass",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 72,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 3.5, "size": "全景", "note": "渐变底上两个大字，一枚透镜从左边滑进来" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "特写", "note": "跟着透镜看：字被放大，边缘分出彩边" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.5, "size": "中景", "note": "三张磨砂玻璃卡片升起，背后的字化成柔光" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 4, "size": "全景", "note": "一条玻璃横条落下，片名浮在玻璃上" }
+  ],
+  "cues": {},
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "kanjian" }
+}

@@ -10,7 +10,8 @@ wk.shot({
     const sx = 160 + Math.sin((4.5 + t) * 1.3) * 70;
     A.bullet(g, target.x, 150, target.y, wk.seg(t, hit - 0.6, hit));
     A.boom(g, target.x, target.y + 4, wk.seg(t, hit, hit + 0.9), 14);
-    if (t > hit && t < hit + 1.6) X.text(g, '400', target.x, target.y - 8 - Math.round((t - hit) * 6), { color: P.white, align: 'center' });
+    // 分数跳在被击落的那一格里，不压到上一排的敌机
+    if (t > hit + 0.3 && t < hit + 1.7) X.text(g, '400', target.x + 1, target.y + 2 - Math.round((t - hit - 0.3) * 3), { color: P.white, align: 'center' });
     A.ship(g, sx, 152);
     A.hud(g, 1200 + (t > hit ? 400 : 0), 50000, s.gt);
     A.lives(g, 2);

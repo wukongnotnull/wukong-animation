@@ -1,10 +1,10 @@
 {
   "_generated": "由 tools/build-catalog.mjs 生成，请勿手改",
   "progress": {
-    "done": 46,
+    "done": 51,
     "total": 72,
     "extended": {
-      "done": 56,
+      "done": 60,
       "total": 68
     }
   },
@@ -1767,24 +1767,72 @@
       "id": "glass",
       "order": 55,
       "name": "玻璃折射",
+      "name_en": "Glass Refraction",
       "category": "caizhi",
       "categoryName": "材质 3D",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
+        "canvas2d",
         "webgl"
+      ],
+      "keywords": [
+        "玻璃",
+        "折射",
+        "透镜",
+        "磨砂",
+        "毛玻璃",
+        "通透",
+        "科技",
+        "产品",
+        "glass",
+        "glassmorphism"
+      ],
+      "best_for": [
+        "科技产品与界面介绍",
+        "发布会片头",
+        "功能亮点卡片",
+        "清爽通透的品牌短片"
+      ],
+      "skill": "skills/glass",
+      "examples": [
+        "skills/glass/examples/kanjian"
       ]
     },
     {
       "id": "liquid-metal",
       "order": 56,
       "name": "液态金属",
+      "name_en": "Liquid Metal",
       "category": "caizhi",
       "categoryName": "材质 3D",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
+        "canvas2d",
         "webgl"
+      ],
+      "keywords": [
+        "液态金属",
+        "水银",
+        "铬",
+        "镜面",
+        "融合",
+        "流动",
+        "科技",
+        "高级感",
+        "liquid metal",
+        "chrome"
+      ],
+      "best_for": [
+        "品牌标识演绎",
+        "科技与汽车类片头",
+        "高级感的产品预告",
+        "「融合」「汇聚」「流动」这类抽象概念"
+      ],
+      "skill": "skills/liquid-metal",
+      "examples": [
+        "skills/liquid-metal/examples/huiliu"
       ]
     },
     {
@@ -1828,36 +1876,107 @@
       "id": "fluid",
       "order": 60,
       "name": "流体",
+      "name_en": "Fluid",
       "category": "caizhi",
       "categoryName": "材质 3D",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
+        "canvas2d",
         "webgl"
+      ],
+      "keywords": [
+        "流体",
+        "颜料",
+        "晕开",
+        "水中墨",
+        "混色",
+        "流动",
+        "抽象",
+        "治愈",
+        "fluid",
+        "ink in water"
+      ],
+      "best_for": [
+        "舒缓治愈的片头片尾",
+        "「融合」「扩散」「影响」等抽象概念",
+        "香氛茶饮与艺术类品牌",
+        "冥想与睡前内容"
+      ],
+      "skill": "skills/fluid",
+      "examples": [
+        "skills/fluid/examples/yidi"
       ]
     },
     {
       "id": "raymarch",
       "order": 61,
       "name": "光线行进抽象",
+      "name_en": "Raymarched Abstract",
       "category": "caizhi",
       "categoryName": "材质 3D",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "webgl"
+      ],
+      "keywords": [
+        "光线行进",
+        "距离场",
+        "三维抽象",
+        "软糖",
+        "融合",
+        "几何",
+        "糖果色",
+        "影棚",
+        "raymarching",
+        "sdf"
+      ],
+      "best_for": [
+        "抽象的三维品牌片头",
+        "「融合」「生长」「呼吸」概念",
+        "轻松治愈的循环动画",
+        "科技与设计类视觉"
+      ],
+      "skill": "skills/raymarch",
+      "examples": [
+        "skills/raymarch/examples/huxi"
       ]
     },
     {
       "id": "crystal",
       "order": 62,
       "name": "晶体宝石",
+      "name_en": "Crystal & Gem",
       "category": "caizhi",
       "categoryName": "材质 3D",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
+        "canvas2d",
         "webgl"
+      ],
+      "keywords": [
+        "宝石",
+        "钻石",
+        "晶体",
+        "火彩",
+        "刻面",
+        "奢华",
+        "珠宝",
+        "闪耀",
+        "crystal",
+        "gem"
+      ],
+      "best_for": [
+        "珠宝与奢侈品",
+        "周年纪念与颁奖",
+        "品牌标识的高光时刻",
+        "「珍贵」「闪耀」等概念"
+      ],
+      "skill": "skills/crystal",
+      "examples": [
+        "skills/crystal/examples/cuican"
       ]
     },
     {
@@ -4118,24 +4237,71 @@
       "id": "lidar-survey",
       "order": 133,
       "name": "激光点云",
+      "name_en": "LiDAR Survey",
       "category": "caizhi",
       "categoryName": "材质 3D",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
-        "webgl"
+        "canvas2d"
+      ],
+      "keywords": [
+        "激光雷达",
+        "点云",
+        "三维扫描",
+        "测绘",
+        "数字孪生",
+        "文物保护",
+        "工程",
+        "科技",
+        "lidar",
+        "point cloud"
+      ],
+      "best_for": [
+        "测绘与工程",
+        "文物与古建数字化",
+        "数字孪生与智慧城市",
+        "自动驾驶感知",
+        "地质与林业调查"
+      ],
+      "skill": "skills/lidar-survey",
+      "examples": [
+        "skills/lidar-survey/examples/guqiao"
       ]
     },
     {
       "id": "microscope",
       "order": 134,
       "name": "显微镜",
+      "name_en": "Microscope",
       "category": "caizhi",
       "categoryName": "材质 3D",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "webgl"
+      ],
+      "keywords": [
+        "显微镜",
+        "细胞",
+        "染色",
+        "生物",
+        "医学",
+        "科普",
+        "实验室",
+        "微观",
+        "microscope",
+        "cell"
+      ],
+      "best_for": [
+        "生物与医学科普",
+        "实验室与研发",
+        "健康与制药品牌",
+        "「微观世界」「细节」等概念"
+      ],
+      "skill": "skills/microscope",
+      "examples": [
+        "skills/microscope/examples/fenlie"
       ]
     },
     {
@@ -4191,24 +4357,73 @@
       "id": "security-xray",
       "order": 137,
       "name": "安检 X 光",
+      "name_en": "Security X-ray",
       "category": "caizhi",
       "categoryName": "材质 3D",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
+        "canvas2d",
         "webgl"
+      ],
+      "keywords": [
+        "安检",
+        "X光",
+        "透视",
+        "行李",
+        "机场",
+        "地铁",
+        "出行提示",
+        "科普",
+        "x-ray",
+        "security"
+      ],
+      "best_for": [
+        "出行与安检须知",
+        "「透过表面看内部」",
+        "产品与包装的拆解呈现",
+        "公共安全科普"
+      ],
+      "skill": "skills/security-xray",
+      "examples": [
+        "skills/security-xray/examples/guojian"
       ]
     },
     {
       "id": "thermal-camera",
       "order": 138,
       "name": "热成像",
+      "name_en": "Thermal Camera",
       "category": "caizhi",
       "categoryName": "材质 3D",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
+        "canvas2d",
         "webgl"
+      ],
+      "keywords": [
+        "热成像",
+        "红外",
+        "温度",
+        "铁红",
+        "夜视",
+        "节能",
+        "安防",
+        "科普",
+        "thermal",
+        "infrared"
+      ],
+      "best_for": [
+        "节能与保温科普",
+        "安防与搜救",
+        "医疗与体温",
+        "「看见看不见的东西」",
+        "冬日温情短片"
+      ],
+      "skill": "skills/thermal-camera",
+      "examples": [
+        "skills/thermal-camera/examples/dongye"
       ]
     },
     {

@@ -1,0 +1,22 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "fluid",
+  "name": "流体",
+  "name_en": "Fluid",
+  "category": "caizhi",
+  "order": 60,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "canvas2d": "^0.1", "webgl": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/fluid.js"],
+  "fonts": [
+    { "family": "ZCOOL XiaoWei", "fallback": ["Noto Serif CJK SC", "Songti SC"] },
+    { "family": "Inter", "fallback": ["Helvetica", "sans-serif"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["流体", "颜料", "晕开", "水中墨", "混色", "流动", "抽象", "治愈", "fluid", "ink in water"],
+  "qc": { "diff_max": 20, "cuts_max": 0, "skip_start": 0.5 }
+}

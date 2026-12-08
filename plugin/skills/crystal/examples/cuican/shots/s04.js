@@ -1,0 +1,2 @@
+// s04 —— 回到钻石，拉回全景，片名
+wk.shot({ render(ctx, t, s) { const F = wk.film, C = F.cams; F.scene(ctx, s, F.blend(C.mid, C.full, wk.seg(t, 0, 1.6, 'sineInOut'))); wk.gem.title(ctx, '璀璨', { x: 0.75 * s.W, y: 0.44 * s.H, size: 96 * s.u, align: 'left', tracking: 0.2, alpha: wk.seg(t, 1.6, 2.6) }); wk.gem.title(ctx, 'BRILLIANT  CUT', { x: 0.75 * s.W, y: 0.53 * s.H, size: 24 * s.u, align: 'left', family: 'Inter', weight: '500', tracking: 0.5, alpha: 0.7 * wk.seg(t, 2.0, 3.0) }); } });

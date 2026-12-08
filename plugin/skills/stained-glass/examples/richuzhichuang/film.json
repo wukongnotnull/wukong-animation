@@ -1,0 +1,23 @@
+{
+  "title": "日出之窗",
+  "style": "stained-glass",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 98,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4, "size": "全景", "note": "暗中的石墙与圆花窗，铅条线稿由窗心向外描出，黎明的冷光渐起" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "中景", "note": "叠化：玻璃从中心的太阳向外一块块点亮，光晕渐起" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.5, "size": "特写", "note": "琥珀色的太阳玻璃：斑驳的厚薄、顺纹与气泡，一道光带扫过" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "全景", "note": "拉回：阳光移动，光柱与浮尘，地上的彩色光斑缓缓挪动，片名" }
+  ],
+  "cues": { "定版": [13.6, 15] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "richuzhichuang" }
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "stained-glass",
+  "name": "彩色玻璃窗",
+  "name_en": "Stained Glass",
+  "category": "caizhi",
+  "order": 98,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "canvas2d": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/stained.js"],
+  "fonts": [
+    { "family": "Noto Sans SC", "fallback": ["PingFang SC", "sans-serif"] },
+    { "family": "Inter", "fallback": ["Helvetica Neue", "Arial", "sans-serif"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["彩色玻璃", "花窗", "玫瑰窗", "圆花窗", "铅条", "透光", "光斑", "日出", "stained glass", "rose window", "leaded glass"],
+  "qc": { "diff_max": 16, "cuts_max": 0, "skip_start": 0.5 }
+}

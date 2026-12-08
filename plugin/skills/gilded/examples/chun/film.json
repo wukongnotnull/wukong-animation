@@ -1,0 +1,23 @@
+{
+  "title": "春",
+  "style": "gilded",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 99,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4, "size": "特写", "note": "金底方框里的「春」字首字母" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "中景", "note": "缠枝沿边框生长、开出花，正文写出" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.5, "size": "近景", "note": "画心里一只鸟停在开花的枝上，矿物色平涂" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "全景", "note": "全页，金箔高光扫过" }
+  ],
+  "cues": { "高光": [11.8, 14.0] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "chun" }
+}

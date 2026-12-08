@@ -1,0 +1,22 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "gilded",
+  "name": "金箔彩绘",
+  "name_en": "Gilded Illumination",
+  "category": "shouhui",
+  "order": 99,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "canvas2d": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/gilded.js"],
+  "fonts": [
+    { "family": "ZCOOL XiaoWei", "fallback": ["Songti SC", "STSong", "serif"] },
+    { "family": "Ma Shan Zheng", "fallback": ["STKaiti", "KaiTi", "serif"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["金箔", "彩绘", "手抄本", "首字", "缠枝", "羊皮纸", "装饰", "四季", "illumination", "gilded"],
+  "qc": { "diff_max": 28, "cuts_max": 0, "skip_start": 0.5 }
+}

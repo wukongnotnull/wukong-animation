@@ -1,0 +1,22 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "security-xray",
+  "name": "安检 X 光",
+  "name_en": "Security X-ray",
+  "category": "caizhi",
+  "order": 137,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "canvas2d": "^0.1", "webgl": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/xray.js"],
+  "fonts": [
+    { "family": "Noto Sans SC", "fallback": ["PingFang SC", "sans-serif"] },
+    { "family": "JetBrains Mono", "fallback": ["Menlo", "monospace"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["安检", "X光", "透视", "行李", "机场", "地铁", "出行提示", "科普", "x-ray", "security"],
+  "qc": { "whitespace_min": 0.2, "paper": "#F7F8FA", "paper_tol": 18, "diff_max": 28, "cuts_max": 0, "skip_start": 0.5 }
+}

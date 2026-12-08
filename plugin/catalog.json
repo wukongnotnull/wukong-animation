@@ -4,7 +4,7 @@
     "done": 42,
     "total": 72,
     "extended": {
-      "done": 18,
+      "done": 19,
       "total": 68
     }
   },
@@ -3134,12 +3134,36 @@
       "id": "security-xray",
       "order": 137,
       "name": "安检 X 光",
+      "name_en": "Security X-ray",
       "category": "caizhi",
       "categoryName": "材质 3D",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
+        "canvas2d",
         "webgl"
+      ],
+      "keywords": [
+        "安检",
+        "X光",
+        "透视",
+        "行李",
+        "机场",
+        "地铁",
+        "出行提示",
+        "科普",
+        "x-ray",
+        "security"
+      ],
+      "best_for": [
+        "出行与安检须知",
+        "「透过表面看内部」",
+        "产品与包装的拆解呈现",
+        "公共安全科普"
+      ],
+      "skill": "skills/security-xray",
+      "examples": [
+        "skills/security-xray/examples/guojian"
       ]
     },
     {

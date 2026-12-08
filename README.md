@@ -4,7 +4,7 @@
 > 每一帧画面都由代码"画"出来，不用任何 AI 视频生成模型。
 
 <!-- progress -->
-**已修成 42 / 72 变 · 扩展 18 / 68**
+**已修成 42 / 72 变 · 扩展 19 / 68**
 <!-- /progress -->
 
 ## 它能帮你做什么
@@ -154,7 +154,7 @@ Cursor、Copilot、Gemini CLI、OpenCode、Roo Code 等工具使用同一份完�
 | 卡通漫画 | **赛璐璐动画** · **Q 版萌系** · **橡皮管卡通** · **漫画分镜** · **小人书连环画** · **表情包贴纸** · **火柴人** · 黏土定格 · **纸偶动画** · 50 年代扁平卡通 · 科幻情景卡通 · 搞笑历史卡通 · 等距绘本 |
 | 游戏数字 | **8-bit 像素** · **16-bit RPG** · 等距视角 · 低多边形 · 体素 · 赛博朋克 HUD · **复古街机 CRT** · ASCII 代码雨 · 蒸汽波 · **2.5D 像素** · **微游戏快闪** · 节奏综艺 · **CRT 字符终端** · **1-bit 点阵** |
 | 电影年代 | **黑白默片** · **70 年代胶片** · 黑色电影 · 90 年代港片霓虹 · 西部宽银幕 · **老新闻片** · 武侠片 · 科幻片头 · 公路片 · 谍战片头 · 后室录像带 · **胶片直刻** · 双重曝光 · 城市交响曲 · 构成主义蒙太奇 · 暗调纪录 |
-| 材质 3D | **玻璃折射** · **液态金属** · 毛毡 · 折纸 · 粒子 · **流体** · **光线行进抽象** · **晶体宝石** · 积木 · 彩色玻璃窗 · 电路板 · 萤火光点 · 流场风线 · 示波器数学 · 纸片立体书 · 移轴微缩 · 实体数据 · 激光点云 · **显微镜** · 安检 X 光 · **热成像** · 白模 |
+| 材质 3D | **玻璃折射** · **液态金属** · 毛毡 · 折纸 · 粒子 · **流体** · **光线行进抽象** · **晶体宝石** · 积木 · 彩色玻璃窗 · 电路板 · 萤火光点 · 流场风线 · 示波器数学 · 纸片立体书 · 移轴微缩 · 实体数据 · 激光点云 · **显微镜** · **安检 X 光** · **热成像** · 白模 |
 | 信息叙事 | 数据可视化 · 产品发布 · 科普讲解 · 地图路线 · 时间线 · 白板讲解 · **发布会 Keynote** · 纪录片字幕 · 竖屏短视频 · **工程蓝图** · 扁平尺度漫游 · **等距信息图** · **爆炸拆解** · **线稿剖面** · **分色机械图解** · **说明书插画** · **笔式绘图仪** · **流水线图解** · **像素小人录屏** · 桌面卡片穿梭 · 表格动画 · 字幕新闻 · 倒计时分屏 · 视觉调查 · 体育战术板 · 电视新闻包装 · 档案灯箱 · 案情板 · 画中画模拟 · 卫星简报 · 地铁线路图 |
 
 <table>
@@ -177,7 +177,7 @@ Cursor、Copilot、Gemini CLI、OpenCode、Roo Code 等工具使用同一份完�
 <tr><td align="center"><img src="docs/gallery/pen-plotter.jpg" width="400" alt="笔式绘图仪"><br>笔式绘图仪</td><td align="center"><img src="docs/gallery/assembly-line.jpg" width="400" alt="流水线图解"><br>流水线图解</td><td align="center"><img src="docs/gallery/hd-2d.jpg" width="400" alt="2.5D 像素"><br>2.5D 像素</td></tr>
 <tr><td align="center"><img src="docs/gallery/microgame.jpg" width="400" alt="微游戏快闪"><br>微游戏快闪</td><td align="center"><img src="docs/gallery/ascii-crt.jpg" width="400" alt="CRT 字符终端"><br>CRT 字符终端</td><td align="center"><img src="docs/gallery/scratch-film.jpg" width="400" alt="胶片直刻"><br>胶片直刻</td></tr>
 <tr><td align="center"><img src="docs/gallery/mascot-screencast.jpg" width="400" alt="像素小人录屏"><br>像素小人录屏</td><td align="center"><img src="docs/gallery/one-bit-dither.jpg" width="400" alt="1-bit 点阵"><br>1-bit 点阵</td><td align="center"><img src="docs/gallery/microscope.jpg" width="400" alt="显微镜"><br>显微镜</td></tr>
-<tr><td align="center"><img src="docs/gallery/thermal-camera.jpg" width="400" alt="热成像"><br>热成像</td></tr>
+<tr><td align="center"><img src="docs/gallery/security-xray.jpg" width="400" alt="安检 X 光"><br>安检 X 光</td><td align="center"><img src="docs/gallery/thermal-camera.jpg" width="400" alt="热成像"><br>热成像</td></tr>
 </table>
 <!-- /gallery -->
 

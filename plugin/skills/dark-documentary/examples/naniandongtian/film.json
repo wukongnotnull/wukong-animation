@@ -1,0 +1,23 @@
+{
+  "title": "那年冬天",
+  "style": "dark-documentary",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 131,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4.5, "size": "全景", "note": "暗屋里一束窗光，光里浮着尘" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 5, "size": "近景", "note": "桌上的旧收音机与一封信，焦点从收音机移到信" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 4.5, "size": "特写", "note": "信封上的邮戳，字幕「1987 · 冬」" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 5, "size": "全景", "note": "拉回暗屋，窗光慢慢变暗，片名淡入" }
+  ],
+  "cues": { "片名": [16.2, 17.6] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 19 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "naniandongtian" }
+}

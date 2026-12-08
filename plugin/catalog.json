@@ -1,7 +1,7 @@
 {
   "_generated": "由 tools/build-catalog.mjs 生成，请勿手改",
   "progress": {
-    "done": 40,
+    "done": 41,
     "total": 72,
     "extended": {
       "done": 16,
@@ -1716,12 +1716,35 @@
       "id": "raymarch",
       "order": 61,
       "name": "光线行进抽象",
+      "name_en": "Raymarched Abstract",
       "category": "caizhi",
       "categoryName": "材质 3D",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "webgl"
+      ],
+      "keywords": [
+        "光线行进",
+        "距离场",
+        "三维抽象",
+        "软糖",
+        "融合",
+        "几何",
+        "糖果色",
+        "影棚",
+        "raymarching",
+        "sdf"
+      ],
+      "best_for": [
+        "抽象的三维品牌片头",
+        "「融合」「生长」「呼吸」概念",
+        "轻松治愈的循环动画",
+        "科技与设计类视觉"
+      ],
+      "skill": "skills/raymarch",
+      "examples": [
+        "skills/raymarch/examples/huxi"
       ]
     },
     {

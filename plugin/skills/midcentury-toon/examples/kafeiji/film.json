@@ -1,0 +1,23 @@
+{
+  "title": "早上的咖啡机",
+  "style": "midcentury-toon",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 72,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 3.5, "size": "全景", "note": "几何化的厨房，方块头先生打哈欠" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "中景", "note": "按下咖啡机按钮，机器抖动冒汽" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3, "size": "特写", "note": "咖啡滴进杯子，星芒一闪" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 4, "size": "全景", "note": "端着杯子满意地停顿，背后星芒旋转" }
+  ],
+  "cues": { "按钮": [4.4, 4.8], "闪光": [9.5, 9.8] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 14.5 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "kafeiji" }
+}

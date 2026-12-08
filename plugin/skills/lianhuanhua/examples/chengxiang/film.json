@@ -1,0 +1,23 @@
+{
+  "title": "曹冲称象",
+  "style": "lianhuanhua",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 72,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 3.5, "size": "全景", "note": "第 1 页：大象送到，谁能称出它的重量" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "中景", "note": "第 2 页：象上船，在齐水面处刻记号" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.5, "size": "特写", "note": "第 3 页：往船上装石头，水面回到记号" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 4, "size": "全景", "note": "第 4 页：称石头，就是大象的重量" }
+  ],
+  "cues": { "翻页一": [3.5, 4.4], "翻页二": [7.5, 8.4], "翻页三": [11.0, 11.9] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "chengxiang" }
+}

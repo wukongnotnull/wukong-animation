@@ -1,0 +1,23 @@
+{
+  "title": "纸偶邮差",
+  "style": "paper-puppet",
+  "size": [1920, 1080],
+  "fps": 24,
+  "seed": 72,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 3.5, "size": "全景", "note": "纸布景一层层升起，邮差走进来" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "近景", "note": "一顿一顿地走，山在身后移过" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 4, "size": "特写", "note": "把信投进信箱，小旗竖起" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "全景", "note": "挥手，标题落下" }
+  ],
+  "cues": { "投信": [9.6, 9.9] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "youchai" }
+}

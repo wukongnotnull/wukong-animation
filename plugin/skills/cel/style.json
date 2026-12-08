@@ -1,0 +1,19 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "cel",
+  "name": "赛璐璐动画",
+  "name_en": "Cel Animation",
+  "category": "katong",
+  "order": 28,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "canvas2d": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/cel.js"],
+  "fonts": [{ "family": "ZCOOL XiaoWei", "fallback": ["Noto Serif CJK SC", "Songti SC"] }],
+  "fps": 24,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["赛璐璐", "动画", "平涂", "二次元", "青春", "蓝天", "少女", "清新", "cel", "anime"],
+  "qc": { "diff_max": 26, "cuts_max": 0, "skip_start": 0.5 }
+}

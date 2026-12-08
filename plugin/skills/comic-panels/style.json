@@ -1,0 +1,22 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "comic-panels",
+  "name": "漫画分镜",
+  "name_en": "Comic Panels",
+  "category": "katong",
+  "order": 31,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "canvas2d": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/comic.js"],
+  "fonts": [
+    { "family": "Noto Sans SC", "fallback": ["PingFang SC", "sans-serif"] },
+    { "family": "Inter", "fallback": ["Helvetica", "sans-serif"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["漫画", "分镜", "分格", "网点", "集中线", "拟声字", "热血", "黑白", "comic", "manga"],
+  "qc": { "diff_max": 30, "cuts_max": 0, "skip_start": 0.5 }
+}

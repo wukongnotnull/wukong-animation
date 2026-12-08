@@ -1,0 +1,23 @@
+{
+  "title": "最后一球",
+  "style": "comic-panels",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 72,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 3.5, "size": "全景", "note": "一页漫画：第一格上墨，球场与记分牌" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "特写", "note": "第二格：眼神特写与集中线" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.5, "size": "中景", "note": "第三格：起跳出手，速度线，嗖" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 4, "size": "全景", "note": "拉回整页：第四格空心入网，唰" }
+  ],
+  "cues": { "格一": [0.2, 0.4], "格二": [4.3, 4.5], "格三": [8.3, 8.5], "出手": [9.3, 9.5], "格四": [11.9, 12.1], "入网": [12.9, 13.1] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "zuihouyiqiu" }
+}

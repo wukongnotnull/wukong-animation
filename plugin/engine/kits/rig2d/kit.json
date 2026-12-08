@@ -1,0 +1,11 @@
+{
+  "name": "rig2d",
+  "version": "0.1.0",
+  "description": "2D 骨骼：骨架定义与正向运动学、姿态插值、人形骨架与走路 / 跑步循环、两段骨骼反向运动学、锥形肢体与软管肢体的绘制；卡通角色类风格共用。",
+  "entry": "index.js",
+  "status": "experimental",
+  "kits": {
+    "canvas2d": "^0.1"
+  },
+  "libs": []
+}

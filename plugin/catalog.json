@@ -1,7 +1,7 @@
 {
   "_generated": "由 tools/build-catalog.mjs 生成，请勿手改",
   "progress": {
-    "done": 29,
+    "done": 37,
     "total": 72,
     "extended": {
       "done": 16,
@@ -892,87 +892,257 @@
       "id": "cel",
       "order": 28,
       "name": "赛璐璐动画",
+      "name_en": "Cel Animation",
       "category": "katong",
       "categoryName": "卡通漫画",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "canvas2d"
+      ],
+      "keywords": [
+        "赛璐璐",
+        "动画",
+        "平涂",
+        "二次元",
+        "青春",
+        "蓝天",
+        "少女",
+        "清新",
+        "cel",
+        "anime"
+      ],
+      "best_for": [
+        "青春清新的短片",
+        "角色登场",
+        "片头片尾",
+        "情绪小品",
+        "品牌的二次元表达"
+      ],
+      "skill": "skills/cel",
+      "examples": [
+        "skills/cel/examples/qifeng"
       ]
     },
     {
       "id": "chibi",
       "order": 29,
       "name": "Q 版萌系",
+      "name_en": "Chibi",
       "category": "katong",
       "categoryName": "卡通漫画",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "canvas2d",
         "rig2d"
+      ],
+      "keywords": [
+        "Q版",
+        "萌",
+        "可爱",
+        "大头",
+        "粉嫩",
+        "治愈",
+        "吉祥物",
+        "日常",
+        "chibi",
+        "kawaii"
+      ],
+      "best_for": [
+        "可爱日常",
+        "吉祥物",
+        "治愈问候",
+        "节日祝福",
+        "轻松的品牌内容"
+      ],
+      "skill": "skills/chibi",
+      "examples": [
+        "skills/chibi/examples/zaoan"
       ]
     },
     {
       "id": "rubber-hose",
       "order": 30,
       "name": "橡皮管卡通",
+      "name_en": "Rubber Hose Cartoon",
       "category": "katong",
       "categoryName": "卡通漫画",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "canvas2d",
-        "rig2d"
+        "rig2d",
+        "film-post"
+      ],
+      "keywords": [
+        "橡皮管",
+        "老动画",
+        "黑白卡通",
+        "30年代",
+        "律动",
+        "复古",
+        "搞怪",
+        "节拍",
+        "rubber hose",
+        "vintage cartoon"
+      ],
+      "best_for": [
+        "复古搞怪短片",
+        "音乐律动",
+        "吉祥物登场",
+        "怀旧品牌",
+        "节日祝福"
+      ],
+      "skill": "skills/rubber-hose",
+      "examples": [
+        "skills/rubber-hose/examples/chahu"
       ]
     },
     {
       "id": "comic-panels",
       "order": 31,
       "name": "漫画分镜",
+      "name_en": "Comic Panels",
       "category": "katong",
       "categoryName": "卡通漫画",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "canvas2d"
+      ],
+      "keywords": [
+        "漫画",
+        "分镜",
+        "分格",
+        "网点",
+        "集中线",
+        "拟声字",
+        "热血",
+        "黑白",
+        "comic",
+        "manga"
+      ],
+      "best_for": [
+        "热血的瞬间",
+        "有悬念的小故事",
+        "体育与竞技",
+        "产品或事件的漫画式讲述",
+        "预告片"
+      ],
+      "skill": "skills/comic-panels",
+      "examples": [
+        "skills/comic-panels/examples/zuihouyiqiu"
       ]
     },
     {
       "id": "lianhuanhua",
       "order": 32,
       "name": "小人书连环画",
+      "name_en": "Lianhuanhua Picture-Story Book",
       "category": "katong",
       "categoryName": "卡通漫画",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
-        "canvas2d"
+        "canvas2d",
+        "lineart"
+      ],
+      "keywords": [
+        "小人书",
+        "连环画",
+        "白描",
+        "线描",
+        "怀旧",
+        "历史故事",
+        "成语",
+        "图文",
+        "lianhuanhua",
+        "picture story"
+      ],
+      "best_for": [
+        "历史故事",
+        "成语典故",
+        "民间传说",
+        "怀旧叙事",
+        "图文并茂的小科普"
+      ],
+      "skill": "skills/lianhuanhua",
+      "examples": [
+        "skills/lianhuanhua/examples/chengxiang"
       ]
     },
     {
       "id": "sticker",
       "order": 33,
       "name": "表情包贴纸",
+      "name_en": "Sticker Pack",
       "category": "katong",
       "categoryName": "卡通漫画",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "canvas2d"
+      ],
+      "keywords": [
+        "表情包",
+        "贴纸",
+        "动图",
+        "可爱",
+        "聊天",
+        "社交",
+        "吉祥物",
+        "魔性",
+        "sticker",
+        "emoji"
+      ],
+      "best_for": [
+        "聊天表情",
+        "社交媒体互动",
+        "吉祥物周边",
+        "轻松的通知与祝福",
+        "直播与弹幕贴片"
+      ],
+      "skill": "skills/sticker",
+      "examples": [
+        "skills/sticker/examples/biaoqing"
       ]
     },
     {
       "id": "stick-figure",
       "order": 34,
       "name": "火柴人",
+      "name_en": "Stick Figure",
       "category": "katong",
       "categoryName": "卡通漫画",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "canvas2d",
         "rig2d"
+      ],
+      "keywords": [
+        "火柴人",
+        "简笔",
+        "笔记本",
+        "搞笑",
+        "动作",
+        "极简",
+        "讲道理",
+        "涂鸦",
+        "stick figure",
+        "doodle"
+      ],
+      "best_for": [
+        "讲道理的小故事",
+        "搞笑短片",
+        "动作与流程演示",
+        "比喻式科普",
+        "课堂与培训"
+      ],
+      "skill": "skills/stick-figure",
+      "examples": [
+        "skills/stick-figure/examples/tiaoguoqu"
       ]
     },
     {
@@ -991,13 +1161,37 @@
       "id": "paper-puppet",
       "order": 36,
       "name": "纸偶动画",
+      "name_en": "Paper Puppet",
       "category": "katong",
       "categoryName": "卡通漫画",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "canvas2d",
         "rig2d"
+      ],
+      "keywords": [
+        "纸偶",
+        "剪纸",
+        "定格",
+        "手工",
+        "铜扣",
+        "童话",
+        "温暖",
+        "舞台",
+        "paper puppet",
+        "cutout"
+      ],
+      "best_for": [
+        "手工感童话",
+        "温暖的小故事",
+        "节日与公益",
+        "儿童内容",
+        "品牌的手作表达"
+      ],
+      "skill": "skills/paper-puppet",
+      "examples": [
+        "skills/paper-puppet/examples/youchai"
       ]
     },
     {

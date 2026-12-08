@@ -1,0 +1,22 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "scifi-toon",
+  "name": "科幻情景卡通",
+  "name_en": "Sci-fi Sitcom Toon",
+  "category": "katong",
+  "order": 102,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "canvas2d": "^0.1", "rig2d": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/scifitoon.js"],
+  "fonts": [
+    { "family": "Noto Sans SC", "fallback": ["PingFang SC", "sans-serif"] },
+    { "family": "JetBrains Mono", "fallback": ["Menlo", "monospace"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["科幻", "情景喜剧", "成人动画", "太空站", "外星人", "卡通", "搞笑", "反应镜头", "sci-fi", "sitcom", "toon"],
+  "qc": { "diff_max": 18, "cuts_max": 3, "skip_start": 0.5 }
+}

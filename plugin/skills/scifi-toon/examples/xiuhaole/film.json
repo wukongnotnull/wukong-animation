@@ -1,0 +1,23 @@
+{
+  "title": "修好了吗",
+  "style": "scifi-toon",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 102,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4, "size": "全景", "note": "太空站控制室，工程师和球球，管子在滴液" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "中景", "note": "工程师拍拍管子，竖大拇指说没事" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3, "size": "特写", "note": "球球的反应镜头：眼睛越瞪越大" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 4, "size": "全景", "note": "管子喷出彩色泡泡填满舷窗外，两人定格" }
+  ],
+  "cues": { "拍一": [5.0, 5.12], "拍二": [5.55, 5.67], "瞪一": [8.6, 8.7], "瞪二": [9.2, 9.3], "瞪三": [9.8, 9.9], "喷": [11.5, 11.65], "定格": [13.4, 13.5] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "xiuhaole" }
+}

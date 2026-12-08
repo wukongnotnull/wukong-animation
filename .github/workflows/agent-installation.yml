@@ -10,7 +10,8 @@ jobs:
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 10
+    # Windows 在全部安装配置上复制和校验完整风格库，文件 I/O 耗时比 Unix 长。
+    timeout-minutes: ${{ matrix.os == 'windows-latest' && 45 || 10 }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

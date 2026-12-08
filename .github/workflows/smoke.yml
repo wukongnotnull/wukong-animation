@@ -17,8 +17,8 @@ concurrency:
 jobs:
   smoke:
     runs-on: ubuntu-latest
-    # 词级音视频矩阵增加真实渲染；保留有限超时并为依赖安装与冒烟留出余量。
-    timeout-minutes: 20
+    # 单元测试之外，完整风格库还需要逐片渲染两遍并比较基准。
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -91,7 +91,7 @@ jobs:
         timeout-minutes: 10
         run: npm test
       - name: 冒烟测试（确定性 + 基准图比对）
-        timeout-minutes: 5
+        timeout-minutes: 20
         run: npm run smoke -- ${{ inputs.update && '--update' || '' }}
       - name: 上传 linux 基准图
         if: ${{ inputs.update }}

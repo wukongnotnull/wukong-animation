@@ -1,0 +1,23 @@
+{
+  "title": "月光面馆开门了",
+  "style": "neon-sign",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 27,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4, "size": "全景", "note": "黑暗的砖墙，暗灯管、电线与变压器" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "中景", "note": "营业中逐字亮起，业字闪两下" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.5, "size": "特写", "note": "灯管、电极与支架，白芯与外光" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "全景", "note": "整块招牌与湿地面倒影" }
+  ],
+  "cues": { "通电": [1.6, 1.7], "营业": [4.5, 6.6], "店名": [8.3, 9.5], "下划线": [9.6, 9.9], "门灯": [12.0, 12.8] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "yueguang" }
+}

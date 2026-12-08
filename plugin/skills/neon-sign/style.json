@@ -1,0 +1,22 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "neon-sign",
+  "name": "霓虹招牌",
+  "name_en": "Neon Sign",
+  "category": "pingmian",
+  "order": 27,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "canvas2d": "^0.1", "film-post": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/neon.js"],
+  "fonts": [
+    { "family": "Long Cang", "fallback": ["Kaiti SC", "cursive"] },
+    { "family": "Noto Sans SC", "fallback": ["PingFang SC", "sans-serif"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["霓虹", "灯管", "招牌", "夜景", "砖墙", "深夜", "小店", "开业", "neon", "sign"],
+  "qc": { "diff_max": 24, "cuts_max": 0, "skip_start": 0.5 }
+}

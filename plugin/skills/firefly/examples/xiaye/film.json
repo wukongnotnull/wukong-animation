@@ -1,0 +1,23 @@
+{
+  "title": "夏夜",
+  "style": "firefly",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 116,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4, "size": "特写", "note": "黑暗的草丛，第一只萤火亮起" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "中景", "note": "越来越多的光点在草丛上漂浮" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 4, "size": "全景", "note": "镜头抬起，树下成片光点同步闪烁" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "近景", "note": "一只光点飞近镜头，虚化成大光斑" }
+  ],
+  "cues": { "初亮": [0.8, 2.5], "同步": [9.7, 11.9], "飞近": [12.1, 14.9], "题字": [13.4, 14.8] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15.5 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "xiaye" }
+}

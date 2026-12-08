@@ -1,0 +1,21 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "firefly",
+  "name": "萤火光点",
+  "name_en": "Fireflies",
+  "category": "caizhi",
+  "order": 116,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "canvas2d": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/firefly.js"],
+  "fonts": [
+    { "family": "ZCOOL XiaoWei", "fallback": ["Songti SC", "serif"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["萤火虫", "萤火", "夏夜", "光点", "草丛", "夜景", "景深", "光斑", "抒情", "童年", "firefly", "bokeh"],
+  "qc": { "diff_max": 5, "cuts_max": 0, "accent": "#D6F26A", "accent_tol": 60, "accent_max": 0.03, "skip_start": 0.5 }
+}

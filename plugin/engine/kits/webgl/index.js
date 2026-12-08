@@ -3,6 +3,10 @@
  *   const fx = wk.gl.shader(fragSource, { width, height });
  *   const canvas = fx.render({ u_time: t, u_center: [x, y] });   // 返回离屏 canvas
  *   ctx.drawImage(canvas, 0, 0);
+ * uniform 的写法：数字 → float；长度 2 / 3 / 4 的数组 → vec2 / vec3 / vec4；
+ *   数组的数组（[[x, y], …]）→ vec2 / vec3 / vec4 数组；更长的数字数组 → float 数组；
+ *   2D 画布（或图像）→ sampler2D：每次 render 上传一次，按 v_uv 采样时上下不颠倒，颜色是预乘 alpha 的。
+ *   纹理不能是 render 返回的那张共享 canvas（要多趟处理，先把结果 drawImage 到自己的 2D 画布）。
  * 片元着色器里自动可用：
  *   uniform vec2 u_res;   varying vec2 v_uv;（0..1，左上为原点）
  *   以及 wk.gl.chunks.noise 提供的 snoise(vec2) / fbm(vec2, int)。
@@ -63,7 +67,7 @@ float fbm(vec2 p, int oct){
       const buf = gl.createBuffer();
       gl.bindBuffer(gl.ARRAY_BUFFER, buf);
       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
-      shared = { canvas, gl, programs: new Map() };
+      shared = { canvas, gl, programs: new Map(), textures: [] };
     }
     if (shared.canvas.width !== w || shared.canvas.height !== h) {
       shared.canvas.width = w;
@@ -88,7 +92,7 @@ float fbm(vec2 p, int oct){
    * 创建一个全屏 shader 效果。
    * @param {string} frag 片元着色器源码（可含 {{noise}} 占位）
    * @param {{width:number, height:number}} size
-   * @returns {{render: (uniforms?: Record<string, number|number[]>) => HTMLCanvasElement, canvas: HTMLCanvasElement}}
+   * @returns {{render: (uniforms?: Record<string, number|number[]|number[][]|HTMLCanvasElement>) => HTMLCanvasElement, canvas: HTMLCanvasElement}}
    */
   gl_.shader = function (frag, { width, height }) {
     const w = Math.max(1, Math.round(width)), h = Math.max(1, Math.round(height));
@@ -117,13 +121,35 @@ float fbm(vec2 p, int oct){
         gl.enableVertexAttribArray(a);
         gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
         gl.uniform2f(loc('u_res'), w, h);
+        let unit = 0;
         for (const [k, v] of Object.entries(uniforms)) {
           const l = loc(k);
           if (l === null) continue;
           if (typeof v === 'number') gl.uniform1f(l, v);
-          else if (v.length === 2) gl.uniform2fv(l, v);
+          else if (!Array.isArray(v) && !ArrayBuffer.isView(v)) {
+            // 画布 / 图像 → 纹理（每个纹理单元复用一张纹理，每次重新上传）
+            gl.activeTexture(gl.TEXTURE0 + unit);
+            if (!c.textures[unit]) {
+              c.textures[unit] = gl.createTexture();
+              gl.bindTexture(gl.TEXTURE_2D, c.textures[unit]);
+              gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+              gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+              gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+              gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+            }
+            gl.bindTexture(gl.TEXTURE_2D, c.textures[unit]);
+            gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, v);
+            gl.uniform1i(l, unit++);
+          } else if (Array.isArray(v[0])) {
+            const flat = v.flat();
+            if (v[0].length === 2) gl.uniform2fv(l, flat);
+            else if (v[0].length === 3) gl.uniform3fv(l, flat);
+            else if (v[0].length === 4) gl.uniform4fv(l, flat);
+          } else if (v.length === 2) gl.uniform2fv(l, v);
           else if (v.length === 3) gl.uniform3fv(l, v);
           else if (v.length === 4) gl.uniform4fv(l, v);
+          else gl.uniform1fv(l, v);
         }
         gl.clearColor(0, 0, 0, 0);
         gl.clear(gl.COLOR_BUFFER_BIT);

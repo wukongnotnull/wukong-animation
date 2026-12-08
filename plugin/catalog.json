@@ -1,7 +1,7 @@
 {
   "_generated": "由 tools/build-catalog.mjs 生成，请勿手改",
   "progress": {
-    "done": 37,
+    "done": 38,
     "total": 72,
     "extended": {
       "done": 16,
@@ -1571,12 +1571,36 @@
       "id": "glass",
       "order": 55,
       "name": "玻璃折射",
+      "name_en": "Glass Refraction",
       "category": "caizhi",
       "categoryName": "材质 3D",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
+        "canvas2d",
         "webgl"
+      ],
+      "keywords": [
+        "玻璃",
+        "折射",
+        "透镜",
+        "磨砂",
+        "毛玻璃",
+        "通透",
+        "科技",
+        "产品",
+        "glass",
+        "glassmorphism"
+      ],
+      "best_for": [
+        "科技产品与界面介绍",
+        "发布会片头",
+        "功能亮点卡片",
+        "清爽通透的品牌短片"
+      ],
+      "skill": "skills/glass",
+      "examples": [
+        "skills/glass/examples/kanjian"
       ]
     },
     {

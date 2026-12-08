@@ -1,0 +1,22 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "glass",
+  "name": "玻璃折射",
+  "name_en": "Glass Refraction",
+  "category": "caizhi",
+  "order": 55,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "canvas2d": "^0.1", "webgl": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/glass.js"],
+  "fonts": [
+    { "family": "Noto Sans SC", "fallback": ["PingFang SC", "sans-serif"] },
+    { "family": "Inter", "fallback": ["Helvetica", "sans-serif"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["玻璃", "折射", "透镜", "磨砂", "毛玻璃", "通透", "科技", "产品", "glass", "glassmorphism"],
+  "qc": { "diff_max": 24, "cuts_max": 0, "skip_start": 0.5 }
+}

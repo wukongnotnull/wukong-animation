@@ -1,0 +1,22 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "cyber-hud",
+  "name": "赛博朋克 HUD",
+  "name_en": "Cyberpunk HUD",
+  "category": "youxi",
+  "order": 42,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "canvas2d": "^0.1", "film-post": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/hud.js"],
+  "fonts": [
+    { "family": "JetBrains Mono", "fallback": ["Menlo", "monospace"] },
+    { "family": "Noto Sans SC", "fallback": ["PingFang SC", "sans-serif"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["赛博朋克", "HUD", "抬头显示", "科幻界面", "锁定", "雷达", "数据流", "故障", "cyberpunk", "hud"],
+  "qc": { "accent": "#FFE14A", "accent_tol": 50, "accent_max": 0.01, "diff_max": 24, "cuts_max": 0, "skip_start": 0.5 }
+}

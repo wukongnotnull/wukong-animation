@@ -1,0 +1,23 @@
+{
+  "title": "锁定",
+  "style": "cyber-hud",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 42,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4, "size": "全景", "note": "城市夜景上 HUD 面板一块块展开" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "中景", "note": "雷达扫描、数据流滚动，雷达发现目标" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.5, "size": "特写", "note": "锁定框收缩锁住一扇亮灯的窗，读数跳动" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "全景", "note": "短暂故障后恢复，面板收起成一行状态栏" }
+  ],
+  "cues": { "展开": [0.4, 2.8], "发现": [6.0, 6.3], "锁定": [9.8, 10.1], "故障": [12.7, 13.05], "收起": [13.3, 14.4] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "suoding" }
+}

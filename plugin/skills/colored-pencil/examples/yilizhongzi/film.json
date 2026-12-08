@@ -1,0 +1,23 @@
+{
+  "title": "一粒种子",
+  "style": "colored-pencil",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 94,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4, "size": "特写", "note": "种子剖面：起稿、叠色、标注种皮 / 子叶 / 胚" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 3.2, "size": "近景", "note": "地下：种子长出一条根，土壤一层层涂上" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.3, "size": "中景", "note": "芽弯着顶出土面" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 4.5, "size": "全景", "note": "整页：两片叶子上色，标注叶 / 茎 / 根，写下题目" }
+  ],
+  "cues": { "题目": [13.2, 14.1] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "yilizhongzi" }
+}

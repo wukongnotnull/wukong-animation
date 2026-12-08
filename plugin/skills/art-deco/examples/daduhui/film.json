@@ -1,0 +1,23 @@
+{
+  "title": "大都会之夜",
+  "style": "art-deco",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 80,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4, "size": "全景", "note": "金线画出边框与地平线，扇形日出逐片展开，高光斜扫" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "中景", "note": "扇形揭开：三组阶梯高楼逐层升起，楼冠小扇与尖塔" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.5, "size": "特写", "note": "阶梯拱门里的三层喷泉，水柱流动，扇贝纹水面" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "全景", "note": "剧院铭牌：边框画出、窄高金字升起、高光斜扫、定版" }
+  ],
+  "cues": { "定版": [13.4, 14.2] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "daduhui" }
+}

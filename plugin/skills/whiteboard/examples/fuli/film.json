@@ -1,0 +1,23 @@
+{
+  "title": "复利是什么",
+  "style": "whiteboard",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 69,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 5.4, "size": "中景", "note": "标题、硬币与「本金」；「每年 +10」擦掉改成「每年 ×1.1」" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 5.6, "size": "近景", "note": "坐标轴与逐年长高的五根柱子" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 5.1, "size": "特写", "note": "三十年的曲线：蓝色单利直线，红色复利曲线越往后越陡；拉回全板" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.4, "size": "全景", "note": "全板：结论框「时间是最大的变量」，贴上便签「数字为示意」" }
+  ],
+  "cues": { "擦": [2.9, 3.4], "结论": [16.35, 16.99], "便签": [18.15, 18.4] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 19.5 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "fuli" }
+}

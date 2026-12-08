@@ -1,0 +1,36 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "tablet-sketch",
+  "name": "平板速写讲解",
+  "name_en": "Tablet Sketch Explainer",
+  "category": "shouhui",
+  "order": 96,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": {
+    "canvas2d": "^0.1"
+  },
+  "libs": [],
+  "scripts": [
+    "scripts/tablet.js"
+  ],
+  "fonts": [
+    { "family": "Long Cang", "fallback": ["Noto Serif CJK SC", "STKaiti"] },
+    { "family": "JetBrains Mono", "fallback": ["Menlo", "monospace"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["平板", "数位板", "网课", "讲解", "推导", "手写公式", "无限画布", "科普", "tablet", "explainer"],
+  "qc": {
+    "whitespace_min": 0.85,
+    "paper": "#15171C",
+    "paper_tol": 24,
+    "accent": "#FFD54A",
+    "accent_tol": 60,
+    "accent_max": 0.03,
+    "diff_max": 12,
+    "cuts_max": 0,
+    "skip_start": 0.5
+  }
+}

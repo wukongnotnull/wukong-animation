@@ -1,0 +1,35 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "whiteboard",
+  "name": "白板讲解",
+  "name_en": "Whiteboard Explainer",
+  "category": "xinxi",
+  "order": 69,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": {
+    "canvas2d": "^0.1"
+  },
+  "libs": [],
+  "scripts": [
+    "scripts/whiteboard.js"
+  ],
+  "fonts": [
+    { "family": "Long Cang", "fallback": ["Noto Serif CJK SC", "STKaiti"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["白板", "白板笔", "会议", "讲解", "培训", "流程", "图表", "板擦", "便签", "whiteboard", "explainer"],
+  "qc": {
+    "whitespace_min": 0.6,
+    "paper": "#F3F4F1",
+    "paper_tol": 20,
+    "accent": "#D3392E",
+    "accent_tol": 60,
+    "accent_max": 0.03,
+    "diff_max": 20,
+    "cuts_max": 0,
+    "skip_start": 0.5
+  }
+}

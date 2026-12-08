@@ -1,0 +1,23 @@
+{
+  "title": "为什么会有四季",
+  "style": "tablet-sketch",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 96,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 5.6, "size": "全景", "note": "标题、太阳、椭圆轨道、两个位置上地轴斜着的地球、「不是因为远近」" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4.4, "size": "近景", "note": "平移到空白处放大画一个大地球：地轴与竖直线的夹角 θ ≈ 23.5°" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 5.3, "size": "中景", "note": "下移到新的空白处：夏天直射、冬天斜射，同样的光照在不同大小的地面上" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 4, "size": "全景", "note": "拉远看全部推导，写出结论并圈出来" }
+  ],
+  "cues": { "结论": [15.55, 16.32], "圈": [16.37, 16.73] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 19.3 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "siji" }
+}

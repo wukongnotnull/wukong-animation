@@ -1,0 +1,21 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "pop-art",
+  "name": "波普网点",
+  "name_en": "Pop Art Dots",
+  "category": "pingmian",
+  "order": 79,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "canvas2d": "^0.1", "film-post": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/popart.js"],
+  "fonts": [
+    { "family": "Noto Sans SC", "fallback": ["PingFang SC", "Heiti SC", "sans-serif"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["波普", "网点", "漫画", "爆炸框", "拟声字", "对话气泡", "放射线", "原色", "pop art", "comic", "halftone", "ben-day"],
+  "qc": { "diff_max": 24, "cuts_max": 0, "skip_start": 0.5 }
+}

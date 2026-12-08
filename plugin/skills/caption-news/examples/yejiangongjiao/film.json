@@ -1,0 +1,23 @@
+{
+  "title": "小城开通夜间公交",
+  "style": "caption-news",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 72,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4, "size": "全景", "note": "夜晚的街与空站台，第一句字幕" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "中景", "note": "公交车驶入站台，第二句字幕" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.5, "size": "特写", "note": "站牌线路逐条点亮，大数字 3" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "近景", "note": "车门打开，乘客上车，收尾字幕" }
+  ],
+  "cues": { "进站": [6.3, 6.6], "数字": [8.3, 9.3] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "yejiangongjiao" }
+}

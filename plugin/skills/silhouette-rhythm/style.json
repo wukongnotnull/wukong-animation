@@ -1,0 +1,19 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "silhouette-rhythm",
+  "name": "剪影律动",
+  "name_en": "Silhouette Rhythm",
+  "category": "pingmian",
+  "order": 85,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "canvas2d": "^0.1", "rig2d": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/silhouette.js"],
+  "fonts": [{ "family": "Noto Sans SC", "fallback": ["PingFang SC", "sans-serif"] }],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["剪影", "律动", "节拍", "音乐", "舞蹈", "鼓点", "纯色背景", "卡点", "silhouette", "rhythm", "beat"],
+  "qc": { "diff_max": 30, "cuts_max": 0, "skip_start": 0.5 }
+}

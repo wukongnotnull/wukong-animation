@@ -1,0 +1,32 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "marker-paper",
+  "name": "马克笔速写",
+  "name_en": "Marker Sketch",
+  "category": "shouhui",
+  "order": 97,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": {
+    "canvas2d": "^0.1"
+  },
+  "libs": [],
+  "scripts": [
+    "scripts/marker.js"
+  ],
+  "fonts": [
+    { "family": "Long Cang", "fallback": ["Noto Serif CJK SC", "STKaiti"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["马克笔", "设计手绘", "街景速写", "产品草图", "建筑速写", "针管笔", "手绘效果图", "快速表现", "marker", "urban sketch"],
+  "qc": {
+    "whitespace_min": 0.4,
+    "paper": "#FCFBF7",
+    "paper_tol": 20,
+    "diff_max": 50,
+    "cuts_max": 0,
+    "skip_start": 0.5
+  }
+}

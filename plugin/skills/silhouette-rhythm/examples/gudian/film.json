@@ -1,0 +1,23 @@
+{
+  "title": "鼓点",
+  "style": "silhouette-rhythm",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 85,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4.8, "size": "中景", "note": "橙底：打鼓的人，右手每拍落在鼓上，左手敲镲" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 3.6, "size": "特写", "note": "玫红底：鼓面，两根鼓槌交替落下，波纹扩散" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 4.8, "size": "全景", "note": "青底：人群随鼓点跳起，频谱条跳动，一条白飘带甩动" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.6, "size": "近景", "note": "黄底：一串滚奏后敲响吊镲，双槌举起定格" }
+  ],
+  "cues": { "收槌": [14.4, 16.8] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 16.8 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "gudian" }
+}

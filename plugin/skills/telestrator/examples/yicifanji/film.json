@@ -1,0 +1,23 @@
+{
+  "title": "一次反击",
+  "style": "telestrator",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 72,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 3.5, "size": "全景", "note": "俯看半场：蓝队 8 号带球推进，随后定格" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4.5, "size": "中景", "note": "定格画线：圈出持球人，画传球虚线、跑位箭头，标出空当" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 4, "size": "近景", "note": "按线播放：斜传、插上、横传，机位跟球" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "全景", "note": "射门入网：射门角度高亮，比分牌变化，定格圈出进球者" }
+  ],
+  "cues": { "定格": [3.3, 3.7], "圈出": [3.9, 4.6], "传球线": [4.7, 5.4], "跑位线": [5.4, 6.8], "空当": [7.0, 7.7], "播放": [8.2, 8.6], "射门": [12.2, 12.62], "进球": [12.62, 13.5] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15.5 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "yicifanji" }
+}

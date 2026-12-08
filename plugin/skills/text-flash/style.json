@@ -1,0 +1,22 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "text-flash",
+  "name": "文字闪切",
+  "name_en": "Text Flash",
+  "category": "pingmian",
+  "order": 84,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "canvas2d": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/flash.js"],
+  "fonts": [
+    { "family": "Noto Sans SC", "fallback": ["PingFang SC", "sans-serif"] },
+    { "family": "JetBrains Mono", "fallback": ["Menlo", "monospace"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["文字闪切", "闪切", "大字", "节拍", "一拍一词", "口号", "快剪", "卡点", "text flash", "typography cut"],
+  "qc": { "diff_max": 80, "cuts_max": 4, "skip_start": 0.5 }
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "oscilloscope",
+  "name": "示波器数学",
+  "name_en": "Oscilloscope Math",
+  "category": "caizhi",
+  "order": 118,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "canvas2d": "^0.1", "film-post": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/osc.js"],
+  "fonts": [
+    { "family": "JetBrains Mono", "fallback": ["Menlo", "monospace"] },
+    { "family": "Noto Sans SC", "fallback": ["PingFang SC", "sans-serif"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["示波器", "李萨如", "傅里叶", "正弦", "数学", "物理", "荧光", "复古仪器", "oscilloscope", "lissajous"],
+  "qc": { "diff_max": 22, "cuts_max": 0, "skip_start": 0.5 }
+}

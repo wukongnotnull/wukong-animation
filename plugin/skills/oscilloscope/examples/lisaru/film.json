@@ -1,0 +1,23 @@
+{
+  "title": "李萨如",
+  "style": "oscilloscope",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 72,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4, "size": "中景", "note": "一条正弦扫过屏幕，屏内浮现片名" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "近景", "note": "旋钮转动：圆变成 1:2、2:3 的李萨如图形并慢慢转" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.5, "size": "特写", "note": "谐波一个个叠加逼近方波，推到边缘看振铃" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "全景", "note": "拉回整台示波器，玫瑰线收尾" }
+  ],
+  "cues": { "片名": [0.4, 1.2], "一比二": [4.6, 5.2], "二比三": [6.4, 7.0], "谐波": [8.3, 11.4] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "lisaru" }
+}

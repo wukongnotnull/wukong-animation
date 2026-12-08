@@ -1,10 +1,10 @@
 {
   "_generated": "由 tools/build-catalog.mjs 生成，请勿手改",
   "progress": {
-    "done": 37,
+    "done": 38,
     "total": 72,
     "extended": {
-      "done": 24,
+      "done": 35,
       "total": 68
     }
   },
@@ -1743,12 +1743,38 @@
       "id": "whiteboard",
       "order": 69,
       "name": "白板讲解",
+      "name_en": "Whiteboard Explainer",
       "category": "xinxi",
       "categoryName": "信息叙事",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "canvas2d"
+      ],
+      "keywords": [
+        "白板",
+        "白板笔",
+        "会议",
+        "讲解",
+        "培训",
+        "流程",
+        "图表",
+        "板擦",
+        "便签",
+        "whiteboard",
+        "explainer"
+      ],
+      "best_for": [
+        "培训课",
+        "方案讲解",
+        "概念入门",
+        "流程与步骤",
+        "简单的数量关系",
+        "内部分享"
+      ],
+      "skill": "skills/whiteboard",
+      "examples": [
+        "skills/whiteboard/examples/fuli"
       ]
     },
     {
@@ -1995,36 +2021,115 @@
       "id": "scratchboard",
       "order": 78,
       "name": "刮版长镜头",
+      "name_en": "Scratchboard Long Take",
       "category": "shouhui",
       "categoryName": "手绘绘画",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "canvas2d"
+      ],
+      "keywords": [
+        "刮版",
+        "刮画",
+        "黑底白线",
+        "长镜头",
+        "一镜到底",
+        "夜",
+        "动物",
+        "毛发",
+        "scratchboard",
+        "long take"
+      ],
+      "best_for": [
+        "夜景与旅程",
+        "动物与自然",
+        "寓言和童话",
+        "一气呵成的长镜头片头",
+        "「穿过一段路」式的叙事"
+      ],
+      "skill": "skills/scratchboard",
+      "examples": [
+        "skills/scratchboard/examples/yexing"
       ]
     },
     {
       "id": "pop-art",
       "order": 79,
       "name": "波普网点",
+      "name_en": "Pop Art Dots",
       "category": "pingmian",
       "categoryName": "平面排版",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
-        "canvas2d"
+        "canvas2d",
+        "film-post"
+      ],
+      "keywords": [
+        "波普",
+        "网点",
+        "漫画",
+        "爆炸框",
+        "拟声字",
+        "对话气泡",
+        "放射线",
+        "原色",
+        "pop art",
+        "comic",
+        "halftone",
+        "ben-day"
+      ],
+      "best_for": [
+        "日常小喜剧",
+        "产品与物件亮相",
+        "活动开场",
+        "节奏明快的社交短片",
+        "带拟声字的段子"
+      ],
+      "skill": "skills/pop-art",
+      "examples": [
+        "skills/pop-art/examples/zhouyi"
       ]
     },
     {
       "id": "art-deco",
       "order": 80,
       "name": "装饰艺术",
+      "name_en": "Art Deco",
       "category": "pingmian",
       "categoryName": "平面排版",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
-        "canvas2d"
+        "canvas2d",
+        "lineart"
+      ],
+      "keywords": [
+        "装饰艺术",
+        "金线",
+        "扇形",
+        "日出纹",
+        "阶梯",
+        "退台",
+        "对称",
+        "剧院",
+        "爵士",
+        "art deco",
+        "sunburst",
+        "geometric"
+      ],
+      "best_for": [
+        "剧院",
+        "酒店与晚宴",
+        "珠宝与腕表",
+        "品牌周年",
+        "复古片头",
+        "请柬与节目单动画"
+      ],
+      "skill": "skills/art-deco",
+      "examples": [
+        "skills/art-deco/examples/daduhui"
       ]
     },
     {
@@ -2068,24 +2173,74 @@
       "id": "pictogram",
       "order": 82,
       "name": "象形图标动画",
+      "name_en": "Pictogram Animation",
       "category": "pingmian",
       "categoryName": "平面排版",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
-        "canvas2d"
+        "canvas2d",
+        "rig2d"
+      ],
+      "keywords": [
+        "象形图标",
+        "标识牌",
+        "导视",
+        "公共标识",
+        "小人",
+        "图标动画",
+        "指示牌",
+        "pictogram",
+        "signage",
+        "wayfinding",
+        "icon"
+      ],
+      "best_for": [
+        "导视与流程说明",
+        "公共服务与安全须知",
+        "办事指南",
+        "场馆与交通的使用介绍",
+        "产品操作步骤"
+      ],
+      "skill": "skills/pictogram",
+      "examples": [
+        "skills/pictogram/examples/biaoshipai"
       ]
     },
     {
       "id": "scale-zoom",
       "order": 83,
       "name": "扁平尺度漫游",
+      "name_en": "Flat Scale Zoom",
       "category": "xinxi",
       "categoryName": "信息叙事",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
-      "kits": [
-        "canvas2d"
+      "kits": [],
+      "keywords": [
+        "尺度",
+        "数量级",
+        "变焦",
+        "缩放",
+        "科普",
+        "比例尺",
+        "从微观到宏观",
+        "扁平插画",
+        "scale",
+        "zoom",
+        "powers"
+      ],
+      "best_for": [
+        "尺度与数量级科普",
+        "从微观到宏观（细胞到人体",
+        "街道到城市",
+        "地球到星系）",
+        "「有多大 / 有多远」的说明",
+        "展馆与课堂的开场"
+      ],
+      "skill": "skills/scale-zoom",
+      "examples": [
+        "skills/scale-zoom/examples/yepiandaoshan"
       ]
     },
     {
@@ -2128,12 +2283,38 @@
       "id": "silhouette-rhythm",
       "order": 85,
       "name": "剪影律动",
+      "name_en": "Silhouette Rhythm",
       "category": "pingmian",
       "categoryName": "平面排版",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
-        "canvas2d"
+        "canvas2d",
+        "rig2d"
+      ],
+      "keywords": [
+        "剪影",
+        "律动",
+        "节拍",
+        "音乐",
+        "舞蹈",
+        "鼓点",
+        "纯色背景",
+        "卡点",
+        "silhouette",
+        "rhythm",
+        "beat"
+      ],
+      "best_for": [
+        "音乐与舞蹈",
+        "运动与健身",
+        "节拍感强的活动开场",
+        "歌单与播客的视觉片头",
+        "节日与派对"
+      ],
+      "skill": "skills/silhouette-rhythm",
+      "examples": [
+        "skills/silhouette-rhythm/examples/gudian"
       ]
     },
     {
@@ -2487,24 +2668,73 @@
       "id": "tablet-sketch",
       "order": 96,
       "name": "平板速写讲解",
+      "name_en": "Tablet Sketch Explainer",
       "category": "shouhui",
       "categoryName": "手绘绘画",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "canvas2d"
+      ],
+      "keywords": [
+        "平板",
+        "数位板",
+        "网课",
+        "讲解",
+        "推导",
+        "手写公式",
+        "无限画布",
+        "科普",
+        "tablet",
+        "explainer"
+      ],
+      "best_for": [
+        "网课片段",
+        "原理推导",
+        "理科科普",
+        "解题思路",
+        "概念对比",
+        "\"为什么\"类短片"
+      ],
+      "skill": "skills/tablet-sketch",
+      "examples": [
+        "skills/tablet-sketch/examples/siji"
       ]
     },
     {
       "id": "marker-paper",
       "order": 97,
       "name": "马克笔速写",
+      "name_en": "Marker Sketch",
       "category": "shouhui",
       "categoryName": "手绘绘画",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "canvas2d"
+      ],
+      "keywords": [
+        "马克笔",
+        "设计手绘",
+        "街景速写",
+        "产品草图",
+        "建筑速写",
+        "针管笔",
+        "手绘效果图",
+        "快速表现",
+        "marker",
+        "urban sketch"
+      ],
+      "best_for": [
+        "街景与建筑速写",
+        "产品与空间草图",
+        "设计方案讲解",
+        "店铺与摊位介绍",
+        "旅行手账式的地点介绍"
+      ],
+      "skill": "skills/marker-paper",
+      "examples": [
+        "skills/marker-paper/examples/jiejiaokafeiche"
       ]
     },
     {
@@ -3056,24 +3286,72 @@
       "id": "telestrator",
       "order": 126,
       "name": "体育战术板",
+      "name_en": "Telestrator",
       "category": "xinxi",
       "categoryName": "信息叙事",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
-        "canvas2d"
+        "canvas2d",
+        "svg-gsap"
+      ],
+      "keywords": [
+        "体育",
+        "战术板",
+        "战术回放",
+        "赛事解说",
+        "跑位",
+        "传球线路",
+        "定格讲解",
+        "球场",
+        "telestrator",
+        "tactics"
+      ],
+      "best_for": [
+        "赛事复盘与战术讲解",
+        "运动教学",
+        "比赛集锦里的定格解析",
+        "团队协作与路线规划的比喻"
+      ],
+      "skill": "skills/telestrator",
+      "examples": [
+        "skills/telestrator/examples/yicifanji"
       ]
     },
     {
       "id": "news-package",
       "order": 127,
       "name": "电视新闻包装",
+      "name_en": "TV News Package",
       "category": "xinxi",
       "categoryName": "信息叙事",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
-        "canvas2d"
+        "canvas2d",
+        "svg-gsap"
+      ],
+      "keywords": [
+        "新闻",
+        "电视包装",
+        "栏目包装",
+        "片头",
+        "字幕条",
+        "滚动条",
+        "播报",
+        "天气预报",
+        "news",
+        "lower third"
+      ],
+      "best_for": [
+        "栏目片头与片尾",
+        "播报类短片",
+        "天气与数据播报",
+        "活动与发布会的现场包装"
+      ],
+      "skill": "skills/news-package",
+      "examples": [
+        "skills/news-package/examples/chenjianbobao"
       ]
     },
     {
@@ -3093,12 +3371,35 @@
       "id": "briefing-board",
       "order": 129,
       "name": "案情板",
+      "name_en": "Briefing Board",
       "category": "xinxi",
       "categoryName": "信息叙事",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "canvas2d"
+      ],
+      "keywords": [
+        "线索板",
+        "案情板",
+        "关系网",
+        "软木板",
+        "红线",
+        "拍立得",
+        "便签",
+        "推理",
+        "侦探",
+        "investigation board"
+      ],
+      "best_for": [
+        "推理复盘",
+        "人物与事件关系梳理",
+        "「谁做的」式的轻松悬念",
+        "项目线索与灵感墙"
+      ],
+      "skill": "skills/briefing-board",
+      "examples": [
+        "skills/briefing-board/examples/shuichiledangao"
       ]
     },
     {

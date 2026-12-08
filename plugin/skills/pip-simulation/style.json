@@ -1,0 +1,22 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "pip-simulation",
+  "name": "画中画模拟",
+  "name_en": "Picture-in-Picture Simulation",
+  "category": "xinxi",
+  "order": 135,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "canvas2d": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/pip.js"],
+  "fonts": [
+    { "family": "Noto Sans SC", "fallback": ["PingFang SC", "sans-serif"] },
+    { "family": "Inter", "fallback": ["Helvetica", "sans-serif"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["画中画", "模拟", "仿真", "车流", "交通", "小窗", "放大", "曲线", "科普", "simulation"],
+  "qc": { "whitespace_min": 0.2, "paper": "#E8EBE5", "paper_tol": 22, "diff_max": 20, "cuts_max": 0, "skip_start": 0.5 }
+}

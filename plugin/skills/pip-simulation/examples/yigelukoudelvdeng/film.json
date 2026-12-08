@@ -1,0 +1,23 @@
+{
+  "title": "一个路口的绿灯",
+  "style": "pip-simulation",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 135,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 3.5, "size": "全景", "note": "整片路网的车流模拟在运行，标题、图例与时钟，路口 B3 被圈出" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "中景", "note": "主画面推近 B3 一带；右下小窗放大 B3 东行进口，右上小窗画出排队长度曲线" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 4.5, "size": "近景", "note": "放大窗与主画面换位：绿灯亮起，车一辆接一辆起步；右上小窗换成时空图，起步波连成一条线" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 5, "size": "全景", "note": "路网小窗放大回主画面，12 个路口旁依次弹出各自的排队曲线" }
+  ],
+  "cues": { "圈出": [2.4, 3.2], "小窗1": [4.4, 5.1], "小窗2": [5.5, 6.2], "换位": [7.3, 8.1], "绿灯": [8.3, 8.4], "起步1": [8.83, 8.9], "起步2": [9.97, 10.0], "起步3": [11.13, 11.2], "换回": [11.9, 12.8], "曲线": [13.0, 14.6], "收尾": [14.8, 15.4] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 17 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "yigelukoudelvdeng" }
+}

@@ -1,0 +1,23 @@
+{
+  "title": "街角咖啡车",
+  "style": "marker-paper",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 97,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4, "size": "全景", "note": "空白纸上勾出咖啡车的线稿" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 3.2, "size": "中景", "note": "遮阳篷、招牌与车身上色" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 4, "size": "特写", "full_bleed": true, "note": "吧台上的纸杯与小黑板菜单" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.8, "size": "全景", "note": "拉回：地面投影、树、天空、高光与落款" }
+  ],
+  "cues": { "落款": [13.9, 14.5] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "jiejiaokafeiche" }
+}

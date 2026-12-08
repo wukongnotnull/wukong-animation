@@ -1,0 +1,23 @@
+{
+  "title": "标识牌里的一天",
+  "style": "pictogram",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 82,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 3.8, "size": "全景", "note": "一面标识墙翻开，牌里的小人醒来，挥手，转身" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "中景", "note": "走出牌框，上楼梯；楼梯开始变成自行车" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.6, "size": "近景", "note": "骑车穿过一排牌子，跟拍" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.6, "size": "中景", "note": "在出口牌下车站定，自行车变成箭头亮起" }
+  ],
+  "cues": { "亮灯": [13.2, 13.8] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "biaoshipai" }
+}

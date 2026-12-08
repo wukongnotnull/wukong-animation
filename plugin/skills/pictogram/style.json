@@ -1,0 +1,22 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "pictogram",
+  "name": "象形图标动画",
+  "name_en": "Pictogram Animation",
+  "category": "pingmian",
+  "order": 82,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "canvas2d": "^0.1", "rig2d": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/picto.js"],
+  "fonts": [
+    { "family": "Noto Sans SC", "fallback": ["PingFang SC", "sans-serif"] },
+    { "family": "Inter", "fallback": ["Helvetica Neue", "Arial", "sans-serif"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["象形图标", "标识牌", "导视", "公共标识", "小人", "图标动画", "指示牌", "pictogram", "signage", "wayfinding", "icon"],
+  "qc": { "accent": "#F0462C", "accent_max": 0.04, "diff_max": 26, "cuts_max": 0, "skip_start": 0.5 }
+}

@@ -1,0 +1,23 @@
+{
+  "title": "一天",
+  "style": "city-symphony",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 72,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4, "size": "全景", "note": "清晨的空街，卷帘按拍升起" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "中景", "note": "四格分屏：齿轮、车轮、脚步、传送带按拍运转" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.5, "size": "特写", "note": "钟面指针飞转，烟囱与烟叠印" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "全景", "note": "傍晚的桥，车流渐缓，桥灯从中间向两边亮起" }
+  ],
+  "cues": { "片名": [0.6, 1.4], "分格": [3.0, 4.0], "点灯": [12.0, 14.0] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "yitian" }
+}

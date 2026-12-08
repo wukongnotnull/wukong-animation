@@ -1,0 +1,19 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "city-symphony",
+  "name": "城市交响曲",
+  "name_en": "City Symphony",
+  "category": "dianying",
+  "order": 123,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "canvas2d": "^0.1", "film-post": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/citysym.js"],
+  "fonts": [{ "family": "Noto Sans SC", "fallback": ["PingFang SC", "sans-serif"] }],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["城市交响曲", "先锋纪录片", "黑白", "蒙太奇", "节奏", "机械", "分屏", "叠印", "city symphony", "montage"],
+  "qc": { "diff_max": 21, "cuts_max": 0, "skip_start": 0.5 }
+}

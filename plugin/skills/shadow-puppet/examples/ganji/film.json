@@ -1,0 +1,23 @@
+{
+  "title": "赶集",
+  "style": "shadow-puppet",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 72,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4, "size": "全景", "note": "幕布亮起，山石、树与祥云片子滑入" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "中景", "note": "挑担的人颠步走过" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.5, "size": "近景", "note": "筐里的鸡扑腾，影人回头" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 4, "size": "全景", "note": "走到集市亭子前，两人作揖，幕布暗下" }
+  ],
+  "cues": { "扑腾": [8.3, 9.8], "作揖": [13.2, 13.7] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15.5 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "ganji" }
+}

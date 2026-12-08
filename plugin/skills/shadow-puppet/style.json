@@ -1,0 +1,19 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "shadow-puppet",
+  "name": "皮影戏",
+  "name_en": "Shadow Puppetry",
+  "category": "dongfang",
+  "order": 4,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "canvas2d": "^0.1", "rig2d": "^0.1", "film-post": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/piying.js"],
+  "fonts": [{ "family": "Ma Shan Zheng", "fallback": ["Noto Serif CJK SC", "Songti SC", "STKaiti"] }],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["皮影", "皮影戏", "影戏", "影人", "镂空", "幕布", "民俗", "戏曲", "操纵杆", "shadow puppet", "shadow play"],
+  "qc": { "diff_max": 24, "cuts_max": 0, "skip_start": 0.5 }
+}

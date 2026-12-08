@@ -1,0 +1,23 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "comic-history",
+  "name": "搞笑历史卡通",
+  "name_en": "Comic History Toon",
+  "category": "katong",
+  "order": 103,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "canvas2d": "^0.1", "rig2d": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/histoon.js"],
+  "fonts": [
+    { "family": "Noto Sans SC", "fallback": ["PingFang SC", "sans-serif"] },
+    { "family": "ZCOOL XiaoWei", "fallback": ["Noto Serif CJK SC", "Songti SC"] },
+    { "family": "Ma Shan Zheng", "fallback": ["Kaiti SC", "STKaiti", "serif"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["历史", "科普", "Q版", "小人", "搞笑", "时间轴", "年代", "发明", "历史书", "comic history", "chibi"],
+  "qc": { "paper": "#EFE0BE", "paper_tol": 28, "whitespace_min": 0.4, "accent": "#C8452F", "accent_tol": 50, "accent_max": 0.01, "diff_max": 16, "cuts_max": 3, "skip_start": 0.5 }
+}

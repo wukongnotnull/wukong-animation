@@ -1,0 +1,23 @@
+{
+  "title": "纸是怎么来的",
+  "style": "comic-history",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 103,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4, "size": "中景", "note": "很久以前：书生抱着一摞竹简喘气，旁边一座竹简山" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "全景", "note": "嗖——约公元 2 世纪：工匠捣树皮、捞纸浆" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.5, "size": "特写", "note": "一张纸被举起来，阳光透过纸" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "全景", "note": "嗖——再后来：书生拿着一卷纸比赞，地图画出传播路线（示意）" }
+  ],
+  "cues": { "嗖一": [4.0, 4.45], "咚一": [4.95, 5.0], "咚二": [5.45, 5.5], "咚三": [5.95, 6.0], "捞": [6.75, 7.25], "叮": [9.7, 9.8], "嗖二": [11.5, 11.95], "完": [14.0, 14.25] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "zhishizenmelaide" }
+}

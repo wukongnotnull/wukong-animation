@@ -191,7 +191,7 @@
     const kc = wk.seg(pr, 0.55, 1);
     if (kc <= 0) return;
     const right = (o.side ?? 'right') === 'right';
-    const cw = 250 * u, ch = 78 * u, cx = right ? top[0] + r + 12 * u : top[0] - r - 12 * u - cw, cy = top[1] - ch / 2;
+    const cw = 300 * u, ch = 92 * u, cx = right ? top[0] + r + 12 * u : top[0] - r - 12 * u - cw, cy = top[1] - ch / 2;
     ctx.save();
     ctx.globalAlpha = wk.ease.sineInOut(kc);
     ctx.fillStyle = '#FFFFFF';
@@ -202,13 +202,27 @@
     ctx.fill();
     ctx.stroke();
     ctx.restore();
-    L.label(ctx, o.title, { x: cx + 16 * u, y: cy + 26 * u, size: 24 * u, color: P.ink, family: 'Noto Sans SC', weight: '700', progress: kc });
-    L.label(ctx, o.text, { x: cx + 16 * u, y: cy + 56 * u, size: 17 * u, color: '#5A6070', family: 'Noto Sans SC', progress: kc });
+    L.label(ctx, o.title, { x: cx + 18 * u, y: cy + 30 * u, size: 28 * u, color: P.ink, family: 'Noto Sans SC', weight: '700', progress: kc });
+    L.label(ctx, o.text, { x: cx + 18 * u, y: cy + 66 * u, size: 21 * u, color: '#5A6070', family: 'Noto Sans SC', progress: kc });
   };
 
-  /** 大标题：左上角粗体一行，副标题一行。 */
+  /** 大标题：左上角粗体一行，副标题一行；垫一块与背景同色的底板，推近时地块滑到下面也压不到字。 */
   I.title = function (ctx, text, sub, o) {
+    const k = wk.clamp(o.progress ?? 1);
+    if (k <= 0) return;
+    ctx.save();
+    ctx.font = wk.font('Noto Sans SC', Math.round(o.size), '800');
+    const tw = ctx.measureText(text).width, pad = o.size * 0.5;
+    ctx.globalAlpha = wk.ease.sineInOut(wk.seg(k, 0, 0.4));
+    ctx.fillStyle = P.bg;
+    ctx.strokeStyle = P.ink;
+    ctx.lineWidth = o.size * 0.03;
+    ctx.beginPath();
+    ctx.roundRect(o.x - pad, o.y - o.size * 0.95, tw + pad * 2, o.size * (sub ? 2.55 : 1.9), o.size * 0.22);
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
     L.label(ctx, text, { x: o.x, y: o.y, size: o.size, color: P.ink, family: 'Noto Sans SC', weight: '800', progress: o.progress });
-    if (sub) L.label(ctx, sub, { x: o.x, y: o.y + o.size * 0.95, size: o.size * 0.42, color: '#5A6070', family: 'Noto Sans SC', progress: wk.seg(o.progress ?? 1, 0.4, 1) });
+    if (sub) L.label(ctx, sub, { x: o.x, y: o.y + o.size * 0.95, size: o.size * 0.46, color: '#5A6070', family: 'Noto Sans SC', progress: wk.seg(o.progress ?? 1, 0.4, 1) });
   };
 })();

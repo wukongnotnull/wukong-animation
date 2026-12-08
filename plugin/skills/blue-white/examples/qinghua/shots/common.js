@@ -7,10 +7,10 @@
     /** 纹样带；p 是每条带的绘制进度 [颈, 肩, 腹, 足] */
     bands(p = [1, 1, 1, 1]) {
       return [
-        { kind: 'fret', v0: 0.05, v1: 0.12, progress: p[0] },
-        { kind: 'ruyi', v0: 0.18, v1: 0.33, n: 6, progress: p[1] },
-        { kind: 'lotus', v0: 0.35, v1: 0.75, n: 3, progress: p[2] },
-        { kind: 'waves', v0: 0.8, v1: 0.94, progress: p[3] },
+        { kind: 'fret', v0: 0.04, v1: 0.128, progress: p[0] },
+        { kind: 'ruyi', v0: 0.168, v1: 0.335, n: 6, progress: p[1] },
+        { kind: 'lotus', v0: 0.36, v1: 0.745, n: 4, progress: p[2] },
+        { kind: 'waves', v0: 0.79, v1: 0.948, progress: p[3] },
       ];
     },
     /** 匀速转动：每秒 0.35 弧度，跨镜连续（用全片时间） */

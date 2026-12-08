@@ -103,12 +103,12 @@
 
   /** 编号引线（橙色编号圆圈 + 墨色名称）。参数同 wk.line.callout，另收 u。 */
   T.callout = function (ctx, from, to, o) {
-    L.callout(ctx, from, to, { color: P.ink, width: 1.3 * o.u, size: 22 * o.u, family: 'Noto Sans SC', ...o, num: undefined });
+    L.callout(ctx, from, to, { color: P.ink, width: 1.3 * o.u, size: 26 * o.u, family: 'Noto Sans SC', ...o, num: undefined });
     if (o.num === undefined) return;
     const k = wk.seg(o.progress ?? 1, 0.55, 1);
     if (k <= 0) return;
     const right = to[0] >= from[0];
-    const r = 15 * o.u, cx = to[0] + (right ? -1 : 1) * 0 + (right ? -r - 30 * o.u : r + 30 * o.u);
+    const r = 17 * o.u, cx = to[0] + (right ? -1 : 1) * 0 + (right ? -r - 30 * o.u : r + 30 * o.u);
     ctx.save();
     ctx.globalAlpha *= k;
     ctx.fillStyle = P.accent;
@@ -116,7 +116,7 @@
     ctx.arc(cx, to[1], r, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
-    L.label(ctx, String(o.num), { x: cx, y: to[1] + 1 * o.u, size: 18 * o.u, color: '#FFFFFF', family: 'Inter', weight: '700', align: 'center', progress: k });
+    L.label(ctx, String(o.num), { x: cx, y: to[1] + 1 * o.u, size: 20 * o.u, color: '#FFFFFF', family: 'Inter', weight: '700', align: 'center', progress: k });
   };
 
   /**
@@ -140,6 +140,6 @@
   /** 标题：左上角两行（名称粗体、说明细体）。 */
   T.title = function (ctx, text, sub, o) {
     L.label(ctx, text, { x: o.x, y: o.y, size: o.size, color: P.ink, family: 'Noto Sans SC', weight: '800', progress: o.progress });
-    L.label(ctx, sub, { x: o.x, y: o.y + o.size * 0.9, size: o.size * 0.4, color: P.g4, family: 'Noto Sans SC', progress: wk.seg(o.progress ?? 1, 0.4, 1) });
+    L.label(ctx, sub, { x: o.x, y: o.y + o.size * 0.95, size: o.size * 0.5, color: P.g4, family: 'Noto Sans SC', progress: wk.seg(o.progress ?? 1, 0.4, 1) });
   };
 })();

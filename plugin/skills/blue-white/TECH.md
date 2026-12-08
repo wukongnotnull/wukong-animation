@@ -26,14 +26,14 @@
 ### 纹样带：`lotusScroll` · `fret` · `ruyi` · `waves`
 签名都是 `(g, { x, y, w, h, n?, progress = 1, u })`，在矩形 `(x, y, w, h)` 里画一条首尾相接的纹样带。`n` 是缠枝莲的波数 / 如意云头的个数。
 
-### `wk.qinghua.vase(ctx, s, { x, top, h, rot = 0, bands, alpha = 1 })`
-转动的瓶。`bands` 每项 `{ kind: 'lotus'|'fret'|'ruyi'|'waves', v0, v1, n?, progress? }`，`v0`/`v1` 是该带在瓶高上的起止（0 = 瓶口，1 = 瓶足）。画完的纹理按尺寸缓存；`progress < 1` 时每帧重画纹理。
+### `wk.qinghua.vase(ctx, s, { x, top, h, rot = 0, bands, rings, alpha = 1 })`
+转动的瓶。`bands` 每项 `{ kind: 'lotus'|'fret'|'ruyi'|'waves', v0, v1, n?, progress? }`，`v0`/`v1` 是该带在瓶高上的起止（0 = 瓶口，1 = 瓶足）。画完的纹理按尺寸缓存；`progress < 1` 时每帧重画纹理。每条带先按单位圆柱投成一张等宽的图，再按 3px 一条、照该高度的瓶身半径横向缩放贴上，所以带子跨过半径变化大的肩部也贴着轮廓。`rings` 是弦纹 `[[v, 线宽, 是否浓线], …]`，默认 `wk.qinghua.RINGS`（对应示范片的四条带）；带的位置改了就同时给出自己的弦纹。
 
 ```js
 wk.qinghua.vase(ctx, s, {
   x: 0.5 * s.W, top: 0.1 * s.H, h: 0.8 * s.H,
   rot: 0.35 * s.gt,                       // 全片时间 → 跨镜连续
-  bands: [{ kind: 'lotus', v0: 0.35, v1: 0.75, n: 3, progress: k }],
+  bands: [{ kind: 'lotus', v0: 0.36, v1: 0.745, n: 4, progress: k }],
 });
 ```
 

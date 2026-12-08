@@ -1,10 +1,10 @@
 {
   "_generated": "由 tools/build-catalog.mjs 生成，请勿手改",
   "progress": {
-    "done": 38,
+    "done": 39,
     "total": 72,
     "extended": {
-      "done": 35,
+      "done": 43,
       "total": 68
     }
   },
@@ -1481,13 +1481,38 @@
       "id": "western",
       "order": 50,
       "name": "西部宽银幕",
+      "name_en": "Widescreen Western",
       "category": "dianying",
       "categoryName": "电影年代",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "canvas2d",
         "film-post"
+      ],
+      "keywords": [
+        "西部片",
+        "宽银幕",
+        "荒漠",
+        "对峙",
+        "牛仔",
+        "正午",
+        "剪影",
+        "胶片",
+        "western",
+        "widescreen"
+      ],
+      "best_for": [
+        "对峙",
+        "等待",
+        "孤独上路",
+        "小镇故事",
+        "倒计时式的悬念",
+        "品牌的「荒野」主题"
+      ],
+      "skill": "skills/western",
+      "examples": [
+        "skills/western/examples/zhengwu"
       ]
     },
     {
@@ -3137,13 +3162,39 @@
       "id": "oscilloscope",
       "order": 118,
       "name": "示波器数学",
+      "name_en": "Oscilloscope Math",
       "category": "caizhi",
       "categoryName": "材质 3D",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "canvas2d",
         "film-post"
+      ],
+      "keywords": [
+        "示波器",
+        "李萨如",
+        "傅里叶",
+        "正弦",
+        "数学",
+        "物理",
+        "荧光",
+        "复古仪器",
+        "oscilloscope",
+        "lissajous"
+      ],
+      "best_for": [
+        "数学与物理讲解（三角函数",
+        "频率比",
+        "傅里叶",
+        "极坐标）",
+        "声音与信号",
+        "科学馆式的片头",
+        "极客品牌"
+      ],
+      "skill": "skills/oscilloscope",
+      "examples": [
+        "skills/oscilloscope/examples/lisaru"
       ]
     },
     {
@@ -3248,38 +3299,111 @@
       "id": "city-symphony",
       "order": 123,
       "name": "城市交响曲",
+      "name_en": "City Symphony",
       "category": "dianying",
       "categoryName": "电影年代",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "canvas2d",
         "film-post"
+      ],
+      "keywords": [
+        "城市交响曲",
+        "先锋纪录片",
+        "黑白",
+        "蒙太奇",
+        "节奏",
+        "机械",
+        "分屏",
+        "叠印",
+        "city symphony",
+        "montage"
+      ],
+      "best_for": [
+        "城市形象",
+        "工业与制造",
+        "品牌的「节奏」短片",
+        "一天 / 一年的时间压缩",
+        "音乐可视化"
+      ],
+      "skill": "skills/city-symphony",
+      "examples": [
+        "skills/city-symphony/examples/yitian"
       ]
     },
     {
       "id": "visual-investigation",
       "order": 124,
       "name": "视觉调查",
+      "name_en": "Visual Investigation",
       "category": "xinxi",
       "categoryName": "信息叙事",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "canvas2d"
+      ],
+      "keywords": [
+        "视觉调查",
+        "开源调查",
+        "画面分析",
+        "航拍",
+        "框选",
+        "方位线",
+        "交汇",
+        "时间轴",
+        "对应点",
+        "visual investigation"
+      ],
+      "best_for": [
+        "「从画面里推出答案」的轻松解谜",
+        "方法演示（怎样用几张图定位",
+        "比对",
+        "测量）",
+        "科普里的推理过程",
+        "项目复盘里的证据链"
+      ],
+      "skill": "skills/visual-investigation",
+      "examples": [
+        "skills/visual-investigation/examples/fengzhengcongnalai"
       ]
     },
     {
       "id": "kino-montage",
       "order": 125,
       "name": "构成主义蒙太奇",
+      "name_en": "Kino Montage",
       "category": "dianying",
       "categoryName": "电影年代",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "canvas2d",
         "film-post"
+      ],
+      "keywords": [
+        "蒙太奇",
+        "冲突剪辑",
+        "先锋电影",
+        "黑白胶片",
+        "对角线",
+        "仰拍",
+        "工业",
+        "字幕卡",
+        "叠印",
+        "montage",
+        "avant-garde film"
+      ],
+      "best_for": [
+        "鼓动性的开场与宣言",
+        "工业与劳动题材",
+        "复古先锋风格的片头与预告",
+        "强调「行动起来」的品牌短片"
+      ],
+      "skill": "skills/kino-montage",
+      "examples": [
+        "skills/kino-montage/examples/chuiyuguang"
       ]
     },
     {
@@ -3358,13 +3482,39 @@
       "id": "archive-lighttable",
       "order": 128,
       "name": "档案灯箱",
+      "name_en": "Archive Light Table",
       "category": "xinxi",
       "categoryName": "信息叙事",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "canvas2d",
         "film-post"
+      ],
+      "keywords": [
+        "灯箱",
+        "底片",
+        "负片",
+        "胶片条",
+        "印样",
+        "放大镜",
+        "档案",
+        "老照片",
+        "回忆",
+        "light table",
+        "negative",
+        "contact sheet"
+      ],
+      "best_for": [
+        "老照片与家族回忆",
+        "城市与街巷的旧影",
+        "档案揭秘与选片过程",
+        "纪录片片头",
+        "品牌「从底片里翻出来」的周年回顾"
+      ],
+      "skill": "skills/archive-lighttable",
+      "examples": [
+        "skills/archive-lighttable/examples/dishiqige"
       ]
     },
     {
@@ -3418,13 +3568,38 @@
       "id": "dark-documentary",
       "order": 131,
       "name": "暗调纪录",
+      "name_en": "Dark Documentary",
       "category": "dianying",
       "categoryName": "电影年代",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "canvas2d",
         "film-post"
+      ],
+      "keywords": [
+        "纪录片",
+        "暗调",
+        "低调布光",
+        "窗光",
+        "体积光",
+        "浮尘",
+        "景深",
+        "焦点转移",
+        "严肃",
+        "克制",
+        "documentary",
+        "low key"
+      ],
+      "best_for": [
+        "人物往事与家族史",
+        "历史回望",
+        "调查与社会纪录的片头和段落",
+        "需要沉静与分量的品牌叙事"
+      ],
+      "skill": "skills/dark-documentary",
+      "examples": [
+        "skills/dark-documentary/examples/naniandongtian"
       ]
     },
     {
@@ -3467,12 +3642,37 @@
       "id": "pip-simulation",
       "order": 135,
       "name": "画中画模拟",
+      "name_en": "Picture-in-Picture Simulation",
       "category": "xinxi",
       "categoryName": "信息叙事",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "canvas2d"
+      ],
+      "keywords": [
+        "画中画",
+        "模拟",
+        "仿真",
+        "车流",
+        "交通",
+        "小窗",
+        "放大",
+        "曲线",
+        "科普",
+        "simulation"
+      ],
+      "best_for": [
+        "交通",
+        "水流",
+        "人流",
+        "电路",
+        "生态等「整体在动",
+        "局部有规律」的科普；系统机制讲解；同一时刻宏观与微观的对照"
+      ],
+      "skill": "skills/pip-simulation",
+      "examples": [
+        "skills/pip-simulation/examples/yigelukoudelvdeng"
       ]
     },
     {
@@ -3515,12 +3715,36 @@
       "id": "transit-map",
       "order": 139,
       "name": "地铁线路图",
+      "name_en": "Transit Map",
       "category": "xinxi",
       "categoryName": "信息叙事",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "canvas2d"
+      ],
+      "keywords": [
+        "地铁",
+        "线路图",
+        "轨道交通",
+        "换乘",
+        "示意图",
+        "路线",
+        "网络图",
+        "transit map",
+        "subway",
+        "metro"
+      ],
+      "best_for": [
+        "线网与路线的介绍",
+        "「从 A 到 B 怎么走」",
+        "换乘关系",
+        "把流程或组织结构画成「线路」的比喻",
+        "城市规划示意"
+      ],
+      "skill": "skills/transit-map",
+      "examples": [
+        "skills/transit-map/examples/xinchengdesantiaoxian"
       ]
     },
     {

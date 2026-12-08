@@ -1,10 +1,10 @@
 {
   "_generated": "由 tools/build-catalog.mjs 生成，请勿手改",
   "progress": {
-    "done": 44,
+    "done": 46,
     "total": 72,
     "extended": {
-      "done": 48,
+      "done": 56,
       "total": 68
     }
   },
@@ -978,13 +978,37 @@
       "id": "neon-sign",
       "order": 27,
       "name": "霓虹招牌",
+      "name_en": "Neon Sign",
       "category": "pingmian",
       "categoryName": "平面排版",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
-        "webgl",
+        "canvas2d",
         "film-post"
+      ],
+      "keywords": [
+        "霓虹",
+        "灯管",
+        "招牌",
+        "夜景",
+        "砖墙",
+        "深夜",
+        "小店",
+        "开业",
+        "neon",
+        "sign"
+      ],
+      "best_for": [
+        "小店开业与营业提醒",
+        "夜生活与餐饮品牌",
+        "深夜情绪短片",
+        "城市夜景片头",
+        "活动倒计时"
+      ],
+      "skill": "skills/neon-sign",
+      "examples": [
+        "skills/neon-sign/examples/yueguang"
       ]
     },
     {
@@ -1491,13 +1515,37 @@
       "id": "vaporwave",
       "order": 45,
       "name": "蒸汽波",
+      "name_en": "Vaporwave",
       "category": "youxi",
       "categoryName": "游戏数字",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
-        "webgl",
+        "canvas2d",
         "film-post"
+      ],
+      "keywords": [
+        "蒸汽波",
+        "复古",
+        "落日",
+        "网格",
+        "石膏像",
+        "棕榈",
+        "录像带",
+        "怀旧",
+        "vaporwave",
+        "retrowave"
+      ],
+      "best_for": [
+        "复古怀旧",
+        "夜间电台与歌单",
+        "潮流活动与快闪",
+        "音乐预告",
+        "品牌的「复古版」彩蛋"
+      ],
+      "skill": "skills/vaporwave",
+      "examples": [
+        "skills/vaporwave/examples/yejianxunhang"
       ]
     },
     {
@@ -2729,13 +2777,37 @@
       "id": "urban-sketch",
       "order": 93,
       "name": "钢笔淡彩",
+      "name_en": "Urban Sketch",
       "category": "shouhui",
       "categoryName": "手绘绘画",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "canvas2d",
-        "webgl"
+        "wetmedia"
+      ],
+      "keywords": [
+        "钢笔淡彩",
+        "速写",
+        "写生",
+        "街景",
+        "城市",
+        "旅行",
+        "淡彩",
+        "钢笔",
+        "urban sketch",
+        "pen and wash"
+      ],
+      "best_for": [
+        "街景写生",
+        "旅行手账",
+        "城市漫步",
+        "老街与小店介绍",
+        "建筑与空间的轻松讲述"
+      ],
+      "skill": "skills/urban-sketch",
+      "examples": [
+        "skills/urban-sketch/examples/xiangkou"
       ]
     },
     {
@@ -2889,39 +2961,113 @@
       "id": "stained-glass",
       "order": 98,
       "name": "彩色玻璃窗",
+      "name_en": "Stained Glass",
       "category": "caizhi",
       "categoryName": "材质 3D",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
-        "canvas2d",
-        "webgl"
+        "canvas2d"
+      ],
+      "keywords": [
+        "彩色玻璃",
+        "花窗",
+        "玫瑰窗",
+        "圆花窗",
+        "铅条",
+        "透光",
+        "光斑",
+        "日出",
+        "stained glass",
+        "rose window",
+        "leaded glass"
+      ],
+      "best_for": [
+        "晨光",
+        "希望与开始的题材",
+        "节庆与典礼开场",
+        "手工艺",
+        "建筑",
+        "光与色的科普",
+        "安静的片头"
+      ],
+      "skill": "skills/stained-glass",
+      "examples": [
+        "skills/stained-glass/examples/richuzhichuang"
       ]
     },
     {
       "id": "gilded",
       "order": 99,
       "name": "金箔彩绘",
+      "name_en": "Gilded Illumination",
       "category": "shouhui",
       "categoryName": "手绘绘画",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
-        "canvas2d",
-        "webgl"
+        "canvas2d"
+      ],
+      "keywords": [
+        "金箔",
+        "彩绘",
+        "手抄本",
+        "首字",
+        "缠枝",
+        "羊皮纸",
+        "装饰",
+        "四季",
+        "illumination",
+        "gilded"
+      ],
+      "best_for": [
+        "节令与诗文",
+        "典藏与纪念",
+        "品牌的\"手作典籍\"式片头",
+        "植物鸟兽的四季题材"
+      ],
+      "skill": "skills/gilded",
+      "examples": [
+        "skills/gilded/examples/chun"
       ]
     },
     {
       "id": "paper-lantern",
       "order": 100,
       "name": "纸雕灯影",
+      "name_en": "Paper-cut Lightbox",
       "category": "dongfang",
       "categoryName": "东方神韵",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
-        "canvas2d",
-        "webgl"
+        "canvas2d"
+      ],
+      "keywords": [
+        "纸雕",
+        "灯箱",
+        "纸雕灯",
+        "剪纸",
+        "层叠",
+        "镂空",
+        "景深",
+        "视差",
+        "月夜",
+        "山水",
+        "paper-cut lightbox",
+        "shadow box",
+        "layered paper"
+      ],
+      "best_for": [
+        "夜景与月色",
+        "乡愁与归途",
+        "节令与睡前故事",
+        "安静的品牌片头",
+        "旅行与地方风物"
+      ],
+      "skill": "skills/paper-lantern",
+      "examples": [
+        "skills/paper-lantern/examples/yuexiaguizhou"
       ]
     },
     {
@@ -3240,13 +3386,36 @@
       "id": "double-exposure",
       "order": 110,
       "name": "双重曝光",
+      "name_en": "Double Exposure",
       "category": "dianying",
       "categoryName": "电影年代",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "canvas2d",
-        "webgl"
+        "film-post"
+      ],
+      "keywords": [
+        "双重曝光",
+        "叠印",
+        "剪影",
+        "侧脸",
+        "片头",
+        "抒情",
+        "回忆",
+        "风景",
+        "double exposure",
+        "silhouette"
+      ],
+      "best_for": [
+        "抒情片头",
+        "人物与回忆",
+        "城市与自然的形象片",
+        "音乐与诗的配画"
+      ],
+      "skill": "skills/double-exposure",
+      "examples": [
+        "skills/double-exposure/examples/tajidedesenlin"
       ]
     },
     {
@@ -3376,38 +3545,117 @@
       "id": "circuit-board",
       "order": 115,
       "name": "电路板",
+      "name_en": "Circuit Board",
       "category": "caizhi",
       "categoryName": "材质 3D",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
-        "canvas2d",
-        "webgl"
+        "canvas2d"
+      ],
+      "keywords": [
+        "电路板",
+        "PCB",
+        "走线",
+        "芯片",
+        "焊盘",
+        "电流",
+        "硬件",
+        "电子",
+        "科技",
+        "circuit board",
+        "printed circuit",
+        "electronics"
+      ],
+      "best_for": [
+        "硬件",
+        "芯片与物联网产品片头",
+        "「一个信号怎么走」的科普",
+        "科技公司的品牌片",
+        "工程师文化与创客题材"
+      ],
+      "skill": "skills/circuit-board",
+      "examples": [
+        "skills/circuit-board/examples/yicianjian"
       ]
     },
     {
       "id": "firefly",
       "order": 116,
       "name": "萤火光点",
+      "name_en": "Fireflies",
       "category": "caizhi",
       "categoryName": "材质 3D",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
-        "webgl"
+        "canvas2d"
+      ],
+      "keywords": [
+        "萤火虫",
+        "萤火",
+        "夏夜",
+        "光点",
+        "草丛",
+        "夜景",
+        "景深",
+        "光斑",
+        "抒情",
+        "童年",
+        "firefly",
+        "bokeh"
+      ],
+      "best_for": [
+        "抒情短片",
+        "回忆与童年",
+        "自然与生态",
+        "夜晚的氛围片头",
+        "诗歌与音乐的画面"
+      ],
+      "skill": "skills/firefly",
+      "examples": [
+        "skills/firefly/examples/xiaye"
       ]
     },
     {
       "id": "flow-field",
       "order": 117,
       "name": "流场风线",
+      "name_en": "Flow Field",
       "category": "caizhi",
       "categoryName": "材质 3D",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
-        "canvas2d",
-        "webgl"
+        "canvas2d"
+      ],
+      "keywords": [
+        "流场",
+        "风",
+        "流线",
+        "生成艺术",
+        "噪声",
+        "纹理",
+        "水流",
+        "发丝",
+        "抽象",
+        "片头",
+        "flow field",
+        "generative"
+      ],
+      "best_for": [
+        "抽象片头与片尾",
+        "品牌氛围短片",
+        "自然与科学意象（风",
+        "洋流",
+        "磁场",
+        "气流）",
+        "音乐可视化的铺底",
+        "\"无形之力\"的隐喻"
+      ],
+      "skill": "skills/flow-field",
+      "examples": [
+        "skills/flow-field/examples/fengdexingzhuang"
       ]
     },
     {

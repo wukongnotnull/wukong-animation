@@ -1,0 +1,23 @@
+{
+  "title": "风的形状",
+  "style": "flow-field",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 117,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4, "size": "全景", "note": "空画面里风线从左侧长出" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 3.5, "size": "特写", "note": "推近，线条交织的细节与流光" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 4, "size": "中景", "note": "风绕开看不见的山，山的轮廓浮现" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 4, "size": "全景", "note": "拉回，整片风线呼吸，片名浮现" }
+  ],
+  "cues": { "生长": [0.1, 3.4], "山现": [8.4, 10.4], "片名": [12.6, 14.2] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15.5 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "fengdexingzhuang" }
+}

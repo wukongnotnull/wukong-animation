@@ -1,0 +1,22 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "double-exposure",
+  "name": "双重曝光",
+  "name_en": "Double Exposure",
+  "category": "dianying",
+  "order": 110,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "canvas2d": "^0.1", "film-post": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/dexp.js"],
+  "fonts": [
+    { "family": "Noto Sans SC", "fallback": ["PingFang SC", "sans-serif"] },
+    { "family": "Inter", "fallback": ["Helvetica Neue", "sans-serif"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["双重曝光", "叠印", "剪影", "侧脸", "片头", "抒情", "回忆", "风景", "double exposure", "silhouette"],
+  "qc": { "diff_max": 12, "cuts_max": 0, "skip_start": 0.5 }
+}

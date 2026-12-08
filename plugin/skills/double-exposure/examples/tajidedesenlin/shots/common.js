@@ -1,0 +1,47 @@
+// 全片同一张叠印：浅底上一个朝右的侧脸剪影，剪影里先是雾中松林，后叠化成夜海与月。
+(function () {
+  const D = wk.dexp;
+  function parts(s) {
+    const pr = D.profile({ x: 0.17 * s.W, y: 0.06 * s.H, h: 0.95 * s.H });
+    const [x0] = pr.map(100, 0), [x1] = pr.map(900, 0), [, y0] = pr.map(0, 0), [, y1] = pr.map(0, 1000);
+    return { pr, b: { x0, x1, y0, y1 } };
+  }
+  wk.film = {
+    views(s) {
+      const { pr } = parts(s);
+      return {
+        full: { cx: 0.5 * s.W, cy: 0.5 * s.H, zoom: 1 },
+        head: { cx: 0.43 * s.W, cy: 0.44 * s.H, zoom: 1.45 },
+        eye: { cx: pr.eye[0] - 0.02 * s.W, cy: pr.eye[1] + 0.02 * s.H, zoom: 2.3 },
+      };
+    },
+    blend: D.blendView,
+    /** st: { portrait, forest, sea, eye, bird, title, leak } 各 0..1；bird 为飞过的进度 */
+    scene(ctx, s, v0, st) {
+      const { pr, b } = parts(s), u = s.u, gt = s.gt, v = D.clampView(s, v0), view = D.view(s, v);
+      ctx.save();
+      view(ctx);
+      D.ground(ctx, s);
+      D.portrait(ctx, s, pr, { k: st.portrait ?? 0 });
+      ctx.restore();
+      const fk = st.forest ?? 0, sk = st.sea ?? 0;
+      D.expose(ctx, s, pr, (g) => {
+        if (sk < 1) { g.globalAlpha = 1; D.forest(g, s, gt, b); }
+        if (sk > 0) { g.globalAlpha = sk; D.nightSea(g, s, gt, b, { moon: [0.56, 0.24], rise: wk.seg(sk, 0.3, 1) }); g.globalAlpha = 1; }
+      }, { k: Math.max(fk, sk), view, feather: 1.5 * u });
+      ctx.save();
+      view(ctx);
+      D.eye(ctx, pr, { k: st.eye ?? 0, u });
+      const bk = st.bird ?? -1;
+      if (bk >= 0 && bk <= 1) {
+        // 一只鸟从林间飞出，越过脸前的轮廓，飞进浅底里
+        const x = wk.lerp(pr.map(380, 0)[0], pr.map(1300, 0)[0], bk), y = wk.lerp(pr.map(0, 430)[1], pr.map(0, 230)[1], bk) + Math.sin(bk * 9) * 8 * u;
+        D.bird(ctx, x, y, (16 + 10 * bk) * u, gt * 2.6, '#1E2226');
+      }
+      ctx.restore();
+      if (st.title > 0) D.title(ctx, { x: 0.655 * s.W, y: 0.5 * s.H, size: 60 * u, title: '她记得的森林', sub: 'THE FOREST SHE REMEMBERS', progress: st.title, u });
+      D.leak(ctx, s, gt, st.leak ?? 1);
+      D.finish(ctx, s);
+    },
+  };
+})();

@@ -78,7 +78,7 @@
     ["particles", "粒子", "caizhi", "browser", ["webgl", "particles"]],
     ["fluid", "流体", "caizhi", "browser", ["canvas2d", "webgl"]],
     ["raymarch", "光线行进抽象", "caizhi", "browser", ["webgl"]],
-    ["crystal", "晶体宝石", "caizhi", "browser", ["webgl"]],
+    ["crystal", "晶体宝石", "caizhi", "browser", ["canvas2d", "webgl"]],
     ["bricks", "积木", "caizhi", "browser", ["three", "physics"]],
 
     ["data-viz", "数据可视化", "xinxi", "browser", ["d3", "svg-gsap"]],

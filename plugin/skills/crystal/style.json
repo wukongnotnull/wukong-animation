@@ -1,0 +1,22 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "crystal",
+  "name": "晶体宝石",
+  "name_en": "Crystal & Gem",
+  "category": "caizhi",
+  "order": 62,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "canvas2d": "^0.1", "webgl": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/crystal.js"],
+  "fonts": [
+    { "family": "ZCOOL XiaoWei", "fallback": ["Noto Serif CJK SC", "Songti SC"] },
+    { "family": "Inter", "fallback": ["Helvetica", "sans-serif"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["宝石", "钻石", "晶体", "火彩", "刻面", "奢华", "珠宝", "闪耀", "crystal", "gem"],
+  "qc": { "diff_max": 26, "cuts_max": 0, "skip_start": 0.5 }
+}

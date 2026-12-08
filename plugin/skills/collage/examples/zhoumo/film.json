@@ -1,0 +1,23 @@
+{
+  "title": "我的周末",
+  "style": "collage",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 25,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 3.5, "size": "中景", "note": "牛皮纸上贴上撕边标题卡，贴纸字母「周末」与手写「我的」" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "全景", "note": "一层层贴出星空报纸、蓝天、太阳、山、方格纸地面、自行车剪影与色块" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3, "size": "特写", "note": "撕开蓝天的一角，露出下面的星空报纸与月亮，手写「看星星」" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 4.5, "size": "全景", "note": "拉回，胶带、订书钉与手写涂鸦把一页拼贴收齐，定格" }
+  ],
+  "cues": { "标题": [0.55, 0.9], "撕": [8.1, 9.5], "胶带": [11.2, 12.0], "订书钉": [11.95, 12.3] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "zhoumo" }
+}

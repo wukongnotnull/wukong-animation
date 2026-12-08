@@ -1,0 +1,23 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "spreadsheet",
+  "name": "表格动画",
+  "name_en": "Spreadsheet Animation",
+  "category": "xinxi",
+  "order": 113,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "canvas2d": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/sheet.js"],
+  "fonts": [
+    { "family": "Noto Sans SC", "fallback": ["PingFang SC", "Heiti SC", "sans-serif"] },
+    { "family": "Inter", "fallback": ["Helvetica Neue", "Arial", "sans-serif"] },
+    { "family": "JetBrains Mono", "fallback": ["Menlo", "Consolas", "monospace"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["表格", "电子表格", "单元格", "公式", "填充柄", "条件格式", "色阶", "柱状图", "数据故事", "spreadsheet", "formula", "fill handle"],
+  "qc": { "whitespace_min": 0.5, "paper": "#FFFFFF", "paper_tol": 10, "accent": "#3B5BDB", "accent_tol": 50, "accent_max": 0.02, "diff_max": 16, "cuts_max": 0, "skip_start": 0.5 }
+}

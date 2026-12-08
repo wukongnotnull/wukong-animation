@@ -1,0 +1,23 @@
+{
+  "title": "一个月的咖啡钱",
+  "style": "spreadsheet",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 113,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4.5, "size": "中景", "note": "空表敲入表头「日期 / 杯数 / 花费」，拖动填充柄拉出 1–30 日" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4.5, "size": "近景", "note": "粘贴杯数，编辑栏里敲入 =B2*18，双击填充柄把公式填满" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 4, "size": "中景", "note": "选中花费列，右键条件格式色阶，花得多的天逐格染深" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 4, "size": "全景", "note": "合计 =SUM，合计格放大，旁边弹出柱状图「示意」，定格" }
+  ],
+  "cues": { "粘贴": [5.2, 5.6], "回车": [7.2, 7.4], "色阶": [10.9, 12.1], "合计": [14.7, 15.15], "图表": [15.15, 16.4] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 17 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "kafeiqian" }
+}

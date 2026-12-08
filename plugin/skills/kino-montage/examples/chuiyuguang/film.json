@@ -1,0 +1,23 @@
+{
+  "title": "锤与光",
+  "style": "kino-montage",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 125,
+  "scripts": [],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4, "size": "全景", "note": "仰拍的高压线塔与烟囱斜线交叉，红色字幕卡「起来」" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 3.5, "size": "近景", "note": "锤子两次落下，与斜放的红热钢坯对角相撞，火花飞溅" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 4, "size": "特写", "note": "几何化的人脸侧影与转动的齿轮叠印" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 4.5, "size": "全景", "note": "人群剪影向右上方涌去，红色大旗铺开，片名" }
+  ],
+  "cues": { "落锤一": [4.8, 4.95], "落锤二": [6.3, 6.45], "片名": [13.7, 14.2] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 16 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "chuiyuguang" }
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "archive-lighttable",
+  "name": "档案灯箱",
+  "name_en": "Archive Light Table",
+  "category": "xinxi",
+  "order": 128,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "canvas2d": "^0.1", "film-post": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/lighttable.js"],
+  "fonts": [
+    { "family": "Noto Sans SC", "fallback": ["PingFang SC", "sans-serif"] },
+    { "family": "Long Cang", "fallback": ["Kaiti SC", "cursive"] },
+    { "family": "JetBrains Mono", "fallback": ["Menlo", "monospace"] },
+    { "family": "ZCOOL XiaoWei", "fallback": ["Noto Serif CJK SC", "Songti SC"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["灯箱", "底片", "负片", "胶片条", "印样", "放大镜", "档案", "老照片", "回忆", "light table", "negative", "contact sheet"],
+  "qc": { "diff_max": 30, "cuts_max": 0, "paper": "#F6F4EE", "paper_tol": 24, "whitespace_min": 0.08, "accent": "#D0352B", "accent_tol": 30, "accent_max": 0.02, "skip_start": 0.5 }
+}

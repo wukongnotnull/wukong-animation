@@ -1,0 +1,23 @@
+{
+  "title": "第十七格",
+  "style": "archive-lighttable",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 128,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4, "size": "全景", "note": "灯箱上滑进三条老街底片，旁边是幻灯片与印样" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "中景", "note": "放大镜沿中间那条胶片一格格移过去" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 4, "size": "特写", "note": "停在第 17 格，负片在镜下翻正成老街正片" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 6.2, "size": "全景", "note": "红笔圈出第 17 格，正片被拿起放大铺满画面", "full_bleed": true }
+  ],
+  "cues": { "拿起": [14.2, 17.2] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 18.2 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "dishiqige" }
+}

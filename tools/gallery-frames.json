@@ -1,7 +1,10 @@
 {
   "arcade-crt": "s03:1.50",
+  "cyber-hud": "s03:2.04",
   "firefly": "s03:2.33",
   "hd-2d": "s03:1.90",
   "microgame": "s03:1.30",
-  "scratch-film": "s04:1.00"
+  "particles": "s03:0.40",
+  "scratch-film": "s04:1.00",
+  "wuxia": "s03:1.90"
 }

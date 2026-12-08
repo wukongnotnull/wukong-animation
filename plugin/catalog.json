@@ -1,7 +1,7 @@
 {
   "_generated": "由 tools/build-catalog.mjs 生成，请勿手改",
   "progress": {
-    "done": 51,
+    "done": 54,
     "total": 72,
     "extended": {
       "done": 60,
@@ -1429,13 +1429,31 @@
       "id": "cyber-hud",
       "order": 42,
       "name": "赛博朋克 HUD",
+      "name_en": "Cyberpunk HUD",
       "category": "youxi",
       "categoryName": "游戏数字",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
-        "svg-gsap",
-        "webgl"
+        "canvas2d",
+        "film-post"
+      ],
+      "keywords": [
+        "赛博朋克",
+        "HUD",
+        "抬头显示",
+        "科幻界面",
+        "锁定",
+        "雷达",
+        "数据流",
+        "故障",
+        "cyberpunk",
+        "hud"
+      ],
+      "best_for": [],
+      "skill": "skills/cyber-hud",
+      "examples": [
+        "skills/cyber-hud/examples/suoding"
       ]
     },
     {
@@ -1727,14 +1745,32 @@
       "id": "wuxia",
       "order": 52,
       "name": "武侠片",
+      "name_en": "Wuxia Film",
       "category": "dianying",
       "categoryName": "电影年代",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "canvas2d",
-        "webgl",
+        "rig2d",
         "film-post"
+      ],
+      "keywords": [
+        "武侠",
+        "侠客",
+        "竹林",
+        "剑",
+        "宽银幕",
+        "慢动作",
+        "对峙",
+        "剪影",
+        "wuxia",
+        "swordsman"
+      ],
+      "best_for": [],
+      "skill": "skills/wuxia",
+      "examples": [
+        "skills/wuxia/examples/zhulin"
       ]
     },
     {
@@ -1863,13 +1899,32 @@
       "id": "particles",
       "order": 59,
       "name": "粒子",
+      "name_en": "Particles",
       "category": "caizhi",
       "categoryName": "材质 3D",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
-        "webgl",
-        "particles"
+        "canvas2d"
+      ],
+      "keywords": [
+        "粒子",
+        "聚合",
+        "爆散",
+        "星云",
+        "科技",
+        "片头",
+        "Logo 演绎",
+        "发布会",
+        "数据",
+        "形变",
+        "particles",
+        "tech"
+      ],
+      "best_for": [],
+      "skill": "skills/particles",
+      "examples": [
+        "skills/particles/examples/dianliang"
       ]
     },
     {

@@ -4,7 +4,7 @@
 > 每一帧画面都由代码"画"出来，不用任何 AI 视频生成模型。
 
 <!-- progress -->
-**已修成 51 / 72 变 · 扩展 60 / 68**
+**已修成 54 / 72 变 · 扩展 60 / 68**
 <!-- /progress -->
 
 ## 它能帮你做什么
@@ -152,9 +152,9 @@ Cursor、Copilot、Gemini CLI、OpenCode、Roo Code 等工具使用同一份完�
 | 手绘绘画 | **铅笔速写** · **水彩晕染** · **油画厚涂** · **蜡笔童趣** · **粉笔黑板** · **炭笔素描** · **点彩派** · **浮世绘** · **丝网版画** · **孔版印刷** · **木刻版画** · **铜版雕线** · **刮版长镜头** · **钢笔淡彩** · **彩铅科普** · **视觉笔记** · **平板速写讲解** · **马克笔速写** · **金箔彩绘** |
 | 平面排版 | **瑞士国际主义** · **包豪斯几何** · **动态字体** · **构成主义海报** · **孟菲斯** · **极简线条** · **拼贴** · **杂志版式** · **霓虹招牌** · **网点档案** · **波普网点** · **装饰艺术** · **象形图标动画** · **文字闪切** · **剪影律动** |
 | 卡通漫画 | **赛璐璐动画** · **Q 版萌系** · **橡皮管卡通** · **漫画分镜** · **小人书连环画** · **表情包贴纸** · **火柴人** · 黏土定格 · **纸偶动画** · **50 年代扁平卡通** · **科幻情景卡通** · **搞笑历史卡通** · 等距绘本 |
-| 游戏数字 | **8-bit 像素** · **16-bit RPG** · 等距视角 · 低多边形 · 体素 · 赛博朋克 HUD · **复古街机 CRT** · **ASCII 代码雨** · **蒸汽波** · **2.5D 像素** · **微游戏快闪** · **节奏综艺** · **CRT 字符终端** · **1-bit 点阵** |
-| 电影年代 | **黑白默片** · **70 年代胶片** · 黑色电影 · 90 年代港片霓虹 · **西部宽银幕** · **老新闻片** · 武侠片 · 科幻片头 · 公路片 · **谍战片头** · 后室录像带 · **胶片直刻** · **双重曝光** · **城市交响曲** · **构成主义蒙太奇** · **暗调纪录** |
-| 材质 3D | **玻璃折射** · **液态金属** · 毛毡 · 折纸 · 粒子 · **流体** · **光线行进抽象** · **晶体宝石** · 积木 · **彩色玻璃窗** · **电路板** · **萤火光点** · **流场风线** · **示波器数学** · 纸片立体书 · 移轴微缩 · 实体数据 · **激光点云** · **显微镜** · **安检 X 光** · **热成像** · 白模 |
+| 游戏数字 | **8-bit 像素** · **16-bit RPG** · 等距视角 · 低多边形 · 体素 · **赛博朋克 HUD** · **复古街机 CRT** · **ASCII 代码雨** · **蒸汽波** · **2.5D 像素** · **微游戏快闪** · **节奏综艺** · **CRT 字符终端** · **1-bit 点阵** |
+| 电影年代 | **黑白默片** · **70 年代胶片** · 黑色电影 · 90 年代港片霓虹 · **西部宽银幕** · **老新闻片** · **武侠片** · 科幻片头 · 公路片 · **谍战片头** · 后室录像带 · **胶片直刻** · **双重曝光** · **城市交响曲** · **构成主义蒙太奇** · **暗调纪录** |
+| 材质 3D | **玻璃折射** · **液态金属** · 毛毡 · 折纸 · **粒子** · **流体** · **光线行进抽象** · **晶体宝石** · 积木 · **彩色玻璃窗** · **电路板** · **萤火光点** · **流场风线** · **示波器数学** · 纸片立体书 · 移轴微缩 · 实体数据 · **激光点云** · **显微镜** · **安检 X 光** · **热成像** · 白模 |
 | 信息叙事 | 数据可视化 · 产品发布 · 科普讲解 · 地图路线 · 时间线 · **白板讲解** · **发布会 Keynote** · 纪录片字幕 · 竖屏短视频 · **工程蓝图** · **扁平尺度漫游** · **等距信息图** · **爆炸拆解** · **线稿剖面** · **分色机械图解** · **说明书插画** · **笔式绘图仪** · **流水线图解** · **像素小人录屏** · 桌面卡片穿梭 · **表格动画** · **字幕新闻** · **倒计时分屏** · **视觉调查** · **体育战术板** · **电视新闻包装** · **档案灯箱** · **案情板** · **画中画模拟** · 卫星简报 · **地铁线路图** |
 
 <table>
@@ -170,9 +170,10 @@ Cursor、Copilot、Gemini CLI、OpenCode、Roo Code 等工具使用同一份完�
 <tr><td align="center"><img src="docs/gallery/chibi.jpg" width="400" alt="Q 版萌系"><br>Q 版萌系</td><td align="center"><img src="docs/gallery/rubber-hose.jpg" width="400" alt="橡皮管卡通"><br>橡皮管卡通</td><td align="center"><img src="docs/gallery/comic-panels.jpg" width="400" alt="漫画分镜"><br>漫画分镜</td></tr>
 <tr><td align="center"><img src="docs/gallery/lianhuanhua.jpg" width="400" alt="小人书连环画"><br>小人书连环画</td><td align="center"><img src="docs/gallery/sticker.jpg" width="400" alt="表情包贴纸"><br>表情包贴纸</td><td align="center"><img src="docs/gallery/stick-figure.jpg" width="400" alt="火柴人"><br>火柴人</td></tr>
 <tr><td align="center"><img src="docs/gallery/paper-puppet.jpg" width="400" alt="纸偶动画"><br>纸偶动画</td><td align="center"><img src="docs/gallery/8bit.jpg" width="400" alt="8-bit 像素"><br>8-bit 像素</td><td align="center"><img src="docs/gallery/16bit-rpg.jpg" width="400" alt="16-bit RPG"><br>16-bit RPG</td></tr>
-<tr><td align="center"><img src="docs/gallery/arcade-crt.jpg" width="400" alt="复古街机 CRT"><br>复古街机 CRT</td><td align="center"><img src="docs/gallery/ascii-rain.jpg" width="400" alt="ASCII 代码雨"><br>ASCII 代码雨</td><td align="center"><img src="docs/gallery/vaporwave.jpg" width="400" alt="蒸汽波"><br>蒸汽波</td></tr>
-<tr><td align="center"><img src="docs/gallery/silent-film.jpg" width="400" alt="黑白默片"><br>黑白默片</td><td align="center"><img src="docs/gallery/film-70s.jpg" width="400" alt="70 年代胶片"><br>70 年代胶片</td><td align="center"><img src="docs/gallery/western.jpg" width="400" alt="西部宽银幕"><br>西部宽银幕</td></tr>
-<tr><td align="center"><img src="docs/gallery/newsreel.jpg" width="400" alt="老新闻片"><br>老新闻片</td><td align="center"><img src="docs/gallery/glass.jpg" width="400" alt="玻璃折射"><br>玻璃折射</td><td align="center"><img src="docs/gallery/liquid-metal.jpg" width="400" alt="液态金属"><br>液态金属</td></tr>
+<tr><td align="center"><img src="docs/gallery/cyber-hud.jpg" width="400" alt="赛博朋克 HUD"><br>赛博朋克 HUD</td><td align="center"><img src="docs/gallery/arcade-crt.jpg" width="400" alt="复古街机 CRT"><br>复古街机 CRT</td><td align="center"><img src="docs/gallery/ascii-rain.jpg" width="400" alt="ASCII 代码雨"><br>ASCII 代码雨</td></tr>
+<tr><td align="center"><img src="docs/gallery/vaporwave.jpg" width="400" alt="蒸汽波"><br>蒸汽波</td><td align="center"><img src="docs/gallery/silent-film.jpg" width="400" alt="黑白默片"><br>黑白默片</td><td align="center"><img src="docs/gallery/film-70s.jpg" width="400" alt="70 年代胶片"><br>70 年代胶片</td></tr>
+<tr><td align="center"><img src="docs/gallery/western.jpg" width="400" alt="西部宽银幕"><br>西部宽银幕</td><td align="center"><img src="docs/gallery/newsreel.jpg" width="400" alt="老新闻片"><br>老新闻片</td><td align="center"><img src="docs/gallery/wuxia.jpg" width="400" alt="武侠片"><br>武侠片</td></tr>
+<tr><td align="center"><img src="docs/gallery/glass.jpg" width="400" alt="玻璃折射"><br>玻璃折射</td><td align="center"><img src="docs/gallery/liquid-metal.jpg" width="400" alt="液态金属"><br>液态金属</td><td align="center"><img src="docs/gallery/particles.jpg" width="400" alt="粒子"><br>粒子</td></tr>
 <tr><td align="center"><img src="docs/gallery/fluid.jpg" width="400" alt="流体"><br>流体</td><td align="center"><img src="docs/gallery/raymarch.jpg" width="400" alt="光线行进抽象"><br>光线行进抽象</td><td align="center"><img src="docs/gallery/crystal.jpg" width="400" alt="晶体宝石"><br>晶体宝石</td></tr>
 <tr><td align="center"><img src="docs/gallery/whiteboard.jpg" width="400" alt="白板讲解"><br>白板讲解</td><td align="center"><img src="docs/gallery/blueprint.jpg" width="400" alt="工程蓝图"><br>工程蓝图</td><td align="center"><img src="docs/gallery/risograph.jpg" width="400" alt="孔版印刷"><br>孔版印刷</td></tr>
 <tr><td align="center"><img src="docs/gallery/halftone-dossier.jpg" width="400" alt="网点档案"><br>网点档案</td><td align="center"><img src="docs/gallery/woodcut.jpg" width="400" alt="木刻版画"><br>木刻版画</td><td align="center"><img src="docs/gallery/engraving.jpg" width="400" alt="铜版雕线"><br>铜版雕线</td></tr>

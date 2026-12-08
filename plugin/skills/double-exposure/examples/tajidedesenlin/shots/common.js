@@ -2,7 +2,9 @@
 (function () {
   const D = wk.dexp;
   function parts(s) {
-    const pr = D.profile({ x: 0.17 * s.W, y: 0.06 * s.H, h: 0.95 * s.H });
+    const pr = D.profile(s.orientation === 'portrait'
+      ? { x: 0.5 * s.W - 0.34 * s.H, y: 0.045 * s.H, h: 0.72 * s.H }
+      : { x: 0.17 * s.W, y: 0.06 * s.H, h: 0.95 * s.H });
     const [x0] = pr.map(-150, 0), [x1] = pr.map(950, 0), [, y0] = pr.map(0, 0), [, y1] = pr.map(0, 1000);
     return { pr, b: { x0, x1, y0, y1 } };
   }
@@ -11,8 +13,12 @@
       const { pr } = parts(s);
       return {
         full: { cx: 0.5 * s.W, cy: 0.5 * s.H, zoom: 1 },
-        head: { cx: 0.43 * s.W, cy: 0.44 * s.H, zoom: 1.45 },
-        eye: { cx: pr.eye[0] - 0.02 * s.W, cy: pr.eye[1] + 0.02 * s.H, zoom: 2.3 },
+        head: s.orientation === 'portrait'
+          ? { cx: 0.54 * s.W, cy: 0.43 * s.H, zoom: 1.22 }
+          : { cx: 0.43 * s.W, cy: 0.44 * s.H, zoom: 1.45 },
+        eye: s.orientation === 'portrait'
+          ? { cx: 0.62 * s.W, cy: 0.37 * s.H, zoom: 1.62 }
+          : { cx: pr.eye[0] - 0.02 * s.W, cy: pr.eye[1] + 0.02 * s.H, zoom: 2.3 },
       };
     },
     blend: D.blendView,
@@ -38,7 +44,10 @@
         D.bird(ctx, x, y, (16 + 10 * bk) * u, gt * 2.6, '#1E2226');
       }
       ctx.restore();
-      if (st.title > 0) D.title(ctx, { x: 0.655 * s.W, y: 0.5 * s.H, size: 60 * u, title: '她记得的森林', sub: 'THE FOREST SHE REMEMBERS', progress: st.title, u });
+      if (st.title > 0) {
+        const tall = s.orientation === 'portrait';
+        D.title(ctx, { x: (tall ? 0.5 : 0.655) * s.W, y: (tall ? 0.86 : 0.5) * s.H, align: tall ? 'center' : 'left', size: 60 * u, title: '她记得的森林', sub: 'THE FOREST SHE REMEMBERS', progress: st.title, u });
+      }
       D.leak(ctx, s, gt, st.leak ?? 1);
       D.finish(ctx, s);
     },

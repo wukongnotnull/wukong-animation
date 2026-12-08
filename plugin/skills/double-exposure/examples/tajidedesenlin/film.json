@@ -2,6 +2,7 @@
   "title": "她记得的森林",
   "style": "double-exposure",
   "size": [1920, 1080],
+  "variants": { "9:16": {} },
   "fps": 30,
   "seed": 110,
   "scripts": ["shots/common.js"],

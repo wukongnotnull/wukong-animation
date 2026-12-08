@@ -1,0 +1,22 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "wuxia",
+  "name": "武侠片",
+  "name_en": "Wuxia Film",
+  "category": "dianying",
+  "order": 52,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "canvas2d": "^0.1", "rig2d": "^0.1", "film-post": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/wuxia.js"],
+  "fonts": [
+    { "family": "Zhi Mang Xing", "fallback": ["Ma Shan Zheng", "STXingkai", "serif"] },
+    { "family": "Ma Shan Zheng", "fallback": ["Noto Serif CJK SC", "STKaiti", "serif"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["武侠", "侠客", "竹林", "剑", "宽银幕", "慢动作", "对峙", "剪影", "wuxia", "swordsman"],
+  "qc": { "diff_max": 24, "cuts_max": 0, "accent": "#B03A2E", "accent_tol": 60, "accent_max": 0.03, "skip_start": 0.5 }
+}

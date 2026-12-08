@@ -1,0 +1,23 @@
+{
+  "title": "竹林",
+  "style": "wuxia",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 52,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4.5, "size": "大远景", "note": "雾中竹林，两位侠客远远对立，片名浮现" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 3.5, "size": "特写", "note": "分屏：斗笠下一线眼光，另一格里乌鞘浮出一点银白" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 4, "size": "中景", "note": "一道白弧掠过腾空的墨影，竹叶分作两瓣，仿佛悬在雾里" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 4, "size": "全景", "note": "落地收势，一片竹叶飘落，远处竹子缓缓断开" }
+  ],
+  "cues": { "片名": [0.8, 2.2], "出鞘": [6.9, 7.1], "出招": [8.45, 8.7], "落地": [12.3, 12.5], "竹断": [13.9, 14.1], "收剑": [15.0, 15.5] },
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 16 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "zhulin" }
+}

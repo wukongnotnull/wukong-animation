@@ -1,0 +1,22 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "noir",
+  "name": "黑色电影",
+  "name_en": "Film Noir",
+  "category": "dianying",
+  "order": 48,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "three": "^0.1", "canvas2d": "^0.1", "film-post": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/noir.js"],
+  "fonts": [
+    { "family": "Noto Sans SC", "fallback": ["PingFang SC", "sans-serif"] },
+    { "family": "Inter", "fallback": ["Helvetica", "sans-serif"] }
+  ],
+  "fps": 24,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["黑色电影", "黑白", "侦探", "雨夜", "百叶窗", "悬疑", "硬光", "剪影", "film noir", "detective"],
+  "qc": { "diff_max": 26, "cuts_max": 0, "skip_start": 0.5 }
+}

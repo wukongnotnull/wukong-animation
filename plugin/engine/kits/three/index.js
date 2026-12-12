@@ -283,9 +283,13 @@
     const v = new T.Vector3(), c = new T.Vector3();
     // 分段集中在圆角里，平面部分只有一段：法线不会从圆角插值到整个面上
     const remap = (x, size) => { const i = Math.round((x / size + 0.5) * k); return i <= seg ? -size / 2 + (r * i) / seg : size / 2 - (r * (k - i)) / seg; };
+    const uv = g.attributes.uv, size = [w, h, d], o = new T.Vector3();
+    // UV 原本与格子位置成线性：u = 0.5 ± 位置 / 边长。找出对应的轴和方向，按挤压后的位置重算
+    const refit = (val, old, q) => { for (let a = 0; a < 3; a++) for (const sg of [1, -1]) if (Math.abs(val - (0.5 + (sg * old.getComponent(a)) / size[a])) < 1e-4) return 0.5 + (sg * q.getComponent(a)) / size[a]; return val; };
     for (let i = 0; i < p.count; i++) {
-      v.fromBufferAttribute(p, i);
-      v.set(remap(v.x, w), remap(v.y, h), remap(v.z, d));
+      o.fromBufferAttribute(p, i);
+      v.set(remap(o.x, w), remap(o.y, h), remap(o.z, d));
+      uv.setXY(i, refit(uv.getX(i), o, v), refit(uv.getY(i), o, v));
       p.setXYZ(i, v.x, v.y, v.z);
       c.set(Math.max(-ix, Math.min(ix, v.x)), Math.max(-iy, Math.min(iy, v.y)), Math.max(-iz, Math.min(iz, v.z)));
       v.sub(c);

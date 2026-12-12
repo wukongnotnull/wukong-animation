@@ -1,0 +1,23 @@
+{
+  "title": "远航",
+  "style": "scifi-title",
+  "size": [1920, 1080],
+  "fps": 24,
+  "seed": 53,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4, "size": "大远景", "note": "深空，星星缓缓漂移，一颗行星的暗面占满下方" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "远景", "note": "恒星从行星边缘后升起，大气亮起一道弧光" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.5, "size": "中景", "note": "一艘飞船从镜头旁掠过，飞向恒星" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "远景", "note": "金属片名浮现，一道光扫过" }
+  ],
+  "cues": {},
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "yuanhang" }
+}

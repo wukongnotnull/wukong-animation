@@ -1,0 +1,23 @@
+{
+  "title": "纸鹤",
+  "style": "origami",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 58,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4, "size": "中景", "note": "桌上一张红纸，沿对角线对折，再对折" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 3.5, "size": "近景", "note": "小三角立起来，变成一只纸鹤，张开翅膀" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 4, "size": "全景", "note": "纸鹤飞起，飞过风琴折的山" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "远景", "note": "纸鹤飞向远处的纸太阳，片名" }
+  ],
+  "cues": {},
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "zhihe" }
+}

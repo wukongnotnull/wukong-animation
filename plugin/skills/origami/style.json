@@ -1,0 +1,22 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "origami",
+  "name": "折纸",
+  "name_en": "Origami",
+  "category": "caizhi",
+  "order": 58,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "three": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/origami.js"],
+  "fonts": [
+    { "family": "Noto Sans SC", "fallback": ["PingFang SC", "sans-serif"] },
+    { "family": "Inter", "fallback": ["Helvetica", "sans-serif"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["折纸", "纸鹤", "纸艺", "折痕", "几何", "东方", "简约", "origami", "paper fold", "paper craft"],
+  "qc": { "diff_max": 24, "cuts_max": 0, "skip_start": 0.5 }
+}

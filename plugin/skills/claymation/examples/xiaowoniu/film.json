@@ -1,0 +1,23 @@
+{
+  "title": "小蜗牛",
+  "style": "claymation",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 35,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4, "size": "全景", "note": "摄影棚里一块草地，小蜗牛从左边慢慢爬进来" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 3.5, "size": "近景", "note": "蜗牛的脸，触角一伸一缩，看见了什么" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 4, "size": "中景", "note": "右边的花苞慢慢张开" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "全景", "note": "蜗牛爬到花下，抬头；片名" }
+  ],
+  "cues": {},
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "xiaowoniu" }
+}

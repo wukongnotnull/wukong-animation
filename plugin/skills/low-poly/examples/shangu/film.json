@@ -1,0 +1,23 @@
+{
+  "title": "山谷",
+  "style": "low-poly",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 40,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4, "size": "全景", "note": "黎明，太阳从山脊后升起，群山一层层亮起来" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "中景", "note": "镜头沿山谷低飞，湖面出现" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.5, "size": "近景", "note": "湖边的树与石头，一群鸟飞过" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "全景", "note": "镜头升起，山谷全貌，片名浮现" }
+  ],
+  "cues": {},
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "shangu" }
+}

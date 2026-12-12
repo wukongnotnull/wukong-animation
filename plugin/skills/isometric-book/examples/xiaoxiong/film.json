@@ -1,0 +1,23 @@
+{
+  "title": "小熊的晚上",
+  "style": "isometric-book",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 132,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4, "size": "全景", "note": "地板落下、两面墙立起，家具一件件放进来" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 3.5, "size": "中景", "note": "窗外天黑了，台灯亮起" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 4, "size": "近景", "note": "小熊捧着书，翻过一页，抬头" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "全景", "note": "拉回全景，窗外有星星，片名写在纸上" }
+  ],
+  "cues": {},
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "xiaoxiong" }
+}

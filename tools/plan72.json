@@ -82,8 +82,8 @@
     ["bricks", "积木", "caizhi", "browser", ["three"]],
 
     ["data-viz", "数据可视化", "xinxi", "browser", ["d3", "svg-gsap"]],
-    ["product-launch", "产品发布", "xinxi", "browser", ["svg-gsap", "beat"]],
-    ["explainer", "科普讲解", "xinxi", "manim", []],
+    ["product-launch", "产品发布", "xinxi", "browser", ["three", "svg-gsap"]],
+    ["explainer", "科普讲解", "xinxi", "browser", ["canvas2d", "svg-gsap"]],
     ["map-route", "地图路线", "xinxi", "browser", ["d3", "svg-gsap"]],
     ["timeline", "时间线", "xinxi", "browser", ["d3", "svg-gsap"]],
     ["whiteboard", "白板讲解", "xinxi", "browser", ["canvas2d"]],

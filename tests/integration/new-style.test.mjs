@@ -81,7 +81,8 @@ test('缺 --name、id 不合法、未知类别：失败且不建目录', () => {
 
 test('tools/new-style.mjs 按 plan72.json 取规划序号并写到 --dest', () => {
   const plan = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/plan72.json'), 'utf8'));
-  const [id] = plan.styles.find(([sid]) => !fs.existsSync(path.join(ROOT, 'plugin/skills', sid)));
+  // 规划表全部做完后，任取一个规划风格（写到临时目录，不碰仓库里的同名风格）
+  const [id] = plan.styles.find(([sid]) => !fs.existsSync(path.join(ROOT, 'plugin/skills', sid))) || plan.styles[plan.styles.length - 1];
   const order = plan.styles.findIndex(([sid]) => sid === id) + 1;
   const dest = tmp();
   const r = run(NEW_STYLE, tmp(), id, '--name', '测试', '--category', 'shouhui', '--dest', dest);

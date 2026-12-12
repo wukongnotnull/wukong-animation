@@ -74,7 +74,7 @@ d3 命名空间（等同 import * as d3 from 'd3'）。
 |---|---|---|
 | `ctx` | `CanvasRenderingContext2D` |  |
 | `subs` | `number[][][]` |  |
-| `[o]` | `{fill?:string, stroke?:string, width?:number, alpha?:number}` |  |
+| `[o]` | `{fill?:string, stroke?:string, width?:number, alpha?:number, rule?:'nonzero'\|'evenodd'}` | rule 填充规则（带洞的形状用 evenodd） |
 
 ### `d3k.axis(ctx, scale, o)`
 

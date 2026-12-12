@@ -96,12 +96,12 @@
    * 用记录下来的折线段填充（面积图、陆地）。
    * @param {CanvasRenderingContext2D} ctx
    * @param {number[][][]} subs
-   * @param {{fill?:string, stroke?:string, width?:number, alpha?:number}} [o]
+   * @param {{fill?:string, stroke?:string, width?:number, alpha?:number, rule?:'nonzero'|'evenodd'}} [o] rule 填充规则（带洞的形状用 evenodd）
    */
   d3k.fill = function (ctx, subs, o = {}) {
     ctx.save(); ctx.globalAlpha = o.alpha ?? 1; ctx.beginPath();
     subs.forEach((p) => p.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))));
-    if (o.fill) { ctx.fillStyle = o.fill; ctx.fill('evenodd'); }
+    if (o.fill) { ctx.fillStyle = o.fill; ctx.fill(o.rule || 'nonzero'); }
     if (o.stroke) { ctx.strokeStyle = o.stroke; ctx.lineWidth = o.width ?? 1; ctx.lineJoin = 'round'; ctx.stroke(); }
     ctx.restore();
   };

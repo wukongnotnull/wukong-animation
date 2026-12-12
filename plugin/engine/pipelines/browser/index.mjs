@@ -47,6 +47,18 @@ export async function check() {
   };
 }
 
+// 工具包声明的第三方库按 ES module 加载，挂到 window.wkLib[名称]；module 在页面 load 之前执行完，
+// 镜头在 load 之后注入，所以工具包要在调用时（而不是脚本加载时）取 wkLib。
+// 库在加载时可能调用 Math.random（如生成 UUID）：module 按文档顺序执行，前后各插一段换成固定序列再换回。
+function libScripts(libs = []) {
+  if (!libs.length) return [];
+  return [
+    '<script type="module">window.__wkRandom = Math.random; let n = 0x2545f491; Math.random = () => ((n = (Math.imul(n ^ (n >>> 15), 2246822507) + 0x6d2b79f5) >>> 0) / 4294967296);</script>',
+    ...libs.map((l) => `<script type="module">import * as m from ${JSON.stringify(pathToFileURL(l.file).href)}; (window.wkLib ||= {})[${JSON.stringify(l.name)}] = m;</script>`),
+    '<script type="module">Math.random = window.__wkRandom; delete window.__wkRandom;</script>',
+  ];
+}
+
 function buildHost(job) {
   const scripts = [
     ...RUNTIME_ORDER.map((f) => path.join(job.runtimeDir, f)),
@@ -78,7 +90,7 @@ function buildHost(job) {
     .replace('{{CONFIG}}', JSON.stringify(config))
     .replace('{{W}}', job.W)
     .replace('{{H}}', job.H)
-    .replace('{{SCRIPTS}}', scripts.map((s) => `<script src="${pathToFileURL(s).href.replace(/"/g,'%22')}"></script>`).join('\n'));
+    .replace('{{SCRIPTS}}', [...scripts.map((s) => `<script src="${pathToFileURL(s).href.replace(/"/g,'%22')}"></script>`), ...libScripts(job.libs)].join('\n'));
   const file = path.join(job.workDir, `host-${job.proxy ? 'proxy' : 'full'}.html`);
   fs.writeFileSync(file, html);
   return file;

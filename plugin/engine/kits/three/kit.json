@@ -1,9 +1,9 @@
 {
   "name": "three",
-  "version": "0.0.1",
-  "description": "Three.js 场景模板：正交 / 等距相机、卡通材质、低多边形与体素工具。依赖 three。",
+  "version": "0.1.0",
+  "description": "Three.js 场景模板：共享渲染器、正交 / 等距 / 透视相机与环绕取景、卡通与哑光材质、圆角盒、低多边形、体素、程序噪声与画布纹理、灯光与接影地面、3D 点到画面坐标换算。依赖 three。",
   "entry": "index.js",
-  "status": "planned",
+  "status": "experimental",
   "kits": {},
   "libs": ["three"]
 }

@@ -6,7 +6,7 @@ import { spawnSync } from 'node:child_process';
 import { fileDigest, treeEvidence } from './evidence.mjs';
 import { digest } from './evidence.mjs';
 import { runStage, rememberArtifacts } from './operations.mjs';
-import { requireDep, resolveDep } from './deps.mjs';
+import { requireDep, resolveDep, kitLibs } from './deps.mjs';
 import { headlessShellFrom } from '../pipelines/remotion/entry.mjs';
 import { loadModule } from './registry.mjs';
 import { ShotCache, hashParts, fontCssParts } from './cache.mjs';
@@ -55,6 +55,7 @@ function createRenderJob(ctx, { proxy = false, nativeFps = false, workDir, shotI
     proxy,
     seed: ctx.film.seed,
     fonts,
+    libs: kitLibs(ctx.kits),
     workDir,
     browserBaseDir: workDir !== defaultWorkDir ? defaultWorkDir : null,
     runtimeDir: path.join(ENGINE_ROOT, 'runtime'),
@@ -76,6 +77,7 @@ function shotHash(job, shot) {
     ENGINE_VERSION,
     `${job.pipeline.name}@${job.pipeline.version}`,
     job.kits.map((k) => `${k.name}@${k.version}`).join(','),
+    ...(job.libs.length ? [job.libs.map((l) => `${l.name}@${l.version}`).join(',')] : []),
     ...fs.readdirSync(job.runtimeDir).map((f) => ({ file: path.join(job.runtimeDir, f) })),
     // 管线自己的代码（如 remotion 打进页面的 WkaShot）和风格的静态素材也决定画面
     ...filesUnder(job.pipeline.dir).filter((f) => !f.endsWith('.md')).map((f) => ({ file: f })),

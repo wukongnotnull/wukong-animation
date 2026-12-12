@@ -8,6 +8,7 @@ import { loadFilm } from './film-context.mjs';
 import { fileLink, readDecisions, decisionConflicts } from './delivery-inputs.mjs';
 import { validate } from './validate.mjs';
 import { ENGINE_ROOT } from './paths.mjs';
+import { kitLibs } from './deps.mjs';
 import { fileURLToPath } from 'node:url';
 import crypto from 'node:crypto';
 import { migrateProgress, assertActiveProduction, FLOW, PRODUCTION_ROLES } from './state.mjs';
@@ -158,7 +159,7 @@ function dependencies(dir,slot,fontFiles=[]) {
     const refs=[...(audio.tracks||[]),...(audio.voices||[])].map(t=>t.file).filter(Boolean);
     groups.audio={config:audio,alignment:json(path.join(dir,'.wka/voice-alignment.json'),null),words:json(path.join(dir,'.wka/word-timeline.json'),null),files:files(refs),implementation:codeSource(path.join(ENGINE_ROOT,'audio'))};
     if(audio.build)unknown.push('audio.build 动态来源覆盖不足（旧阶段 signature 为 null）');
-    groups.renderer={pipeline:codeSource(ctx.pipeline.dir),kits:ctx.kits.map(k=>codeSource(k.dir)),runtime:codeSource(path.join(ENGINE_ROOT,'runtime')),core:engineFiles(['core/cache.mjs','core/film-context.mjs','core/word-sync.mjs','core/timing.mjs','core/fonts.mjs'])};
+    groups.renderer={pipeline:codeSource(ctx.pipeline.dir),kits:ctx.kits.map(k=>codeSource(k.dir)),libs:kitLibs(ctx.kits).map(l=>({name:l.name,version:l.version,files:[sourceFile(l.manifest),sourceFile(l.file)]})),runtime:codeSource(path.join(ENGINE_ROOT,'runtime')),core:engineFiles(['core/cache.mjs','core/film-context.mjs','core/word-sync.mjs','core/timing.mjs','core/fonts.mjs'])};
     if(ctx.style.libs?.length)unknown.push('外部风格库的实际加载来源未存档，待核实');
     groups.fonts={declared:ctx.style.fonts||[],files:files(fontFiles)};
     if(ctx.style.fonts?.length&&!fontFiles.length)unknown.push('实际画面字体来源缺失');

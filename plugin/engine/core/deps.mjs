@@ -36,3 +36,13 @@ export function resolveDep(name) { return locate(name).base; }
 export function hasDep(name) {
   try { requireDep(name); return true; } catch { return false; }
 }
+
+/** 工具包 kit.json 里 libs 声明的浏览器库：取包的 ES module 入口（package.json 的 module 字段），由浏览器管线注入页面。 */
+export function browserLib(name) {
+  const base = resolveDep(name), pkg = JSON.parse(fs.readFileSync(path.join(base, 'package.json'), 'utf8'));
+  if (typeof pkg.module !== 'string') throw new Error(`${name} 没有提供浏览器可用的 ES module 入口`);
+  const file = fs.realpathSync(path.join(base, pkg.module));
+  if (!file.startsWith(base + path.sep)) throw new Error(`${name} 的 module 入口超出包目录范围`);
+  return { name, version: pkg.version, file, manifest: path.join(base, 'package.json') };
+}
+export const kitLibs = (kits) => [...new Set(kits.flatMap((k) => k.libs || []))].map(browserLib);

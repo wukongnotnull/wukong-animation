@@ -16,7 +16,8 @@
     "@remotion/bundler": "4.0.539",
     "@remotion/renderer": "4.0.539",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "three": "0.187.0"
   },
   "optionalDependencies": {}
 }

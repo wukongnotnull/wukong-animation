@@ -1,0 +1,23 @@
+{
+  "title": "打开森林",
+  "style": "paper-popup",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 119,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4, "size": "全景", "note": "桌上一本红色的书，封面慢慢翻开" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "中景", "note": "书页摊平，纸片树和小屋一层层立起来" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.5, "size": "近景", "note": "小鹿立起来，太阳从书页后面升起" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "全景", "note": "拉远，片名横幅从书后立起" }
+  ],
+  "cues": {},
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "dakaisenlin" }
+}

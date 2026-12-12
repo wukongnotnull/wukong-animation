@@ -1,0 +1,22 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "timeline",
+  "name": "时间线",
+  "name_en": "Timeline",
+  "category": "xinxi",
+  "order": 68,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "d3": "^0.1", "svg-gsap": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/timeline.js"],
+  "fonts": [
+    { "family": "Noto Sans SC", "fallback": ["PingFang SC", "sans-serif"] },
+    { "family": "Inter", "fallback": ["Helvetica", "sans-serif"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["时间线", "大事记", "历程", "发展史", "年表", "回顾", "里程碑", "timeline", "history", "milestones"],
+  "qc": { "diff_max": 22, "cuts_max": 0, "skip_start": 0.5 }
+}

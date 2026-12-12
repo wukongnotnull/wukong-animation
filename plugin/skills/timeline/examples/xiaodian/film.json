@@ -1,0 +1,23 @@
+{
+  "title": "小店三十年",
+  "style": "timeline",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 68,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 3.5, "size": "全景", "note": "一条时间轴从左画到右，1995 到 2025" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "中景", "note": "镜头推近，1995 开张、2003 开第二家店" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 4, "size": "近景", "note": "继续往前：2010 开了网店，2018 重新装修" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "全景", "note": "2025 三十周年的卡片亮起，拉回全景；片名" }
+  ],
+  "cues": {},
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "xiaodian" }
+}

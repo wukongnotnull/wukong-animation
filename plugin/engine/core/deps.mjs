@@ -37,12 +37,17 @@ export function hasDep(name) {
   try { requireDep(name); return true; } catch { return false; }
 }
 
-/** 工具包 kit.json 里 libs 声明的浏览器库：取包的 ES module 入口（package.json 的 module 字段），由浏览器管线注入页面。 */
+/**
+ * 工具包 kit.json 里 libs 声明的浏览器库。包里声明了 UMD 构建（package.json 的 unpkg 字段）就按普通脚本加载、
+ * 挂到同名全局变量上；否则取 ES module 入口（module 字段）。由浏览器管线注入页面，统一挂到 window.wkLib[名称]。
+ */
 export function browserLib(name) {
   const base = resolveDep(name), pkg = JSON.parse(fs.readFileSync(path.join(base, 'package.json'), 'utf8'));
-  if (typeof pkg.module !== 'string') throw new Error(`${name} 没有提供浏览器可用的 ES module 入口`);
-  const file = fs.realpathSync(path.join(base, pkg.module));
-  if (!file.startsWith(base + path.sep)) throw new Error(`${name} 的 module 入口超出包目录范围`);
-  return { name, version: pkg.version, file, manifest: path.join(base, 'package.json') };
+  const umd = typeof pkg.unpkg === 'string' && /\.js$/.test(pkg.unpkg) && !/\.module\./.test(pkg.unpkg) ? pkg.unpkg : null;
+  const rel = umd || pkg.module;
+  if (typeof rel !== 'string') throw new Error(`${name} 没有提供浏览器可用的入口`);
+  const file = fs.realpathSync(path.join(base, rel));
+  if (!file.startsWith(base + path.sep)) throw new Error(`${name} 的浏览器入口超出包目录范围`);
+  return { name, version: pkg.version, file, kind: umd ? 'umd' : 'module', manifest: path.join(base, 'package.json') };
 }
 export const kitLibs = (kits) => [...new Set(kits.flatMap((k) => k.libs || []))].map(browserLib);

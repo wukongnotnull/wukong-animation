@@ -1,9 +1,9 @@
 {
   "name": "d3",
-  "version": "0.0.1",
-  "description": "D3：比例尺、地图投影、数据驱动转场，时间完全由 t 驱动。依赖 d3。",
+  "version": "0.1.0",
+  "description": "D3 画布助手：比例尺、曲线、地图投影直接用 d3；补上路径记录与按长度生长、填充、画布坐标轴、数字滚动、程序生成的示意陆地。依赖 d3（UMD）。",
   "entry": "index.js",
-  "status": "planned",
+  "status": "experimental",
   "kits": {},
   "libs": ["d3"]
 }

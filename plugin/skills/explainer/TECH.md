@@ -13,7 +13,7 @@
 
 ## 积木 API（`scripts/explainer.js` → `wk.ex`）
 
-字号与线宽按 1080p 写、乘 `s.u`。工具包 API 见 `engine/kits/three/README.md`。
+字号与线宽按 1080p 写、乘 `s.u`。工具包 API 见 `engine/kits/svg-gsap/README.md`。
 
 ### `wk.ex.palette`
 见 STYLE.md「2. 色彩」。

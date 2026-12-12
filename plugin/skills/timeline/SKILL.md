@@ -11,7 +11,7 @@ description: 时间线风格动画（wukong-animation 第 68 变）：一条墨�
 ## 开工前必读
 
 1. `STYLE.md` —— 美学规范、禁忌清单、交付前质检。是硬约束。
-2. `TECH.md` —— 技术选型与积木 API（`wk.tl.*`、`wk.three.*`）。
+2. `TECH.md` —— 技术选型与积木 API（`wk.tl.*`、`wk.d3.*`）。
 3. `examples/xiaodian/` —— 示范片《小店三十年》源码。
 
 ## 技术声明（style.json）

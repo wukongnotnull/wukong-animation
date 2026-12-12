@@ -13,7 +13,7 @@
 
 ## 积木 API（`scripts/dataviz.js` → `wk.dv`）
 
-字号与线宽按 1080p 写、乘 `s.u`；工具包 API 见 `engine/kits/d3/README.md` 与 `engine/kits/svg-gsap/README.md`。工具包 API 见 `engine/kits/three/README.md`。
+字号与线宽按 1080p 写、乘 `s.u`；工具包 API 见 `engine/kits/d3/README.md` 与 `engine/kits/svg-gsap/README.md`。
 
 ### `wk.dv.palette`
 见 STYLE.md「2. 色彩」。

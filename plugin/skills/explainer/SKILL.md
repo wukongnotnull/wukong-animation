@@ -11,7 +11,7 @@ description: 科普讲解风格动画（wukong-animation 第 66 变）：黑板�
 ## 开工前必读
 
 1. `STYLE.md` —— 美学规范、禁忌清单、交付前质检。是硬约束。
-2. `TECH.md` —— 技术选型与积木 API（`wk.ex.*`、`wk.three.*`）。
+2. `TECH.md` —— 技术选型与积木 API（`wk.ex.*`、`wk.vg.*`）。
 3. `examples/yuandemianji/` —— 示范片《圆的面积》源码。
 
 ## 技术声明（style.json）

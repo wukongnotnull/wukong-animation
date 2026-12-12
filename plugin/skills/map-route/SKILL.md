@@ -11,7 +11,7 @@ description: 地图路线风格动画（wukong-animation 第 67 变）：深蓝�
 ## 开工前必读
 
 1. `STYLE.md` —— 美学规范、禁忌清单、交付前质检。是硬约束。
-2. `TECH.md` —— 技术选型与积木 API（`wk.mr.*`、`wk.three.*`）。
+2. `TECH.md` —— 技术选型与积木 API（`wk.mr.*`、`wk.d3.*`）。
 3. `examples/sanchengzhilv/` —— 示范片《三城之旅》源码。
 
 ## 技术声明（style.json）

@@ -13,7 +13,7 @@
 
 ## 积木 API（`scripts/timeline.js` → `wk.tl`）
 
-世界坐标用 `s.u` 换算（轴长 3400 × s.u），字号随缩放；工具包 API 见 `engine/kits/d3/README.md`。工具包 API 见 `engine/kits/three/README.md`。
+世界坐标用 `s.u` 换算（轴长 3400 × s.u），字号随缩放；工具包 API 见 `engine/kits/d3/README.md`。
 
 ### `wk.tl.palette`
 见 STYLE.md「2. 色彩」。

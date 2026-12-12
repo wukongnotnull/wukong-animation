@@ -11,7 +11,7 @@ description: 数据可视化风格动画（wukong-animation 第 64 变）：编�
 ## 开工前必读
 
 1. `STYLE.md` —— 美学规范、禁忌清单、交付前质检。是硬约束。
-2. `TECH.md` —— 技术选型与积木 API（`wk.dv.*`、`wk.three.*`）。
+2. `TECH.md` —— 技术选型与积木 API（`wk.dv.*`、`wk.d3.*`、`wk.vg.*`）。
 3. `examples/chengshizhanggao/` —— 示范片《一座城的十年》源码。
 
 ## 技术声明（style.json）

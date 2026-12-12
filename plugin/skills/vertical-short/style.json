@@ -1,0 +1,22 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "vertical-short",
+  "name": "竖屏短视频",
+  "name_en": "Vertical Short",
+  "category": "xinxi",
+  "order": 72,
+  "engine": ">=0.1.0",
+  "pipeline": "remotion",
+  "kits": {},
+  "libs": [],
+  "scripts": ["scripts/index.tsx"],
+  "fonts": [
+    { "family": "Noto Sans SC", "fallback": ["PingFang SC", "sans-serif"] },
+    { "family": "Inter", "fallback": ["Helvetica", "sans-serif"] }
+  ],
+  "fps": 30,
+  "aspects": ["9:16", "16:9"],
+  "post": [],
+  "keywords": ["竖屏", "短视频", "大字幕", "知识分享", "技巧", "清单", "口播包装", "vertical", "shorts", "reels"],
+  "qc": { "diff_max": 30, "cuts_max": 3, "skip_start": 0.5 }
+}

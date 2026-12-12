@@ -6,11 +6,12 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { checkReleaseVersions } from '../../tools/lint.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const json = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
 
-test('desktop marketplace resolves a plugin with discoverable entry skills and onboarding', () => {
+test('desktop marketplace resolves a plugin with discoverable entry skills and onboarding', async () => {
   const file = path.join(ROOT, '.agents/plugins/marketplace.json');
   assert.ok(fs.existsSync(file), '缺少 Codex/ChatGPT 桌面 marketplace');
   const market = json(file);
@@ -27,10 +28,31 @@ test('desktop marketplace resolves a plugin with discoverable entry skills and o
   const compat = json(path.join(dir, '.codex-plugin/plugin.json'));
   const claude = json(path.join(dir, '.claude-plugin/plugin.json'));
   const legacyMarket = json(path.join(ROOT, '.claude-plugin/marketplace.json'));
+  const antigravity = json(path.join(ROOT, '.antigravity-plugin/plugin.json'));
   assert.equal(manifest.$schema, 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json');
-  for (const other of [compat, claude, legacyMarket.plugins[0]]) {
+  assert.equal(legacyMarket.metadata?.version, manifest.version, 'marketplace metadata 版本必须同步');
+  for (const other of [compat, claude, legacyMarket.plugins[0], antigravity]) {
     assert.equal(other.name, manifest.name);
     assert.equal(other.version, manifest.version, '各宿主必须安装同一版本');
+  }
+  assert.deepEqual(checkReleaseVersions(ROOT), []);
+  const drift = fs.mkdtempSync(path.join(os.tmpdir(), 'wka-version-drift-'));
+  try {
+    for (const rel of ['plugin/plugin.json', 'plugin/.codex-plugin/plugin.json', 'plugin/.claude-plugin/plugin.json', '.claude-plugin/marketplace.json', '.antigravity-plugin/plugin.json', 'README.md']) {
+      fs.mkdirSync(path.dirname(path.join(drift, rel)), { recursive: true });
+      fs.copyFileSync(path.join(ROOT, rel), path.join(drift, rel));
+    }
+    assert.deepEqual(checkReleaseVersions(drift), []);
+    fs.writeFileSync(path.join(drift, '.antigravity-plugin/plugin.json'), JSON.stringify({ ...antigravity, version: '0.0.1' }));
+    assert.match(checkReleaseVersions(drift).join('\n'), /\.antigravity-plugin\/plugin\.json/);
+    fs.copyFileSync(path.join(ROOT, '.antigravity-plugin/plugin.json'), path.join(drift, '.antigravity-plugin/plugin.json'));
+    fs.writeFileSync(path.join(drift, '.claude-plugin/marketplace.json'), JSON.stringify({ ...legacyMarket, metadata: { ...legacyMarket.metadata, version: '0.0.1' } }));
+    assert.match(checkReleaseVersions(drift).join('\n'), /marketplace\.json.*metadata\.version/);
+    fs.copyFileSync(path.join(ROOT, '.claude-plugin/marketplace.json'), path.join(drift, '.claude-plugin/marketplace.json'));
+    fs.writeFileSync(path.join(drift, 'README.md'), fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8').replaceAll(`v${manifest.version}`, 'v0.0.1'));
+    assert.match(checkReleaseVersions(drift).join('\n'), /README\.md/);
+  } finally {
+    fs.rmSync(drift, { recursive: true, force: true });
   }
   const openai = manifest.extensions['com.openai'];
   assert.equal(openai.onboardingSkill, './skills/setup/SKILL.md');

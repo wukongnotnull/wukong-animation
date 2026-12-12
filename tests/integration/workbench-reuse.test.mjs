@@ -115,3 +115,73 @@ test('a project with a forbidden films symlink cannot poison the running catalog
   await assert.rejects(openWorkbench(f.films[2], { home: f.home }), /链接/);
   assert.deepEqual(await listing(app), before); assert.equal(fs.readFileSync(catalogPath, 'utf8'), catalogue);
 });
+test('control status exposes plugin version and shutdown rejects browser or unauthenticated requests', async t => {
+  const f = fixture(t), { openWorkbench } = await manager(), app = await openWorkbench(f.films[0], { home: f.home, port: await port() }); t.after(() => app.close());
+  const runtime = JSON.parse(fs.readFileSync(path.join(f.home, 'workbench/runtime.json')));
+  const expected = JSON.parse(fs.readFileSync(new URL('../../plugin/plugin.json', import.meta.url), 'utf8')).version;
+  const status = await (await fetch(app.origin + '/_workbench/status', { headers: { 'X-Wka-Control': runtime.token, Connection: 'close' } })).json();
+  assert.equal(status.version, expected);
+  for (const headers of [{}, { 'X-Wka-Control': 'wrong' }, { 'X-Wka-Control': runtime.token, Origin: app.origin }, { 'X-Wka-Control': runtime.token, 'Sec-Fetch-Site': 'same-origin' }]) {
+    const response = await fetch(app.origin + '/_workbench/shutdown', { method: 'POST', headers: { Connection: 'close', ...headers } });
+    assert.equal(response.status, 403);
+  }
+  assert.equal((await listing(app)).films.length, 1);
+});
+test('a newer workbench replaces a verified older or legacy service on the same port while keeping all projects', { timeout: 10000 }, async t => {
+  const f = fixture(t), { openWorkbench } = await manager(), chosen = await port();
+  const older = await openWorkbench(f.films[0], { home: f.home, port: chosen, version: '0.0.1' });
+  t.after(() => older.close().catch(() => {}));
+  assert.match(await (await fetch(older.origin + '/')).text(), /v0\.0\.1/);
+  const broken = path.join(f.root, 'broken'); fs.mkdirSync(broken); initializeProduction(broken);
+  fs.symlinkSync(f.films[0], path.join(broken, 'films'), process.platform === 'win32' ? 'junction' : 'dir');
+  await assert.rejects(openWorkbench(broken, { home: f.home, version: '0.30.0' }), /链接/);
+  assert.match(await (await fetch(older.origin + '/')).text(), /v0\.0\.1/, '非法目录必须在停止旧版服务前失败');
+
+  const cliUpgrade = child(t, f, [f.films[1]]);
+  await cliUpgrade.url;
+  await new Promise(resolve => setTimeout(resolve, 100));
+  assert.equal(cliUpgrade.process.exitCode, null, '接管成为新版服务持有进程后应保持运行');
+  assert.match(await (await fetch(older.origin + '/')).text(), new RegExp('v' + JSON.parse(fs.readFileSync(new URL('../../plugin/plugin.json', import.meta.url), 'utf8')).version.replaceAll('.', '\\.')));
+  assert.equal((await listing(older)).films.length, 2);
+  await cliUpgrade.stop();
+  assert.match((await cliUpgrade.exit).output, /已从 v0\.0\.1 平滑切换至 v\d+\.\d+\.\d+ 并保留项目清单/);
+
+  const token = 'a'.repeat(64), instanceId = 'legacy-instance';
+  const legacyScript = `
+    import http from 'node:http';
+    const server = http.createServer((req, res) => {
+      if (req.url === '/_workbench/status' && req.headers['x-wka-control'] === '${token}') {
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ service: 'wka-workbench', protocol: 1, instanceId: '${instanceId}' }));
+        return;
+      }
+      res.writeHead(404, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: '未知工作台控制入口' }));
+    });
+    process.once('SIGTERM', () => { server.close(); server.closeIdleConnections(); });
+    server.listen(${chosen}, '127.0.0.1', () => console.log('ready'));
+  `;
+  const legacy = spawn(globalThis.process.execPath, ['--input-type=module', '-e', legacyScript], { stdio: ['ignore', 'pipe', 'pipe'] });
+  const legacyExit = once(legacy, 'exit');
+  t.after(() => { if (legacy.exitCode === null && legacy.signalCode === null) legacy.kill(); });
+  await new Promise((resolve, reject) => { legacy.stdout.on('data', d => String(d).includes('ready') && resolve()); legacy.once('exit', reject); });
+  fs.writeFileSync(path.join(f.home, 'workbench/runtime.json'), JSON.stringify({ version: 1, pid: legacy.pid, origin: 'http://127.0.0.1:' + chosen, instanceId, token }), { mode: 0o600 });
+
+  const fromLegacy = await openWorkbench(f.films[2], { home: f.home, version: '0.30.0' });
+  t.after(() => fromLegacy.close().catch(() => {}));
+  await legacyExit;
+  assert.equal(fromLegacy.reused, false); assert.equal(fromLegacy.upgradedFrom, 'legacy'); assert.equal(fromLegacy.origin, 'http://127.0.0.1:' + chosen);
+  assert.match(await (await fetch(fromLegacy.origin + '/')).text(), /v0\.30\.0/);
+  assert.equal((await listing(fromLegacy)).films.length, 3);
+});
+test('an older CLI joins a newer running workbench without downgrading it', { timeout: 10000 }, async t => {
+  const f = fixture(t), { openWorkbench } = await manager();
+  const newer = await openWorkbench(f.films[0], { home: f.home, port: await port(), version: '99.0.0' });
+  t.after(() => newer.close());
+  const second = child(t, f, [f.films[1]]);
+  const result = await second.exit;
+  assert.equal(result.code, 0, result.output);
+  assert.match(result.output, /运行中 v99\.0\.0 高于当前命令 v\d+\.\d+\.\d+，保留新版服务/);
+  assert.match(await (await fetch(newer.origin + '/')).text(), /v99\.0\.0/);
+  assert.equal((await listing(newer)).films.length, 2);
+});

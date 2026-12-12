@@ -25,7 +25,15 @@ export function workbenchCommands({ pos, opt, log }) {
     const thread = process.env.CODEX_THREAD_ID;
     if (validThreadId(thread)) app.url += (app.url.includes('?') ? '&' : '?') + 'thread=' + thread;
     log(`审阅工作台：${app.url}`);
-    log(app.reused ? '已加入现有工作台；原页面将自动更新项目列表。' : '素材保留本机；关闭此命令后服务停止。按 Ctrl+C 退出。');
+    if (app.reused) {
+      log(app.newerServerVersion
+        ? `已加入现有工作台（运行中 v${app.newerServerVersion} 高于当前命令 v${app.clientVersion}，保留新版服务）；原页面将自动更新项目列表。`
+        : '已加入现有工作台；原页面将自动更新项目列表。');
+    } else if (app.upgradedFrom) {
+      log(`已从 ${app.upgradedFrom === 'legacy' ? '旧版' : 'v' + app.upgradedFrom} 平滑切换至 v${app.version} 并保留项目清单；关闭此命令后服务停止。按 Ctrl+C 退出。`);
+    } else {
+      log('素材保留本机；关闭此命令后服务停止。按 Ctrl+C 退出。');
+    }
     if (opt('open')) try { await openWorkbenchUrl(app.url); } catch (error) { log('无法自动打开浏览器：' + error.message + '；请手动打开上面的链接。'); }
     if (app.reused) return;
     const stop = () => { app.close().catch(() => {}); };

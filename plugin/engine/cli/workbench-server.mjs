@@ -16,18 +16,16 @@ import { readWorkbenchReport, workbenchFile, workbenchOriginal, workbenchPending
 import { readWorkbenchUI, writeWorkbenchUI, workbenchStatus } from '../core/workbench-ui.mjs';
 
 const assets = fileURLToPath(new URL('../workbench/', import.meta.url));
-function pluginVersion() {
-  const root = path.resolve(assets, '../..');
+export const validPluginVersion = value => typeof value === 'string' && /^\d+\.\d+\.\d+$/.test(value) ? value : null;
+export function readPluginVersion(root = path.resolve(assets, '../..')) {
   const read = file => { try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch { return null; } };
-  const version = read(path.join(root, 'plugin.json'))?.version ?? read(path.join(root, 'bundle.json'))?.pluginVersion;
-  return typeof version === 'string' && /^\d+\.\d+\.\d+$/.test(version) ? 'v' + version : '';
+  return validPluginVersion(read(path.join(root, 'plugin.json'))?.version ?? read(path.join(root, 'bundle.json'))?.pluginVersion);
 }
-function workbenchPage() {
+function workbenchPage(version = readPluginVersion()) {
   const marker = '<span id="plugin-version">审阅工作台</span>';
   const html = fs.readFileSync(path.join(assets, 'index.html'), 'utf8');
   if (!html.includes(marker)) throw new Error('工作台页面缺少插件版本位置');
-  const version = pluginVersion();
-  const label = version ? `审阅工作台<span class="rev">${version}</span>` : '审阅工作台';
+  const label = version ? `审阅工作台<span class="rev">v${version}</span>` : '审阅工作台';
   return Buffer.from(html.replace(marker, `<span id="plugin-version">${label}</span>`));
 }
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.mp4': 'video/mp4', '.webm': 'video/webm', '.mov': 'video/quicktime', '.m4a': 'audio/mp4', '.mp3': 'audio/mpeg', '.wav': 'audio/wav', '.ogg': 'audio/ogg', '.flac': 'audio/flac', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.json': 'application/json; charset=utf-8', '.md': 'text/plain; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.srt': 'text/plain; charset=utf-8', '.vtt': 'text/plain; charset=utf-8' };
@@ -112,8 +110,14 @@ export function normalizeWorkbenchDirectories(directories) {
     return real;
   }))];
 }
-export async function startWorkbench(directory, { directories = [], port = 0, signoff = signoffExisting, locate = reveal, control = null, uiDirectory = null, identityRoot = null } = {}) {
+export function validateWorkbenchDirectories(directories, identityRoot = null) {
+  const roots = normalizeWorkbenchDirectories(directories), root = identityRoot || roots[0];
+  for (const dir of roots) filmsAt(dir, root);
+  return roots;
+}
+export async function startWorkbench(directory, { directories = [], port = 0, signoff = signoffExisting, locate = reveal, control = null, uiDirectory = null, identityRoot = null, version = readPluginVersion() } = {}) {
   if (!Number.isInteger(port) || port < 0 || port > 65535) throw new Error('端口应为 0–65535 的整数');
+  const resolvedVersion = validPluginVersion(version);
   let roots = normalizeWorkbenchDirectories([directory, ...directories]);
   const root = identityRoot || roots[0], uiRoot = uiDirectory || root;
   const list = (directories = roots) => {
@@ -146,7 +150,11 @@ export async function startWorkbench(directory, { directories = [], port = 0, si
         if (!control || req.headers.origin !== undefined || req.headers['sec-fetch-site'] !== undefined || token.length !== expected.length || !timingSafeEqual(token, expected)) {
           send(res, 403, { error: '项目接入仅由本机启动命令完成' }); return;
         }
-        if (route === '/_workbench/status' && req.method === 'GET') { send(res, 200, { service: 'wka-workbench', protocol: 1, instanceId: control.instanceId }); return; }
+        if (route === '/_workbench/status' && req.method === 'GET') { send(res, 200, { service: 'wka-workbench', protocol: 1, instanceId: control.instanceId, version: resolvedVersion }); return; }
+        if (route === '/_workbench/shutdown' && req.method === 'POST') {
+          res.once('finish', () => { server.close(); server.closeIdleConnections(); server.closeAllConnections?.(); });
+          send(res, 200, { stopping: true }); return;
+        }
         if (route === '/_workbench/projects' && req.method === 'POST') {
           const body = await bodyOf(req), added = normalizeWorkbenchDirectories(body.directories);
           const next = [...new Set([...roots, ...added])];
@@ -157,7 +165,7 @@ export async function startWorkbench(directory, { directories = [], port = 0, si
         send(res, 404, { error: '未知工作台控制入口' }); return;
       }
       if (route === '/' && ['GET', 'HEAD'].includes(req.method)) {
-        const page = workbenchPage();
+        const page = workbenchPage(resolvedVersion);
         res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Content-Length': page.length });
         res.end(req.method === 'HEAD' ? undefined : page); return;
       }
@@ -198,6 +206,6 @@ export async function startWorkbench(directory, { directories = [], port = 0, si
   });
   await new Promise((resolve, reject) => { server.once('error', reject); server.listen(port, '127.0.0.1', resolve); });
   origin = 'http://127.0.0.1:' + server.address().port;
-  return { server, origin, url: origin + '/', listing: list,
+  return { server, origin, url: origin + '/', version: resolvedVersion, listing: list,
     close: () => new Promise((resolve, reject) => { server.close(error => error ? reject(error) : resolve()); server.closeIdleConnections(); }) };
 }

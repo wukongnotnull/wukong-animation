@@ -23,6 +23,11 @@ plugin/skills/*/examples/*/*_英文字幕.srt
 # 可移植发布构建产物
 dist/
 
+# 本地工具与临时产物
+.archify/
+outputs/
+tmp/
+
 # >>> wukong-animation >>>
 # 渲染缓存、中间帧、风格帧、审阅副本、成片都可以由源文件重新生成，不进版本库
 films/*/.cache/

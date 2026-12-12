@@ -9,6 +9,47 @@ import { BUILTIN_FIXTURE_STYLES } from '../tests/fixtures/performance.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PLUGIN = path.join(ROOT, 'plugin');
+
+export function checkReleaseVersions(root = ROOT) {
+  const issues = [];
+  const readJson = (f) => {
+    try { return JSON.parse(fs.readFileSync(path.join(root, f), 'utf8')); }
+    catch (e) { issues.push(`${f}: ${e.message}`); return null; }
+  };
+  const plugin = readJson('plugin/plugin.json');
+  const codex = readJson('plugin/.codex-plugin/plugin.json');
+  const claude = readJson('plugin/.claude-plugin/plugin.json');
+  const market = readJson('.claude-plugin/marketplace.json');
+  const antigravity = readJson('.antigravity-plugin/plugin.json');
+  const version = plugin?.version;
+  if (typeof version !== 'string' || !/^\d+\.\d+\.\d+$/.test(version)) {
+    issues.push(`plugin/plugin.json: version "${version}" 格式无效`);
+    return issues;
+  }
+  const targets = [
+    ['plugin/.codex-plugin/plugin.json', codex?.version],
+    ['plugin/.claude-plugin/plugin.json', claude?.version],
+    ['.claude-plugin/marketplace.json (metadata.version)', market?.metadata?.version],
+    ['.claude-plugin/marketplace.json (plugins[0].version)', market?.plugins?.[0]?.version],
+    ['.antigravity-plugin/plugin.json', antigravity?.version],
+  ];
+  for (const [label, actual] of targets) {
+    if (actual !== undefined && actual !== version) issues.push(`${label}: 版本 "${actual}" 应与 plugin/plugin.json "${version}" 一致`);
+    else if (actual === undefined && !issues.some((x) => label.startsWith(x.split(':')[0]))) issues.push(`${label}: 缺少 version`);
+  }
+  const readmePath = path.join(root, 'README.md');
+  if (fs.existsSync(readmePath)) {
+    const readme = fs.readFileSync(readmePath, 'utf8');
+    const expectedLink = `[v${version} 发布包](https://github.com/wukongnotnull/wukong-animation/releases/tag/v${version})`;
+    const expectedZip = `\`wukong-animation-agent-skills-v${version}.zip\``;
+    if (!readme.includes(expectedLink) || !readme.includes(expectedZip)) {
+      issues.push(`README.md: 便携发布包链接或压缩包名未同步至 v${version}`);
+    }
+  }
+  return issues;
+}
+
+if (process.argv[1] && fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url))) {
 process.env.WUKONG_ANIMATION_HOME = path.join(ROOT, '.tmp-home');
 const { getRegistry, getStyles } = await import(path.join(PLUGIN, 'engine/core/registry.mjs'));
 const { resolveStyle } = await import(path.join(PLUGIN, 'engine/core/resolver.mjs'));
@@ -29,14 +70,8 @@ function frontmatter(file) {
   return o;
 }
 
-// 1. JSON 清单
-for (const f of ['.claude-plugin/marketplace.json', 'plugin/.claude-plugin/plugin.json']) {
-  try {
-    JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
-  } catch (e) {
-    errors.push(`${f}: ${e.message}`);
-  }
-}
+// 1. JSON 清单与发布版本同步
+errors.push(...checkReleaseVersions(ROOT));
 
 // 2. 插槽
 const reg = getRegistry({ fresh: true });
@@ -125,3 +160,4 @@ for (const w of warns) console.log(`  ! ${w}`);
 for (const e of errors) console.log(`  ✗ ${e}`);
 console.log(errors.length ? `\n✗ ${errors.length} 个错误` : `\n✓ lint 通过（${styles.size} 个风格，${reg.pipelines.size} 条管线，${reg.kits.size} 个工具包，${reg.exporters.size} 个导出器）`);
 process.exit(errors.length ? 1 : 0);
+}

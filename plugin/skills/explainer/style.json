@@ -1,0 +1,22 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "explainer",
+  "name": "科普讲解",
+  "name_en": "Science Explainer",
+  "category": "xinxi",
+  "order": 66,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "canvas2d": "^0.1", "svg-gsap": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/explainer.js"],
+  "fonts": [
+    { "family": "Noto Sans SC", "fallback": ["PingFang SC", "sans-serif"] },
+    { "family": "Inter", "fallback": ["Helvetica", "sans-serif"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["科普", "讲解", "推导", "数学", "物理", "黑板", "公式", "可视化证明", "explainer", "math", "science"],
+  "qc": { "diff_max": 22, "cuts_max": 0, "skip_start": 0.5 }
+}

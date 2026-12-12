@@ -1,0 +1,22 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "product-launch",
+  "name": "产品发布",
+  "name_en": "Product Launch",
+  "category": "xinxi",
+  "order": 65,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "three": "^0.1", "svg-gsap": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/launch.js"],
+  "fonts": [
+    { "family": "Noto Sans SC", "fallback": ["PingFang SC", "sans-serif"] },
+    { "family": "Inter", "fallback": ["Helvetica", "sans-serif"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["产品发布", "新品", "广告", "节奏", "卡点", "科技", "预告", "product launch", "teaser", "promo"],
+  "qc": { "diff_max": 30, "cuts_max": 0, "skip_start": 0.5 }
+}

@@ -1,0 +1,23 @@
+{
+  "title": "AERO",
+  "style": "product-launch",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 65,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 3.5, "size": "特写", "note": "黑场，大字踩着节拍砸进来：更轻、更久、更安静" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "全景", "note": "聚光里，耳机盒转出来，一道光扫过机身" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 4, "size": "近景", "note": "盖子打开，指示灯亮，三个参数依次滚出来" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "中景", "note": "产品正面停住，名字 AERO 砸下；上市日期（示意）" }
+  ],
+  "cues": {},
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "aero" }
+}

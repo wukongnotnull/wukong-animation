@@ -1,0 +1,23 @@
+{
+  "title": "过境",
+  "style": "satellite-briefing",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 136,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4, "size": "全景", "note": "深色大屏上一颗转动的地球，经纬网与海岸线发着青光" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "中景", "note": "一颗卫星沿虚线轨道飞来，星下点轨迹一路画在地面上" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.5, "size": "近景", "note": "推到目标区，扫描框锁定，读数跳动" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "全景", "note": "拉回全景，轨迹绕过半个地球；片名" }
+  ],
+  "cues": {},
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "guojing" }
+}

@@ -1,0 +1,23 @@
+{
+  "title": "一座城的十年",
+  "style": "data-viz",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 64,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 3.5, "size": "特写", "note": "一个大数字从 0 滚到 1,280,000" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "全景", "note": "十年人口折线生长，转折点出现注释" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 4, "size": "中景", "note": "五个区的新增人口柱状图，从高到低排好" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "近景", "note": "环形图扫开：新居民从哪里来；片名" }
+  ],
+  "cues": {},
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "chengshizhanggao" }
+}

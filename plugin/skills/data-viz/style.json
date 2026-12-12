@@ -1,0 +1,22 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "data-viz",
+  "name": "数据可视化",
+  "name_en": "Data Visualization",
+  "category": "xinxi",
+  "order": 64,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "d3": "^0.1", "svg-gsap": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/dataviz.js"],
+  "fonts": [
+    { "family": "Noto Sans SC", "fallback": ["PingFang SC", "sans-serif"] },
+    { "family": "Inter", "fallback": ["Helvetica", "sans-serif"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["数据可视化", "图表", "折线图", "柱状图", "环形图", "数据新闻", "年报", "data viz", "chart", "infographic"],
+  "qc": { "diff_max": 22, "cuts_max": 0, "skip_start": 0.5 }
+}

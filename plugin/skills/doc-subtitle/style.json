@@ -1,0 +1,23 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "doc-subtitle",
+  "name": "纪录片字幕",
+  "name_en": "Documentary Subtitles",
+  "category": "xinxi",
+  "order": 71,
+  "engine": ">=0.1.0",
+  "pipeline": "remotion",
+  "kits": {},
+  "libs": [],
+  "scripts": ["scripts/index.tsx"],
+  "fonts": [
+    { "family": "ZCOOL XiaoWei", "fallback": ["Songti SC", "serif"] },
+    { "family": "Noto Sans SC", "fallback": ["PingFang SC", "sans-serif"] },
+    { "family": "Inter", "fallback": ["Helvetica", "sans-serif"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["纪录片", "字幕", "人物条", "章节", "地点标", "访谈", "包装", "documentary", "lower third", "subtitles"],
+  "qc": { "diff_max": 20, "cuts_max": 0, "skip_start": 0.5 }
+}

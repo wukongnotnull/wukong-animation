@@ -1,0 +1,22 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "road-movie",
+  "name": "公路片",
+  "name_en": "Road Movie",
+  "category": "dianying",
+  "order": 54,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "three": "^0.1", "canvas2d": "^0.1", "film-post": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/road.js"],
+  "fonts": [
+    { "family": "Inter", "fallback": ["Helvetica", "sans-serif"] },
+    { "family": "Noto Sans SC", "fallback": ["PingFang SC", "sans-serif"] }
+  ],
+  "fps": 24,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["公路片", "旅行", "沙漠", "黄昏", "自驾", "自由", "复古", "宽银幕", "road movie", "road trip", "sunset"],
+  "qc": { "diff_max": 24, "cuts_max": 0, "skip_start": 0.5 }
+}

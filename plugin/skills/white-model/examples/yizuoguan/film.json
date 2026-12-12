@@ -1,0 +1,23 @@
+{
+  "title": "一座馆",
+  "style": "white-model",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 140,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4, "size": "全景", "note": "模型桌上，等高线地形一层层叠起" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "中景", "note": "白色体块依次滑入，组成一座馆" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.5, "size": "近景", "note": "入口的橙色雨棚落下，小人与树，标注" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "全景", "note": "太阳从早到晚扫过，影子转动；片名" }
+  ],
+  "cues": {},
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "yizuoguan" }
+}

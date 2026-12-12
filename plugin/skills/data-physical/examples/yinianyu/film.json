@@ -1,0 +1,23 @@
+{
+  "title": "一年的雨",
+  "style": "data-physical",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 130,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 3.5, "size": "全景", "note": "桌上一块木板，印着十二个月" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4.5, "size": "中景", "note": "亚克力水柱从一月到十二月依次升起" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.5, "size": "近景", "note": "七月最高，柱子变成橙色，挂上纸签" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "全景", "note": "相机绕到侧面看整年起伏，片名" }
+  ],
+  "cues": {},
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "yinianyu" }
+}

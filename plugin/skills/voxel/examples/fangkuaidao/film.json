@@ -1,0 +1,23 @@
+{
+  "title": "方块岛",
+  "style": "voxel",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 41,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4, "size": "全景", "note": "海面上方块一层层落下，搭出一座小岛" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "中景", "note": "树一格一格长出来" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.5, "size": "近景", "note": "灯塔搭起，塔顶的灯亮了" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "全景", "note": "拉远，片名的方块落在岛的上空" }
+  ],
+  "cues": {},
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "fangkuaidao" }
+}

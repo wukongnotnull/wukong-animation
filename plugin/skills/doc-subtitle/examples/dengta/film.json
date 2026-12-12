@@ -1,0 +1,22 @@
+{
+  "title": "灯塔守望人",
+  "style": "doc-subtitle",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 71,
+  "shots": [
+    { "id": "s01", "file": "shots/s01.tsx", "duration": 3.5, "size": "全景", "note": "黑底章节卡：第一章 · 岛" },
+    { "id": "s02", "file": "shots/s02.tsx", "duration": 4, "size": "远景", "note": "黄昏的海岬与灯塔，缓推，地点与时间标" },
+    { "id": "s03", "file": "shots/s03.tsx", "duration": 4, "size": "近景", "note": "桌上的旧照片，人物条与两句字幕" },
+    { "id": "s04", "file": "shots/s04.tsx", "duration": 3.5, "size": "远景", "note": "天黑，灯塔亮起，最后一句字幕；片名" }
+  ],
+  "cues": {},
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "dengta" }
+}

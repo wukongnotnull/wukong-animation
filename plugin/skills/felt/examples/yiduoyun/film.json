@@ -1,0 +1,23 @@
+{
+  "title": "一朵云",
+  "style": "felt",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 57,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4, "size": "全景", "note": "三层毛毡山丘一层层滑进来，太阳升起" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 3.5, "size": "中景", "note": "一朵云飘过来，挡住太阳" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 4, "size": "近景", "note": "毛毡雨滴落下，山坡上冒出花" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "全景", "note": "云飘走，太阳回来，片名缝在天上" }
+  ],
+  "cues": {},
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "yiduoyun" }
+}

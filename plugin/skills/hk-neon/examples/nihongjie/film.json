@@ -1,0 +1,23 @@
+{
+  "title": "霓虹街",
+  "style": "hk-neon",
+  "size": [1920, 1080],
+  "fps": 24,
+  "seed": 49,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4, "size": "全景", "note": "夜里的窄街，两侧的霓虹招牌一块块亮起" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 3.5, "size": "中景", "note": "一辆红色的士从街上开过，拖着残影" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 4, "size": "近景", "note": "「冰室」招牌接触不良地闪，倒影在积水里晃" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "全景", "note": "镜头升起看整条街，片名亮起" }
+  ],
+  "cues": {},
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "nihongjie" }
+}

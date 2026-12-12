@@ -42,3 +42,5 @@ wukong-animation 用代码逐帧制作动画，不调用视频生成模型，也
 - 画廊图默认取末镜 80% 处；以字幕卡、排行榜这类画面收尾的示范片，在 `tools/gallery-frames.json` 里按「镜号:秒」指定取帧点。
 - 改已有风格的画面：先出每镜 3 帧的接触表逐帧看（`wka still <片目录> --proxy --at s01:1.0,s01:2.4,…`），再跑示范片自查；推近的镜头重点看标题、标注有没有被主体压住。
 - 在 Git worktree 里跑 `npm test`：`node_modules` 与 `plugin/engine/node_modules` 不能用符号链接（集成测试会报管线不可用），用 `cp -cR` 从主工作区克隆一份。
+- `node tools/new-style.mjs` 会在 `examples/` 留一个 `.gitkeep`，写好示范片后删掉（gallery 测试会把它当成示范片目录）。
+- three 类风格：工具包在页面 load 后才可用，风格脚本顶层不要碰 THREE，用 `wk.three.lib()`；镜头之间相机路径要连续，否则 `wka qc` 会数出硬切。

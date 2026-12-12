@@ -1,0 +1,22 @@
+{
+  "title": "三个省电小技巧",
+  "style": "vertical-short",
+  "size": [1080, 1920],
+  "fps": 30,
+  "seed": 72,
+  "shots": [
+    { "id": "s01", "file": "shots/s01.tsx", "duration": 3.5, "size": "特写", "note": "开头抛问题：手机电量总不够？电池一格格掉" },
+    { "id": "s02", "file": "shots/s02.tsx", "duration": 4, "size": "中景", "note": "技巧 1：调低屏幕亮度，滑块往左拉" },
+    { "id": "s03", "file": "shots/s03.tsx", "duration": 4, "size": "近景", "note": "技巧 2：关掉后台刷新，开关拨到关" },
+    { "id": "s04", "file": "shots/s04.tsx", "duration": 3.5, "size": "中景", "note": "技巧 3：打开省电模式，电池回满；收藏备用" }
+  ],
+  "cues": {},
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "shengdian" }
+}

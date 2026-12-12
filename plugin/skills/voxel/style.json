@@ -1,0 +1,22 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "voxel",
+  "name": "体素",
+  "name_en": "Voxel",
+  "category": "youxi",
+  "order": 41,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "three": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/voxel.js"],
+  "fonts": [
+    { "family": "Noto Sans SC", "fallback": ["PingFang SC", "sans-serif"] },
+    { "family": "Inter", "fallback": ["Helvetica", "sans-serif"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["体素", "方块", "像素 3D", "沙盒", "搭建", "小岛", "游戏", "voxel", "blocky"],
+  "qc": { "diff_max": 26, "cuts_max": 0, "skip_start": 0.5 }
+}

@@ -1,0 +1,23 @@
+{
+  "title": "第零层",
+  "style": "backrooms",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 108,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 4, "size": "中景", "note": "录像开始：一条黄色的走廊，日光灯嗡嗡响" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "全景", "note": "慢慢走到拐角，后面是一间一模一样的大房间" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.5, "size": "近景", "note": "头顶一盏灯闪了几下，画面出现跟踪噪声" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "远景", "note": "一条看不到头的走廊，片名一个字一个字打出来" }
+  ],
+  "cues": {},
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "dilingceng" }
+}

@@ -36,6 +36,8 @@ examples/<片名>/  示范片源文件：film.json · storyboard.md · story.md 
   - `svg-gsap`：不引入 gsap，改为自带的可 seek 时间轴与矢量排版（Canvas Path2D），`libs` 置空。
   - `webgl`（已有，B8 扩展到 0.1.1）：uniform 增加 2D 画布纹理（sampler2D）与数组两种写法，原有写法不变；材质类风格先用 2D 画布画出底图，再交给 shader 做折射、调色、镜头效果。画面必须是 t 的纯函数，所以流体不用需要逐帧累积状态的模拟，改用噪声扭曲。
   - `three`、`d3`：到对应批次再向引擎加依赖（three MIT、d3 ISC），锁定发布满 7 天的版本。
+    - B9 实际：引擎依赖 three 0.187.0；工具包 `kit.json` 的 `libs` 由 browser 管线按 ES module 注入页面（`window.wkLib.three`），缓存哈希与交付来源记录库版本，不用 libs 的影片哈希不变。积木不引入 `physics`（落下回弹用分段函数），卫星简报改用 three。
+    - B10 实际：引擎依赖 d3 7.9.2。d3 的 ES module 入口是裸模块名，`libs` 机制因此支持 UMD：包里声明了 `unpkg` 构建就按普通脚本放在工具包之前加载。产品发布不新建 `beat` 工具包（拍点按配乐 BPM 计算），改用 three + svg-gsap；科普讲解用 canvas2d + svg-gsap。
   - 规划表里出现但还没有目录的 `rig2d`、`glyph`、`palette`、`morph`、`particles`、`physics`、`beat`：到用它的批次用 `tools/new-kit.mjs` 新建；能用现有工具包完成的风格改用现有工具包，并同步改 `plan72.json` 里该风格的 kits。
 - `explainer` 原规划为 `manim` 管线；`manim` 管线仍保持规划中，`explainer` 改用 `browser` 管线实现。`doc-subtitle`、`vertical-short` 按规划走 `remotion`。
 

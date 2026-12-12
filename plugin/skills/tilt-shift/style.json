@@ -1,0 +1,22 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "tilt-shift",
+  "name": "移轴微缩",
+  "name_en": "Tilt-Shift Miniature",
+  "category": "caizhi",
+  "order": 120,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "three": "^0.1", "canvas2d": "^0.1", "film-post": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/tiltshift.js"],
+  "fonts": [
+    { "family": "Noto Sans SC", "fallback": ["PingFang SC", "sans-serif"] },
+    { "family": "Inter", "fallback": ["Helvetica", "sans-serif"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["移轴", "微缩", "小人国", "城市", "延时", "浅景深", "模型感", "tilt-shift", "miniature", "toy town"],
+  "qc": { "diff_max": 28, "cuts_max": 0, "skip_start": 0.5 }
+}

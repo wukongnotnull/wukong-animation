@@ -1,0 +1,23 @@
+{
+  "title": "小镇早晨",
+  "style": "isometric",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 39,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 3.5, "size": "全景", "note": "一块空底座落下，地砖与河道铺开" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "中景", "note": "房子一栋栋长出来，树冒出来" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 4, "size": "近景", "note": "镜头推近，小车沿路开过，标注弹出" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "全景", "note": "拉回全景，方位慢转，片名落定" }
+  ],
+  "cues": {},
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "xiaozhen" }
+}

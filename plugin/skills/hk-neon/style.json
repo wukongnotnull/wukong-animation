@@ -1,0 +1,22 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "hk-neon",
+  "name": "90 年代港片霓虹",
+  "name_en": "90s Hong Kong Neon",
+  "category": "dianying",
+  "order": 49,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "three": "^0.1", "canvas2d": "^0.1", "film-post": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/hkneon.js"],
+  "fonts": [
+    { "family": "Noto Sans SC", "fallback": ["PingFang SC", "sans-serif"] },
+    { "family": "Inter", "fallback": ["Helvetica", "sans-serif"] }
+  ],
+  "fps": 24,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["港片", "霓虹", "90 年代", "夜景", "招牌", "怀旧", "都市", "抽帧", "hong kong", "neon", "90s"],
+  "qc": { "diff_max": 28, "cuts_max": 0, "skip_start": 0.5 }
+}

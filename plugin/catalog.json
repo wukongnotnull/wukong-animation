@@ -1,10 +1,10 @@
 {
   "_generated": "由 tools/build-catalog.mjs 生成，请勿手改",
   "progress": {
-    "done": 54,
+    "done": 72,
     "total": 72,
     "extended": {
-      "done": 60,
+      "done": 68,
       "total": 68
     }
   },
@@ -1272,12 +1272,36 @@
       "id": "claymation",
       "order": 35,
       "name": "黏土定格",
+      "name_en": "Claymation",
       "category": "katong",
       "categoryName": "卡通漫画",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "three"
+      ],
+      "keywords": [
+        "黏土",
+        "定格",
+        "橡皮泥",
+        "手作",
+        "逐格动画",
+        "可爱",
+        "儿童",
+        "claymation",
+        "stop motion",
+        "plasticine"
+      ],
+      "best_for": [
+        "儿童故事",
+        "可爱的品牌短片",
+        "治愈小片",
+        "节日贺卡",
+        "手作与美食内容"
+      ],
+      "skill": "skills/claymation",
+      "examples": [
+        "skills/claymation/examples/xiaowoniu"
       ]
     },
     {
@@ -1393,36 +1417,107 @@
       "id": "isometric",
       "order": 39,
       "name": "等距视角",
+      "name_en": "Isometric",
       "category": "youxi",
       "categoryName": "游戏数字",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "three"
+      ],
+      "keywords": [
+        "等距",
+        "2.5D",
+        "轴测",
+        "沙盘",
+        "小镇",
+        "城市",
+        "模拟经营",
+        "信息图",
+        "isometric",
+        "diorama"
+      ],
+      "best_for": [
+        "城市",
+        "园区",
+        "工厂的全景介绍",
+        "流程和生态讲解",
+        "模拟经营感的小故事",
+        "信息图开场"
+      ],
+      "skill": "skills/isometric",
+      "examples": [
+        "skills/isometric/examples/xiaozhen"
       ]
     },
     {
       "id": "low-poly",
       "order": 40,
       "name": "低多边形",
+      "name_en": "Low Poly",
       "category": "youxi",
       "categoryName": "游戏数字",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "three"
+      ],
+      "keywords": [
+        "低多边形",
+        "低模",
+        "多边形",
+        "三角面",
+        "山谷",
+        "风景",
+        "独立游戏",
+        "low poly",
+        "faceted"
+      ],
+      "best_for": [
+        "风景与旅行",
+        "户外品牌",
+        "独立游戏感的片头",
+        "自然科普开场",
+        "安静的情绪短片"
+      ],
+      "skill": "skills/low-poly",
+      "examples": [
+        "skills/low-poly/examples/shangu"
       ]
     },
     {
       "id": "voxel",
       "order": 41,
       "name": "体素",
+      "name_en": "Voxel",
       "category": "youxi",
       "categoryName": "游戏数字",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "three"
+      ],
+      "keywords": [
+        "体素",
+        "方块",
+        "像素 3D",
+        "沙盒",
+        "搭建",
+        "小岛",
+        "游戏",
+        "voxel",
+        "blocky"
+      ],
+      "best_for": [
+        "搭建过程",
+        "游戏感的场景",
+        "儿童与教育内容",
+        "「从零开始」的品牌故事",
+        "像素风的 3D 版"
+      ],
+      "skill": "skills/voxel",
+      "examples": [
+        "skills/voxel/examples/fangkuaidao"
       ]
     },
     {
@@ -1644,26 +1739,76 @@
       "id": "noir",
       "order": 48,
       "name": "黑色电影",
+      "name_en": "Film Noir",
       "category": "dianying",
       "categoryName": "电影年代",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "three",
+        "canvas2d",
         "film-post"
+      ],
+      "keywords": [
+        "黑色电影",
+        "黑白",
+        "侦探",
+        "雨夜",
+        "百叶窗",
+        "悬疑",
+        "硬光",
+        "剪影",
+        "film noir",
+        "detective"
+      ],
+      "best_for": [
+        "悬疑与侦探",
+        "犯罪故事开场",
+        "复古电影感品牌片",
+        "氛围片头"
+      ],
+      "skill": "skills/noir",
+      "examples": [
+        "skills/noir/examples/yuye"
       ]
     },
     {
       "id": "hk-neon",
       "order": 49,
       "name": "90 年代港片霓虹",
+      "name_en": "90s Hong Kong Neon",
       "category": "dianying",
       "categoryName": "电影年代",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "three",
+        "canvas2d",
         "film-post"
+      ],
+      "keywords": [
+        "港片",
+        "霓虹",
+        "90 年代",
+        "夜景",
+        "招牌",
+        "怀旧",
+        "都市",
+        "抽帧",
+        "hong kong",
+        "neon",
+        "90s"
+      ],
+      "best_for": [
+        "港风怀旧",
+        "都市夜景",
+        "情绪化音乐短片",
+        "复古品牌片",
+        "夜生活内容"
+      ],
+      "skill": "skills/hk-neon",
+      "examples": [
+        "skills/hk-neon/examples/nihongjie"
       ]
     },
     {
@@ -1777,26 +1922,76 @@
       "id": "scifi-title",
       "order": 53,
       "name": "科幻片头",
+      "name_en": "Sci-Fi Title",
       "category": "dianying",
       "categoryName": "电影年代",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "three",
+        "canvas2d",
         "film-post"
+      ],
+      "keywords": [
+        "科幻",
+        "片头",
+        "太空",
+        "行星",
+        "飞船",
+        "宇宙",
+        "宽银幕",
+        "史诗",
+        "sci-fi",
+        "space",
+        "title sequence"
+      ],
+      "best_for": [
+        "科幻与太空片头",
+        "发布会与产品的史诗开场",
+        "游戏预告",
+        "宏大的品牌片"
+      ],
+      "skill": "skills/scifi-title",
+      "examples": [
+        "skills/scifi-title/examples/yuanhang"
       ]
     },
     {
       "id": "road-movie",
       "order": 54,
       "name": "公路片",
+      "name_en": "Road Movie",
       "category": "dianying",
       "categoryName": "电影年代",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "three",
+        "canvas2d",
         "film-post"
+      ],
+      "keywords": [
+        "公路片",
+        "旅行",
+        "沙漠",
+        "黄昏",
+        "自驾",
+        "自由",
+        "复古",
+        "宽银幕",
+        "road movie",
+        "road trip",
+        "sunset"
+      ],
+      "best_for": [
+        "旅行与自驾",
+        "自由与出发主题的品牌片",
+        "音乐短片",
+        "复古情绪片"
+      ],
+      "skill": "skills/road-movie",
+      "examples": [
+        "skills/road-movie/examples/wangxi"
       ]
     },
     {
@@ -1875,24 +2070,71 @@
       "id": "felt",
       "order": 57,
       "name": "毛毡",
+      "name_en": "Felt Craft",
       "category": "caizhi",
       "categoryName": "材质 3D",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "three"
+      ],
+      "keywords": [
+        "毛毡",
+        "羊毛毡",
+        "布艺",
+        "手作",
+        "缝线",
+        "温暖",
+        "童趣",
+        "felt",
+        "craft",
+        "fabric"
+      ],
+      "best_for": [
+        "童趣短片",
+        "生活方式与家居品牌",
+        "母婴内容",
+        "节日贺卡",
+        "慢节奏的情绪片"
+      ],
+      "skill": "skills/felt",
+      "examples": [
+        "skills/felt/examples/yiduoyun"
       ]
     },
     {
       "id": "origami",
       "order": 58,
       "name": "折纸",
+      "name_en": "Origami",
       "category": "caizhi",
       "categoryName": "材质 3D",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "three"
+      ],
+      "keywords": [
+        "折纸",
+        "纸鹤",
+        "纸艺",
+        "折痕",
+        "几何",
+        "东方",
+        "简约",
+        "origami",
+        "paper fold",
+        "paper craft"
+      ],
+      "best_for": [
+        "简约东方感的品牌片",
+        "「一步步变成」的产品故事",
+        "文化与手作内容",
+        "安静的片头"
+      ],
+      "skill": "skills/origami",
+      "examples": [
+        "skills/origami/examples/zhihe"
       ]
     },
     {
@@ -2038,75 +2280,215 @@
       "id": "bricks",
       "order": 63,
       "name": "积木",
+      "name_en": "Toy Bricks",
       "category": "caizhi",
       "categoryName": "材质 3D",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
-        "three",
-        "physics"
+        "three"
+      ],
+      "keywords": [
+        "积木",
+        "拼插",
+        "玩具",
+        "搭建",
+        "凸点",
+        "儿童",
+        "火箭",
+        "bricks",
+        "toy",
+        "building blocks"
+      ],
+      "best_for": [
+        "儿童与玩具内容",
+        "「一步步搭起来」的产品或团队故事",
+        "活泼的品牌片",
+        "教育短片"
+      ],
+      "skill": "skills/bricks",
+      "examples": [
+        "skills/bricks/examples/xiaohuojian"
       ]
     },
     {
       "id": "data-viz",
       "order": 64,
       "name": "数据可视化",
+      "name_en": "Data Visualization",
       "category": "xinxi",
       "categoryName": "信息叙事",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "d3",
         "svg-gsap"
+      ],
+      "keywords": [
+        "数据可视化",
+        "图表",
+        "折线图",
+        "柱状图",
+        "环形图",
+        "数据新闻",
+        "年报",
+        "data viz",
+        "chart",
+        "infographic"
+      ],
+      "best_for": [
+        "数据新闻",
+        "年报与业绩回顾",
+        "科普统计",
+        "产品指标讲解"
+      ],
+      "skill": "skills/data-viz",
+      "examples": [
+        "skills/data-viz/examples/chengshizhanggao"
       ]
     },
     {
       "id": "product-launch",
       "order": 65,
       "name": "产品发布",
+      "name_en": "Product Launch",
       "category": "xinxi",
       "categoryName": "信息叙事",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
-        "svg-gsap",
-        "beat"
+        "three",
+        "svg-gsap"
+      ],
+      "keywords": [
+        "产品发布",
+        "新品",
+        "广告",
+        "节奏",
+        "卡点",
+        "科技",
+        "预告",
+        "product launch",
+        "teaser",
+        "promo"
+      ],
+      "best_for": [
+        "新品预告",
+        "电商与广告短片",
+        "发布会暖场",
+        "卡点产品亮点片"
+      ],
+      "skill": "skills/product-launch",
+      "examples": [
+        "skills/product-launch/examples/aero"
       ]
     },
     {
       "id": "explainer",
       "order": 66,
       "name": "科普讲解",
+      "name_en": "Science Explainer",
       "category": "xinxi",
       "categoryName": "信息叙事",
-      "status": "planned",
-      "pipeline": "manim",
-      "kits": []
+      "status": "available",
+      "pipeline": "browser",
+      "kits": [
+        "canvas2d",
+        "svg-gsap"
+      ],
+      "keywords": [
+        "科普",
+        "讲解",
+        "推导",
+        "数学",
+        "物理",
+        "黑板",
+        "公式",
+        "可视化证明",
+        "explainer",
+        "math",
+        "science"
+      ],
+      "best_for": [
+        "数学与物理的直观证明",
+        "原理讲解",
+        "课程与知识短视频"
+      ],
+      "skill": "skills/explainer",
+      "examples": [
+        "skills/explainer/examples/yuandemianji"
+      ]
     },
     {
       "id": "map-route",
       "order": 67,
       "name": "地图路线",
+      "name_en": "Map Route",
       "category": "xinxi",
       "categoryName": "信息叙事",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "d3",
         "svg-gsap"
+      ],
+      "keywords": [
+        "地图",
+        "路线",
+        "旅行",
+        "航线",
+        "物流",
+        "行程",
+        "里程",
+        "map",
+        "route",
+        "journey"
+      ],
+      "best_for": [
+        "旅行行程",
+        "物流与航线",
+        "城市布局",
+        "历史路线与迁徙"
+      ],
+      "skill": "skills/map-route",
+      "examples": [
+        "skills/map-route/examples/sanchengzhilv"
       ]
     },
     {
       "id": "timeline",
       "order": 68,
       "name": "时间线",
+      "name_en": "Timeline",
       "category": "xinxi",
       "categoryName": "信息叙事",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "d3",
         "svg-gsap"
+      ],
+      "keywords": [
+        "时间线",
+        "大事记",
+        "历程",
+        "发展史",
+        "年表",
+        "回顾",
+        "里程碑",
+        "timeline",
+        "history",
+        "milestones"
+      ],
+      "best_for": [
+        "品牌与公司历程",
+        "产品发展史",
+        "人物年表",
+        "项目里程碑"
+      ],
+      "skill": "skills/timeline",
+      "examples": [
+        "skills/timeline/examples/xiaodian"
       ]
     },
     {
@@ -2186,21 +2568,68 @@
       "id": "doc-subtitle",
       "order": 71,
       "name": "纪录片字幕",
+      "name_en": "Documentary Subtitles",
       "category": "xinxi",
       "categoryName": "信息叙事",
-      "status": "planned",
+      "status": "available",
       "pipeline": "remotion",
-      "kits": []
+      "kits": [],
+      "keywords": [
+        "纪录片",
+        "字幕",
+        "人物条",
+        "章节",
+        "地点标",
+        "访谈",
+        "包装",
+        "documentary",
+        "lower third",
+        "subtitles"
+      ],
+      "best_for": [
+        "纪录片与人物故事",
+        "访谈与口述",
+        "品牌纪实",
+        "历史回顾"
+      ],
+      "skill": "skills/doc-subtitle",
+      "examples": [
+        "skills/doc-subtitle/examples/dengta"
+      ]
     },
     {
       "id": "vertical-short",
       "order": 72,
       "name": "竖屏短视频",
+      "name_en": "Vertical Short",
       "category": "xinxi",
       "categoryName": "信息叙事",
-      "status": "planned",
+      "status": "available",
       "pipeline": "remotion",
-      "kits": []
+      "kits": [],
+      "keywords": [
+        "竖屏",
+        "短视频",
+        "大字幕",
+        "知识分享",
+        "技巧",
+        "清单",
+        "口播包装",
+        "vertical",
+        "shorts",
+        "reels"
+      ],
+      "best_for": [
+        "知识分享",
+        "技巧清单",
+        "口播包装",
+        "产品种草",
+        "竖屏信息流"
+      ],
+      "skill": "skills/vertical-short",
+      "examples": [
+        "skills/vertical-short/examples/shengdian"
+      ]
     },
     {
       "id": "blueprint",
@@ -3510,13 +3939,38 @@
       "id": "backrooms",
       "order": 108,
       "name": "后室录像带",
+      "name_en": "Backrooms Tape",
       "category": "dianying",
       "categoryName": "电影年代",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "three",
+        "canvas2d",
         "film-post"
+      ],
+      "keywords": [
+        "后室",
+        "录像带",
+        "VHS",
+        "怪谈",
+        "阈限空间",
+        "黄色房间",
+        "手持",
+        "悬疑",
+        "backrooms",
+        "liminal",
+        "found footage"
+      ],
+      "best_for": [
+        "阈限空间与怪谈氛围",
+        "悬疑短片",
+        "伪纪录片开场",
+        "复古录像感的音乐片"
+      ],
+      "skill": "skills/backrooms",
+      "examples": [
+        "skills/backrooms/examples/dilingceng"
       ]
     },
     {
@@ -3633,12 +4087,36 @@
       "id": "tabletop-flythrough",
       "order": 112,
       "name": "桌面卡片穿梭",
+      "name_en": "Tabletop Flythrough",
       "category": "xinxi",
       "categoryName": "信息叙事",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "three"
+      ],
+      "keywords": [
+        "卡片",
+        "桌面",
+        "穿梭",
+        "计划",
+        "清单",
+        "汇报",
+        "知识卡片",
+        "tabletop",
+        "flythrough",
+        "cards"
+      ],
+      "best_for": [
+        "计划与汇报",
+        "知识卡片",
+        "产品功能清单",
+        "流程分步讲解",
+        "课程大纲"
+      ],
+      "skill": "skills/tabletop-flythrough",
+      "examples": [
+        "skills/tabletop-flythrough/examples/yizhoujihua"
       ]
     },
     {
@@ -3875,25 +4353,73 @@
       "id": "paper-popup",
       "order": 119,
       "name": "纸片立体书",
+      "name_en": "Pop-up Book",
       "category": "caizhi",
       "categoryName": "材质 3D",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "three"
+      ],
+      "keywords": [
+        "立体书",
+        "纸片",
+        "翻书",
+        "绘本",
+        "童话",
+        "纸艺",
+        "故事书",
+        "pop-up",
+        "paper craft",
+        "storybook"
+      ],
+      "best_for": [
+        "童话与故事开场",
+        "绘本改编",
+        "「翻开新篇章」的品牌片",
+        "儿童教育",
+        "文旅介绍"
+      ],
+      "skill": "skills/paper-popup",
+      "examples": [
+        "skills/paper-popup/examples/dakaisenlin"
       ]
     },
     {
       "id": "tilt-shift",
       "order": 120,
       "name": "移轴微缩",
+      "name_en": "Tilt-Shift Miniature",
       "category": "caizhi",
       "categoryName": "材质 3D",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "three",
+        "canvas2d",
         "film-post"
+      ],
+      "keywords": [
+        "移轴",
+        "微缩",
+        "小人国",
+        "城市",
+        "延时",
+        "浅景深",
+        "模型感",
+        "tilt-shift",
+        "miniature",
+        "toy town"
+      ],
+      "best_for": [
+        "城市宣传",
+        "文旅与地产片头",
+        "一天节奏的延时感短片",
+        "城市生活内容"
+      ],
+      "skill": "skills/tilt-shift",
+      "examples": [
+        "skills/tilt-shift/examples/xiaochengyitian"
       ]
     },
     {
@@ -4230,12 +4756,34 @@
       "id": "data-physical",
       "order": 130,
       "name": "实体数据",
+      "name_en": "Physical Data",
       "category": "caizhi",
       "categoryName": "材质 3D",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "three"
+      ],
+      "keywords": [
+        "实体数据",
+        "数据可视化",
+        "柱状图",
+        "亚克力",
+        "木块",
+        "桌面",
+        "年报",
+        "physical data",
+        "data sculpture"
+      ],
+      "best_for": [
+        "年报与数据故事",
+        "产品指标",
+        "科普统计对比",
+        "手作感信息图"
+      ],
+      "skill": "skills/data-physical",
+      "examples": [
+        "skills/data-physical/examples/yinianyu"
       ]
     },
     {
@@ -4280,12 +4828,37 @@
       "id": "isometric-book",
       "order": 132,
       "name": "等距绘本",
+      "name_en": "Isometric Picture Book",
       "category": "katong",
       "categoryName": "卡通漫画",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
-        "three"
+        "three",
+        "canvas2d"
+      ],
+      "keywords": [
+        "绘本",
+        "等距",
+        "小房间",
+        "童书",
+        "治愈",
+        "温馨",
+        "剖面",
+        "睡前故事",
+        "isometric",
+        "picture book"
+      ],
+      "best_for": [
+        "睡前故事",
+        "治愈系短片",
+        "儿童教育",
+        "家居与生活方式品牌",
+        "节日问候"
+      ],
+      "skill": "skills/isometric-book",
+      "examples": [
+        "skills/isometric-book/examples/xiaoxiong"
       ]
     },
     {
@@ -4400,12 +4973,36 @@
       "id": "satellite-briefing",
       "order": 136,
       "name": "卫星简报",
+      "name_en": "Satellite Briefing",
       "category": "xinxi",
       "categoryName": "信息叙事",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
-        "webgl"
+        "three"
+      ],
+      "keywords": [
+        "卫星",
+        "简报",
+        "地球",
+        "轨道",
+        "指挥室",
+        "情报",
+        "HUD",
+        "示意",
+        "satellite",
+        "briefing",
+        "globe"
+      ],
+      "best_for": [
+        "航天与地理科普",
+        "物流与覆盖范围演示",
+        "简报感的片头",
+        "发布会的全球视图"
+      ],
+      "skill": "skills/satellite-briefing",
+      "examples": [
+        "skills/satellite-briefing/examples/guojing"
       ]
     },
     {
@@ -4521,12 +5118,37 @@
       "id": "white-model",
       "order": 140,
       "name": "白模",
+      "name_en": "White Model",
       "category": "caizhi",
       "categoryName": "材质 3D",
-      "status": "planned",
+      "status": "available",
       "pipeline": "browser",
       "kits": [
         "three"
+      ],
+      "keywords": [
+        "白模",
+        "建筑",
+        "模型",
+        "体块",
+        "日照",
+        "规划",
+        "地产",
+        "极简",
+        "white model",
+        "architecture",
+        "massing"
+      ],
+      "best_for": [
+        "建筑与规划方案",
+        "地产项目",
+        "空间设计说明",
+        "展陈设计",
+        "极简的体块演示"
+      ],
+      "skill": "skills/white-model",
+      "examples": [
+        "skills/white-model/examples/yizuoguan"
       ]
     }
   ]

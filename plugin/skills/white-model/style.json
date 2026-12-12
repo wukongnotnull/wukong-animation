@@ -1,0 +1,22 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "white-model",
+  "name": "白模",
+  "name_en": "White Model",
+  "category": "caizhi",
+  "order": 140,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "three": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/whitemodel.js"],
+  "fonts": [
+    { "family": "Noto Sans SC", "fallback": ["PingFang SC", "sans-serif"] },
+    { "family": "Inter", "fallback": ["Helvetica", "sans-serif"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["白模", "建筑", "模型", "体块", "日照", "规划", "地产", "极简", "white model", "architecture", "massing"],
+  "qc": { "diff_max": 20, "cuts_max": 0, "skip_start": 0.5 }
+}

@@ -1,0 +1,23 @@
+{
+  "title": "圆的面积",
+  "style": "explainer",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 66,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 3.5, "size": "全景", "note": "黑板上画出一个圆，标出半径 r" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4.5, "size": "中景", "note": "圆切成十二块扇形，一块块挪出来，拼成一排" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 3.5, "size": "近景", "note": "这一排几乎是长方形：宽是半圈周长 πr，高是 r" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "全景", "note": "写出公式 S = πr²，框起来；片名" }
+  ],
+  "cues": {},
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "yuandemianji" }
+}

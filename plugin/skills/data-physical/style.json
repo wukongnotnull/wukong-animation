@@ -1,0 +1,22 @@
+{
+  "$schema": "../../engine/schemas/style.schema.json",
+  "id": "data-physical",
+  "name": "实体数据",
+  "name_en": "Physical Data",
+  "category": "caizhi",
+  "order": 130,
+  "engine": ">=0.1.0",
+  "pipeline": "browser",
+  "kits": { "three": "^0.1" },
+  "libs": [],
+  "scripts": ["scripts/dataphys.js"],
+  "fonts": [
+    { "family": "Noto Sans SC", "fallback": ["PingFang SC", "sans-serif"] },
+    { "family": "Inter", "fallback": ["Helvetica", "sans-serif"] }
+  ],
+  "fps": 30,
+  "aspects": ["16:9", "9:16"],
+  "post": [],
+  "keywords": ["实体数据", "数据可视化", "柱状图", "亚克力", "木块", "桌面", "年报", "physical data", "data sculpture"],
+  "qc": { "diff_max": 20, "cuts_max": 0, "skip_start": 0.5 }
+}

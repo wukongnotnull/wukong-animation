@@ -1,0 +1,23 @@
+{
+  "title": "三城之旅",
+  "style": "map-route",
+  "size": [1920, 1080],
+  "fps": 30,
+  "seed": 67,
+  "scripts": ["shots/common.js"],
+  "shots": [
+    { "id": "s01", "file": "shots/s01.js", "duration": 3.5, "size": "全景", "note": "深蓝海面上浮出一片示意陆地，三座城的圆点亮起" },
+    { "id": "s02", "file": "shots/s02.js", "duration": 4, "size": "中景", "note": "推近第一段：路线从青港画到云岭，小飞机在笔头" },
+    { "id": "s03", "file": "shots/s03.js", "duration": 4, "size": "近景", "note": "镜头紧跟飞机走第二段：云岭到白沙，里程滚动" },
+    { "id": "s04", "file": "shots/s04.js", "duration": 3.5, "size": "全景", "note": "拉回全景，整条路线与总里程；片名" }
+  ],
+  "cues": {},
+  "audio": {
+    "voice_source": "none",
+    "voices": [],
+    "music": { "source": "synth", "build": "audio/music.mjs", "duration": 15 },
+    "build": "audio/build.mjs",
+    "tracks": []
+  },
+  "export": { "formats": ["mp4"], "name": "sanchengzhilv" }
+}

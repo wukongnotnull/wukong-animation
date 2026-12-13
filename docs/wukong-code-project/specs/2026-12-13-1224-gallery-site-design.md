@@ -18,8 +18,9 @@
 ## 接口、数据与行为
 
 - `node tools/build-gallery-site.mjs [风格id…]`
-  - 对每个已选风格：新建临时工程（`initializeProduction` 后复制源文件），依次 `wka music`、`wka soundtrack`、`wka final`，把 `成片/` 里的主版 mp4 复制为 `dist/gallery-site/videos/<id>.mp4`，然后删除临时工程。
-  - 指定风格 id 时只重做这些视频，其余保留已有文件；不指定则全部重做。
+  - 对每个已选风格：新建临时工程（`initializeProduction` 后复制源文件），依次 `wka music`、`wka soundtrack`、`wka final`，把 `成片/` 里的主版 mp4 存为 `dist/gallery-masters/<id>.mp4`，然后删除临时工程。
+  - 成片再转成网页码率写到 `dist/gallery-site/videos/<id>.mp4`：分辨率和帧率不变（1080p），libx264 `-preset slow -crf 26`，音频 AAC 128k，`+faststart`。原因见「约束」。
+  - 指定风格 id 时只重做这些视频，其余保留已有文件；不指定则全部重做。`--encode-only` 不渲染，只把 `dist/gallery-masters/` 里已有的成片重新转码。
   - 封面用 `docs/gallery/<id>.jpg`，复制为 `posters/<id>.jpg`。
   - 每次都按 `plugin/catalog.json` 重写 `index.html`，只列出站点目录里有视频的风格；另写 `.nojekyll`。
   - 结束时打印视频数与总体积。
@@ -32,7 +33,7 @@
 ## 约束、兼容性与非目标
 
 - 不改版本号、不发布。
-- GitHub Pages 限制：单文件 100 MB，站点建议不超过 1 GB。超过任一项时 `build-gallery-site` 报错并以非零退出，`publish-gallery-site` 拒绝发布。
+- GitHub Pages 限制：单文件 100 MB，站点不超过 1 GB。实测成片（crf 16）前 6 支合计 138 MB、单支最大 83 MB，138 支会远超 1 GB，所以画廊页保持 1080p、只降码率；同样 6 支转码后合计 22 MB。超过任一项时 `build-gallery-site` 报错并以非零退出，`publish-gallery-site` 拒绝发布。
 - 视频在本机（darwin）渲染，与画廊静帧一致。非目标：CI 自动渲染和部署、竖屏副版、GIF、把视频嵌进 README。
 - `gh-pages` 是生成分支，只由发布工具写入；历史按普通提交累积，内容相同的视频不会重复占用空间。
 

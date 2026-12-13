@@ -38,3 +38,10 @@ test('画廊取帧表引用的风格、镜号存在，时间落在镜头时长�
     assert.ok(Number(time) >= 0 && Number(time) <= shot.duration, `${id} ${at} 超出镜头时长`);
   }
 });
+
+test('README 画廊图链接到落地页里对应风格的视频', () => {
+  for (const s of available) {
+    if (!fs.existsSync(path.join(ROOT, gallery(s)))) continue;
+    assert.ok(block.includes(`<a href="https://waytoai.cn/wukong-animation#style-${s.id}"><img src="${gallery(s)}"`), s.id);
+  }
+});

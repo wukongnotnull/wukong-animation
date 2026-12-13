@@ -1,0 +1,16 @@
+{
+  "name": "wukong-animation",
+  "description": "代码七十二变：用代码拍短片的风格库",
+  "owner": { "name": "悟空非空也" },
+  "metadata": { "version": "0.31.0" },
+  "plugins": [
+    {
+      "name": "wukong-animation",
+      "source": "./plugin",
+      "description": "140 种动画风格与本地制作流程，用代码逐帧渲染短片，不用视频生成模型。",
+      "version": "0.31.0",
+      "category": "creative",
+      "keywords": ["video", "animation", "canvas", "webgl", "creative-coding", "ink-wash", "remotion"]
+    }
+  ]
+}

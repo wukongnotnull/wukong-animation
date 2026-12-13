@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SITE_URL } from './gallery-site.mjs';
+import { SITE_URL, filmUrl } from './gallery-site.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 process.env.WUKONG_ANIMATION_HOME = process.env.WUKONG_ANIMATION_HOME || path.join(ROOT, '.tmp-home'); // 不把用户风格写进目录
@@ -79,11 +79,11 @@ const rows = Object.entries(plan.categories).map(([cat, cname]) => {
 const PER_ROW = 3;
 // 画廊图只在仓库里（README 用），不写进随插件分发的 catalog.json（#64）
 const galleryOf = (id) => `docs/gallery/${id}.jpg`;
-const cells = entries.filter((e) => fs.existsSync(path.join(ROOT, galleryOf(e.id)))).map((e) => `<td align="center"><a href="${SITE_URL}#${e.id}"><img src="${galleryOf(e.id)}" width="400" alt="${e.name}"></a><br>${e.name}</td>`);
+const cells = entries.filter((e) => fs.existsSync(path.join(ROOT, galleryOf(e.id)))).map((e) => `<td align="center"><a href="${filmUrl(e.id)}"><img src="${galleryOf(e.id)}" width="400" alt="${e.name}"></a><br>${e.name}</td>`);
 const picRows = [];
 for (let i = 0; i < cells.length; i += PER_ROW) picRows.push(`<tr>${cells.slice(i, i + PER_ROW).join('')}</tr>`);
-// 点图跳到画廊页（node tools/build-gallery-site.mjs）里对应风格的示范片视频
-const pics = picRows.length ? ['', `示范片视频在[画廊页](${SITE_URL})在线播放，点下面的图直接看对应风格。`, '', '<table>', ...picRows, '</table>'] : [];
+// 点图跳到 waytoai.cn 落地页里对应风格的示范片视频（node tools/build-gallery-site.mjs）
+const pics = picRows.length ? ['', `示范片视频在[产品落地页](${SITE_URL})在线播放，点下面的图直接看对应风格。`, '', '<table>', ...picRows, '</table>'] : [];
 const gallery = ['| 分类 | 风格（加粗 = 已可用） |', '|---|---|', ...rows, ...pics].join('\n');
 
 const replaceBlock = (src, tag, body) =>

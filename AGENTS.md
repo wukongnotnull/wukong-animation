@@ -38,7 +38,7 @@ wukong-animation 用代码逐帧制作动画，不调用视频生成模型，也
 - 示范片只提交源文件（film.json、story.md、storyboard.md、shots/、audio/*.mjs）；`story.md` 需带模板的「人声文案」「自检与待确认」两节（templates-structure 测试会查）。
 - 示范片自查：在临时工程里先 `initializeProduction` 再复制源文件，依次 `wka music`、`wka soundtrack`、`wka render --proxy`、`wka qc --proxy`，看接触表；不需要签批。
 - 每个风格收尾：`npm run smoke -- <id>`（写 darwin 基准）、`node tools/render-stills.mjs <id>`、`node tools/build-catalog.mjs`，再跑 `npm test`、`npm run lint`。linux 基准需在 GitHub 手动运行 smoke workflow（勾选 update）后补交。
-- 示范片视频不进 `main`，放在 `gh-pages` 分支的画廊页（https://wukongnotnull.github.io/wukong-animation/）：新增或改动风格后运行 `node tools/build-gallery-site.mjs <id>`（不带 id 则全部重做，产物在 `dist/gallery-site/`），再 `node tools/publish-gallery-site.mjs` 发布。
+- 示范片视频不进仓库，在 waytoai.cn 落地页（https://waytoai.cn/wukong-animation ，源码在 wukongnotnull/waytoai-pro）展示：新增或改动风格后运行 `node tools/build-gallery-site.mjs <id>`（不带 id 则全部重做，产物在 `dist/gallery-site/{videos,posters}/`），再 `rsync -av --checksum dist/gallery-site/videos dist/gallery-site/posters ubuntu@118.25.83.245:/var/www/waytoai-media/wukong-animation/` 上传；风格有增减时在 waytoai-pro 运行 `node scripts/import-wukong-animation-showcase.mjs <本仓库路径>` 刷新清单。
 - README 有用户未提交改动时，只暂存 progress / gallery 两个生成块。
 - 画廊图默认取末镜 80% 处；以字幕卡、排行榜这类画面收尾的示范片，在 `tools/gallery-frames.json` 里按「镜号:秒」指定取帧点。
 - 改已有风格的画面：先出每镜 3 帧的接触表逐帧看（`wka still <片目录> --proxy --at s01:1.0,s01:2.4,…`），再跑示范片自查；推近的镜头重点看标题、标注有没有被主体压住。

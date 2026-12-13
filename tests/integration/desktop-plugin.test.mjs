@@ -29,16 +29,23 @@ test('desktop marketplace resolves a plugin with discoverable entry skills and o
   const claude = json(path.join(dir, '.claude-plugin/plugin.json'));
   const legacyMarket = json(path.join(ROOT, '.claude-plugin/marketplace.json'));
   const antigravity = json(path.join(ROOT, '.antigravity-plugin/plugin.json'));
+  const devin = json(path.join(dir, '.devin-plugin/plugin.json'));
+  const factory = json(path.join(dir, '.factory-plugin/plugin.json'));
+  const factoryMarket = json(path.join(ROOT, '.factory-plugin/marketplace.json'));
+  assert.equal(factoryMarket.plugins.length, 1);
+  assert.equal(factoryMarket.plugins[0].source, './plugin', 'Droid 市场条目必须指向 plugin/');
+  assert.equal(factoryMarket.metadata?.version, manifest.version, 'Droid 市场 metadata 版本必须同步');
+  for (const m of [devin, factory]) assert.doesNotMatch(m.description, /Claude/, '原生清单的描述不写特定宿主');
   assert.equal(manifest.$schema, 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json');
   assert.equal(legacyMarket.metadata?.version, manifest.version, 'marketplace metadata 版本必须同步');
-  for (const other of [compat, claude, legacyMarket.plugins[0], antigravity]) {
+  for (const other of [compat, claude, legacyMarket.plugins[0], antigravity, devin, factory, factoryMarket.plugins[0]]) {
     assert.equal(other.name, manifest.name);
     assert.equal(other.version, manifest.version, '各宿主必须安装同一版本');
   }
   assert.deepEqual(checkReleaseVersions(ROOT), []);
   const drift = fs.mkdtempSync(path.join(os.tmpdir(), 'wka-version-drift-'));
   try {
-    for (const rel of ['plugin/plugin.json', 'plugin/.codex-plugin/plugin.json', 'plugin/.claude-plugin/plugin.json', '.claude-plugin/marketplace.json', '.antigravity-plugin/plugin.json', 'README.md']) {
+    for (const rel of ['plugin/plugin.json', 'plugin/.codex-plugin/plugin.json', 'plugin/.claude-plugin/plugin.json', 'plugin/.devin-plugin/plugin.json', 'plugin/.factory-plugin/plugin.json', '.claude-plugin/marketplace.json', '.factory-plugin/marketplace.json', '.antigravity-plugin/plugin.json', 'README.md']) {
       fs.mkdirSync(path.dirname(path.join(drift, rel)), { recursive: true });
       fs.copyFileSync(path.join(ROOT, rel), path.join(drift, rel));
     }
@@ -49,6 +56,12 @@ test('desktop marketplace resolves a plugin with discoverable entry skills and o
     fs.writeFileSync(path.join(drift, '.claude-plugin/marketplace.json'), JSON.stringify({ ...legacyMarket, metadata: { ...legacyMarket.metadata, version: '0.0.1' } }));
     assert.match(checkReleaseVersions(drift).join('\n'), /marketplace\.json.*metadata\.version/);
     fs.copyFileSync(path.join(ROOT, '.claude-plugin/marketplace.json'), path.join(drift, '.claude-plugin/marketplace.json'));
+    fs.writeFileSync(path.join(drift, 'plugin/.devin-plugin/plugin.json'), JSON.stringify({ ...devin, version: '0.0.1' }));
+    assert.match(checkReleaseVersions(drift).join('\n'), /\.devin-plugin\/plugin\.json/);
+    fs.copyFileSync(path.join(ROOT, 'plugin/.devin-plugin/plugin.json'), path.join(drift, 'plugin/.devin-plugin/plugin.json'));
+    fs.writeFileSync(path.join(drift, '.factory-plugin/marketplace.json'), JSON.stringify({ ...factoryMarket, plugins: [{ ...factoryMarket.plugins[0], version: '0.0.1' }] }));
+    assert.match(checkReleaseVersions(drift).join('\n'), /\.factory-plugin\/marketplace\.json.*plugins\[0\]/);
+    fs.copyFileSync(path.join(ROOT, '.factory-plugin/marketplace.json'), path.join(drift, '.factory-plugin/marketplace.json'));
     fs.writeFileSync(path.join(drift, 'README.md'), fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8').replaceAll(`v${manifest.version}`, 'v0.0.1'));
     assert.match(checkReleaseVersions(drift).join('\n'), /README\.md/);
   } finally {

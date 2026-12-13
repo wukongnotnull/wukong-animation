@@ -1,6 +1,6 @@
 # Agent 安装指南
 
-正式发布包是 GitHub Release [v0.31.0](https://github.com/wukongnotnull/wukong-animation/releases/tag/v0.31.0) 的 `wukong-animation-agent-skills-v0.31.0.zip` 与同一次发布的 SHA256SUMS。源码也可运行 `npm run build:portable` 生成 dist。Claude/Codex/ChatGPT 继续使用各自原生渠道；Antigravity 可用原生插件安装命令或 portable Agent Skills 安装器。
+正式发布包是 GitHub Release [v0.31.0](https://github.com/wukongnotnull/wukong-animation/releases/tag/v0.31.0) 的 `wukong-animation-agent-skills-v0.31.0.zip` 与同一次发布的 SHA256SUMS。源码也可运行 `npm run build:portable` 生成 dist。Claude/Codex/ChatGPT 继续使用各自原生渠道；Antigravity、Devin、Factory Droid 可用原生插件安装命令或 portable Agent Skills 安装器。
 
 ## Antigravity 原生插件安装
 
@@ -12,6 +12,29 @@ agy plugin list
 ```
 
 该 GitHub 仓库包含 Antigravity 清单 `.antigravity-plugin/plugin.json`，并将现有 `plugin/skills` 注册为插件技能目录。原生插件会随 Antigravity 管理并更新；也可从已克隆的源码目录运行 `agy plugin install .`。只想安装一个可独立更新的 Agent Skill 包时，继续使用下方 portable 安装器。
+
+## Devin 原生插件安装
+
+Devin CLI 与 Devin Desktop 登录后，在终端运行：
+
+```text
+devin plugins install wukongnotnull/wukong-animation#plugin
+devin plugins info wukong-animation
+```
+
+插件在仓库的 `plugin/` 子目录（清单 `plugin/.devin-plugin/plugin.json`），安装后技能以 `/wukong-animation:<技能>` 出现，先运行 `/wukong-animation:setup`。默认记入个人插件清单、在登录的各台机器上生效；只装在本机加 `--local`，从已克隆的源码目录可运行 `devin plugins install --local ./plugin`。更新用 `devin plugins update wukong-animation`。不要安装仓库根目录：根目录的 AGENTS.md 是维护者规则，会被 Devin 当作常驻规则注入会话。
+
+## Factory Droid 原生插件安装
+
+在终端运行：
+
+```text
+droid plugin marketplace add wukongnotnull/wukong-animation
+droid plugin install wukong-animation@wukong-animation --scope user
+droid plugin list --scope user
+```
+
+仓库根的 `.factory-plugin/marketplace.json` 是 Droid 市场清单，唯一条目指向 `plugin/`（清单 `plugin/.factory-plugin/plugin.json`）。安装后在 Droid 里运行 `/setup` 或说“使用 wukong-animation 检查环境”。更新用 `droid plugin marketplace update wukong-animation` 与 `droid plugin update wukong-animation@wukong-animation --scope user`；只给当前项目安装把 `--scope user` 换成 `--scope project`。
 
 ## 升级诊断
 

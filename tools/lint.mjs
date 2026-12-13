@@ -21,6 +21,9 @@ export function checkReleaseVersions(root = ROOT) {
   const claude = readJson('plugin/.claude-plugin/plugin.json');
   const market = readJson('.claude-plugin/marketplace.json');
   const antigravity = readJson('.antigravity-plugin/plugin.json');
+  const devin = readJson('plugin/.devin-plugin/plugin.json');
+  const factory = readJson('plugin/.factory-plugin/plugin.json');
+  const factoryMarket = readJson('.factory-plugin/marketplace.json');
   const version = plugin?.version;
   if (typeof version !== 'string' || !/^\d+\.\d+\.\d+$/.test(version)) {
     issues.push(`plugin/plugin.json: version "${version}" 格式无效`);
@@ -32,6 +35,10 @@ export function checkReleaseVersions(root = ROOT) {
     ['.claude-plugin/marketplace.json (metadata.version)', market?.metadata?.version],
     ['.claude-plugin/marketplace.json (plugins[0].version)', market?.plugins?.[0]?.version],
     ['.antigravity-plugin/plugin.json', antigravity?.version],
+    ['plugin/.devin-plugin/plugin.json', devin?.version],
+    ['plugin/.factory-plugin/plugin.json', factory?.version],
+    ['.factory-plugin/marketplace.json (metadata.version)', factoryMarket?.metadata?.version],
+    ['.factory-plugin/marketplace.json (plugins[0].version)', factoryMarket?.plugins?.[0]?.version],
   ];
   for (const [label, actual] of targets) {
     if (actual !== undefined && actual !== version) issues.push(`${label}: 版本 "${actual}" 应与 plugin/plugin.json "${version}" 一致`);

@@ -1,4 +1,4 @@
-# 发布会 Keynote · Keynote Launch
+# 极简演示 · Minimal Presentation
 
 > 一页一个观点。大字、深底、芥末黄，界面会动、镜头会推。
 

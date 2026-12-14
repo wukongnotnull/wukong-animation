@@ -1,8 +1,8 @@
 {
   "$schema": "../../engine/schemas/style.schema.json",
   "id": "keynote",
-  "name": "发布会 Keynote",
-  "name_en": "Keynote Launch",
+  "name": "极简演示",
+  "name_en": "Minimal Presentation",
   "category": "xinxi",
   "order": 70,
   "engine": ">=0.1.0",

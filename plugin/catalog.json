@@ -2534,8 +2534,8 @@
     {
       "id": "keynote",
       "order": 70,
-      "name": "发布会 Keynote",
-      "name_en": "Keynote Launch",
+      "name": "极简演示",
+      "name_en": "Minimal Presentation",
       "category": "xinxi",
       "categoryName": "信息叙事",
       "status": "available",

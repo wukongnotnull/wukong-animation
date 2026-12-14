@@ -1,4 +1,4 @@
-# 发布会 Keynote · 音效
+# 极简演示 · 音效
 
 音效用**录音**（Mixkit 免版税库），不用代码合成。清单在 `sfx.json`（名字 → Mixkit 编号、场合、限长 `maxSeconds`、电平 `level`），音频按需下载到 `~/.wukong-animation/cache/sfx/keynote/`，插件里不带音频文件。这套音效和电平沿用用户 wk-motion-graphics 定下的版本。
 

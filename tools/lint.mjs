@@ -44,15 +44,6 @@ export function checkReleaseVersions(root = ROOT) {
     if (actual !== undefined && actual !== version) issues.push(`${label}: 版本 "${actual}" 应与 plugin/plugin.json "${version}" 一致`);
     else if (actual === undefined && !issues.some((x) => label.startsWith(x.split(':')[0]))) issues.push(`${label}: 缺少 version`);
   }
-  const readmePath = path.join(root, 'README.md');
-  if (fs.existsSync(readmePath)) {
-    const readme = fs.readFileSync(readmePath, 'utf8');
-    const expectedLink = `[v${version} 发布包](https://github.com/wukongnotnull/wukong-animation/releases/tag/v${version})`;
-    const expectedZip = `\`wukong-animation-agent-skills-v${version}.zip\``;
-    if (!readme.includes(expectedLink) || !readme.includes(expectedZip)) {
-      issues.push(`README.md: 便携发布包链接或压缩包名未同步至 v${version}`);
-    }
-  }
   return issues;
 }
 

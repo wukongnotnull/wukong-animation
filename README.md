@@ -69,7 +69,7 @@ wukong-animation ❯ 【制作中】
 
 不会命令行？把「帮我安装 https://github.com/wukongnotnull/wukong-animation 插件」发给 Agent 即可。
 
-需要桌面执行环境（Claude Code、Codex、ChatGPT 桌面端等）与 Node.js 20+、ffmpeg。逐平台安装命令、环境准备、升级卸载见 [Agent 安装指南](docs/agent-installation.md)；Cursor、Copilot、Gemini CLI、OpenCode 等使用便携包：[v0.31.3 发布包](https://github.com/wukongnotnull/wukong-animation/releases/tag/v0.31.3) 的 `wukong-animation-agent-skills-v0.31.3.zip` 与 SHA256SUMS。
+逐平台安装命令、环境准备、升级卸载与便携包见 [Agent 安装指南](docs/agent-installation.md)。
 
 ## 拍你的第一支片
 

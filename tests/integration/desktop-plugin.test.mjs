@@ -45,7 +45,7 @@ test('desktop marketplace resolves a plugin with discoverable entry skills and o
   assert.deepEqual(checkReleaseVersions(ROOT), []);
   const drift = fs.mkdtempSync(path.join(os.tmpdir(), 'wka-version-drift-'));
   try {
-    for (const rel of ['plugin/plugin.json', 'plugin/.codex-plugin/plugin.json', 'plugin/.claude-plugin/plugin.json', 'plugin/.devin-plugin/plugin.json', 'plugin/.factory-plugin/plugin.json', '.claude-plugin/marketplace.json', '.factory-plugin/marketplace.json', '.antigravity-plugin/plugin.json', 'README.md']) {
+    for (const rel of ['plugin/plugin.json', 'plugin/.codex-plugin/plugin.json', 'plugin/.claude-plugin/plugin.json', 'plugin/.devin-plugin/plugin.json', 'plugin/.factory-plugin/plugin.json', '.claude-plugin/marketplace.json', '.factory-plugin/marketplace.json', '.antigravity-plugin/plugin.json']) {
       fs.mkdirSync(path.dirname(path.join(drift, rel)), { recursive: true });
       fs.copyFileSync(path.join(ROOT, rel), path.join(drift, rel));
     }
@@ -62,8 +62,6 @@ test('desktop marketplace resolves a plugin with discoverable entry skills and o
     fs.writeFileSync(path.join(drift, '.factory-plugin/marketplace.json'), JSON.stringify({ ...factoryMarket, plugins: [{ ...factoryMarket.plugins[0], version: '0.0.1' }] }));
     assert.match(checkReleaseVersions(drift).join('\n'), /\.factory-plugin\/marketplace\.json.*plugins\[0\]/);
     fs.copyFileSync(path.join(ROOT, '.factory-plugin/marketplace.json'), path.join(drift, '.factory-plugin/marketplace.json'));
-    fs.writeFileSync(path.join(drift, 'README.md'), fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8').replaceAll(`v${manifest.version}`, 'v0.0.1'));
-    assert.match(checkReleaseVersions(drift).join('\n'), /README\.md/);
   } finally {
     fs.rmSync(drift, { recursive: true, force: true });
   }

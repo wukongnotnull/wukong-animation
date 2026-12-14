@@ -1,20 +1,56 @@
+<div align="center">
+
 # wukong-animation · 代码七十二变
 
-> 讲一个故事，助手帮你拍成一支动画短片。
-> 每一帧画面都由代码"画"出来，不用任何 AI 视频生成模型。
+<br>
 
-## 目录
+> **讲一个故事，助手帮你拍成一支动画短片** <br>
 
-- [它能帮你做什么](#它能帮你做什么)
-- [开始之前，你需要准备](#开始之前你需要准备)
-- [安装](#安装)
-- [拍你的第一支片](#拍你的第一支片)
-- [140 种风格](#140-种风格)
-- [常用命令](#常用命令)
-- [常见问题](#常见问题)
-- [致谢](#致谢)
-- [许可](#许可)
-- [开发者与贡献者](#开发者与贡献者)
+[![License: MIT](https://img.shields.io/badge/License-MIT-orange.svg)](LICENSE)
+[![媒体素材 CC BY 4.0](https://img.shields.io/badge/媒体素材-CC%20BY%204.0-blue.svg)](LICENSE-MEDIA)
+[![Node.js](https://img.shields.io/badge/Node.js-20%2B-green.svg)](https://nodejs.org/)
+[![内置风格](https://img.shields.io/badge/内置风格-140%20种-blueviolet.svg)](#140-种风格)
+
+<br>
+
+**孙悟空七十二变，一根毫毛吹出万千分身；** <br>
+**wukong-animation 的七十二变由代码写成：** <br>
+**讲一个故事，变出一支动画短片。**
+
+<br>
+
+每一帧画面都由代码"画"出来，不用任何 AI 视频生成模型。
+
+---
+
+**快捷导航**
+
+[使用演示](#使用演示) · [安装](#安装) · [140 种风格](#140-种风格) · [常用命令](#常用命令) · [常见问题](#常见问题) · [致谢](#致谢) · [关于我](#关于我)
+
+<br>
+
+</div>
+
+---
+
+## 使用演示
+
+一句话开拍，11 道工序逐道签批，画面全部是代码画的帧：
+
+```
+用户             ❯ 拍一支关于秋天离别的水墨短片，20 秒
+
+wukong-animation ❯ 【制作中】
+                   ✓ 简报：水墨写意 · 16:9 · 20 秒
+                   ✓ 剧本 → 人声 → 配乐 → 分镜稿
+                   ✓ 局部样片 → 小样 → 成片
+                   ✓ 每个审片节点停下请你过目
+
+                   产出：films/秋别/成片/秋别-16x9.mp4
+                   （Canvas / WebGL 逐帧绘制，不用视频生成模型）
+```
+
+---
 
 ## 它能帮你做什么
 
@@ -52,6 +88,14 @@
 > 不确定装没装好？装完插件后说「用 wukong-animation 检查并配置环境」（Claude Code 运行 `/wukong-animation:setup`），逐项检查后告诉你缺什么、怎么装。
 
 ## 安装
+
+### 不会命令行？
+
+把这句话发给支持本地插件的 Agent：
+
+```text
+帮我安装 wukong-animation 插件：https://github.com/wukongnotnull/wukong-animation ，装完按 README 配置环境
+```
 
 ### Codex / ChatGPT 桌面本地环境
 
@@ -149,6 +193,8 @@ Cursor、Copilot、Gemini CLI、OpenCode、Roo Code 等使用同一份技能包�
 下次在**同一目录**说「用 wukong-animation 继续制作」（Claude Code 也可输 `/wukong-animation:film`），助手会发现在制片子，问你接着做还是新开。
 
 旧 flow 9 及更早项目只读留档：原文件、成片与审阅记录保留，不提供迁移；续作请新建片子，复用素材、重新审阅。
+
+---
 
 ## 140 种风格
 
@@ -250,6 +296,8 @@ Cursor、Copilot、Gemini CLI、OpenCode、Roo Code 等使用同一份技能包�
 **做出来的片子版权归谁？**
 归你。
 
+---
+
 ## 致谢
 
 画面与声音都由代码在本机生成，但离不开以下开源项目与公开内容，在此向各项目的作者和维护者致谢。
@@ -309,3 +357,28 @@ Ma Shan Zheng · Zhi Mang Xing · Long Cang · Liu Jian Mao Cao · ZCOOL XiaoWei
 - 架构说明：[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 - 完整制作流程（11 道工序）：[plugin/skills/director/SKILL.md](plugin/skills/director/SKILL.md)
 - 贡献新风格：[docs/CONTRIBUTING.md](docs/CONTRIBUTING.md)
+
+---
+
+## 关于我
+
+**悟空非空也** — AI之道创始人，独立开发者，Up主。
+
+| 平台 | 链接 |
+|---|---|
+| 🌐 官网 | [AI之道官网](https://waytoai.cn) |
+| 𝕏 Twitter | [悟空非空也](https://x.com/wukongnotnull) |
+| 📺 B站 | [悟空非空也](https://space.bilibili.com/456634391) |
+| ▶️ YouTube | [悟空非空也](https://www.youtube.com/@wukongnotnull) |
+| 📕 小红书 | [悟空非空也](https://www.xiaohongshu.com/user/profile/5ca89c2f000000001100952b) |
+| 💬 公众号 | 微信搜「悟空非空也」或扫码关注 ↓ |
+
+<img src="./docs/images/wechat-qrcode.jpg" alt="公众号二维码" width="360">
+
+---
+
+<div align="center">
+
+MIT（代码）· CC BY 4.0（示范片与风格文档）© [悟空非空也](https://github.com/wukongnotnull)
+
+</div>

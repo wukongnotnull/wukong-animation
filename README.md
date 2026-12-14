@@ -246,16 +246,6 @@ wukong-animation ❯ 【制作中】
 - 你用 wukong-animation 做的片子归你所有
 - 发布会 Keynote 等用 remotion 管线渲染的风格依赖 [Remotion](https://www.remotion.dev/license)：个人和不超过 3 人的公司免费，更大的公司需要向 Remotion 购买公司授权
 
-## 开发者与贡献者
-
-想了解实现原理或参与贡献：
-
-- 架构说明：[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
-- 完整制作流程（11 道工序）：[plugin/skills/director/SKILL.md](plugin/skills/director/SKILL.md)
-- 贡献新风格：[docs/CONTRIBUTING.md](docs/CONTRIBUTING.md)
-
----
-
 ## 关于我
 
 **悟空非空也** — AI之道创始人，独立开发者，Up主。

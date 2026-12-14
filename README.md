@@ -280,6 +280,16 @@ wukong-animation 的每一帧画面与每一段声音都由代码在本机生成
 | [fonttools](https://github.com/fonttools/fonttools) 与 [brotli](https://github.com/google/brotli) | 中文字体子集化（可选） | MIT |
 | [pyJianYingDraft](https://github.com/GuanYixuan/pyJianYingDraft) | 导出剪映草稿（可选） | Apache-2.0 |
 
+### 参考与移植来源
+
+- **`wk-motion-graphics`**（作者私有仓库 `wukong-self-media` 中的早期 skill，本项目的实践前身）：发布会 Keynote 风格（第 70 变）的视觉组件与规范、铺底音乐合成（`plugin/engine/audio/synth.mjs`）、人声闪避（`audio/duck.mjs`）、音效听感审计（`audio/audit.mjs`），以及 18 个语义化录音音效的清单与电平，均迁移自该项目；中英双语字幕与剧本审稿的做法也源自它。
+- **[Mixkit](https://mixkit.co/)**：发布会 Keynote 风格的 18 个录音音效来自 Mixkit 免版税音效库（Mixkit Sound Effects Free License：可商用、无需署名；文件本身不可再分发，所以插件只带清单，音频按需下载到本机缓存）。
+- **[vercel-labs/skills](https://github.com/vercel-labs/skills)**：多 Agent 工具适配时的技能目录约定参考。
+- **[OpenAI Agent Plugins 文档](https://developers.openai.com/plugins/build/plugins)**：插件清单与打包格式依据。
+- **[WhisperX](https://github.com/m-bain/whisperX)**：本地台词定位方案调研时参考过其资料；最终采用 whisper.cpp 路线。
+- **[Manim](https://www.manim.community/)**：规划中第三条渲染管线的参考对象，尚未启用。
+- **[google/fonts](https://github.com/google/fonts)**：内置字体来源，见下方「字体」一节。
+
 ### 字体
 
 片中文字按需从 [google/fonts](https://github.com/google/fonts) 下载，经 GitHub 与 [jsDelivr](https://www.jsdelivr.com/) 分发，全部为 SIL Open Font License 1.1：

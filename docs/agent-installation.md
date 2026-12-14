@@ -2,6 +2,28 @@
 
 正式发布包是 GitHub Release [v0.31.3](https://github.com/wukongnotnull/wukong-animation/releases/tag/v0.31.3) 的 `wukong-animation-agent-skills-v0.31.3.zip` 与同一次发布的 SHA256SUMS。源码也可运行 `npm run build:portable` 生成 dist。Claude/Codex/ChatGPT 继续使用各自原生渠道；Antigravity、Devin、Factory Droid 可用原生插件安装命令或 portable Agent Skills 安装器。
 
+## 开始之前，你需要准备
+
+1. **桌面执行环境**：Claude Code、Codex，或支持本地插件与本地执行的 ChatGPT 桌面环境——能运行终端命令、读写工程目录；ChatGPT 网页 / 手机端不支持。
+2. **Node.js 20 或更高版本**：[nodejs.org](https://nodejs.org/) 下载安装。
+3. **ffmpeg**（生成视频、处理声音），按系统安装：
+
+| 系统 | 安装命令 |
+|---|---|
+| macOS | `brew install ffmpeg` |
+| Windows | `winget install ffmpeg` |
+| Ubuntu | `sudo apt install ffmpeg` |
+
+以下几样可选，装了体验更好：
+
+| 工具 | 有什么用 | 安装方式 |
+|---|---|---|
+| git | 每个环节确认后自动存版本，随时可退回 | [git-scm.com](https://git-scm.com/) |
+| fonttools | 中文字体更小，渲染更快 | `pip install fonttools brotli` |
+| whisper.cpp 与多语言模型 | 本机定位录音中的台词；可手工补时间点 | [本地语音准备](../plugin/skills/director/references/LOCAL-SPEECH.md) |
+
+> 不确定装没装好？装完插件后说「用 wukong-animation 检查并配置环境」（Claude Code 运行 `/wukong-animation:setup`），逐项检查后告诉你缺什么、怎么装。
+
 ## Claude Code 原生插件安装
 
 打开 Claude Code，依次输入三行（每行回车一次）：

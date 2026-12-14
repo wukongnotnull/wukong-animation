@@ -4,7 +4,7 @@
 
 <br>
 
-> **讲一个故事，助手帮你拍成一支动画短片** <br>
+> **讲好一个故事，拍成一支动画短片。** <br>
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-orange.svg)](LICENSE)
 [![媒体素材 CC BY 4.0](https://img.shields.io/badge/媒体素材-CC%20BY%204.0-blue.svg)](LICENSE-MEDIA)
@@ -65,48 +65,11 @@ wukong-animation ❯ 【制作中】
 
 每到关键环节助手都会**停下来请你过目**，你说"可以"才继续；不满意就直接说哪里要改。
 
-## 开始之前，你需要准备
-
-1. **桌面执行环境**：Claude Code、Codex，或支持本地插件与本地执行的 ChatGPT 桌面环境——能运行终端命令、读写工程目录；ChatGPT 网页 / 手机端不支持。
-2. **Node.js 20 或更高版本**：[nodejs.org](https://nodejs.org/) 下载安装。
-3. **ffmpeg**（生成视频、处理声音），按系统安装：
-
-| 系统 | 安装命令 |
-|---|---|
-| macOS | `brew install ffmpeg` |
-| Windows | `winget install ffmpeg` |
-| Ubuntu | `sudo apt install ffmpeg` |
-
-以下几样可选，装了体验更好：
-
-| 工具 | 有什么用 | 安装方式 |
-|---|---|---|
-| git | 每个环节确认后自动存版本，随时可退回 | [git-scm.com](https://git-scm.com/) |
-| fonttools | 中文字体更小，渲染更快 | `pip install fonttools brotli` |
-| whisper.cpp 与多语言模型 | 本机定位录音中的台词；可手工补时间点 | [本地语音准备](plugin/skills/director/references/LOCAL-SPEECH.md) |
-
-> 不确定装没装好？装完插件后说「用 wukong-animation 检查并配置环境」（Claude Code 运行 `/wukong-animation:setup`），逐项检查后告诉你缺什么、怎么装。
-
 ## 安装
 
-**Claude Code**（依次输入三行）：
+不会命令行？把「帮我安装 https://github.com/wukongnotnull/wukong-animation 插件」发给 Agent 即可。
 
-```
-/plugin marketplace add wukongnotnull/wukong-animation
-/plugin install wukong-animation@wukong-animation
-/wukong-animation:setup
-```
-
-**Codex / ChatGPT 桌面端**（终端运行）：
-
-```bash
-codex plugin marketplace add wukongnotnull/wukong-animation
-codex plugin add wukong-animation@wukong-animation
-```
-
-装好后对 Agent 说「用 wukong-animation 检查并配置环境」。不会命令行就把「帮我安装 https://github.com/wukongnotnull/wukong-animation 插件」发给 Agent。
-
-Cursor、Copilot、Gemini CLI、OpenCode 等用同一份便携包：下载 [v0.31.3 发布包](https://github.com/wukongnotnull/wukong-animation/releases/tag/v0.31.3) 的 `wukong-animation-agent-skills-v0.31.3.zip` 和 `SHA256SUMS`。Antigravity、Devin、Factory Droid 另有原生插件命令。逐平台详细步骤见 [Agent 安装指南](docs/agent-installation.md)。
+需要桌面执行环境（Claude Code、Codex、ChatGPT 桌面端等）与 Node.js 20+、ffmpeg。逐平台安装命令、环境准备、升级卸载见 [Agent 安装指南](docs/agent-installation.md)；Cursor、Copilot、Gemini CLI、OpenCode 等使用便携包：[v0.31.3 发布包](https://github.com/wukongnotnull/wukong-animation/releases/tag/v0.31.3) 的 `wukong-animation-agent-skills-v0.31.3.zip` 与 SHA256SUMS。
 
 ## 拍你的第一支片
 

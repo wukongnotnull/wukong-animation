@@ -7,6 +7,19 @@
 **已修成 72 / 72 变 · 扩展 68 / 68**
 <!-- /progress -->
 
+## 目录
+
+- [它能帮你做什么](#它能帮你做什么)
+- [开始之前，你需要准备](#开始之前你需要准备)
+- [安装](#安装)
+- [拍你的第一支片](#拍你的第一支片)
+- [140 种风格](#140-种风格)
+- [常用命令](#常用命令)
+- [常见问题](#常见问题)
+- [致谢](#致谢)
+- [许可](#许可)
+- [开发者与贡献者](#开发者与贡献者)
+
 ## 它能帮你做什么
 
 你只需要用一句话说出想拍什么，比如"一个关于秋天离别的水墨短片，20 秒"。
@@ -141,9 +154,9 @@ Cursor、Copilot、Gemini CLI、OpenCode、Roo Code 等工具使用同一份完�
 
 旧 flow 9 及更早项目只读留档，原文件、成片与审阅记录保留。继续原片需要另行迁移，本次不提供迁移能力。需要续作时新建一支片子，复用素材并重新审阅，不自动迁移或继承旧签批。
 
-## 72 种风格
+## 140 种风格
 
-目前已经可以使用的是**加粗**的风格，其余正在陆续制作中。
+72 变打底，另有 68 种扩展，目前**全部可用**（下表加粗项即已内置风格）。
 
 <!-- gallery -->
 | 分类 | 风格（加粗 = 已可用） |
@@ -238,10 +251,44 @@ Cursor、Copilot、Gemini CLI、OpenCode、Roo Code 等工具使用同一份完�
 字体会自动从 GitHub 或 jsDelivr 下载。如果两个都连不上，可以设置环境变量 `WKA_FONT_MIRROR`，指向一个与 [google/fonts](https://github.com/google/fonts) 目录结构相同的镜像地址。
 
 **想要竖屏视频？**
-在开拍时告诉 Claude "做成竖屏（9:16）"即可。
+在开拍时告诉助手"做成竖屏（9:16）"即可。
 
 **做出来的片子版权归谁？**
 归你。
+
+## 致谢
+
+wukong-animation 的每一帧画面与每一段声音都由代码在本机生成，但它们离不开下面这些优秀的开源项目与公开内容，在此向各项目的作者和维护者致谢。
+
+### 运行时依赖
+
+| 项目 | 用途 | 许可 |
+|---|---|---|
+| [Playwright](https://playwright.dev/) | 驱动浏览器内核逐帧渲染画面 | Apache-2.0 |
+| [Remotion](https://www.remotion.dev/) | remotion 渲染管线（发布会 Keynote 等风格） | 见「许可」一节 |
+| [React](https://react.dev/) | remotion 管线的组件运行时 | MIT |
+| [Three.js](https://threejs.org/) | three 工具包的 3D 渲染 | MIT |
+| [D3.js](https://d3js.org/) | d3 工具包的数据驱动图形 | ISC |
+
+### 外部工具
+
+| 项目 | 用途 | 许可 |
+|---|---|---|
+| [ffmpeg](https://ffmpeg.org/) | 视频合成与声音处理（必需） | LGPL / GPL |
+| [git](https://git-scm.com/) | 审片节点的版本快照（可选） | GPL-2.0 |
+| [whisper.cpp](https://github.com/ggml-org/whisper.cpp) 与 Whisper 多语言模型 | 在本机定位用户录音中的台词（可选） | MIT |
+| [fonttools](https://github.com/fonttools/fonttools) 与 [brotli](https://github.com/google/brotli) | 中文字体子集化（可选） | MIT |
+| [pyJianYingDraft](https://github.com/GuanYixuan/pyJianYingDraft) | 导出剪映草稿（可选） | Apache-2.0 |
+
+### 字体
+
+片中文字按需从 [google/fonts](https://github.com/google/fonts) 下载，经 GitHub 与 [jsDelivr](https://www.jsdelivr.com/) 分发，全部为 SIL Open Font License 1.1：
+
+Ma Shan Zheng · Zhi Mang Xing · Long Cang · Liu Jian Mao Cao · ZCOOL XiaoWei · Noto Sans SC · Inter · JetBrains Mono
+
+### 风格灵感
+
+风格库的名称与美术取向致敬了中外艺术与设计史上的流派和工艺——水墨、敦煌壁画、皮影戏、剪纸、木版年画、青花瓷、浮世绘、包豪斯、构成主义、孟菲斯、瑞士国际主义、装饰艺术、黑色电影、城市交响曲等。所有画面均由代码重新绘制，未复制任何具体作品。
 
 ## 许可
 

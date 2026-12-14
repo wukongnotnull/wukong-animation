@@ -52,7 +52,9 @@
         "慢节奏画外音"
       ],
       "skill": "skills/ink-wash",
-      "examples": []
+      "examples": [
+        "skills/ink-wash/examples/hanjiang"
+      ]
     },
     {
       "id": "gongbi",
@@ -2562,7 +2564,9 @@
         "片头片尾"
       ],
       "skill": "skills/keynote",
-      "examples": []
+      "examples": [
+        "skills/keynote/examples/frame"
+      ]
     },
     {
       "id": "doc-subtitle",

@@ -91,7 +91,7 @@
     ["doc-subtitle", "纪录片字幕", "xinxi", "remotion", []],
     ["vertical-short", "竖屏短视频", "xinxi", "remotion", []]
   ],
-  "_extended": "扩展风格（第 73 变起）：参考公开风格选题、原创撰写，见 docs/wukong-code-project/specs/2026-12-06-0748-style-library-expansion-design.md。id 一旦公开就不要再改。",
+  "_extended": "扩展风格（第 73 变起）：选题参考 github.com/lemomo-ai/lemo-opuscar 的风格清单、原创撰写，见 docs/wukong-code-project/specs/2026-12-06-0748-style-library-expansion-design.md。id 一旦公开就不要再改。",
   "extended": [
     ["blueprint", "工程蓝图", "xinxi", "browser", ["canvas2d", "lineart"]],
     ["risograph", "孔版印刷", "shouhui", "browser", ["canvas2d", "film-post"]],

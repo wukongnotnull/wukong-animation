@@ -100,7 +100,7 @@ codex plugin add wukong-animation@wukong-animation
 
 ### 其他 Agent 工具
 
-Cursor、Copilot、Gemini CLI、OpenCode、Roo Code 等使用同一份技能包，引擎和风格随包安装：下载 [v0.31.1 发布包](https://github.com/wukongnotnull/wukong-animation/releases/tag/v0.31.1) 里的 `wukong-animation-agent-skills-v0.31.1.zip` 和 `SHA256SUMS`。Antigravity 运行 `agy plugin install https://github.com/wukongnotnull/wukong-animation` 装原生插件；Devin 运行 `devin plugins install wukongnotnull/wukong-animation#plugin`；Factory Droid 先 `droid plugin marketplace add wukongnotnull/wukong-animation`，再 `droid plugin install wukong-animation@wukong-animation`。安装、更新、卸载与逐平台验证边界见 [Agent 安装指南](docs/agent-installation.md)。
+Cursor、Copilot、Gemini CLI、OpenCode、Roo Code 等使用同一份技能包，引擎和风格随包安装：下载 [v0.31.2 发布包](https://github.com/wukongnotnull/wukong-animation/releases/tag/v0.31.2) 里的 `wukong-animation-agent-skills-v0.31.2.zip` 和 `SHA256SUMS`。Antigravity 运行 `agy plugin install https://github.com/wukongnotnull/wukong-animation` 装原生插件；Devin 运行 `devin plugins install wukongnotnull/wukong-animation#plugin`；Factory Droid 先 `droid plugin marketplace add wukongnotnull/wukong-animation`，再 `droid plugin install wukong-animation@wukong-animation`。安装、更新、卸载与逐平台验证边界见 [Agent 安装指南](docs/agent-installation.md)。
 
 ## 拍你的第一支片
 

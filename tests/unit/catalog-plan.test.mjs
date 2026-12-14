@@ -1,4 +1,4 @@
-// 规划表：72 变 + 扩展风格（第 73 变起）都进 catalog.json，README 进度行分别计数。
+// 规划表：72 变 + 扩展风格（第 73 变起）都进 catalog.json；进度只在 catalog.json，README 不携带进度行。
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -26,8 +26,11 @@ test('catalog.json 收录全部规划与扩展风格，扩展风格 order 从 73
   assert.deepEqual(catalog.progress.extended.total, plan.extended.length);
 });
 
-test('README 进度行同时给出 72 变与扩展风格的进度', () => {
-  const block = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8').match(/<!-- progress -->([\s\S]*?)<!-- \/progress -->/)[1];
+test('README 不携带 progress 块，进度只由 catalog.json 提供', () => {
+  const readme = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
+  assert.equal(readme.includes('<!-- progress -->'), false, 'README 应删除 progress 块；生成器不写回，进度见 catalog.json');
   const { done, total, extended } = catalog.progress;
-  assert.ok(block.includes(`已修成 ${done} / ${total} 变 · 扩展 ${extended.done} / ${extended.total}`), block);
+  assert.equal(total, plan.styles.length);
+  assert.equal(extended.total, plan.extended.length);
+  assert.ok(done <= total && extended.done <= extended.total);
 });

@@ -164,7 +164,7 @@ Cursor、Copilot、Gemini CLI、OpenCode、Roo Code 等工具使用同一份完�
 | 材质 3D | **玻璃折射** · **液态金属** · **毛毡** · **折纸** · **粒子** · **流体** · **光线行进抽象** · **晶体宝石** · **积木** · **彩色玻璃窗** · **电路板** · **萤火光点** · **流场风线** · **示波器数学** · **纸片立体书** · **移轴微缩** · **实体数据** · **激光点云** · **显微镜** · **安检 X 光** · **热成像** · **白模** |
 | 信息叙事 | **数据可视化** · **产品发布** · **科普讲解** · **地图路线** · **时间线** · **白板讲解** · **发布会 Keynote** · **纪录片字幕** · **竖屏短视频** · **工程蓝图** · **扁平尺度漫游** · **等距信息图** · **爆炸拆解** · **线稿剖面** · **分色机械图解** · **说明书插画** · **笔式绘图仪** · **流水线图解** · **像素小人录屏** · **桌面卡片穿梭** · **表格动画** · **字幕新闻** · **倒计时分屏** · **视觉调查** · **体育战术板** · **电视新闻包装** · **档案灯箱** · **案情板** · **画中画模拟** · **卫星简报** · **地铁线路图** |
 
-示范片视频在[产品落地页](https://waytoai.cn/wukong-animation)在线播放，点下面的图直接看对应风格。
+示范片视频在[风格画廊](https://waytoai.cn/wukong-animation)在线播放，点下面的图直接看对应风格。
 
 <table>
 <tr><td align="center"><a href="https://waytoai.cn/wukong-animation#style-gongbi"><img src="docs/gallery/gongbi.jpg" width="400" alt="工笔重彩"></a><br>工笔重彩</td><td align="center"><a href="https://waytoai.cn/wukong-animation#style-dunhuang"><img src="docs/gallery/dunhuang.jpg" width="400" alt="敦煌壁画"></a><br>敦煌壁画</td><td align="center"><a href="https://waytoai.cn/wukong-animation#style-shadow-puppet"><img src="docs/gallery/shadow-puppet.jpg" width="400" alt="皮影戏"></a><br>皮影戏</td></tr>

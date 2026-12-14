@@ -67,7 +67,7 @@ node tools/new-style.mjs watercolor --name 水彩晕染 --category shouhui
 3. **scripts/**：把最难写的技法做成积木，挂到 `wk.<名>`。镜头只做编排。
 4. **TECH.md**：选型理由 + 积木 API。
 5. **examples/<片名>/**（可选）：示范片须通过 `wka qc`，在 STYLE.md「9. 示范片」里说明用途。没有示范片时，须在 `tests/fixtures/performance.mjs` 注册匹配管线的独立图形夹具，确保冒烟检查有实际渲染覆盖。
-6. 有示范片时，运行 `node tools/render-stills.mjs <id>` 生成画廊图，再运行 `npm run catalog` 和 `npm run smoke -- <id>`，提交对应平台基准图；Linux 基准可由 smoke workflow 的 update 模式生成。示范片视频由维护者用 `node tools/build-gallery-site.mjs <id>` 制作，上传到[产品落地页](https://waytoai.cn/wukong-animation)所在的网站服务器，不提交到仓库。无示范片时，运行 catalog 与 smoke：夹具检查基本图形内容、横竖画幅和重复渲染确定性，不保存图片基准，也不代表风格艺术效果验收。
+6. 有示范片时，运行 `node tools/render-stills.mjs <id>` 生成画廊图，再运行 `npm run catalog` 和 `npm run smoke -- <id>`，提交对应平台基准图；Linux 基准可由 smoke workflow 的 update 模式生成。示范片视频由维护者用 `node tools/build-gallery-site.mjs <id>` 制作，上传到[风格画廊](https://waytoai.cn/wukong-animation)所在的网站服务器，不提交到仓库。无示范片时，运行 catalog 与 smoke：夹具检查基本图形内容、横竖画幅和重复渲染确定性，不保存图片基准，也不代表风格艺术效果验收。
 7. `npm run lint` 通过后提 PR。
 
 SKILL.md 的 description 控制在 200 字以内，并写清与相近风格的区别（例如"比工笔更写意"）——72 条描述会常驻上下文。

@@ -298,7 +298,7 @@ Ma Shan Zheng · Zhi Mang Xing · Long Cang · Liu Jian Mao Cao · ZCOOL XiaoWei
 ## 许可
 
 - 代码与文档：MIT
-- 示范片、风格帧：CC BY 4.0（见 `LICENSE-MEDIA`）
+- 示范片、风格帧、STYLE.md 与 TECH.md：CC BY 4.0（见 `LICENSE-MEDIA`）
 - 你用 wukong-animation 做的片子归你所有
 - 发布会 Keynote 等用 remotion 管线渲染的风格依赖 [Remotion](https://www.remotion.dev/license)：个人和不超过 3 人的公司免费，更大的公司需要向 Remotion 购买公司授权
 

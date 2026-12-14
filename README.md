@@ -67,7 +67,11 @@ wukong-animation ❯ 【制作中】
 
 ## 安装
 
-不会命令行？把「帮我安装 https://github.com/wukongnotnull/wukong-animation 插件」发给 Agent 即可。
+把这句话发给 Agent：
+
+```
+帮我安装 https://github.com/wukongnotnull/wukong-animation 插件，装好后检查并配置好本地制作环境
+```
 
 逐平台安装命令、环境准备、升级卸载与便携包见 [Agent 安装指南](docs/agent-installation.md)。
 

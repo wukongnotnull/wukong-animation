@@ -7,7 +7,7 @@
 | 项目 | 用途 | 许可 |
 |---|---|---|
 | [Playwright](https://playwright.dev/) | 驱动浏览器内核逐帧渲染画面 | Apache-2.0 |
-| [Remotion](https://www.remotion.dev/) | remotion 渲染管线（发布会 Keynote 等风格） | 见 [README「许可」一节](../README.md#许可) |
+| [Remotion](https://www.remotion.dev/) | remotion 渲染管线（发布会 Keynote 等风格） | [Remotion License](https://www.remotion.dev/license)：个人和不超过 3 人的公司免费，更大的公司需购买公司授权 |
 | [React](https://react.dev/) | remotion 管线的组件运行时 | MIT |
 | [Three.js](https://threejs.org/) | three 工具包的 3D 渲染 | MIT |
 | [D3.js](https://d3js.org/) | d3 工具包的数据驱动图形 | ISC |

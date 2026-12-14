@@ -2,6 +2,35 @@
 
 正式发布包是 GitHub Release [v0.31.2](https://github.com/wukongnotnull/wukong-animation/releases/tag/v0.31.2) 的 `wukong-animation-agent-skills-v0.31.2.zip` 与同一次发布的 SHA256SUMS。源码也可运行 `npm run build:portable` 生成 dist。Claude/Codex/ChatGPT 继续使用各自原生渠道；Antigravity、Devin、Factory Droid 可用原生插件安装命令或 portable Agent Skills 安装器。
 
+## Claude Code 原生插件安装
+
+打开 Claude Code，依次输入三行（每行回车一次）：
+
+```text
+/plugin marketplace add wukongnotnull/wukong-animation
+/plugin install wukong-animation@wukong-animation
+/wukong-animation:setup
+```
+
+第 1 行添加来源，第 2 行安装插件，第 3 行下载渲染用的浏览器内核和依赖包（放在 `~/.wukong-animation/`，升级插件不用重下）。首次 `setup` 要下载依赖包（约 230 MB）和浏览器内核，请耐心等待。
+
+## Codex / ChatGPT 桌面插件安装
+
+插件含通用 Agent Plugins 清单、Codex 兼容清单和 `film`、`setup`、`styles` 技能。ChatGPT 桌面端需能访问本地终端与文件的执行环境；装插件不自动赋予本地执行能力。
+
+在终端运行：
+
+```bash
+codex plugin marketplace add wukongnotnull/wukong-animation
+codex plugin add wukong-animation@wukong-animation
+```
+
+第一行添加来源，第二行安装并启用（需要支持 `codex plugin` 的 Codex 版本）。也可在桌面端插件目录选 `wukong-animation` 来源安装启用。装完开新聊天；没发现本地来源就重启应用再看。
+
+改动未发布时从**干净副本**试装：第一行换成 `codex plugin marketplace add /绝对路径/wukong-animation`；不要直接从含示范片成片与本机依赖的开发目录安装。副本准备见[贡献指南](CONTRIBUTING.md#桌面插件本地试装)。
+
+装好后选插件「设置」入口，或发消息「用 wukong-animation 检查并配置本地制作环境」。设置成功后选好工程目录，再说「用 wukong-animation 拍一支关于秋天离别的水墨短片，20 秒」。浏览画风说「用 wukong-animation 推荐适合产品发布的动画风格」；继续制作说「用 wukong-animation 继续这个目录里的片子」。入口由 skills 提供，不依赖斜杠命令。
+
 ## Antigravity 原生插件安装
 
 安装 Antigravity CLI 后，在终端运行：

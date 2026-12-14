@@ -1,6 +1,6 @@
 <div align="center">
 
-# wukong-animation · 代码七十二变
+# wukong-animation
 
 <br>
 
@@ -13,9 +13,9 @@
 
 <br>
 
-**孙悟空七十二变，一根毫毛吹出万千分身；** <br>
-**wukong-animation 的七十二变由代码写成：** <br>
-**讲一个故事，变出一支动画短片。**
+**一根毫毛，吹出万千分身；** <br>
+**一句故事，变出一支短片。** <br>
+**wukong-animation 的变化由代码写成。**
 
 <br>
 
@@ -89,46 +89,7 @@ wukong-animation ❯ 【制作中】
 
 ## 安装
 
-### 不会命令行？
-
-把这句话发给支持本地插件的 Agent：
-
-```text
-帮我安装 wukong-animation 插件：https://github.com/wukongnotnull/wukong-animation ，装完按 README 配置环境
-```
-
-### Codex / ChatGPT 桌面本地环境
-
-插件含通用 Agent Plugins 清单、Codex 兼容清单和 `film`、`setup`、`styles` 技能。ChatGPT 桌面端需能访问本地终端与文件的执行环境；装插件不自动赋予本地执行能力。
-
-在终端运行：
-
-```bash
-codex plugin marketplace add wukongnotnull/wukong-animation
-codex plugin add wukong-animation@wukong-animation
-```
-
-第一行添加来源，第二行安装并启用（需要支持 `codex plugin` 的 Codex 版本）。也可在桌面端插件目录选 `wukong-animation` 来源安装启用。装完开新聊天；没发现本地来源就重启应用再看。
-
-改动未发布时从**干净副本**试装：第一行换成 `codex plugin marketplace add /绝对路径/wukong-animation`；不要直接从含示范片成片与本机依赖的开发目录安装。副本准备见[贡献指南](docs/CONTRIBUTING.md#桌面插件本地试装)。
-
-装好后选插件「设置」入口，或发消息：
-
-```text
-用 wukong-animation 检查并配置本地制作环境
-```
-
-设置成功后选好工程目录，再说：
-
-```text
-用 wukong-animation 拍一支关于秋天离别的水墨短片，20 秒
-```
-
-浏览画风说「用 wukong-animation 推荐适合产品发布的动画风格」；继续制作说「用 wukong-animation 继续这个目录里的片子」。入口由 skills 提供，不依赖斜杠命令。
-
-### Claude Code
-
-打开 Claude Code，依次输入下面三行（每行回车一次）：
+**Claude Code**（依次输入三行）：
 
 ```
 /plugin marketplace add wukongnotnull/wukong-animation
@@ -136,15 +97,16 @@ codex plugin add wukong-animation@wukong-animation
 /wukong-animation:setup
 ```
 
-- 第 1 行：添加来源；
-- 第 2 行：安装插件；
-- 第 3 行：下载渲染用的浏览器内核和依赖包（放在 `~/.wukong-animation/`，升级插件不用重下）。
+**Codex / ChatGPT 桌面端**（终端运行）：
 
-首次 `setup` 要下载依赖包（约 230 MB）和浏览器内核，请耐心等待。
+```bash
+codex plugin marketplace add wukongnotnull/wukong-animation
+codex plugin add wukong-animation@wukong-animation
+```
 
-### 其他 Agent 工具
+装好后对 Agent 说「用 wukong-animation 检查并配置环境」。不会命令行就把「帮我安装 https://github.com/wukongnotnull/wukong-animation 插件」发给 Agent。
 
-Cursor、Copilot、Gemini CLI、OpenCode、Roo Code 等使用同一份技能包，引擎和风格随包安装：下载 [v0.31.2 发布包](https://github.com/wukongnotnull/wukong-animation/releases/tag/v0.31.2) 里的 `wukong-animation-agent-skills-v0.31.2.zip` 和 `SHA256SUMS`。Antigravity 运行 `agy plugin install https://github.com/wukongnotnull/wukong-animation` 装原生插件；Devin 运行 `devin plugins install wukongnotnull/wukong-animation#plugin`；Factory Droid 先 `droid plugin marketplace add wukongnotnull/wukong-animation`，再 `droid plugin install wukong-animation@wukong-animation`。安装、更新、卸载与逐平台验证边界见 [Agent 安装指南](docs/agent-installation.md)。
+Cursor、Copilot、Gemini CLI、OpenCode 等用同一份便携包：下载 [v0.31.2 发布包](https://github.com/wukongnotnull/wukong-animation/releases/tag/v0.31.2) 的 `wukong-animation-agent-skills-v0.31.2.zip` 和 `SHA256SUMS`。Antigravity、Devin、Factory Droid 另有原生插件命令。逐平台详细步骤见 [Agent 安装指南](docs/agent-installation.md)。
 
 ## 拍你的第一支片
 

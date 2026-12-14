@@ -1,7 +1,7 @@
 {
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "wukong-animation",
-  "displayName": "wukong-animation · 代码七十二变",
+  "displayName": "wukong-animation · 代码动画",
   "version": "0.31.2",
   "description": "用代码逐帧制作动画短片，提供水墨写意与 Keynote 风格、本地渲染引擎和分阶段审阅流程。",
   "skills": [

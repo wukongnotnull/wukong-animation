@@ -84,7 +84,7 @@ const picRows = [];
 for (let i = 0; i < cells.length; i += PER_ROW) picRows.push(`<tr>${cells.slice(i, i + PER_ROW).join('')}</tr>`);
 // 点图跳到 waytoai.cn 落地页里对应风格的示范片视频（node tools/build-gallery-site.mjs）
 const pics = picRows.length ? ['', `示范片视频在[风格画廊](${SITE_URL})在线播放，点下面的图直接看对应风格。`, '', '<table>', ...picRows, '</table>'] : [];
-const gallery = ['| 分类 | 风格（加粗 = 已可用） |', '|---|---|', ...rows, ...pics].join('\n');
+const gallery = ['| 分类 | 风格 |', '|---|---|', ...rows, ...pics].join('\n');
 
 const replaceBlock = (src, tag, body) =>
   src.replace(new RegExp(`(<!-- ${tag} -->)[\\s\\S]*?(<!-- /${tag} -->)`), `$1\n${body}\n$2`);

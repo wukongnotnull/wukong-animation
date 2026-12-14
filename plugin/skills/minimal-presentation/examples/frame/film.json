@@ -1,15 +1,15 @@
 {
-  "title": "一帧之间",
+  "title": "剪掉空白",
   "style": "minimal-presentation",
   "size": [1920, 1080],
   "fps": 30,
   "seed": 70,
   "scripts": ["shots/panel.tsx"],
   "shots": [
-    { "id": "s01", "file": "shots/s01.tsx", "duration": 3.5, "size": "全景", "note": "L01 大字：每一帧都由代码画出" },
-    { "id": "s02", "file": "shots/s02.tsx", "duration": 4, "size": "中景", "note": "L04：观点 + 代码重绘的 film.json 面板，逐条亮要点；hold 进下一镜" },
-    { "id": "s03", "file": "shots/s03.tsx", "duration": 3, "size": "特写", "full_bleed": true, "note": "接着上一镜推近面板，高亮 style 一行（对象级神奇移动）" },
-    { "id": "s04", "file": "shots/s04.tsx", "duration": 3.5, "size": "远景", "note": "140 个方格依次铺开，点亮第 70 格，对应「极简演示」" }
+    { "id": "s01", "file": "shots/s01.tsx", "duration": 3.5, "size": "全景", "note": "波形展开，中间留出一段静音" },
+    { "id": "s02", "file": "shots/s02.tsx", "duration": 4, "size": "中景", "note": "推近时间轴，框选正中三秒停顿" },
+    { "id": "s03", "file": "shots/s03.tsx", "duration": 3, "size": "特写", "note": "移除静音，两侧波形向中心合拢" },
+    { "id": "s04", "file": "shots/s04.tsx", "duration": 3.5, "size": "远景", "note": "拉回，展示九秒成品与接缝" }
   ],
   "audio": {
     "voice_source": "none",
@@ -17,5 +17,5 @@
     "voices": [],
     "tracks": []
   },
-  "export": { "formats": ["mp4"], "name": "frame" }
+  "export": { "formats": ["mp4"], "name": "trim" }
 }

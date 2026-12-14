@@ -1,44 +1,16 @@
-// 目录里的第 70 格对应刚才面板中选中的极简演示。
-import React from "react";
-import { useCurrentFrame } from "remotion";
-import { Headline, SceneShell, color, pop, useFrame } from "@wka/style";
-import type { ShotProps } from "@wka/style";
+import React from 'react';
+import { useCurrentFrame } from 'remotion';
+import { glide, Headline, SceneShell, useFrame } from '@wka/style';
+import type { ShotProps } from '@wka/style';
+import { Wave } from '@wka/film/shots/panel';
 
-const TOTAL = 140;
-const CELL = 56;
-const GAP = 16;
-
-export default function S04({ dur, s }: ShotProps) {
-  const f = useFrame();
+export default function S04({ dur }: ShotProps) {
   const frame = useCurrentFrame();
-  const cols = 20;
-  const gridW = cols * CELL + (cols - 1) * GAP;
-  const x0 = f.safe.x + (f.safe.w - gridW) / 2;
-  const y0 = f.safe.y + 300;
+  const { safe } = useFrame();
   return (
-    <SceneShell dur={dur}>
-      <Headline lines={["一个故事，[140 种]画风"]} style="T02" align="center" rect={{ x: f.safe.x, y: f.safe.y + 60, w: f.safe.w, h: 150 }} at={2} />
-      {Array.from({ length: TOTAL }, (_, i) => {
-        const p = pop(frame, s.fps, 4 + i * 0.32);
-        const lit = i === 69;
-        return (
-          <div
-            key={i}
-            style={{
-              position: "absolute",
-              left: x0 + (i % cols) * (CELL + GAP),
-              top: y0 + Math.floor(i / cols) * (CELL + GAP),
-              width: CELL,
-              height: CELL,
-              borderRadius: 16,
-              background: lit ? color.accent : color.container,
-              outline: lit ? "none" : `1px solid ${color.glassEdge}`,
-              opacity: Math.min(1, p),
-              transform: `scale(${0.6 + 0.4 * p})`,
-            }}
-          />
-        );
-      })}
+    <SceneShell dur={dur} enter="hold">
+      <Headline lines={['12 秒，变成 [9 秒]']} align="center" rect={{ ...safe, y: safe.y + 65 }} at={3} />
+      <Wave zoom={1.22 - 0.22 * glide(frame, 0, 27)} cut={1} pulse={1 - glide(frame, 21, 15)} />
     </SceneShell>
   );
 }

@@ -188,7 +188,7 @@
 
 ## 9. 示范片
 
-[《一帧之间》](examples/frame/) · 14 秒。用大字开场，从双栏版式推近代码面板，再展开风格矩阵。见[分镜](examples/frame/storyboard.md)。
+[《剪掉空白》](examples/frame/) · 14 秒。跟随一条录音波形，框选三秒停顿，看两段声音合拢。见[分镜](examples/frame/storyboard.md)。
 
 ## 10. 交付前质检
 

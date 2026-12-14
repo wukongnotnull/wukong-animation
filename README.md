@@ -106,7 +106,7 @@ codex plugin add wukong-animation@wukong-animation
 
 装好后对 Agent 说「用 wukong-animation 检查并配置环境」。不会命令行就把「帮我安装 https://github.com/wukongnotnull/wukong-animation 插件」发给 Agent。
 
-Cursor、Copilot、Gemini CLI、OpenCode 等用同一份便携包：下载 [v0.31.2 发布包](https://github.com/wukongnotnull/wukong-animation/releases/tag/v0.31.2) 的 `wukong-animation-agent-skills-v0.31.2.zip` 和 `SHA256SUMS`。Antigravity、Devin、Factory Droid 另有原生插件命令。逐平台详细步骤见 [Agent 安装指南](docs/agent-installation.md)。
+Cursor、Copilot、Gemini CLI、OpenCode 等用同一份便携包：下载 [v0.31.3 发布包](https://github.com/wukongnotnull/wukong-animation/releases/tag/v0.31.3) 的 `wukong-animation-agent-skills-v0.31.3.zip` 和 `SHA256SUMS`。Antigravity、Devin、Factory Droid 另有原生插件命令。逐平台详细步骤见 [Agent 安装指南](docs/agent-installation.md)。
 
 ## 拍你的第一支片
 

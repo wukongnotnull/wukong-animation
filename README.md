@@ -70,7 +70,7 @@ wukong-animation ❯ 【制作中】
 把这句话发给 Agent：
 
 ```
-帮我安装 https://github.com/wukongnotnull/wukong-animation 插件，装好后检查并配置好本地制作环境
+帮我安装 https://github.com/wukongnotnull/wukong-animation 插件，按仓库里 docs/agent-installation.md 的步骤执行，装好后检查并配置好本地制作环境
 ```
 
 逐平台安装命令、环境准备、升级卸载与便携包见 [Agent 安装指南](docs/agent-installation.md)。

@@ -13,7 +13,7 @@ const block = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8').match(/<!-- 
 const gallery = (s) => `docs/gallery/${s.id}.jpg`;
 
 test('README 画廊区列出每个已可用的风格', () => {
-  for (const s of available) assert.ok(block.includes(`**${s.name}**`), s.id);
+  for (const s of available) assert.ok(block.includes(`${s.name}</td>`), s.id);
 });
 
 test('README 画廊区只展示存在的图片，并配风格名', () => {

@@ -71,20 +71,26 @@ const text = JSON.stringify(catalog, null, 2) + '\n';
 
 // README 片段
 const progress = `**已修成 ${done} / ${plan.styles.length} 变 · 扩展 ${extended.done} / ${extended.total}**`;
-const rows = Object.entries(plan.categories).map(([cat, cname]) => {
-  const list = entries.filter((e) => e.category === cat).map((e) => (e.status === 'available' ? `**${e.name}**` : e.name));
-  return `| ${cname} | ${list.join(' · ')} |`;
-});
-// 有画廊图（node tools/render-stills.mjs）的风格放在表格下方，每行 3 张
-const PER_ROW = 3;
 // 画廊图只在仓库里（README 用），不写进随插件分发的 catalog.json（#64）
+// 图片网格按分类分节：每个分类一行 colspan 标题，下方每行 3 张；没有画廊图的风格用文字格占位
+const PER_ROW = 3;
 const galleryOf = (id) => `docs/gallery/${id}.jpg`;
-const cells = entries.filter((e) => fs.existsSync(path.join(ROOT, galleryOf(e.id)))).map((e) => `<td align="center"><a href="${filmUrl(e.id)}"><img src="${galleryOf(e.id)}" width="400" alt="${e.name}"></a><br>${e.name}</td>`);
+const cellOf = (e) =>
+  fs.existsSync(path.join(ROOT, galleryOf(e.id)))
+    ? `<td align="center"><a href="${filmUrl(e.id)}"><img src="${galleryOf(e.id)}" width="400" alt="${e.name}"></a><br>${e.name}</td>`
+    : `<td align="center">${e.name}</td>`;
+const groups = [
+  ...Object.entries(plan.categories).map(([cat, cname]) => [cname, entries.filter((e) => e.category === cat)]),
+  ['其他', entries.filter((e) => !(e.category in plan.categories))],
+];
 const picRows = [];
-for (let i = 0; i < cells.length; i += PER_ROW) picRows.push(`<tr>${cells.slice(i, i + PER_ROW).join('')}</tr>`);
+for (const [cname, list] of groups) {
+  if (!list.length) continue;
+  picRows.push(`<tr><td colspan="${PER_ROW}" align="center"><b>${cname}（${list.length} 种）</b></td></tr>`);
+  for (let i = 0; i < list.length; i += PER_ROW) picRows.push(`<tr>${list.slice(i, i + PER_ROW).map(cellOf).join('')}</tr>`);
+}
 // 点图跳到 waytoai.cn 落地页里对应风格的示范片视频（node tools/build-gallery-site.mjs）
-const pics = picRows.length ? ['', `示范片视频在[风格画廊](${SITE_URL})在线播放，点下面的图直接看对应风格。`, '', '<table>', ...picRows, '</table>'] : [];
-const gallery = ['| 分类 | 风格 |', '|---|---|', ...rows, ...pics].join('\n');
+const gallery = picRows.length ? [`示范片视频在[风格画廊](${SITE_URL})在线播放，点下面的图直接看对应风格。`, '', '<table>', ...picRows, '</table>'].join('\n') : '';
 
 const replaceBlock = (src, tag, body) =>
   src.replace(new RegExp(`(<!-- ${tag} -->)[\\s\\S]*?(<!-- /${tag} -->)`), `$1\n${body}\n$2`);

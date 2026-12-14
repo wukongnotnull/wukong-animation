@@ -137,7 +137,7 @@ codex plugin add wukong-animation@wukong-animation
 在桌面插件目录确认安装并启用，然后打开新聊天，选择一个**不在试装副本或插件缓存中**的作品目录。验证：
 
 1. 「用 wukong-animation 检查环境」只检查；「检查并配置环境」才下载 npm 依赖与 Chromium。检查失败应明确列出缺项。
-2. 「用 wukong-animation 推荐动画风格」能列出水墨、Keynote 与规划项，不自动开拍或安装依赖。
+2. 「用 wukong-animation 推荐动画风格」能列出水墨、极简演示与规划项，不自动开拍或安装依赖。
 3. 「用 wukong-animation 拍一支水墨短片」检查环境、识别在制项目，随后按导演流程等待各节点确认。
 4. 无选择卡片工具时退回文字；异步卡片的默认值或等待超时不能当签批。文件链接能在当前宿主打开。
 

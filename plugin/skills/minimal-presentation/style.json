@@ -1,6 +1,6 @@
 {
   "$schema": "../../engine/schemas/style.schema.json",
-  "id": "keynote",
+  "id": "minimal-presentation",
   "name": "极简演示",
   "name_en": "Minimal Presentation",
   "category": "xinxi",
@@ -63,6 +63,8 @@
   "keywords": [
     "发布会",
     "Keynote",
+    "产品演示",
+    "极简动效",
     "产品讲解",
     "知识讲解",
     "口播",
@@ -71,7 +73,6 @@
     "网格",
     "大字",
     "神奇移动",
-    "keynote",
     "launch",
     "explainer"
   ],

@@ -55,12 +55,12 @@ function makeFilm(style) {
   return dir;
 }
 
-/** 临时用户目录，预置 keynote 的 ding。 */
+/** 临时用户目录，预置 minimal-presentation 的 ding。 */
 function makeHome() {
   const home = fs.mkdtempSync(path.join(os.tmpdir(), 'wka-home-'));
   const buf = synth.buffer(0.3);
   for (let i = 0; i < buf.L.length; i++) buf.L[i] = buf.R[i] = 0.8 * Math.sin((2 * Math.PI * 1500 * i) / buf.sr);
-  synth.writeWav(buf, path.join(home, 'cache', 'sfx', 'keynote', 'ding.wav'));
+  synth.writeWav(buf, path.join(home, 'cache', 'sfx', 'minimal-presentation', 'ding.wav'));
   return home;
 }
 
@@ -78,9 +78,9 @@ function rms(file, from, to) {
   return Math.sqrt(s.reduce((a, v) => a + v * v, 0) / s.length);
 }
 
-test('keynote：背景音乐在人声下闪避，声轨落在 -14 LUFS，审计报出被盖住的音效', opts, () => {
+test('minimal-presentation：背景音乐在人声下闪避，声轨落在 -14 LUFS，审计报出被盖住的音效', opts, () => {
   const home = makeHome();
-  const dir = makeFilm('keynote');
+  const dir = makeFilm('minimal-presentation');
   const r = wka(home, 'soundtrack', dir);
   assert.equal(r.status, 0, r.stderr + r.stdout);
   const gen = path.join(dir, 'audio', 'generated');

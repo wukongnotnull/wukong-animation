@@ -17,7 +17,7 @@ const job = {
   designW: 1920,
   designH: 1080,
   seed: 7,
-  styleEntry: '/plug/skills/keynote/scripts/index.ts',
+  styleEntry: '/plug/skills/minimal-presentation/scripts/index.ts',
   filmDir: '/films/demo',
   shots: [
     { id: 's01', path: '/films/demo/shots/s01.tsx', duration: 2, start: 0 },
@@ -75,7 +75,7 @@ test('字体 CSS 嵌入入口', () => {
 });
 
 test('webpack 别名：@wka/style 指向风格入口，@wka/film 指向片目录', () => {
-  assert.deepEqual(webpackAliases(job), { '@wka/style': '/plug/skills/keynote/scripts/index.ts', '@wka/film': '/films/demo' });
+  assert.deepEqual(webpackAliases(job), { '@wka/style': '/plug/skills/minimal-presentation/scripts/index.ts', '@wka/film': '/films/demo' });
   assert.deepEqual(webpackAliases({ ...job, styleEntry: null }), { '@wka/film': '/films/demo' });
 });
 

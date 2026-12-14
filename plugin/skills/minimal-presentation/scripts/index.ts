@@ -1,4 +1,4 @@
-// keynote 风格积木：镜头里 import { … } from '@wka/style'。用法见 ../TECH.md。
+// 极简演示风格积木：镜头里 import { … } from '@wka/style'。用法见 ../TECH.md。
 export * from "./theme";
 export * from "./frame";
 export * from "./shot";

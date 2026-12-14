@@ -72,7 +72,7 @@ test('desktop marketplace resolves a plugin with discoverable entry skills and o
   assert.equal(compat.skills, './skills/');
   assert.equal(compat.extensions['com.openai'].onboardingSkill, openai.onboardingSkill);
   assert.ok(openai.interface.shortDescription.length <= 30);
-  for (const name of ['film', 'setup', 'styles', 'director', 'ink-wash', 'keynote', 'new-style']) {
+  for (const name of ['film', 'setup', 'styles', 'director', 'ink-wash', 'minimal-presentation', 'new-style']) {
     const skill = fs.readFileSync(path.join(dir, 'skills', name, 'SKILL.md'), 'utf8');
     assert.match(skill, new RegExp(`^---\nname: ${name}\ndescription: .+\n---`));
     assert.doesNotMatch(skill, /\$\{CLAUDE_PLUGIN_ROOT\}|\$ARGUMENTS/, '共享技能不能依赖 Claude 命令替换');
@@ -113,7 +113,7 @@ test('a clean cached plugin finds its own resources and writes films into the se
     return r.stdout;
   };
   assert.match(wka('list', 'styles'), /ink-wash/);
-  assert.match(wka('list', 'styles'), /keynote/);
+  assert.match(wka('list', 'styles'), /minimal-presentation/);
   wka('status');
   wka('brief', '桌面试片');
   const brief = path.join(cwd, 'films/桌面试片/brief.md');

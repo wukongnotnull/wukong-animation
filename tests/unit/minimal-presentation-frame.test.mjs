@@ -14,7 +14,7 @@ const esbuild = createRequire(path.join(ENGINE, 'package.json'))('esbuild');
 async function loadFrames() {
   const out = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'wka-frame-')), 'frame.mjs');
   await esbuild.build({
-    entryPoints: [path.join(ROOT, 'plugin/skills/keynote/scripts/frame.tsx')],
+    entryPoints: [path.join(ROOT, 'plugin/skills/minimal-presentation/scripts/frame.tsx')],
     bundle: true, platform: 'node', format: 'esm', outfile: out, nodePaths: [path.join(ENGINE, 'node_modules')], logLevel: 'silent',
   });
   return (await import(pathToFileURL(out).href)).FRAMES;
@@ -62,7 +62,7 @@ test('横屏 L02、L03 和 L06 的主图居中，并给标题和注释留出间�
 });
 
 test('ShotRoot picks the frame spec from s.orientation given by the engine', () => {
-  const src = fs.readFileSync(path.join(ROOT, 'plugin/skills/keynote/scripts/shot.tsx'), 'utf8');
+  const src = fs.readFileSync(path.join(ROOT, 'plugin/skills/minimal-presentation/scripts/shot.tsx'), 'utf8');
   assert.match(src, /s\.orientation/);
   assert.doesNotMatch(src, /designH > s\.designW/);
 });

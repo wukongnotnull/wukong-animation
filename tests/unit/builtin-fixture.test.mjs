@@ -6,7 +6,7 @@ import path from 'node:path';
 import { writeBuiltinFixture } from '../fixtures/performance.mjs';
 import { validate } from '../../plugin/engine/core/validate.mjs';
 
-for (const [pipeline, style, extension] of [['browser', 'ink-wash', '.js'], ['remotion', 'keynote', '.tsx']]) {
+for (const [pipeline, style, extension] of [['browser', 'ink-wash', '.js'], ['remotion', 'minimal-presentation', '.tsx']]) {
   test(`${pipeline}: independent fixture works without a source film or network`, t => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'wka-fixture-'));
     t.after(() => fs.rmSync(dir, { recursive: true, force: true }));

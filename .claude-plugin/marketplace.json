@@ -14,7 +14,7 @@
       "description": "140 种动画风格，每种一个 skill；Claude 写代码逐帧渲染短片，不用视频模型。",
       "version": "0.31.3",
       "category": "creative",
-      "keywords": ["video", "animation", "canvas", "webgl", "creative-coding", "ink-wash", "keynote", "remotion"]
+      "keywords": ["video", "animation", "canvas", "webgl", "creative-coding", "ink-wash", "minimal-presentation", "remotion"]
     }
   ]
 }

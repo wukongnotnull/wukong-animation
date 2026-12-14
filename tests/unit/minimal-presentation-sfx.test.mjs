@@ -1,4 +1,4 @@
-// keynote 录音音效库：清单、处理、叠加、密度检查。不联网：用合成的 wav 代替 Mixkit 原始文件。
+// minimal-presentation 录音音效库：清单、处理、叠加、密度检查。不联网：用合成的 wav 代替 Mixkit 原始文件。
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -11,7 +11,7 @@ import { hasFfmpeg } from '../../plugin/engine/core/ffmpeg.mjs';
 import * as synth from '../../plugin/engine/audio/synth.mjs';
 import { loadSfxLibrary, sfxUrl, prepareSfx, createSfx, densityWarnings } from '../../plugin/engine/audio/sfx.mjs';
 
-const DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../plugin/skills/keynote');
+const DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../plugin/skills/minimal-presentation');
 const style = { ...JSON.parse(fs.readFileSync(path.join(DIR, 'style.json'), 'utf8')), dir: DIR };
 const ffmpeg = { skip: hasFfmpeg() ? false : '需要 ffmpeg' };
 

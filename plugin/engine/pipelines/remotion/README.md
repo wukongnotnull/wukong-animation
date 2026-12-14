@@ -5,7 +5,7 @@
 
 ## 许可
 
-Remotion 不是 MIT 许可：**个人和不超过 3 人的公司免费，更大的公司需要购买公司授权**（见 <https://www.remotion.dev/license>）。用到 remotion 风格（如 keynote）前请确认自己符合条件。
+Remotion 不是 MIT 许可：**个人和不超过 3 人的公司免费，更大的公司需要购买公司授权**（见 <https://www.remotion.dev/license>）。用到 remotion 风格（如 minimal-presentation）前请确认自己符合条件。
 
 ## 镜头写法
 

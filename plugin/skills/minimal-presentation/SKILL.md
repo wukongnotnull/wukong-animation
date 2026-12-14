@@ -1,9 +1,9 @@
 ---
-name: keynote
+name: minimal-presentation
 description: 极简演示风格动画（wukong-animation 第 70 变）：深色透视网格底，芥末黄为唯一强调色。使用 Inter + 思源黑体大字排版、L01–L07 版式、代码重绘的产品界面、镜头推近与高亮框、对象级神奇移动。适用于产品发布、功能讲解、知识讲解、口播类信息片和科技感图文动画，走 remotion 管线（React 组件写镜头）。
 ---
 
-# 极简演示 · keynote
+# 极简演示 · minimal-presentation
 
 这是一个**风格** skill：只规定"画成什么样、用什么技术画"。
 **拍片流程请按 `director` skill 执行**（本目录上一级的 `director/SKILL.md`）。
@@ -18,7 +18,7 @@ description: 极简演示风格动画（wukong-animation 第 70 变）：深色�
 
 - 管线：`remotion`（React 组件，每镜一个 Composition；实验性）
 - 工具包：无；风格积木在 `scripts/`（`index.ts` 汇总导出），镜头里 `import { … } from '@wka/style'`
-- 镜头文件：`shots/sNN.tsx`（`wka init --style keynote` 会生成 `s01.tsx`）
+- 镜头文件：`shots/sNN.tsx`（`wka init --style minimal-presentation` 会生成 `s01.tsx`）
 - 字体：Inter / Noto Sans SC / JetBrains Mono（按需下载，OFL）
 - 音效：`sfx.json` 里 18 个 Mixkit 录音（`wka sfx` 按需下载，可商用、不可再分发，不进 git）
 - QA 阈值：深色底 ≥ 60%，强调色面积 ≤ 4%，相邻帧差 ≤ 20，硬切 ≤ 2

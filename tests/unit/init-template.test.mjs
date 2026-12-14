@@ -15,7 +15,7 @@ const init = (style) => {
 };
 
 test('remotion 风格：镜头模板是 s01.tsx，film.json 指向它，不留 s01.js', () => {
-  const film = init('keynote');
+  const film = init('minimal-presentation');
   assert.deepEqual(fs.readdirSync(path.join(film, 'shots')), ['s01.tsx']);
   const json = JSON.parse(fs.readFileSync(path.join(film, 'film.json'), 'utf8'));
   assert.equal(json.shots[0].file, 'shots/s01.tsx');

@@ -50,7 +50,7 @@ export function writeSynthetic(dir,{pipeline,home,count=107,audioBytes=Math.ceil
   fs.writeFileSync(path.join(dir,'film.json'),JSON.stringify(film,null,2)+'\n');return film;
 }
 
-export const BUILTIN_FIXTURE_STYLES = Object.freeze({'ink-wash':'browser',keynote:'remotion'});
+export const BUILTIN_FIXTURE_STYLES = Object.freeze({'ink-wash':'browser','minimal-presentation':'remotion'});
 
 // Independent geometry, generated only in a disposable test directory. No demo assets.
 export function writeBuiltinFixture(dir,pipeline,{audio=true}={}) {

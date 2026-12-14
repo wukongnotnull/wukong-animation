@@ -6,8 +6,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { aspectOf, orientationOf, suffixOf, sizeOf, resolveVariant, overrideShotPath, listAspects } from '../../plugin/engine/core/variants.mjs';
 
-const STYLE = { id: 'keynote', aspects: ['16:9', '9:16'] };
-const FILM = { title: '画幅测试', style: 'keynote', size: [1920, 1080], export: { name: 'variant-fixture' } };
+const STYLE = { id: 'minimal-presentation', aspects: ['16:9', '9:16'] };
+const FILM = { title: '画幅测试', style: 'minimal-presentation', size: [1920, 1080], export: { name: 'variant-fixture' } };
 const DIR = '/tmp/films/variant-fixture';
 
 test('aspectOf reduces the size to W:H', () => {
@@ -93,7 +93,7 @@ test('rejects aspects that are malformed, not declared, the main one as a varian
   assert.throws(() => resolveVariant(ctx(FILM), '9:16'), /variants.*16:9/s);
   assert.throws(() => resolveVariant(ctx({ ...FILM, variants: { '16:9': {} } }), '9:16'), /主版/);
   assert.throws(() => resolveVariant(ctx({ ...FILM, variants: { '9:16': {} } }, { id: 'x', aspects: ['16:9'] }), '9:16'), /x.*16:9/s);
-  assert.throws(() => resolveVariant(ctx({ ...FILM, variants: { '1:1': {} } }), '1:1'), /keynote.*16:9、9:16/s);
+  assert.throws(() => resolveVariant(ctx({ ...FILM, variants: { '1:1': {} } }), '1:1'), /minimal-presentation.*16:9、9:16/s);
 });
 
 test('a variant is checked even when the film only renders the main version', () => {
@@ -117,7 +117,7 @@ test('listAspects lists the main version first, then the variants', () => {
 
 test('film.schema accepts variants with export name overrides only', async () => {
   const { validate } = await import('../../plugin/engine/core/validate.mjs');
-  const film = { title: 't', style: 'keynote', size: [1920, 1080], fps: 30, seed: 1, shots: [{ id: 's01', file: 'shots/s01.tsx', duration: 1 }] };
+  const film = { title: 't', style: 'minimal-presentation', size: [1920, 1080], fps: 30, seed: 1, shots: [{ id: 's01', file: 'shots/s01.tsx', duration: 1 }] };
   assert.deepEqual(validate('film', { ...film, variants: { '9:16': {} } }), []);
   assert.deepEqual(validate('film', { ...film, variants: { '9:16': { export: { name: 'x' } } } }), []);
   assert.notDeepEqual(validate('film', { ...film, variants: { '9:16': { foo: 1 } } }), []);

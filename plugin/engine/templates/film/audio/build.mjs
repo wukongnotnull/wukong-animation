@@ -1,5 +1,5 @@
 // 配乐 / 音效脚本：用 synth 合成原创声音，返回音轨列表。
-// 参数：{ synth, sfx, duration, outDir, shots, cues, log }；sfx 是风格的录音音效库（如 keynote，见风格的 SFX.md），风格没有时为 null
+// 参数：{ synth, sfx, duration, outDir, shots, cues, log }；sfx 是风格的录音音效库（如 minimal-presentation，见风格的 SFX.md），风格没有时为 null
 // 配乐、环境声、音效各写一个文件：剪映草稿里各占一条轨，后期能分开调。某类不用就从返回列表里删掉。
 export default async function ({ synth, duration, outDir }) {
   const bgm = synth.buffer(duration); // 配乐

@@ -43,7 +43,7 @@ interface ShotRootProps extends ShotProps {
   children: React.ReactNode;
 }
 
-/** Wraps every keynote shot (the remotion pipeline picks it up from @wka/style): geometry context + backdrop. */
+/** Wraps every minimal-presentation shot (the remotion pipeline picks it up from @wka/style): geometry context + backdrop. */
 export function ShotRoot({ dur, s, children }: ShotRootProps) {
   // 引擎按当前画幅给出（主版 / 副版共用同一镜头）；方形按横屏版式排
   const orientation = s.orientation === "portrait" ? "portrait" : "landscape";

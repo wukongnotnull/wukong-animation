@@ -16,7 +16,7 @@ wukong-animation/                          # GitHub 仓库
 │   │   ├── director/              # 通用流程
 │   │   ├── new-style/
 │   │   ├── ink-wash/              # SKILL · STYLE · TECH · style.json · scripts/ · examples/
-│   │   └── keynote/               # 第 70 变，remotion 管线；scripts/ 是 TSX 组件
+│   │   └── minimal-presentation/  # 第 70 变，remotion 管线；scripts/ 是 TSX 组件
 │   ├── commands/                  # Claude Code 入口：film · styles · setup
 │   └── engine/
 │       ├── bin/wka.mjs           # CLI

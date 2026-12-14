@@ -113,7 +113,7 @@ render/still/animatic/final 会生成 `review/台词/词级同步-<画幅>[-prox
 
 ## remotion 管线的镜头（shots/sNN.tsx）
 
-风格的 `style.json` 写 `"pipeline": "remotion"`（如 keynote）时，镜头不是 `wk.shot`，而是一个默认导出的 React 组件。`wka init` 会按风格自动生成 `s01.tsx`。
+风格的 `style.json` 写 `"pipeline": "remotion"`（如 minimal-presentation）时，镜头不是 `wk.shot`，而是一个默认导出的 React 组件。`wka init` 会按风格自动生成 `s01.tsx`。
 
 ```tsx
 import React from "react";

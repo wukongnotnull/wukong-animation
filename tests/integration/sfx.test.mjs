@@ -36,10 +36,10 @@ function makeFilm(style) {
   return dir;
 }
 
-/** 临时用户目录，预置 keynote 的 ding、click 两个"已处理"音效。 */
+/** 临时用户目录，预置 minimal-presentation 的 ding、click 两个"已处理"音效。 */
 function makeHome() {
   const home = fs.mkdtempSync(path.join(os.tmpdir(), 'wka-home-'));
-  const dir = path.join(home, 'cache', 'sfx', 'keynote');
+  const dir = path.join(home, 'cache', 'sfx', 'minimal-presentation');
   for (const name of ['ding', 'click']) {
     const buf = synth.buffer(0.2);
     buf.L.fill(0.5);
@@ -53,7 +53,7 @@ const wka = (home, ...args) => spawnSync(process.execPath, [WKA, ...args], { enc
 
 test('wka soundtrack 把 sfx 交给配乐脚本，写出 sfx.wav，并提示一镜两个 ding', opts, () => {
   const home = makeHome();
-  const dir = makeFilm('keynote');
+  const dir = makeFilm('minimal-presentation');
   const r = wka(home, 'soundtrack', dir);
   assert.equal(r.status, 0, r.stderr + r.stdout);
   assert.ok(fs.existsSync(path.join(dir, 'audio', 'generated', 'sfx.wav')));
@@ -65,7 +65,7 @@ test('wka soundtrack 把 sfx 交给配乐脚本，写出 sfx.wav，并提示一�
 
 test('配乐脚本用了没下载的音效：wka soundtrack 报错并指向 wka sfx', opts, () => {
   const home = fs.mkdtempSync(path.join(os.tmpdir(), 'wka-home-'));
-  const dir = makeFilm('keynote');
+  const dir = makeFilm('minimal-presentation');
   const r = wka(home, 'soundtrack', dir);
   assert.notEqual(r.status, 0);
   assert.match(r.stderr, /还没下载.*wka sfx/s);

@@ -7,7 +7,7 @@
   "homepage": "https://github.com/wukongnotnull/wukong-animation",
   "repository": "https://github.com/wukongnotnull/wukong-animation",
   "license": "MIT",
-  "keywords": ["video", "animation", "canvas", "webgl", "creative-coding", "ink-wash", "keynote", "remotion"],
+  "keywords": ["video", "animation", "canvas", "webgl", "creative-coding", "ink-wash", "minimal-presentation", "remotion"],
   "extensions": {
     "com.openai": {
       "onboardingSkill": "./skills/setup/SKILL.md",

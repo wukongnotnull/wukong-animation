@@ -16,7 +16,7 @@ function film(t) {
     fs.writeFileSync(file, text);
   };
   put('film.json', JSON.stringify({
-    title: '清单', style: 'keynote', size: [1080, 1920], fps: 30, seed: 1,
+    title: '清单', style: 'minimal-presentation', size: [1080, 1920], fps: 30, seed: 1,
     scripts: ['scripts/shared.mjs'], shots: [{ id: 's01', file: 'shots/s01.tsx', duration: 2 }],
     audio: { build: 'audio/build.mjs' }, export: { formats: ['mp4'], name: 'out' },
   }));

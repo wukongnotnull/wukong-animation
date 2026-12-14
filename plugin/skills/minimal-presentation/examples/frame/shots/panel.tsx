@@ -6,14 +6,14 @@ export const PANEL = { w: 960, h: 640 };
 
 const LINES: [string, string][] = [
   ['"title"', '"一帧之间"'],
-  ['"style"', '"keynote"'],
+  ['"style"', '"minimal-presentation"'],
   ['"size"', "[1920, 1080]"],
   ['"fps"', "30"],
   ['"shots"', "[ s01, s02, s03, s04 ]"],
 ];
 
 /** 每一行在面板里的矩形（自然像素），给高亮框和镜头取景用。 */
-export const lineRect = (i: number) => ({ x: 56, y: 132 + i * 76, w: 640, h: 56 });
+export const lineRect = (i: number) => ({ x: 56, y: 132 + i * 76, w: 740, h: 56 });
 
 export function FilmPanel() {
   return (

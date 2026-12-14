@@ -1,6 +1,6 @@
 # 极简演示 · 音效
 
-音效用**录音**（Mixkit 免版税库），不用代码合成。清单在 `sfx.json`（名字 → Mixkit 编号、场合、限长 `maxSeconds`、电平 `level`），音频按需下载到 `~/.wukong-animation/cache/sfx/keynote/`，插件里不带音频文件。这套音效和电平沿用用户 wk-motion-graphics 定下的版本。
+音效用**录音**（Mixkit 免版税库），不用代码合成。清单在 `sfx.json`（名字 → Mixkit 编号、场合、限长 `maxSeconds`、电平 `level`），音频按需下载到 `~/.wukong-animation/cache/sfx/minimal-presentation/`，插件里不带音频文件。这套音效和电平沿用用户 wk-motion-graphics 定下的版本。
 
 ## 语义化音效表
 
@@ -63,7 +63,7 @@ tracks.push({ file: synth.writeWav(bgm, `${outDir}/bgm.wav`), start: 0, gain: -6
 
 ## 响度
 
-keynote 的 `style.json` 写了 `"loudness": -14`：`wka soundtrack` 先混好、用 ebur128 测量，再按测量值线性应用 loudnorm，声轨（以及小样、终版 mp4、审听文件）落在 -14 LUFS、真峰值 ≤ -1.5 dBTP。日志里的"响度 -14.0 LUFS（目标 -14）"是复测值。剪映草稿各轨独立，不做响度标准化。
+minimal-presentation 的 `style.json` 写了 `"loudness": -14`：`wka soundtrack` 先混好、用 ebur128 测量，再按测量值线性应用 loudnorm，声轨（以及小样、终版 mp4、审听文件）落在 -14 LUFS、真峰值 ≤ -1.5 dBTP。日志里的"响度 -14.0 LUFS（目标 -14）"是复测值。剪映草稿各轨独立，不做响度标准化。
 
 ## 密度规则（用户反馈"太密"后定下的）
 

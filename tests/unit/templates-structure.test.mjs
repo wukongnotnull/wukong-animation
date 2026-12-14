@@ -152,7 +152,7 @@ test('新建影片生成三个空白文档，简报、剧本和分镜稿都不�
   const cli = path.join(PLUGIN, 'engine/bin/wka.mjs');
   const env = { ...process.env, WUKONG_ANIMATION_HOME: path.join(dir, 'home') };
   execFileSync(process.execPath, [cli, 'brief', '模板验收', '--dir', dir], { env });
-  execFileSync(process.execPath, [cli, 'init', '模板验收', '--style', 'keynote', '--dir', dir], { env });
+  execFileSync(process.execPath, [cli, 'init', '模板验收', '--style', 'minimal-presentation', '--dir', dir], { env });
   const film = path.join(dir, 'films', '模板验收');
   assert.match(read(path.join(film, 'story.md')), /^## 人声文案\n\n汉字数：\n\n1\. \[P01\]/m);
   for (const template of TEMPLATES) {

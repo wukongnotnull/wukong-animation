@@ -16,7 +16,7 @@ function fixture(t, style, shots, files = true) {
   return dir;
 }
 
-for (const style of ['ink-wash', 'keynote']) {
+for (const style of ['ink-wash', 'minimal-presentation']) {
   test(`${style}: repeated IDs fail for both aspects, even before shot files exist`, (t) => {
     for (const identical of [true, false]) {
       const first = { id: 's01', file: 'first.js', duration: 1 };

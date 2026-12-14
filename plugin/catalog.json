@@ -2532,7 +2532,7 @@
       ]
     },
     {
-      "id": "keynote",
+      "id": "minimal-presentation",
       "order": 70,
       "name": "极简演示",
       "name_en": "Minimal Presentation",
@@ -2544,6 +2544,8 @@
       "keywords": [
         "发布会",
         "Keynote",
+        "产品演示",
+        "极简动效",
         "产品讲解",
         "知识讲解",
         "口播",
@@ -2552,7 +2554,6 @@
         "网格",
         "大字",
         "神奇移动",
-        "keynote",
         "launch",
         "explainer"
       ],
@@ -2563,9 +2564,9 @@
         "口播类信息片",
         "片头片尾"
       ],
-      "skill": "skills/keynote",
+      "skill": "skills/minimal-presentation",
       "examples": [
-        "skills/keynote/examples/frame"
+        "skills/minimal-presentation/examples/frame"
       ]
     },
     {

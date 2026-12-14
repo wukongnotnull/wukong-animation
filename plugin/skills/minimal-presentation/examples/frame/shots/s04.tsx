@@ -1,4 +1,4 @@
-// 目录里的第 70 格对应刚才面板中选中的 Keynote。
+// 目录里的第 70 格对应刚才面板中选中的极简演示。
 import React from "react";
 import { useCurrentFrame } from "remotion";
 import { Headline, SceneShell, color, pop, useFrame } from "@wka/style";

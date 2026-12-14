@@ -18,22 +18,22 @@
 
 ## 它能帮你做什么
 
-你只需要用一句话说出想拍什么，比如"一个关于秋天离别的水墨短片，20 秒"。
-助手会像一位导演一样，陪你从构思一路做到成片：
+一句话说出想拍什么，比如"一个关于秋天离别的水墨短片，20 秒"，
+助手就会像导演一样陪你从构思做到成片：
 
-- **出方案**：根据你的故事推荐几套画风，你挑一套；
-- **写脚本、画分镜**：先给你看文字脚本和分镜，你满意了再往下做；
-- **制作人声**：接入你自己录的旁白或对白，核对台词并试听确认，再规划镜头；
-- **出成片**：输出 MP4 视频（也可以导出 GIF）。
-- **集中审阅**：本地工作台按阶段预览交付物、定位批注、切换历史版本，回到对话签批；支持从对话集中处理返修意见，见[工作台说明](docs/WORKBENCH.md)。
+- **出方案**：按故事推荐几套画风，你挑一套；
+- **写脚本、画分镜**：先看文字脚本和分镜，满意再往下做；
+- **制作人声**：接入你录的旁白或对白，核对台词、试听确认后再规划镜头；
+- **出成片**：输出 MP4（也可导 GIF）。
+- **集中审阅**：工作台按阶段预览交付物、定位批注、切换历史版本，回对话签批；可从对话集中处理返修意见，见[工作台说明](docs/WORKBENCH.md)。
 
-每到关键环节，Claude 都会**停下来请你过目**，你说"可以"才继续；不满意就直接说哪里要改。
+每到关键环节助手都会**停下来请你过目**，你说"可以"才继续；不满意就直接说哪里要改。
 
 ## 开始之前，你需要准备
 
-1. **桌面执行环境**：Claude Code、Codex，或支持本地插件和本地执行的 ChatGPT 桌面环境。需要能运行终端命令、读写所选工程目录；ChatGPT 网页 / 手机端不在本次支持范围内。
-2. **Node.js 20 或更高版本**：[nodejs.org](https://nodejs.org/) 下载安装即可。
-3. **ffmpeg**（用于生成视频和处理声音），在终端里运行对应命令安装：
+1. **桌面执行环境**：Claude Code、Codex，或支持本地插件与本地执行的 ChatGPT 桌面环境——能运行终端命令、读写工程目录；ChatGPT 网页 / 手机端不支持。
+2. **Node.js 20 或更高版本**：[nodejs.org](https://nodejs.org/) 下载安装。
+3. **ffmpeg**（生成视频、处理声音），按系统安装：
 
 | 系统 | 安装命令 |
 |---|---|
@@ -41,21 +41,21 @@
 | Windows | `winget install ffmpeg` |
 | Ubuntu | `sudo apt install ffmpeg` |
 
-下面几样不装也能用，装了体验更好：
+以下几样可选，装了体验更好：
 
 | 工具 | 有什么用 | 安装方式 |
 |---|---|---|
-| git | 每次你确认一个环节，都会自动存一个版本，改坏了可以随时退回 | [git-scm.com](https://git-scm.com/) |
-| fonttools | 让中文字体文件更小，渲染更快 | `pip install fonttools brotli` |
-| whisper.cpp 与多语言模型 | 在本机定位用户录音中的台词；可手工补时间点 | [本地语音准备](plugin/skills/director/references/LOCAL-SPEECH.md) |
+| git | 每个环节确认后自动存版本，随时可退回 | [git-scm.com](https://git-scm.com/) |
+| fonttools | 中文字体更小，渲染更快 | `pip install fonttools brotli` |
+| whisper.cpp 与多语言模型 | 本机定位录音中的台词；可手工补时间点 | [本地语音准备](plugin/skills/director/references/LOCAL-SPEECH.md) |
 
-> 不确定装好了没有？装完插件后，对 Codex / ChatGPT 说「用 wukong-animation 检查并配置环境」；Claude Code 运行 `/wukong-animation:setup`。它会逐项检查，并告诉你还缺什么、怎么装。
+> 不确定装没装好？装完插件后说「用 wukong-animation 检查并配置环境」（Claude Code 运行 `/wukong-animation:setup`），逐项检查后告诉你缺什么、怎么装。
 
 ## 安装
 
 ### Codex / ChatGPT 桌面本地环境
 
-插件包含通用 Agent Plugins 清单、Codex 兼容清单和 `film`、`setup`、`styles` 技能。ChatGPT 桌面端需要使用能访问本地终端与文件的执行环境；安装插件不会自动赋予本地执行能力。
+插件含通用 Agent Plugins 清单、Codex 兼容清单和 `film`、`setup`、`styles` 技能。ChatGPT 桌面端需能访问本地终端与文件的执行环境；装插件不自动赋予本地执行能力。
 
 在终端运行：
 
@@ -64,23 +64,23 @@ codex plugin marketplace add wukongnotnull/wukong-animation
 codex plugin add wukong-animation@wukong-animation
 ```
 
-第一行添加来源，第二行安装并启用插件；需要提供 `codex plugin` 命令的 Codex 版本。也可在桌面端的插件目录中选择 `wukong-animation` 来源，安装并启用同名插件。安装后打开新聊天；若桌面端还没发现本地来源，重启应用后再检查。
+第一行添加来源，第二行安装并启用（需要支持 `codex plugin` 的 Codex 版本）。也可在桌面端插件目录选 `wukong-animation` 来源安装启用。装完开新聊天；没发现本地来源就重启应用再看。
 
-改动尚未发布时，从一份包含本次改动的**干净副本**试装，把第一行换成 `codex plugin marketplace add /绝对路径/wukong-animation`；不要直接从含示范片成片与本机依赖的开发目录安装。干净副本的准备方式见 [贡献指南](docs/CONTRIBUTING.md#桌面插件本地试装)。
+改动未发布时从**干净副本**试装：第一行换成 `codex plugin marketplace add /绝对路径/wukong-animation`；不要直接从含示范片成片与本机依赖的开发目录安装。副本准备见[贡献指南](docs/CONTRIBUTING.md#桌面插件本地试装)。
 
-安装后先选择插件的「设置」入口，或发消息：
+装好后选插件「设置」入口，或发消息：
 
 ```text
 用 wukong-animation 检查并配置本地制作环境
 ```
 
-设置成功后，选择作品要保存的工程目录，再说：
+设置成功后选好工程目录，再说：
 
 ```text
 用 wukong-animation 拍一支关于秋天离别的水墨短片，20 秒
 ```
 
-浏览画风可以说「用 wukong-animation 推荐适合产品发布的动画风格」；继续制作可以说「用 wukong-animation 继续这个目录里的片子」。这些入口通过 skills 提供，不依赖 Claude 的斜杠命令。
+浏览画风说「用 wukong-animation 推荐适合产品发布的动画风格」；继续制作说「用 wukong-animation 继续这个目录里的片子」。入口由 skills 提供，不依赖斜杠命令。
 
 ### Claude Code
 
@@ -92,15 +92,15 @@ codex plugin add wukong-animation@wukong-animation
 /wukong-animation:setup
 ```
 
-- 第 1 行：添加插件来源；
+- 第 1 行：添加来源；
 - 第 2 行：安装插件；
-- 第 3 行：下载渲染需要的浏览器内核和依赖包（放在 `~/.wukong-animation/` 里，以后升级插件不用重新下载）。
+- 第 3 行：下载渲染用的浏览器内核和依赖包（放在 `~/.wukong-animation/`，升级插件不用重下）。
 
-第一次运行 `setup` 需要下载一些文件（依赖包约 230 MB，另有浏览器内核），请耐心等它完成。
+首次 `setup` 要下载依赖包（约 230 MB）和浏览器内核，请耐心等待。
 
 ### 其他 Agent 工具
 
-Cursor、Copilot、Gemini CLI、OpenCode、Roo Code 等工具使用同一份完整技能包，引擎和风格随包安装。下载 [v0.31.1 发布包](https://github.com/wukongnotnull/wukong-animation/releases/tag/v0.31.1) 里的 `wukong-animation-agent-skills-v0.31.1.zip` 和 `SHA256SUMS`。Antigravity 可运行 `agy plugin install https://github.com/wukongnotnull/wukong-animation` 安装原生插件；Devin 运行 `devin plugins install wukongnotnull/wukong-animation#plugin`；Factory Droid 先 `droid plugin marketplace add wukongnotnull/wukong-animation`，再 `droid plugin install wukong-animation@wukong-animation`。安装、更新、卸载及逐平台验证边界见 [Agent 安装指南](docs/agent-installation.md)。
+Cursor、Copilot、Gemini CLI、OpenCode、Roo Code 等使用同一份技能包，引擎和风格随包安装：下载 [v0.31.1 发布包](https://github.com/wukongnotnull/wukong-animation/releases/tag/v0.31.1) 里的 `wukong-animation-agent-skills-v0.31.1.zip` 和 `SHA256SUMS`。Antigravity 运行 `agy plugin install https://github.com/wukongnotnull/wukong-animation` 装原生插件；Devin 运行 `devin plugins install wukongnotnull/wukong-animation#plugin`；Factory Droid 先 `droid plugin marketplace add wukongnotnull/wukong-animation`，再 `droid plugin install wukong-animation@wukong-animation`。安装、更新、卸载与逐平台验证边界见 [Agent 安装指南](docs/agent-installation.md)。
 
 ## 拍你的第一支片
 
@@ -110,7 +110,7 @@ Cursor、Copilot、Gemini CLI、OpenCode、Roo Code 等工具使用同一份完�
 /wukong-animation:film 一个关于秋天离别的水墨短片，20 秒
 ```
 
-后面的话换成你自己的故事就行。没想好也可以只输入 `/wukong-animation:film`，助手会先问你想拍什么。
+把后面的话换成你自己的故事；没想好就只输 `/wukong-animation:film`，助手会先问你想拍什么。
 
 ### 整个过程是什么样的
 
@@ -130,25 +130,25 @@ Cursor、Copilot、Gemini CLI、OpenCode、Roo Code 等工具使用同一份完�
 | 10 · 调整画幅 | 横屏成片／竖屏成片 | 另一画幅的构图与主版不变检查 |
 | 11 · 导出剪映草稿 | 剪映草稿，有人声时附 SRT | 在剪映中打开，检查分轨、素材和字幕同步 |
 
-人声先独立试听签批，再按真实录音规划镜头；分镜图按需在制作小样时绘制，配乐、音效、环境声、完整混音与剪辑在小样环节完成。工作台用于预览、批注和审阅。
+人声先独立试听签批，再按真实录音规划镜头；分镜图按需在小样环节绘制，配乐、音效、环境声、混音与剪辑在小样完成。工作台负责预览、批注和审阅。
 
-需要你选择或签批的地方，助手会使用当前宿主支持的选择卡片；工具不可用时会列出文字选项，等你明确回复。想说得更具体，可以直接补充意见。在任何一个节点，你都可以直接说出修改意见，比如"第二个镜头再慢一点""山的颜色淡一些"，助手会改好再给你看。
+需要选择或签批时，助手用当前宿主的选择卡片；没有卡片就列文字选项等你回复。任何节点都可直接提意见，比如"第二个镜头再慢一点""山的颜色淡一些"，助手改好再给你看。
 
 ### 成片在哪里
 
-作品默认保存在当前目录下的 `films/<片名>/`。成片在 `成片/`（如 `成片/春晓-16x9.mp4`），小样及检查结果位于 `review/` 的小样、QC 等子目录，助手会提供可点击的文件链接。工作台可以集中查看方案简报、剧本、分镜稿、小样与成片。
+作品默认存在 `films/<片名>/`：成片在 `成片/`（如 `成片/春晓-16x9.mp4`），小样与检查结果在 `review/` 各子目录，助手会给可点击链接。工作台可集中查看简报、剧本、分镜稿、小样与成片。
 
 ### 用户录音与本地台词定位
 
-支持整段或多段用户录音。第 4 道先检查录音、核对稿件，在本机定位句段并默认生成词表，试听签批后再规划镜头。词表待确认不阻塞人声通过，但不可被镜头引用。无任何人声且明确 none 时自动跳过；缺少需要的录音时暂停。声稿冲突由你选择重录或修改剧本并重新确认；画面按完整录音实长编排，不裁切、不变速，超过已批片长限制由你决定。详见 [本地语音准备](plugin/skills/director/references/LOCAL-SPEECH.md)。
+支持整段或多段录音。第 4 道先检查录音、核对稿件，在本机定位句段并生成词表，试听签批后再规划镜头。词表待确认不阻塞人声通过，但镜头不可引用。无人声且明确 none 时自动跳过；缺录音则暂停。声稿冲突时由你选重录或改剧本重新确认；画面按录音实长编排，不裁切、不变速，超已批片长由你决定。详见[本地语音准备](plugin/skills/director/references/LOCAL-SPEECH.md)。
 
 导出剪映草稿时，已定位的台词会写入草稿目录中的 `subtitles.srt`，并自动导入为一条可编辑的「字幕」轨。
 
 ### 做到一半关掉了怎么办
 
-新流程项目可以继续制作。下次在**同一个目录**里说「用 wukong-animation 继续制作」（Claude Code 也可输入 `/wukong-animation:film`），助手会发现在制的片子，问你是接着做还是新开一支。
+下次在**同一目录**说「用 wukong-animation 继续制作」（Claude Code 也可输 `/wukong-animation:film`），助手会发现在制片子，问你接着做还是新开。
 
-旧 flow 9 及更早项目只读留档，原文件、成片与审阅记录保留。继续原片需要另行迁移，本次不提供迁移能力。需要续作时新建一支片子，复用素材并重新审阅，不自动迁移或继承旧签批。
+旧 flow 9 及更早项目只读留档：原文件、成片与审阅记录保留，不提供迁移；续作请新建片子，复用素材、重新审阅。
 
 ## 140 种风格
 
@@ -216,13 +216,13 @@ Cursor、Copilot、Gemini CLI、OpenCode、Roo Code 等工具使用同一份完�
 </table>
 <!-- /gallery -->
 
-想看每种风格适合拍什么，可以说「用 wukong-animation 查看动画风格，推荐适合古诗的画风」；Claude Code 也可输入 `/wukong-animation:styles 古诗`。
+想看每种风格适合拍什么，就说「用 wukong-animation 查看动画风格，推荐适合古诗的画风」；Claude Code 也可输 `/wukong-animation:styles 古诗`。
 
-库里没有你想要的风格？直接跟助手说"帮我新建一个风格"，它会引导你做一个属于自己的风格，以后可以反复使用。
+库里没有想要的风格？跟助手说"帮我新建一个风格"，它会带你做一个，以后可反复用。
 
 ## 常用命令
 
-下表是 Claude Code 命令。Codex / ChatGPT 桌面端直接描述相同需求，分别使用插件的 `film`、`styles`、`setup` 技能。
+下表是 Claude Code 命令；Codex / ChatGPT 直接描述相同需求，用插件的 `film`、`styles`、`setup` 技能。
 
 | 命令 | 作用 |
 |---|---|
@@ -236,23 +236,23 @@ Cursor、Copilot、Gemini CLI、OpenCode、Roo Code 等工具使用同一份完�
 不需要。代码由助手来写，你只负责讲故事和提意见。
 
 **会用到 AI 视频生成吗？**
-不会。所有画面都是代码一帧一帧绘制的，所以同一份工程每次渲染出来的结果完全一样，改一个镜头也只需要重新渲染那一个镜头。
+不会。画面全部由代码逐帧绘制：同一工程每次渲染结果一致，改一镜只需重渲该镜。
 
 **修改一镜也要整片重渲吗？**
-日常先看静帧或局部小样，完整预览和终稿在你明确要求时生成。小样最多 960 长边、15fps，默认低并发；终稿保持原定画质。未改镜头和已验证的相同片段会复用，每镜保留最新小样与高清缓存。需要空间时告诉助手清理：`wka status` 列出各目录占用，`wka clean --deep` 先列清单、确认后才删可再生内容；不要自行删除整个 `.cache` 或 `.wka`。
+不用。日常先看静帧或局部小样，完整预览和终稿在你要求时生成；未改镜头和已验证片段复用。小样上限 960 长边、15fps、默认低并发；终稿保持原定画质。清空间用 `wka status` 看占用、`wka clean --deep` 列清单确认后删可再生内容——别自己删 `.cache` 或 `.wka`。
 
 **字体下载失败怎么办？**
-字体会自动从 GitHub 或 jsDelivr 下载。如果两个都连不上，可以设置环境变量 `WKA_FONT_MIRROR`，指向一个与 [google/fonts](https://github.com/google/fonts) 目录结构相同的镜像地址。
+字体自动从 GitHub 或 jsDelivr 下载；都连不上时设 `WKA_FONT_MIRROR`，指向与 [google/fonts](https://github.com/google/fonts) 同结构的镜像。
 
 **想要竖屏视频？**
-在开拍时告诉助手"做成竖屏（9:16）"即可。
+开拍时告诉助手"做成竖屏（9:16）"即可。
 
 **做出来的片子版权归谁？**
 归你。
 
 ## 致谢
 
-wukong-animation 的每一帧画面与每一段声音都由代码在本机生成，但它们离不开下面这些优秀的开源项目与公开内容，在此向各项目的作者和维护者致谢。
+画面与声音都由代码在本机生成，但离不开以下开源项目与公开内容，在此向各项目的作者和维护者致谢。
 
 ### 运行时依赖
 

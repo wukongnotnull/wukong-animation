@@ -83,15 +83,19 @@ export function buildDraftPlan(timeline) {
   const [width, height] = timeline.size;
   if (timeline.subtitles || timeline.subtitleMeasurements || timeline.subtitleStyle) throw new Error('剪映草稿字幕使用已核对的台词定位，不接受旧版字幕配置');
   const video = videoSegments(timeline);
-  const srt = buildSubtitleSrt(timeline.captions || [], timeline.duration);
-  const subtitle = srt ? { name: '字幕', srt } : null;
+  const captions = timeline.captions || [];
+  const srt = buildSubtitleSrt(captions, timeline.duration);
+  const bilingual = Boolean(srt) && captions.every(caption => typeof caption.en === 'string' && caption.en.trim());
+  const subtitle = srt ? { name: bilingual ? '中文字幕' : '字幕', srt } : null;
+  const subtitleEn = bilingual ? { name: '英文字幕', srt: buildSubtitleSrt(captions, timeline.duration, { english: true }) } : null;
   return {
     name: timeline.title,
     width,
     height,
     fps: timeline.fps,
     video,
-    audioTracks: audioTracks(timeline.tracks || [], timeline.duration, subtitle ? [subtitle.name] : []),
+    audioTracks: audioTracks(timeline.tracks || [], timeline.duration, [subtitle, subtitleEn].filter(Boolean).map(track => track.name)),
     subtitle,
+    subtitleEn,
   };
 }

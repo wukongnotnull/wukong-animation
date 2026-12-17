@@ -6,7 +6,7 @@ import { resolveVariant, suffixOf } from './variants.mjs';
 import { reviewFile, finalFile } from './layout.mjs';
 import { assertActiveProduction, LAST_STEP, PRODUCTION_ROLES } from './state.mjs';
 import { scopedPath } from './workbench-catalog.mjs';
-import { hasSubtitleVoice } from './subtitle-srt.mjs';
+import { hasSubtitleVoice, SUBTITLE_TRANSLATIONS } from './subtitle-srt.mjs';
 import { MUSIC_RECORD, MUSIC_REVIEW, musicConfig } from '../audio/music.mjs';
 import { readLocalStoryboard, localStoryboardDeliverables, LOCAL_STORYBOARD_RECORD } from './local-storyboard.mjs';
 
@@ -24,7 +24,7 @@ function exists(dir, rel) {
   return fs.existsSync(path.join(dir, rel)) && fs.statSync(path.join(dir, rel)).isFile();
 }
 function finalOutputs(dir, variant, audio) {
-  const extensions = hasSubtitleVoice(audio) ? ['mp4', 'srt'] : ['mp4'];
+  const extensions = hasSubtitleVoice(audio) ? ['mp4', 'srt', 'en.srt'] : ['mp4'];
   return extensions.map(ext => relative(dir, finalFile(dir, `${variant.exportName}.${ext}`)));
 }
 function generated(dir, ctx, proxy) {
@@ -47,7 +47,7 @@ function sourceFiles(dir, film) {
       files.push(ext ? shot.file.slice(0, -ext.length) + mark + ext : shot.file + mark);
     }
   }
-  files.push('.wka/voice-alignment.json', '.wka/word-timeline.json', 'sync-points.json', '.wka/review-notes.json');
+  files.push('.wka/voice-alignment.json', '.wka/word-timeline.json', 'sync-points.json', '.wka/review-notes.json', SUBTITLE_TRANSLATIONS);
   return files.map(file => relative(dir, file)).filter(file => exists(dir, file));
 }
 function entry(dir, rel) {

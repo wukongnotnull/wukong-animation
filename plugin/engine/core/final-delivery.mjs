@@ -16,7 +16,7 @@ import { migrateProgress, assertActiveProduction, FLOW, PRODUCTION_ROLES } from 
 const { final: FINAL_STEP, variant: VARIANT_STEP, draft: DRAFT_STEP } = PRODUCTION_ROLES;
 const DELIVERY_STEPS = [FINAL_STEP, VARIANT_STEP, DRAFT_STEP];
 import { outputsMatch, runStage } from './operations.mjs';
-import { hasSubtitleVoice } from './subtitle-srt.mjs';
+import { hasSubtitleVoice, hasSubtitleTranslations, SUBTITLE_TRANSLATIONS } from './subtitle-srt.mjs';
 import { qcReview, readReviewNotes, isSoftFinding } from './review-evidence.mjs';
 import { qcConfig } from './qc-config.mjs';
 import { usedCueNames, pickCues } from './cues.mjs';
@@ -82,6 +82,7 @@ export function finalContract(dir,{aspect=null}={}) {
     };
     for(const f of formats)add('video',f,'clean','');
     if(hasSubtitleVoice(ctx.film.audio))add('subtitle','srt',null,'');
+    if(hasSubtitleVoice(ctx.film.audio)&&hasSubtitleTranslations(dir))add('subtitle','srt','en','.en');
     if(decisions.delivery?.value==='video-and-draft')add('draft','jianying',null,'');
   }
   return {id:digest({flow:FLOW,slots:slots.map(s=>s.projection),decisions}),scope:aspect&&aspect!=='all'?aspect:'all',mainAspect:main.variant.aspect,decisions,slots,errors};
@@ -139,7 +140,7 @@ function dependencies(dir,slot,fontFiles=[]) {
     groups.subtitles = {
       alignment: json(path.join(dir, '.wka/voice-alignment.json'), null),
       timeline: { fps: ctx.film.fps, durations: ctx.shots.map(s => s.duration), voices },
-      files: files(voices.map(v => v.file)),
+      files: files([...voices.map(v => v.file), ...(slot.flavor === 'en' ? [SUBTITLE_TRANSLATIONS] : [])]),
       implementation: engineFiles(['audio/voice-alignment.mjs', 'core/subtitle-srt.mjs', 'core/timing.mjs', 'core/final-delivery.mjs', 'cli/commands/final.mjs']),
     };
   } else {
@@ -186,8 +187,8 @@ export function captureFinalGeneration(dir,{slot,fontFiles=[],descriptor=null,in
   return {id:crypto.randomUUID(),slot,descriptor:target,contractDigest:target.contractDigest,createdAt:new Date().toISOString(),dependencies:deps,tool};
 }
 
-export async function writeFinalSubtitle(dir, { aspect, srt, force, log }) {
-  const generation = captureFinalGeneration(dir, { slot: `${aspect}/subtitle/srt` });
+export async function writeFinalSubtitle(dir, { aspect, srt, english = false, force, log }) {
+  const generation = captureFinalGeneration(dir, { slot: `${aspect}/subtitle/srt${english ? '/en' : ''}` });
   const { path: file, stage } = generation.descriptor;
   await runStage(dir, {
     stage, aspect, signature: digest({ file, srt }), force, log,
@@ -451,7 +452,7 @@ function acceptance(dir,item,artifact,data,history) {
 function evidencedCandidates(dir,data,items,host) {
   const stages=Object.values(json(path.join(dir,'.wka/operations.json'),{stages:{}}).stages||{});
   const known=[...new Set(data.artifacts.map(a=>a.slot))].map(slot=>latestArtifact(data,slot)).filter(a=>/\/(video|draft|subtitle)\//.test(a.slot)).map(a=>({path:a.path,aspect:a.aspect,kind:a.slot.split('/')[1]}));
-  for(const s of stages.filter(s=>s.status==='completed'&&!s.proxy&&(/^encode:/.test(s.stage)||s.stage==='draft-export')))for(const out of s.outputs||[])known.push({path:out.file,aspect:s.aspect,kind:s.stage==='draft-export'?'draft':s.stage==='encode:srt'?'subtitle':'video'});
+  for(const s of stages.filter(s=>s.status==='completed'&&!s.proxy&&(/^encode:/.test(s.stage)||s.stage==='draft-export')))for(const out of s.outputs||[])known.push({path:out.file,aspect:s.aspect,kind:s.stage==='draft-export'?'draft':/^encode:srt(\.en)?$/.test(s.stage)?'subtitle':'video'});
   const seen=new Set(items.map(i=>i.path)),result=[];
   for(const item of known) {
     if(seen.has(item.path))continue;seen.add(item.path);
@@ -505,7 +506,7 @@ function atomicText(file,text) {
 }
 export function formatFinalDelivery(report) {
   const labels={accepted:'交付完成',partial:'部分完成',incomplete:'未完成','needs-verification':'待核实','awaiting-acceptance':'待验收'};
-  const name=i=>i.kind==='video'?(i.flavor==='burned'?'有字幕视频':'无字幕视频'):i.kind==='draft'?'剪映草稿':i.format==='srt'?'备用字幕（SRT）':i.format==='zh'?'中文字幕':'英文字幕';
+  const name=i=>i.kind==='video'?(i.flavor==='burned'?'有字幕视频':'无字幕视频'):i.kind==='draft'?'剪映草稿':i.format==='srt'?(i.flavor==='en'?'英文字幕（SRT）':'备用字幕（SRT）'):i.format==='zh'?'中文字幕':'英文字幕';
   const lines=['# 最终交付清单','',`${labels[report.status]} · 可用 ${report.summary.ready}/${report.summary.total} · 已验收 ${report.summary.accepted}/${report.summary.total}`,report.scope==='all'?'范围：全部已确认画幅':`范围：仅 ${report.scope}，不代表整片`,''];
   for(const aspect of [...new Set(report.items.map(i=>i.aspect))]) {
     lines.push(`## ${aspect}`,'');

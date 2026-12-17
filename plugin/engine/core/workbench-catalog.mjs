@@ -119,7 +119,7 @@ export function workbenchCatalog(dir, registrations = []) {
   }
   for (const file of walk(dir, FINAL_DIR)) if (/\.(mp4|webm|gif)$/.test(file) && !/subtitles/.test(file)) add(file, mainSuffix && file.endsWith(`-${mainSuffix}${path.extname(file)}`) ? FINAL_STEP : /-\d+x\d+/.test(file) ? VARIANT_STEP : FINAL_STEP, { required: false });
   for (const operation of Object.values(stages).filter(s => s.status === 'completed')) {
-    if (operation.stage === 'encode:srt') continue;
+    if (/^encode:srt(\.en)?$/.test(operation.stage)) continue;
     for (const output of operation.outputs || []) {
       if (!output.file || /字幕|subtitles/.test(output.file)) continue;
       const rel = path.relative(dir, path.resolve(dir, output.file));
@@ -135,7 +135,7 @@ export function workbenchCatalog(dir, registrations = []) {
         const artifact = (ledger.artifacts || []).filter(a => a.slot === slot.slot).at(-1);
         const operation = Object.values(stages).find(s => s.stage === slot.stage && s.aspect === slot.aspect && !s.proxy && s.status === 'completed');
         const file = artifact?.path || operation?.outputs?.[0]?.file || slot.path;
-        const label = slot.kind === 'subtitle' ? '备用字幕（SRT）' : slot.kind === 'draft' ? '剪映草稿' : slot.aspect === contract.mainAspect ? '成片视频' :
+        const label = slot.kind === 'subtitle' ? (slot.flavor === 'en' ? '英文字幕（SRT）' : '备用字幕（SRT）') : slot.kind === 'draft' ? '剪映草稿' : slot.aspect === contract.mainAspect ? '成片视频' :
           Number(slot.aspect.split(':')[0]) > Number(slot.aspect.split(':')[1]) ? '横屏成片' : Number(slot.aspect.split(':')[0]) < Number(slot.aspect.split(':')[1]) ? '竖屏成片' : '画幅成片';
         if (file) add(file, slot.kind === 'draft' ? DRAFT_STEP : slot.aspect === contract.mainAspect ? FINAL_STEP : VARIANT_STEP,
           { label, required: true, external: slot.kind === 'draft', kind: slot.kind === 'draft' ? 'directory' : workbenchKind(file), aspect: slot.aspect, technical: artifact?.technical || null });

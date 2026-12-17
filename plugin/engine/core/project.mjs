@@ -215,7 +215,7 @@ function generatedSubtitlePaths(dir) {
   try { stages = readJson(operationsFile(dir))?.stages || {}; }
   catch { return paths; }
   for (const stage of Object.values(stages)) {
-    if (stage?.stage !== 'encode:srt' || stage.proxy || stage.status !== 'completed' || !outputsMatch(stage.outputs)) continue;
+    if (!/^encode:srt(\.en)?$/.test(stage?.stage) || stage.proxy || stage.status !== 'completed' || !outputsMatch(stage.outputs)) continue;
     for (const output of stage.outputs) {
       const rel = path.relative(dir, fs.realpathSync(output.file)).split(path.sep).join('/');
       if (rel.startsWith(FINAL_DIR + '/') && path.extname(rel) === '.srt') paths.add(rel);

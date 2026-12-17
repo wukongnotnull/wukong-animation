@@ -278,7 +278,7 @@ test('puts overlapping voices on separate audio tracks and combines their text o
   assert.ok(Math.abs(voices[0].segments[0].target_timerange.duration - 500_000) < 20_000, 'voice segment is as long as its audio');
   const captions = byType(draft, 'text');
   assert.deepEqual(captions.map(track => track.name), ['字幕']);
-  assert.deepEqual(captionText(draft, captions[0]), ['第一句', '第一句\n第二句', '第二句']);
+  assert.deepEqual(captionText(draft, captions[0]), ['第一句', '第一句 第二句', '第二句']);
   assert.deepEqual(captions[0].segments.map(s => s.target_timerange), [
     { start: 200_000, duration: 300_000 },
     { start: 500_000, duration: 200_000 },
@@ -333,4 +333,46 @@ test('refuses to export a draft in proxy mode', opts, () => {
   assert.deepEqual(fs.readdirSync(drafts), []);
   fs.rmSync(dir, { recursive: true, force: true });
   fs.rmSync(drafts, { recursive: true, force: true });
+});
+
+test('with subtitles.en.json the draft shows Chinese above English and the film gets two SRT files', opts, t => {
+  const dir = makeFilm();
+  const drafts = fs.mkdtempSync(path.join(os.tmpdir(), 'wka-drafts-'));
+  t.after(() => {
+    fs.rmSync(dir, { recursive: true, force: true });
+    fs.rmSync(drafts, { recursive: true, force: true });
+  });
+  fs.writeFileSync(path.join(dir, 'subtitles.en.json'), JSON.stringify({ '第一句': 'First line.' }));
+  const missing = wka(drafts, 'final', dir, '--formats', 'jianying');
+  assert.notEqual(missing.status, 0);
+  assert.match(missing.stderr, /subtitles\.en\.json 缺少这些句段的英文译文：\n\s+第二句/);
+  assert.equal(fs.existsSync(path.join(drafts, 'jy-it')), false);
+
+  fs.writeFileSync(path.join(dir, 'subtitles.en.json'), JSON.stringify({ '第一句': 'First line.', '第二句': "It's the\nsecond line." }));
+  const r = wka(drafts, 'final', dir, '--formats', 'jianying');
+  assert.equal(r.status, 0, r.stderr);
+  const draftDir = path.join(drafts, 'jy-it');
+  const draft = JSON.parse(fs.readFileSync(path.join(draftDir, 'draft_info.json'), 'utf8'));
+  const tracks = Object.fromEntries(byType(draft, 'text').map(track => [track.name, track]));
+  assert.deepEqual(Object.keys(tracks).sort(), ['中文字幕', '英文字幕']);
+  assert.deepEqual(captionText(draft, tracks['中文字幕']), ['第一句', '第二句']);
+  assert.deepEqual(captionText(draft, tracks['英文字幕']), ['First line.', "It's the second line."]);
+  assert.deepEqual(tracks['英文字幕'].segments.map(s => s.target_timerange), tracks['中文字幕'].segments.map(s => s.target_timerange));
+  const panelY = track => [...new Set(track.segments.map(s => Math.round(s.clip.transform.y * draft.canvas_config.height)))];
+  assert.deepEqual(panelY(tracks['中文字幕']), [-788]);
+  assert.deepEqual(panelY(tracks['英文字幕']), [-900]);
+  const wrapping = draft.tracks.filter(t => t.type === 'text').flatMap(t => t.segments).map(s => draft.materials.texts.find(m => m.id === s.material_id).type);
+  assert.ok(wrapping.every(type => type === 'text'), '字幕片段不自动换行');
+  assert.equal(fs.readFileSync(path.join(draftDir, 'subtitles.en.srt'), 'utf8'), [
+    '1\n00:00:00,200 --> 00:00:00,700\nFirst line.\n',
+    "2\n00:00:01,300 --> 00:00:01,700\nIt's the second line.\n",
+  ].join('\n'));
+
+  const final = wka(drafts, 'final', dir, '--formats', 'mp4');
+  assert.equal(final.status, 0, final.stderr);
+  const zh = path.join(dir, '成片', 'jy-it-16x9.srt'), en = path.join(dir, '成片', 'jy-it-16x9.en.srt');
+  assert.deepEqual(fs.readFileSync(zh), fs.readFileSync(path.join(draftDir, 'subtitles.srt')));
+  assert.deepEqual(fs.readFileSync(en), fs.readFileSync(path.join(draftDir, 'subtitles.en.srt')));
+  const subtitles = finalDeliveryReport(dir).items.filter(item => item.kind === 'subtitle');
+  assert.deepEqual(subtitles.map(item => [item.path, item.availability, item.freshness, item.technical]), [[zh, 'present', 'current', 'passed'], [en, 'present', 'current', 'passed']]);
 });

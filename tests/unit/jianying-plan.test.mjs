@@ -149,7 +149,7 @@ test('has no audio tracks when there is no audio', () => {
   assert.deepEqual(buildDraftPlan(timeline()).audioTracks, []);
 });
 
-test('keeps SRT timestamps within the frame timeline and strips blank lines from cue text', () => {
+test('keeps SRT timestamps within the frame timeline and joins cue text into one line', () => {
   const plan = buildDraftPlan(timeline({
     fps: 24,
     duration: 47 / 24,
@@ -160,6 +160,31 @@ test('keeps SRT timestamps within the frame timeline and strips blank lines from
       { text: '末句\r\n\r\n第二行', start: 1.8006, end: 1.9586 },
     ],
   }));
-  assert.deepEqual(plan.subtitle, { name: '字幕', srt: '1\n00:00:01,801 --> 00:00:01,958\n末句\n第二行\n' });
+  assert.deepEqual(plan.subtitle, { name: '字幕', srt: '1\n00:00:01,801 --> 00:00:01,958\n末句 第二行\n' });
   assert.equal(plan.audioTracks[0].name, '字幕 (2)');
+});
+
+test('bilingual captions give a Chinese and an English track with the same timestamps and one line per cue', () => {
+  const plan = buildDraftPlan(timeline({
+    captions: [
+      { text: '第一句。', en: "Don't stop,\n  keep going.", start: 0.2, end: 0.7 },
+      { text: '第二句', en: 'Second line', start: 0.5, end: 0.9 },
+    ],
+  }));
+  assert.deepEqual(plan.subtitle, { name: '中文字幕', srt: [
+    '1\n00:00:00,200 --> 00:00:00,500\n第一句\n',
+    '2\n00:00:00,500 --> 00:00:00,700\n第一句 第二句\n',
+    '3\n00:00:00,700 --> 00:00:00,900\n第二句\n',
+  ].join('\n') });
+  assert.deepEqual(plan.subtitleEn, { name: '英文字幕', srt: [
+    "1\n00:00:00,200 --> 00:00:00,500\nDon't stop, keep going.\n",
+    "2\n00:00:00,500 --> 00:00:00,700\nDon't stop, keep going. Second line\n",
+    '3\n00:00:00,700 --> 00:00:00,900\nSecond line\n',
+  ].join('\n') });
+});
+
+test('captions without translations keep the single 字幕 track', () => {
+  const plan = buildDraftPlan(timeline({ captions: [{ text: '第一句', start: 0.2, end: 0.7 }] }));
+  assert.equal(plan.subtitle.name, '字幕');
+  assert.equal(plan.subtitleEn, null);
 });

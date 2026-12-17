@@ -16,6 +16,10 @@ from pyJianYingDraft import Timerange, TrackSpec, TrackType
 from pyJianYingDraft.exceptions import SegmentOverlap
 
 SUBTITLE_PANEL_Y = -788
+SUBTITLE_SIZE = 5
+# 英文在中文下方，字号小一档。
+ENGLISH_PANEL_Y = -900
+ENGLISH_SIZE = 4
 
 
 def unique_copy(src: str, dest_dir: str, name: str, taken: set[str]) -> str:
@@ -63,14 +67,17 @@ def build(plan: dict, draft_dir: str, script: draft.ScriptFile) -> None:
             segment = draft.AudioSegment(material, Timerange(s["start"], duration), source_timerange=Timerange(s["sourceStart"], duration), volume=s["volume"])
             add(script, segment, t["name"], f"音轨「{t['name']}」")
 
-    subtitle = plan.get("subtitle")
-    if subtitle:
-        srt_path = os.path.join(draft_dir, "subtitles.srt")
+    # 每条字幕只占一行：关闭自动换行。剪映面板的纵坐标是相对位移乘以画布高度。
+    for key, file_name, panel_y, size in (("subtitle", "subtitles.srt", SUBTITLE_PANEL_Y, SUBTITLE_SIZE), ("subtitleEn", "subtitles.en.srt", ENGLISH_PANEL_Y, ENGLISH_SIZE)):
+        subtitle = plan.get(key)
+        if not subtitle:
+            continue
+        srt_path = os.path.join(draft_dir, file_name)
         with open(srt_path, "w", encoding="utf-8", newline="\n") as file:
             file.write(subtitle["srt"])
-        # 剪映面板的纵坐标是相对位移乘以画布高度。
-        clip_settings = draft.ClipSettings(transform_y=SUBTITLE_PANEL_Y / plan["height"])
-        script.import_srt(srt_path, track_name=subtitle["name"], clip_settings=clip_settings)
+        style = draft.TextStyle(size=size, align=1, auto_wrapping=False)
+        clip_settings = draft.ClipSettings(transform_y=panel_y / plan["height"])
+        script.import_srt(srt_path, track_name=subtitle["name"], text_style=style, clip_settings=clip_settings)
 
 
 def update_json(file: str, **fields: object) -> None:

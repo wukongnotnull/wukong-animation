@@ -5,7 +5,7 @@ import { listAspects } from '../../core/variants.mjs';
 import { readProgress, variantStale, staleVariants } from '../../core/state.mjs';
 import { readDecisions, decisionConflicts } from '../../core/delivery.mjs';
 import { finalFontFiles, finalFontUnknown, writeFinalSubtitle } from '../../core/final-delivery.mjs';
-import { buildSubtitleSrt, hasSubtitleVoice } from '../../core/subtitle-srt.mjs';
+import { buildSubtitleSrt, hasSubtitleVoice, readSubtitleTranslations, translateCaptions } from '../../core/subtitle-srt.mjs';
 import { draftAudioDifference } from '../../core/review-evidence.mjs';
 import { voiceAlignmentStatus } from '../../audio/voice-alignment.mjs';
 import { fail } from '../context.mjs';
@@ -41,11 +41,14 @@ export function finalCommands({ pos, opt, log, aspectOpt }) {
     const { mix: audio, tracks, loudness } = soundtrack;
     ctx=loadFilm(filmDir,{aspect:o.aspect});
     const visual = formats.filter(f => f !== 'jianying'), drafts = formats.filter(f => f === 'jianying');
-    const captions = !o.proxy && hasSubtitleVoice(ctx.film.audio) ? alignedCaptions(ctx.filmDir) : [];
+    const aligned = !o.proxy && hasSubtitleVoice(ctx.film.audio) ? alignedCaptions(ctx.filmDir) : [];
+    const translations = aligned.length ? readSubtitleTranslations(ctx.filmDir) : null;
+    const captions = translations ? translateCaptions(aligned, translations) : aligned;
     const srt = visual.length && captions.length ? buildSubtitleSrt(captions, job.timeline.duration) : '';
     if (visual.length && captions.length && !srt) throw new Error('成片时间线上没有可写入 SRT 的台词句段，请核对录音位置和句段时间');
     const outs = visual.length ? await encodeOutputs(filmDir, { video, audio, proxy: o.proxy, formats: visual, aspect: o.aspect, force:o.force, fontFiles:finalFontFiles(job.fonts), unknownReasons:finalFontUnknown(job.fonts), log }) : [];
     if (srt) outs.push(await writeFinalSubtitle(ctx.filmDir, { aspect: ctx.variant.aspect, srt, force: o.force, log }));
+    if (srt && translations) outs.push(await writeFinalSubtitle(ctx.filmDir, { aspect: ctx.variant.aspect, srt: buildSubtitleSrt(captions, job.timeline.duration, { english: true }), english: true, force: o.force, log }));
     if (drafts.length) {
       const difference=draftAudioDifference(ctx,tracks,loudness??null);
       registerReview(filmDir,'draft-audio-difference',difference.files,o.aspect);

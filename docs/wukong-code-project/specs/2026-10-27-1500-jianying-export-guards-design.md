@@ -55,6 +55,15 @@ wka final --formats jianying
 
 ### 3.2 剪映开着时先拦住
 
+> 2026-12-17 修订（issue #189）：macOS 上发现剪映在运行时，导出器先让它退出再导出，写完重新打开，不再要求用户手动退出。
+>
+> - 先发 `osascript -e 'tell application id "com.lemon.lvpro" to quit'`。剪映专业版 11.x 实测不响应这个请求，所以等 2 秒仍在运行时，向 `pgrep -x` 列出的进程发 SIGTERM（用户选定的做法），再最多等 20 秒。不发 SIGKILL。
+> - SIGTERM 不走剪映的正常退出流程：最后几秒的编辑可能没存上，重开时可能提示上次异常退出。
+> - 20 秒内仍没退出时，按下面原来的方式报错，什么都不写。
+> - 草稿写完或写入失败后，只要是导出器让剪映退出的，就用 `open -b com.lemon.lvpro` 重新打开。
+> - `WKA_JIANYING_AUTO_QUIT=0` 关闭自动退出，保留下面原来的行为。用 `WKA_JIANYING_PROCESS` 覆盖进程名时不自动退出（应用标识对不上，测试也靠它）。其他系统不自动退出。
+> - 复用已有草稿回执时不写草稿，也不退出剪映。
+
 `jianyingRunning()` → 布尔：
 
 - macOS：`pgrep -x VideoFusion-macOS` 退出码为 0 视为正在运行。

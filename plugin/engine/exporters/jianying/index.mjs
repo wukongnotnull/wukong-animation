@@ -6,7 +6,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { buildDraftPlan } from './plan.mjs';
-import { freeDraftName, jianyingProcesses } from './guards.mjs';
+import { freeDraftName, jianyingProcesses, quitJianying, reopenJianying } from './guards.mjs';
 import { detectSoundRanges } from './silence.mjs';
 import { probeDuration } from '../../core/ffmpeg.mjs';
 import crypto from 'node:crypto';
@@ -51,28 +51,38 @@ export async function encodeOutput({ out, filmDir = path.dirname(out), proxy, ti
     if(owner?.operation===previous.operation) fs.rmSync(previous.path,{recursive:true,force:true});
     else throw new Error(`needs-review：无法核实本次草稿是否完整，不自动重导或清理：${previous.path}`);
   }
-  const running = jianyingProcesses();
+  let running = jianyingProcesses(), reopen = false;
+  if (running.length && quitJianying()) {
+    console.log('  · 剪映正在运行，已让它退出；草稿写完后重新打开');
+    running = []; reopen = true;
+  }
   if (running.length) {
     throw new Error(`剪映正在运行（主进程 PID ${running.join('、')}；菜单栏小图标的辅助进程不算）。剪映退出时会把内存里的旧草稿写回草稿目录，覆盖这次导出的内容。\n  请先完全退出剪映（⌘Q），再重新运行 wka final <片目录> --formats jianying`);
   }
-  checkPython();
-  // 同名草稿已存在时换个新名字，旧草稿和用户在剪映里的改动都不动
-  const operation=crypto.randomUUID();
-  const plan = { ...base, name: freeDraftName(root, base.name),wka_operation:operation,wka_signature:signature };
-  const draftDir = path.join(root, plan.name);
-  atomicJson(receiptFile,{version:1,operation,signature,path:draftDir,status:'prepared'});
-  if (plan.name !== base.name) console.log(`  · 剪映里已有草稿「${base.name}」，这次导出为「${plan.name}」，旧草稿没动`);
+  let draftDir;
+  try {
+    checkPython();
+    // 同名草稿已存在时换个新名字，旧草稿和用户在剪映里的改动都不动
+    const operation=crypto.randomUUID();
+    const plan = { ...base, name: freeDraftName(root, base.name),wka_operation:operation,wka_signature:signature };
+    draftDir = path.join(root, plan.name);
+    atomicJson(receiptFile,{version:1,operation,signature,path:draftDir,status:'prepared'});
+    if (plan.name !== base.name) console.log(`  · 剪映里已有草稿「${base.name}」，这次导出为「${plan.name}」，旧草稿没动`);
 
-  const planFile = path.join(filmDir, '.cache', 'work', 'jianying-plan.json');
-  fs.mkdirSync(path.dirname(planFile), { recursive: true });
-  fs.writeFileSync(planFile, JSON.stringify(plan, null, 2));
-  const r = spawnSync('python3', [path.join(HERE, 'write_draft.py'), planFile, root], { encoding: 'utf8' });
-  if (r.status !== 0) throw new Error(`写剪映草稿失败：\n${(r.stderr || r.error?.message || '').trim()}`);
-  const marker=readJson(path.join(draftDir,'.wka-complete.json'));
-  if(marker?.operation!==operation || digest(marker.entries)!==digest(treeEvidence(draftDir,rel=>rel==='.wka-complete.json'))) throw new Error(`草稿完成回执无效：${draftDir}`);
-  atomicJson(receiptFile,{version:1,operation,signature,path:draftDir,status:'completed',outputs:marker.entries});
+    const planFile = path.join(filmDir, '.cache', 'work', 'jianying-plan.json');
+    fs.mkdirSync(path.dirname(planFile), { recursive: true });
+    fs.writeFileSync(planFile, JSON.stringify(plan, null, 2));
+    const r = spawnSync('python3', [path.join(HERE, 'write_draft.py'), planFile, root], { encoding: 'utf8' });
+    if (r.status !== 0) throw new Error(`写剪映草稿失败：\n${(r.stderr || r.error?.message || '').trim()}`);
+    const marker=readJson(path.join(draftDir,'.wka-complete.json'));
+    if(marker?.operation!==operation || digest(marker.entries)!==digest(treeEvidence(draftDir,rel=>rel==='.wka-complete.json'))) throw new Error(`草稿完成回执无效：${draftDir}`);
+    atomicJson(receiptFile,{version:1,operation,signature,path:draftDir,status:'completed',outputs:marker.entries});
+
+  } finally {
+    if (reopen) reopenJianying();
+  }
 
   console.log('  · 草稿未做整体响度标准化，请按声音差异报告在剪映里核对');
-  console.log('  · 剪映里看不到新草稿时，重启剪映');
+  console.log(reopen ? '  · 已重新打开剪映' : '  · 剪映里看不到新草稿时，重启剪映');
   return draftDir;
 }

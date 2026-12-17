@@ -359,8 +359,8 @@ test('with subtitles.en.json the draft shows Chinese above English and the film 
   assert.deepEqual(captionText(draft, tracks['英文字幕']), ['First line.', "It's the second line."]);
   assert.deepEqual(tracks['英文字幕'].segments.map(s => s.target_timerange), tracks['中文字幕'].segments.map(s => s.target_timerange));
   const panelY = track => [...new Set(track.segments.map(s => Math.round(s.clip.transform.y * draft.canvas_config.height)))];
-  assert.deepEqual(panelY(tracks['中文字幕']), [-676]);
-  assert.deepEqual(panelY(tracks['英文字幕']), [-788], '最下面一行留在 80% 安全区线（-864）之上');
+  assert.deepEqual(panelY(tracks['中文字幕']), [-788], '中文坐在内圈安全线（-864）上');
+  assert.deepEqual(panelY(tracks['英文字幕']), [-910], '英文在内圈与外圈安全线（-972）之间');
   const wrapping = draft.tracks.filter(t => t.type === 'text').flatMap(t => t.segments).map(s => draft.materials.texts.find(m => m.id === s.material_id).type);
   assert.ok(wrapping.every(type => type === 'text'), '字幕片段不自动换行');
   assert.equal(fs.readFileSync(path.join(draftDir, 'subtitles.en.srt'), 'utf8'), [

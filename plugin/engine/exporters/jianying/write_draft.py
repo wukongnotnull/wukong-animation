@@ -17,9 +17,8 @@ from pyJianYingDraft.exceptions import SegmentOverlap
 
 SUBTITLE_PANEL_Y = -788
 SUBTITLE_SIZE = 5
-# 双语时最下面一行（英文，字号小一档）留在单行字幕的位置，整行在剪映 80% 安全区线之上；中文上移一行。
-BILINGUAL_CHINESE_PANEL_Y = -676
-ENGLISH_PANEL_Y = -788
+# 1080p 时剪映内圈安全线下沿在 Y=-864，外圈在 Y=-972。中文坐在内圈线上；英文（字号小一档）在两条线之间，坐在外圈线上。
+ENGLISH_PANEL_Y = -910
 ENGLISH_SIZE = 4
 
 
@@ -69,8 +68,7 @@ def build(plan: dict, draft_dir: str, script: draft.ScriptFile) -> None:
             add(script, segment, t["name"], f"音轨「{t['name']}」")
 
     # 每条字幕只占一行：关闭自动换行。剪映面板的纵坐标是相对位移乘以画布高度。
-    chinese_y = BILINGUAL_CHINESE_PANEL_Y if plan.get("subtitleEn") else SUBTITLE_PANEL_Y
-    for key, file_name, panel_y, size in (("subtitle", "subtitles.srt", chinese_y, SUBTITLE_SIZE), ("subtitleEn", "subtitles.en.srt", ENGLISH_PANEL_Y, ENGLISH_SIZE)):
+    for key, file_name, panel_y, size in (("subtitle", "subtitles.srt", SUBTITLE_PANEL_Y, SUBTITLE_SIZE), ("subtitleEn", "subtitles.en.srt", ENGLISH_PANEL_Y, ENGLISH_SIZE)):
         subtitle = plan.get(key)
         if not subtitle:
             continue

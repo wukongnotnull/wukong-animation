@@ -16,6 +16,9 @@ films/*/.wka/approved/
 films/*/.wka/operations.json
 films/*/.wka/voice-sources.json
 films/*/.wka/main-check.json
+films/*/.wka/workbench.json
+films/*/.wka/workbench/
+films/*/.wka/export-receipts/
 films/*/audio/generated/
 films/*/review/**/*.mp4
 films/*/review/**/*.m4a
@@ -180,6 +183,7 @@ function gitRoot(dir) {
   return path.resolve(r.out);
 }
 const EVIDENCE_PREFIXES = ['review/', 'media/', 'audio/voice/', '资料/'];
+const LOCAL_RECORDS = ['.wka/workbench.json', '.wka/workbench/', '.wka/export-receipts/'];
 
 /** review/ 里的文字报告和输入素材（media/、audio/voice/、资料/）里还没提交的文件：签批时随待审版本一起提交。 */
 export function dirtyReviewPaths(filmDir) {
@@ -232,7 +236,7 @@ export function commitPaths(filmDir, { message, paths } = {}, { log = console.lo
   if (!hasIdentity(filmDir)) throw new Error(IDENTITY_HINT);
   const root = gitRoot(filmDir), prefix = path.relative(root, filmDir).split(path.sep).filter(Boolean).join('/');
   // 老工程的忽略规则可能没有 SRT。已核验的未跟踪导出物留在工作区。
-  const dirty = changedPaths(filmDir, generatedSubtitlePaths(filmDir));
+  const dirty = changedPaths(filmDir, generatedSubtitlePaths(filmDir)).filter(file => { const rel = file.split(path.sep).join('/'); return !LOCAL_RECORDS.some(local => rel === local || (local.endsWith('/') && rel.startsWith(local))); });
   const outside = dirty.filter(file => !allowed.includes(file.split(path.sep).join('/')));
   if (outside.length) throw new Error(`签批范围之外还有未提交改动：${outside.join('、')}`);
   const head = git(filmDir, ['rev-parse', 'HEAD']);

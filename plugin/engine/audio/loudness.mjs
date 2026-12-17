@@ -13,7 +13,7 @@ const SILENT = -70; // ebur128 对静音报 -70 LUFS
  * @returns {{i: number, thresh: number, lra: number, tp: number}}
  */
 export function measureLoudness(file) {
-  const r = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', file, '-af', 'ebur128=peak=true', '-f', 'null', '-'], { encoding: 'utf8' });
+  const r = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', file, '-af', 'ebur128=peak=true:framelog=verbose', '-f', 'null', '-'], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
   const summary = (r.stderr || '').split('Summary:').at(-1);
   const num = (re) => {
     const m = summary.match(re);

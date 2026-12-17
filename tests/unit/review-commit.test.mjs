@@ -78,3 +78,19 @@ test('signoff leaves a verified untracked SRT in place and blocks it after a man
   fs.appendFileSync(srt, '修改字幕\n');
   assert.throws(() => commitPaths(dir, { message: '待审版本', paths: ['story.md'] }), /范围之外.*\.srt/);
 });
+
+test('engine-local records under .wka do not block a signoff commit', t => {
+  const { dir, git } = repo(t);
+  fs.writeFileSync(path.join(dir, '.wka/workbench.json'), '{"version":1}\n');
+  assert.equal(git('add', '--', '.wka/workbench.json').status, 0);
+  assert.equal(git('commit', '-qm', 'ledger').status, 0);
+  fs.writeFileSync(path.join(dir, '.wka/workbench.json'), '{"version":1,"artifacts":[]}\n');
+  fs.mkdirSync(path.join(dir, '.wka/export-receipts'));
+  fs.writeFileSync(path.join(dir, '.wka/export-receipts/abc.json'), '{}\n');
+  fs.writeFileSync(path.join(dir, 'story.md'), '第二版\n');
+  const result = commitPaths(dir, { message: '待审剧本', paths: ['story.md'] });
+  assert.equal(result.created, true);
+  assert.equal(git('diff-tree', '--no-commit-id', '--name-only', '-r', 'HEAD').stdout.trim(), 'story.md');
+  assert.match(git('status', '--porcelain', '-uall').stdout, /workbench\.json/);
+  assert.match(git('status', '--porcelain', '-uall').stdout, /export-receipts\/abc\.json/);
+});

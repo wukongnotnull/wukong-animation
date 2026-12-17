@@ -8,7 +8,7 @@ import { spawnSync } from 'node:child_process';
 import { hasFfmpeg } from '../../plugin/engine/core/ffmpeg.mjs';
 import * as synth from '../../plugin/engine/audio/synth.mjs';
 import { duckEnvelope, DUCK_DEPTH, DUCK_ATTACK, DUCK_RELEASE } from '../../plugin/engine/audio/duck.mjs';
-import { normalizeLoudness } from '../../plugin/engine/audio/loudness.mjs';
+import { normalizeLoudness, measureLoudness } from '../../plugin/engine/audio/loudness.mjs';
 import { judgeSfx, formatAudit } from '../../plugin/engine/audio/audit.mjs';
 
 const ffmpeg = { skip: hasFfmpeg() ? false : '需要 ffmpeg' };
@@ -115,4 +115,14 @@ test('审计：placements 按音效轨的 start 换成全片时间', () => {
   assert.equal(rows[0].frame, 60);
   assert.equal(rows[0].at, 2);
   assert.equal(rows[0].buried, false);
+});
+
+test('measureLoudness：半小时的长片不会被逐帧日志撑爆输出缓冲', ffmpeg, () => {
+  const dir = tmp();
+  try {
+    const file = path.join(dir, 'long.wav');
+    const made = spawnSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-f', 'lavfi', '-i', 'sine=frequency=440:sample_rate=8000:duration=1800', file]);
+    assert.equal(made.status, 0);
+    assert.ok(Number.isFinite(measureLoudness(file).i));
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });

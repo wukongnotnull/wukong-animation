@@ -188,3 +188,8 @@ test('captions without translations keep the single 字幕 track', () => {
   assert.equal(plan.subtitle.name, '字幕');
   assert.equal(plan.subtitleEn, null);
 });
+
+test('punctuation inside numbers and product names stays in the Chinese SRT', () => {
+  const plan = buildDraftPlan(timeline({ captions: [{ text: '由 GPT-6.3 制作，花了 1,000 元。', start: 0.2, end: 0.7 }] }));
+  assert.equal(plan.subtitle.srt, '1\n00:00:00,200 --> 00:00:00,700\n由 GPT-6.3 制作花了 1,000 元\n');
+});

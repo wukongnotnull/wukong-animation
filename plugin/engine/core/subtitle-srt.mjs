@@ -28,6 +28,111 @@ export function translateCaptions(captions, translations) {
   return captions.map(c => ({ ...c, en: translations.get(matchKey(c.text)) }));
 }
 
+const WIDE = /[\u2E80-\u9FFF\uF900-\uFAFF\uFF00-\uFFEF]/u;
+const SKIPPED = /[\p{P}\s]/u;
+// 汉字等全角字计 1，字母数字等半角字计 0.5，标点和空白不计。
+const chineseWidth = text => [...text].reduce((n, ch) => n + (SKIPPED.test(ch) ? 0 : WIDE.test(ch) ? 1 : 0.5), 0);
+const englishWidth = text => text.trim().length;
+
+function limits([width, height]) {
+  return width > height ? { zh: 18, en: 45 } : width < height ? { zh: 12, en: 28 } : { zh: 14, en: 34 };
+}
+
+// 不可再切的最小单位：一个中文词（助词跟着前一个词），或一串连在一起的字母数字（含其中的 . , % 等）。标点和空白跟在前一个单位后面。
+const SEGMENTER = new Intl.Segmenter('zh', { granularity: 'word' });
+const PARTICLE = /^[了的地得着过吗呢吧啊呀们]$/u;
+function chineseAtoms(text) {
+  const atoms = [];
+  let prefix = '';
+  for (const { segment } of SEGMENTER.segment(text)) {
+    const tail = atoms.length ? [...atoms.at(-1)].at(-1) : '', head = [...segment][0];
+    const skipped = chineseWidth(segment) === 0;
+    const joinsRun = !WIDE.test(head) && !WIDE.test(tail) && (!SKIPPED.test(tail) || /[.,%:+\-\/']/.test(tail));
+    if (!atoms.length && skipped) prefix += segment;
+    else if (atoms.length && (skipped || PARTICLE.test(segment) || joinsRun)) atoms[atoms.length - 1] += segment;
+    else { atoms.push(prefix + segment); prefix = ''; }
+  }
+  return atoms;
+}
+
+/** 把一组单位均分成 parts 段，每段至少一个单位，各段宽度尽量接近。 */
+function even(atoms, parts, width, join) {
+  const total = atoms.reduce((n, atom) => n + width(atom), 0), out = [];
+  let current = [], used = 0;
+  atoms.forEach((atom, i) => {
+    const remaining = parts - out.length, left = atoms.length - i;
+    const target = total * (out.length + 1) / parts;
+    if (current.length && remaining > 1 && (left <= remaining - 1 || used + width(atom) / 2 > target)) { out.push(join(current)); current = []; }
+    current.push(atom); used += width(atom);
+  });
+  out.push(join(current));
+  return out;
+}
+
+function greedy(units, limit, width, join, breakUnit) {
+  const pieces = [];
+  let current = [];
+  for (const unit of units.flatMap(unit => width(unit) > limit ? breakUnit(unit) : [unit])) {
+    if (current.length && width(join([...current, unit])) > limit) { pieces.push(join(current)); current = []; }
+    current.push(unit);
+  }
+  if (current.length) pieces.push(join(current));
+  return pieces;
+}
+
+/** 条数不够时，把最宽的一条从中间再切开，直到凑够 parts 条或切不动为止。 */
+function refine(pieces, parts, width, atomsOf, join) {
+  pieces = [...pieces];
+  while (pieces.length < parts) {
+    const order = pieces.map((_, i) => i).sort((a, b) => width(pieces[b]) - width(pieces[a]));
+    const i = order.find(index => atomsOf(pieces[index]).length > 1);
+    if (i === undefined) break;
+    pieces.splice(i, 1, ...even(atomsOf(pieces[i]), 2, width, join));
+  }
+  return pieces;
+}
+
+const joinChinese = atoms => atoms.join('');
+const joinEnglish = words => words.join(' ');
+const words = text => text.split(/\s+/u).filter(Boolean);
+
+function chinesePieces(text, limit) {
+  const clauses = text.match(/[^。！？；，、：,!?;:]*[。！？；，、：,!?;:\s]*/gu).filter(Boolean)
+    .reduce((list, clause) => { if (list.length && chineseWidth(clause) === 0) list[list.length - 1] += clause; else list.push(clause); return list; }, []);
+  const breakClause = clause => { const atoms = chineseAtoms(clause); return even(atoms, Math.min(atoms.length, Math.ceil(chineseWidth(clause) / limit)), chineseWidth, joinChinese); };
+  return greedy(clauses, limit, chineseWidth, joinChinese, breakClause);
+}
+
+/**
+ * 太长的句段拆成多条字幕，每条能在画面宽度内一行显示。有英文时中英拆成相同条数。
+ * 各条按中文字数比例分配原句段的起止时间（估算）。
+ */
+export function splitCaptions(captions, size) {
+  const limit = limits(size);
+  return captions.flatMap(caption => {
+    const text = caption.text.split(/\r\n?|\n/u).map(line => line.trim()).filter(Boolean).join(' ');
+    const english = typeof caption.en === 'string' ? oneLine(caption.en) : null;
+    if (chineseWidth(text) <= limit.zh && (english === null || englishWidth(english) <= limit.en)) return [caption];
+    let zh = chinesePieces(text, limit.zh);
+    let en = english === null ? null : greedy(words(english), limit.en, englishWidth, joinEnglish, word => [word]);
+    if (en) {
+      const parts = Math.min(Math.max(zh.length, en.length), words(english).length, chineseAtoms(text).length);
+      zh = refine(zh, parts, chineseWidth, chineseAtoms, joinChinese);
+      en = refine(en, parts, englishWidth, words, joinEnglish);
+      if (zh.length > parts) zh = even(chineseAtoms(text), parts, chineseWidth, joinChinese);
+      if (en.length > parts) en = even(words(english), parts, englishWidth, joinEnglish);
+    }
+    const total = zh.reduce((n, piece) => n + chineseWidth(piece), 0) || 1;
+    let used = 0;
+    return zh.map((piece, i) => {
+      const start = caption.start + (caption.end - caption.start) * used / total;
+      used += chineseWidth(piece);
+      const end = i === zh.length - 1 ? caption.end : caption.start + (caption.end - caption.start) * used / total;
+      return { ...caption, text: piece, ...(en ? { en: en[i] } : {}), start, end };
+    });
+  });
+}
+
 export function hasSubtitleVoice(audio = {}) {
   return audio.voice_source !== 'none' && Boolean(audio.voices?.length);
 }
@@ -46,7 +151,8 @@ export function buildSubtitleSrt(captions, duration, { english = false } = {}) {
   const events = captions.flatMap(({ text, en, start, end }) => {
     const from = Math.round(start * 1000), to = Math.min(limit, Math.round(end * 1000));
     // 中文 SRT 正文不带标点；剪映字幕也从这份 SRT 导入。时间码里的逗号保留。每条字幕只占一行。
-    const chinese = text.split(/\r\n?|\n/u).map(line => line.replace(/\p{P}/gu, '').trim()).filter(Boolean).join(' ');
+    // 字母数字之间的标点（6.3、GPT-6、1,000）是词的一部分，保留。
+    const chinese = text.split(/\r\n?|\n/u).map(line => line.replace(/\p{P}/gu, (mark, at) => /[A-Za-z0-9]/.test(line[at - 1] || '') && /[A-Za-z0-9]/.test(line[at + 1] || '') ? mark : '').trim()).filter(Boolean).join(' ');
     const cue = english && chinese ? oneLine(en) : chinese;
     if (to <= from || !cue) return [];
     const entry = { text: cue };

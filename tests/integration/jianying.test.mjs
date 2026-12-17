@@ -376,3 +376,23 @@ test('with subtitles.en.json the draft shows Chinese above English and the film 
   const subtitles = finalDeliveryReport(dir).items.filter(item => item.kind === 'subtitle');
   assert.deepEqual(subtitles.map(item => [item.path, item.availability, item.freshness, item.technical]), [[zh, 'present', 'current', 'passed'], [en, 'present', 'current', 'passed']]);
 });
+
+test('a caption too long for the frame becomes several one-line caption segments', opts, t => {
+  const dir = makeFilm({ voices: [{ text: '这是一句完全没有任何标点符号但是又特别特别长的中文台词', at: 0.2, file: 'audio/vo1.wav' }] });
+  const drafts = fs.mkdtempSync(path.join(os.tmpdir(), 'wka-drafts-'));
+  t.after(() => {
+    fs.rmSync(dir, { recursive: true, force: true });
+    fs.rmSync(drafts, { recursive: true, force: true });
+  });
+  const r = wka(drafts, 'final', dir, '--formats', 'jianying');
+  assert.equal(r.status, 0, r.stderr);
+  const draft = JSON.parse(fs.readFileSync(path.join(drafts, 'jy-it', 'draft_info.json'), 'utf8'));
+  const [track] = byType(draft, 'text');
+  const texts = captionText(draft, track);
+  assert.equal(texts.length, 2);
+  assert.equal(texts.join(''), '这是一句完全没有任何标点符号但是又特别特别长的中文台词');
+  assert.ok(texts.every(text => text.length <= 18 && !text.includes('\n')));
+  const [first, second] = track.segments.map(s => s.target_timerange);
+  assert.equal(first.start, 200_000);
+  assert.equal(second.start, first.start + first.duration);
+});

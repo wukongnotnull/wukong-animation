@@ -121,6 +121,9 @@ export function splitCaptions(captions, size) {
       en = refine(en, parts, englishWidth, words, joinEnglish);
       if (zh.length > parts) zh = even(chineseAtoms(text), parts, chineseWidth, joinChinese);
       if (en.length > parts) en = even(words(english), parts, englishWidth, joinEnglish);
+      // 英文各条长度尽量接近，避免最后一条只剩一个词；均分后有超长的才保留贪心结果。
+      const balanced = even(words(english), parts, englishWidth, joinEnglish);
+      if (balanced.every(piece => englishWidth(piece) <= limit.en)) en = balanced;
     }
     const total = zh.reduce((n, piece) => n + chineseWidth(piece), 0) || 1;
     let used = 0;

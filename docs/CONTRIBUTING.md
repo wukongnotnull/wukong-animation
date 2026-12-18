@@ -40,6 +40,8 @@ node tools/bench-performance.mjs --engine /absolute/baseline/plugin/engine --can
 
 `environment.json` 记录提交、工具摘要和环境，`preparations.json` 保存安装与预热时间，`results.json` 保存原始样本和中位数/范围。`*.operation.json` 是排除导入开销的哈希耗时；workflow 的墙钟含整个命令。`*.metrics.json` 的 CPU 与最大 RSS 只属于主 Node 进程，不包含 Chromium/ffmpeg；文件计数是逻辑读取、完整读取次数和最大请求字节，不是物理磁盘吞吐。哈希套件的目标文件完整读取对应完整内容哈希；制作流程的读取还可能来自文本解析等用途。OS 文件缓存未控制，不能称为冷磁盘测量。正式比较应串行交替两个版本，期间不要另跑渲染或测试。 探针只覆盖主 Node 显式同步文件 API，排除模块加载器、原生库和子进程 I/O；`fsCalls` 是这些 API 的调用次数，不是完整系统调用计数。子进程耗时可能重叠，不能直接相加。工具会验证依赖清单、保存自身源码，并在运行时身份中记录 Chromium 与系统字体内容摘要；隔离安装禁用浏览器垃圾回收。
 
+browser 管线逐帧传输归因用 `node tools/bench-frame-transport.mjs --out /absolute/frame-transport.json`；默认测 proxy 合成 2D 负载，加 `--native` 测原尺寸。它只拆分绘制、浏览器 JPEG/base64、跨进程传输、Node 解码和 ffmpeg 写入，不是视觉基准，也不能替代上面的端到端配对测量。
+
 ## 流程版本保护
 
 当前支持 flow 5，缺失 flow 字段按历史 flow 1 迁移；已知 1–4 的迁移规则保持不变。遇到较新版本会报 `WKA_FLOW_TOO_NEW`，非法 flow 或损坏 JSON 会报 `WKA_FLOW_INVALID`，不会写锁、缓存、签批、报告或 Git。`--force` 不绕过此检查；较新工程需升级插件后继续，损坏状态需核实备份，不能靠删掉版本字段恢复。

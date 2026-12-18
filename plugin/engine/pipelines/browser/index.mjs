@@ -143,15 +143,57 @@ async function loadShot(page, job, hostFile, shot, errors) {
   }
 }
 
-async function renderFrame(page, shot, t, frame, type, quality) {
-  const b64 = await page.evaluate(
+async function renderFrame(page, shot, t, frame, type, quality, profile = false) {
+  const args = [shot.id, { duration: shot.duration, start: shot.start, renderStart: shot.renderStart, wordFrames: shot.wordFrames }, t, frame, type, quality];
+  if (!profile) {
+    const b64 = await page.evaluate(
+      ([id, meta, t, frame, type, quality]) => {
+        wk._renderAt(id, meta, t, frame);
+        return wk._grab(type, quality);
+      },
+      args
+    );
+    return Buffer.from(b64, 'base64');
+  }
+  const evalStart = performance.now();
+  const result = await page.evaluate(
     ([id, meta, t, frame, type, quality]) => {
+      const renderStart = performance.now();
       wk._renderAt(id, meta, t, frame);
-      return wk._grab(type, quality);
+      const grabStart = performance.now();
+      const b64 = wk._grab(type, quality);
+      const done = performance.now();
+      return { b64, renderMs: grabStart - renderStart, grabMs: done - grabStart };
     },
-    [shot.id, { duration: shot.duration, start: shot.start, renderStart: shot.renderStart, wordFrames: shot.wordFrames }, t, frame, type, quality]
+    args
   );
-  return Buffer.from(b64, 'base64');
+  const evaluateMs = performance.now() - evalStart;
+  const decodeStart = performance.now();
+  const buffer = Buffer.from(result.b64, 'base64');
+  return {
+    buffer,
+    metrics: {
+      evaluateMs,
+      renderMs: result.renderMs,
+      grabMs: result.grabMs,
+      transportMs: Math.max(0, evaluateMs - result.renderMs - result.grabMs),
+      decodeMs: performance.now() - decodeStart,
+    },
+  };
+}
+
+function emptyFrameTotals() {
+  return { evaluateMs: 0, renderMs: 0, grabMs: 0, transportMs: 0, decodeMs: 0, ffmpegWriteMs: 0, ffmpegEndMs: 0 };
+}
+
+function writeFrameProfile(file, profile) {
+  profile.finishedAt = new Date().toISOString();
+  profile.totals = emptyFrameTotals();
+  for (const shot of profile.shots) {
+    for (const [key, value] of Object.entries(shot.totals)) profile.totals[key] += value;
+  }
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, `${JSON.stringify(profile, null, 2)}\n`);
 }
 
 export async function renderShots(job, todo, { onDone } = {}) {
@@ -162,27 +204,38 @@ export async function renderShots(job, todo, { onDone } = {}) {
   const queue = [...todo];
   // 任何一个镜头失败，其余 worker 在下一帧停下；等所有 worker 都收拾干净再关浏览器
   const abort = { error: null };
+  const profilePath = process.env.WKA_FRAME_PROFILE;
+  const frameProfile = profilePath ? {
+    schemaVersion: 1,
+    createdAt: new Date().toISOString(),
+    film: { width: job.W, height: job.H, fps: job.fps, proxy: job.proxy, workers },
+    shots: [],
+  } : null;
   try {
-    const worker = async () => {
-      while (queue.length && !abort.error) {
-        const item = queue.shift();
-        try {
-          await renderShot(browser, job, hostFile, item, abort);
-          onDone?.(item);
-        } catch (e) {
-          abort.error ??= e;
+    try {
+      const worker = async () => {
+        while (queue.length && !abort.error) {
+          const item = queue.shift();
+          try {
+            await renderShot(browser, job, hostFile, item, abort, frameProfile);
+            onDone?.(item);
+          } catch (e) {
+            abort.error ??= e;
+          }
         }
-      }
-    };
-    await Promise.all(Array.from({ length: workers }, worker));
-    if (abort.error) throw abort.error;
+      };
+      await Promise.all(Array.from({ length: workers }, worker));
+      if (abort.error) throw abort.error;
+    } finally {
+      if (frameProfile) writeFrameProfile(profilePath, frameProfile);
+    }
   } finally {
     await browser.close();
   }
 }
 
 /** 渲染一个镜头到 out。先写 .part，成功才改名；失败时杀掉编码器、关页面、删半成品。 */
-async function renderShot(browser, job, hostFile, { shot, out }, abort) {
+async function renderShot(browser, job, hostFile, { shot, out }, abort, frameProfile = null) {
   const part = out + '.part';
   let page = null;
   let enc = null;
@@ -198,18 +251,38 @@ async function renderShot(browser, job, hostFile, { shot, out }, abort) {
       '-r', String(job.fps), '-movflags', '+faststart', '-f', 'mp4', part,
     ]);
     const t0 = Date.now();
+    const totals = emptyFrameTotals();
+    const frameBytes = [];
     let nextLog = 0.25;
     for (let i = 0; i < n; i++) {
       if (abort.error) throw new Error(`镜头 ${shot.id} 已中止（另一个镜头失败）`);
-      const buf = await renderFrame(page, shot, i / job.fps, i, 'image/jpeg', job.proxy ? 0.85 : 0.95);
+      const rendered = await renderFrame(page, shot, i / job.fps, i, 'image/jpeg', job.proxy ? 0.85 : 0.95, Boolean(frameProfile));
       if (errors.length) throw new Error(`镜头 ${shot.id} 第 ${i} 帧出错：${errors.join(' | ')}`);
+      const buf = frameProfile ? rendered.buffer : rendered;
+      const writeStart = frameProfile ? performance.now() : 0;
       await enc.write(buf);
+      if (frameProfile) {
+        for (const [key, value] of Object.entries(rendered.metrics)) totals[key] += value;
+        totals.ffmpegWriteMs += performance.now() - writeStart;
+        frameBytes.push(buf.length);
+      }
       if ((i + 1) / n >= nextLog) {
         job.log(`  ${shot.id} ${Math.round(((i + 1) / n) * 100)}%  (${i + 1}/${n} 帧, ${((Date.now() - t0) / 1000).toFixed(1)}s)`);
         nextLog += 0.25;
       }
     }
+    const endStart = frameProfile ? performance.now() : 0;
     await enc.end();
+    if (frameProfile) {
+      totals.ffmpegEndMs += performance.now() - endStart;
+      frameProfile.shots.push({
+        shotId: shot.id,
+        frames: n,
+        wallMs: Date.now() - t0,
+        frameBytes,
+        totals,
+      });
+    }
     enc = null;
     fs.renameSync(part, out);
   } catch (e) {

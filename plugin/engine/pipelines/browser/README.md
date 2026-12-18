@@ -18,7 +18,9 @@
 | 帧率 | film.json `fps` | ÷ 2 |
 | 编码 | libx264 crf 16 fast | crf 23 veryfast |
 
-环境变量 `WKA_WORKERS` 可调并行页面数（默认 min(2, CPU 数)）。
+环境变量 `WKA_WORKERS` 可调并行页面数；小样和日常预览默认 1 个，终稿默认最多 2 个且不超过 CPU 数。
+
+环境变量 `WKA_FRAME_PROFILE=/path/to/profile.json` 可开启逐帧测量，写出浏览器内绘制、`toDataURL`、跨进程往返剩余开销、Node base64 解码、ffmpeg 写入与编码器收尾耗时；默认关闭，关闭时不写测量文件。方向性基准用 `node tools/bench-frame-transport.mjs --out <报告.json>` 生成。
 
 ## WebGL
 

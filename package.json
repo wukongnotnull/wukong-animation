@@ -14,7 +14,8 @@
     "catalog": "node tools/build-catalog.mjs",
     "build:portable": "node tools/build-portable.mjs",
     "install:agent": "node tools/install-agent.mjs",
-    "check:architecture": "node tools/check-architecture.mjs"
+    "check:architecture": "node tools/check-architecture.mjs",
+    "test:browser": "node tools/test-browser.mjs"
   },
   "devDependencies": {
     "acorn": "8.19.0"

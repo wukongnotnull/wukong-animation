@@ -24,6 +24,7 @@ wukong-animation 用代码逐帧制作动画，不调用视频生成模型，也
 - `npm test`：单元与集成测试
 - `npm run lint`：清单、文档与架构检查
 - `npm run smoke`：冒烟渲染
+- `npm run test:browser`：工作台浏览器验证
 - `npm run test:jianying`：剪映必跑集合
 
 只运行与本次改动直接相关的检查。

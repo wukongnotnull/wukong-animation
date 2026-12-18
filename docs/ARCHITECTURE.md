@@ -10,7 +10,7 @@ wukong-animation/                          # GitHub 仓库
 │   ├── plugin.json                # Agent Plugins 1.0：身份、展示、setup onboarding
 │   ├── .codex-plugin/plugin.json   # Codex 兼容清单
 │   ├── .claude-plugin/plugin.json
-│   ├── catalog.json               # 自动生成：72 变索引
+│   ├── catalog.json               # 自动生成：风格索引
 │   ├── skills/                    # 只有一层：skills/<id>/SKILL.md
 │   │   ├── film/ setup/ styles/   # 跨宿主入口
 │   │   ├── director/              # 通用流程

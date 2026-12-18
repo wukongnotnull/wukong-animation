@@ -14,11 +14,19 @@ import { fileURLToPath } from 'node:url';
 import { initializeProduction } from '../../plugin/engine/core/state.mjs';
 import { aspectOf, suffixOf } from '../../plugin/engine/core/variants.mjs';
 import { BUILTIN_FIXTURE_STYLES, writeBuiltinFixture } from '../fixtures/performance.mjs';
+import { parseSmokeShard, selectSmokeShard } from './shard.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const WK = path.join(ROOT, 'plugin/engine/bin/wka.mjs');
 const BASE = path.join(ROOT, 'tests/smoke/baseline', process.platform);
 const update = process.argv.includes('--update');
+let shard = null;
+try {
+  shard = parseSmokeShard(process.argv.slice(2));
+} catch (error) {
+  console.error(`✗ ${error.message}`);
+  process.exit(1);
+}
 const only = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const MEAN_MAX = 2.0; // 0–255 的平均绝对差
 const PIXEL_TOL = 24; // 灰度差超过它才算"变了"
@@ -57,10 +65,12 @@ function stills(film, points, aspect = null) {
 let fail = 0;
 let tested = 0;
 const skills = path.join(ROOT, 'plugin/skills');
-for (const id of fs.readdirSync(skills)) {
+const styleIds = fs.readdirSync(skills).filter((id) => fs.existsSync(path.join(skills, id, 'style.json')));
+const selectedIds = selectSmokeShard(styleIds, shard);
+if (shard) console.log(`smoke shard ${shard.index}/${shard.count}：${selectedIds.length} 个风格`);
+for (const id of selectedIds) {
   if (only.length && !only.includes(id)) continue;
   const ex = path.join(skills, id, 'examples');
-  if (!fs.existsSync(path.join(skills, id, 'style.json'))) continue;
   const examples = fs.existsSync(ex) ? fs.readdirSync(ex).filter((d) => fs.existsSync(path.join(ex, d, 'film.json'))) : [];
   const synthetic = examples.length === 0;
   if (synthetic && !BUILTIN_FIXTURE_STYLES[id]) {

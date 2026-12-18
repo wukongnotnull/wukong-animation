@@ -51,7 +51,7 @@ const entries = planned.map(([id, name, category, pipeline, kits], i) => {
     examples: examples.map((e) => `skills/${id}/examples/${e}`),
   };
 });
-// 不在规划表里的内置风格（第 73 变及以后）
+// 不在规划表里的内置风格
 for (const st of styles.values()) {
   if (st.origin !== 'builtin' || entries.some((e) => e.id === st.id)) continue;
   entries.push({ id: st.id, order: st.order, name: st.name, category: st.category, categoryName: plan.categories[st.category] || '其他', status: 'available', pipeline: st.pipeline, kits: Object.keys(st.kits), keywords: st.keywords, best_for: bestFor(st.dir), skill: `skills/${st.id}` });

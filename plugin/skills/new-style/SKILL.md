@@ -1,6 +1,6 @@
 ---
 name: new-style
-description: 为 wukong-animation 创建自定义动画风格（第 73 变及以后）。用户想要库里没有的风格、想把某种画风做成可复用的风格、或说"新建风格""我自己的风格"时使用。
+description: 为 wukong-animation 创建自定义动画风格。用户想要库里没有的风格、想把某种画风做成可复用的风格、或说"新建风格""我自己的风格"时使用。
 ---
 
 # 新建风格
@@ -18,14 +18,14 @@ description: 为 wukong-animation 创建自定义动画风格（第 73 变及以
    |---|---|---|
    | 手绘、笔触、纸、剪影 | browser | canvas2d |
    | 逐像素效果：晕染、流体、折射、颗粒 | browser | webgl（常与 canvas2d 组合） |
-   | 像素 / 低分辨率 | browser | pixel（规划中） |
-   | 真 3D | browser | three（规划中） |
-   | 矢量排版、动态字体 | browser | svg-gsap（规划中） |
+   | 像素 / 低分辨率 | browser | pixel |
+   | 真 3D | browser | three |
+   | 矢量排版、动态字体 | browser | svg-gsap |
    | 大量排版、界面重绘、发布会式讲解（React 组件，镜头写 .tsx） | remotion | 无（积木放 scripts/index.ts，见 minimal-presentation） |
 
    用到"规划中"的工具包时，告诉用户它需要在插件仓库里实现（提 issue 或 PR），用户目录里加不了工具包。
 
-3. **建目录**：运行 `wka new style <id> --name <名称>`，从引擎模板生成以下结构（默认 category 为 `custom`、order 为 101）：
+3. **建目录**：运行 `wka new style <id> --name <名称>`，从引擎模板生成以下结构（默认 category 为 `custom`，order 默认排在当前已登记风格之后）：
    ```
    ~/.wukong-animation/styles/<id>/
    ├── SKILL.md      # 触发描述一句话 + "流程按 director 执行"

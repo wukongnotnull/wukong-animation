@@ -129,18 +129,45 @@ test('不同B帧重排深度的短片段拼接仍保持CFR和片长',async()=>{
  }finally{fs.rmSync(dir,{recursive:true,force:true});}
 });
 
-test('半帧静音尾隙只用于引擎混音，原文件不变且更大缺失不补',async()=>{
+test('引擎混音等长和轻微量化短缺都补到一个 AAC frame 安全终点',async()=>{
  const fs=await import('node:fs'),path=await import('node:path'),os=await import('node:os');
- const {spawnSync}=await import('node:child_process');const {generatedMixPadding}=await import('../../plugin/engine/core/ffmpeg.mjs');
+ const {spawnSync}=await import('node:child_process');const {generatedMixPadding,probeDuration}=await import('../../plugin/engine/core/ffmpeg.mjs');
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'wka-mix-gap-'));fs.mkdirSync(path.join(dir,'.cache'));
  try {
   const mix=path.join(dir,'.cache','mix.wav');
   const r=spawnSync('ffmpeg',['-v','error','-y','-f','lavfi','-i','anullsrc=r=48000:cl=stereo','-t','1',mix]);assert.equal(r.status,0,String(r.stderr));
   const before=fs.readFileSync(mix);
-  assert.ok(generatedMixPadding(mix,1.02,15).includes('-af'));
-  assert.deepEqual(generatedMixPadding(mix,1.2,15),[]);
+  const slack=1025/48000;
+  const padSeconds=(args)=>{
+   assert.equal(args[0],'-af');
+   const match=args[1]?.match(/^apad=pad_dur=([0-9.]+)$/);assert.ok(match,args[1]);
+   return Number(match[1]);
+  };
+  for(const target of [1,1.02]){
+   const pad=padSeconds(generatedMixPadding(mix,target,15));
+   assert.ok(Math.abs((probeDuration(mix)+pad)-(target+slack))<0.0005,`target ${target}: pad ${pad}`);
+  }
+  assert.deepEqual(generatedMixPadding(mix,1.2,15),[],'明显过短不能补');
+  assert.deepEqual(generatedMixPadding(mix,1-slack-0.01,15),[],'已经有足够余量时不重复补');
   const raw=path.join(dir,'user.wav');fs.copyFileSync(mix,raw);assert.deepEqual(generatedMixPadding(raw,1.02,15),[]);
   assert.deepEqual(fs.readFileSync(mix),before);
+ }finally{fs.rmSync(dir,{recursive:true,force:true});}
+});
+
+test('等长引擎混音与复制视频 mux 后保留完整视频时间轴',async()=>{
+ const fs=await import('node:fs'),path=await import('node:path'),os=await import('node:os');
+ const {spawnSync}=await import('node:child_process');
+ const {encodeOutput}=await import('../../plugin/engine/exporters/mp4/index.mjs');
+ const {inspectVideo}=await import('../../plugin/engine/core/timing.mjs');
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'wka-mix-mux-'));fs.mkdirSync(path.join(dir,'.cache'));
+ try {
+  const video=path.join(dir,'video.mp4'),mix=path.join(dir,'.cache','mix.wav'),out=path.join(dir,'out.mp4');
+  let r=spawnSync('ffmpeg',['-v','error','-y','-f','lavfi','-i','color=c=red:s=16x16:r=10','-frames:v','40','-video_track_timescale','90000','-movie_timescale','90000',video]);assert.equal(r.status,0,String(r.stderr));
+  r=spawnSync('ffmpeg',['-v','error','-y','-f','lavfi','-i','anullsrc=r=48000:cl=stereo','-t','4',mix]);assert.equal(r.status,0,String(r.stderr));
+  const before=fs.readFileSync(mix);
+  await encodeOutput({video,audio:mix,out,fps:10,duration:4});
+  const result=inspectVideo(out,{fps:10,frames:40});assert.equal(result.ok,true,result.errors.join('；'));
+  assert.deepEqual(fs.readFileSync(mix),before,'补尾隙不能改写原混音');
  }finally{fs.rmSync(dir,{recursive:true,force:true});}
 });
 

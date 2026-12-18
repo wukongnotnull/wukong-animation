@@ -230,3 +230,33 @@ test('WKA_FRAME_PROFILE 在 WebCodecs 路径输出编码分段键，JPEG 路径�
   const jpegKeys = Object.keys(jpeg.shots[0].totals).sort();
   assert.deepEqual(jpegKeys, ['decodeMs', 'evaluateMs', 'ffmpegEndMs', 'ffmpegWriteMs', 'grabMs', 'renderMs', 'transportMs'], 'JPEG 路径 profile 键结构不得变化');
 });
+
+test('JPEG 与 WebCodecs 缓存域隔离：同一片子换路径必须重渲，不吃对方缓存', opts, (t) => {
+  const dir = makeFilm({ s01: SHOT("ctx.fillStyle='#D97757';ctx.fillRect(20,20,30,30);") });
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+
+  // 先 JPEG 渲染，再开 WebCodecs：不得命中 JPEG 缓存
+  assert.equal(wka({}, 'render', dir).status, 0);
+  const second = wka({ WKA_WEBCODECS: '1' }, 'render', dir);
+  assert.equal(second.status, 0, second.stderr);
+  assert.doesNotMatch(second.stdout, /s01\S* 缓存命中/, 'WebCodecs 不得命中 JPEG 路径的缓存');
+  // 反向：再跑普通 JPEG，应命中 JPEG 自己最初的缓存（两域共存，互不污染）
+  const third = wka({}, 'render', dir);
+  assert.equal(third.status, 0, third.stderr);
+  assert.match(third.stdout, /s01\S* 缓存命中/, 'JPEG 域自己的缓存应保留可用');
+  // 两个域的分段文件同时存在
+  assert.ok(segmentFiles(dir).length >= 2, `两域分段应同时存在：${segmentFiles(dir)}`);
+});
+
+test('WKA_WEBCODECS_BITRATE 覆盖值进入缓存域：不同码率不互相吃缓存', opts, (t) => {
+  const dir = makeFilm({ s01: SHOT("ctx.fillStyle='#D97757';ctx.fillRect(20,20,30,30);") });
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  assert.equal(wka({ WKA_WEBCODECS: '1', WKA_WEBCODECS_BITRATE: '500000' }, 'render', dir).status, 0);
+  const hi = wka({ WKA_WEBCODECS: '1', WKA_WEBCODECS_BITRATE: '2000000' }, 'render', dir);
+  assert.equal(hi.status, 0, hi.stderr);
+  assert.doesNotMatch(hi.stdout, /s01\S* 缓存命中/, '码率不同不得命中缓存');
+  // 相同码率再跑应命中
+  const again = wka({ WKA_WEBCODECS: '1', WKA_WEBCODECS_BITRATE: '2000000' }, 'render', dir);
+  assert.equal(again.status, 0, again.stderr);
+  assert.match(again.stdout, /s01\S* 缓存命中/);
+});

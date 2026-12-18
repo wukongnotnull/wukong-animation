@@ -57,3 +57,10 @@
 1. 更新 #192 评论。
 2. 核对 diff 与 working tree。
 3. 向用户汇报已完成、未验证和是否需要推送第二批。
+
+## 完成情况（2026-12-18）
+
+- manifest 单源化：`a942317`；`distribution/plugin-meta.json` 生成各宿主清单，lint 检查生成结果保持最新。
+- 客户端验证矩阵：`7616b7a`；`distribution/client-validation.json` 区分 `verified/stale/failed/untested/unsupported`，旧版本证据不得冒充当前通过。
+- 渲染帧传输测量：`25c4caa`；可选 profiling 默认关闭，`tools/bench-frame-transport.mjs` 与[测量报告](../reports/2026-12-18-frame-transport-measurement.md)已落地。结论是浏览器内 JPEG 编码占逐帧路径 64.1%（proxy）/ 78.1%（native），transport + decode 的理论上限只有 22.7% / 15.7%；WebCodecs 是最值得后续原型验证的方向，但本批未改生产编码路径。
+- 收尾验证：`npm test` 1332/1332 通过；`npm run lint` 通过；`npm run test:browser` 通过；`npm run smoke -- --shard=3/4 ink-wash` 通过，3 帧平均差 0.00、变化像素 0.00%。

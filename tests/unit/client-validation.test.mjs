@@ -76,6 +76,10 @@ test('repository matrix is valid, separates contract support from real verificat
   }
   const codex = matrix.clients.find((c) => c.surfaceId === 'codex-portable');
   assert.equal(codex.steps.discovery.status, 'stale', '旧 Codex 证据不能冒充当前版本 verified');
+  for (const client of matrix.clients.filter((c) => c.steps.discovery.status === 'verified')) {
+    assert.doesNotMatch(client.notes || '', /发现[^。]*未验证/, `${client.surfaceId} 的备注不能一边说 discovery verified 一边说发现未验证`);
+    assert.match(client.notes || '', /模型会话/, `${client.surfaceId} 应说明尚未验证模型会话触发`);
+  }
   const markdown = renderClientSupport(matrix);
   assert.match(markdown, /安装契约/);
   assert.match(markdown, /真实客户端验证/);

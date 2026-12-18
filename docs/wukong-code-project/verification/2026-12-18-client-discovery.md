@@ -4,7 +4,7 @@
 
 ## Claude Code 2.1.352（原生插件）
 
-在本分支 `79b270a2a28c485a7414057025220f1d50a19fef` 的插件内容上运行：
+证据最初在 rebase 前提交 `79b270a2a28c485a7414057025220f1d50a19fef` 的插件内容上采集；合并 #191 后该提交重放为 `a9423174eb22463ad83783c72f67b967cb47fb88`，两者 tree hash 同为 `d6e317b60f82941ef6cb6c2969af73443652e871`，插件内容相同。运行：
 
 ```bash
 claude plugin validate plugin

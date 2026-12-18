@@ -28,7 +28,7 @@
       "platform": "macOS / arm64",
       "clientVersion": "Claude Code 2.1.352",
       "pluginVersion": "0.33.0",
-      "sourceCommit": "79b270a2a28c485a7414057025220f1d50a19fef",
+      "sourceCommit": "a9423174eb22463ad83783c72f67b967cb47fb88",
       "method": "claude plugin validate plugin；claude plugin validate .claude-plugin/marketplace.json。官方客户端解析并枚举 skill 清单，未触发模型会话。",
       "artifact": "docs/wukong-code-project/verification/2026-12-18-client-discovery.md",
       "result": "passed",
@@ -41,7 +41,7 @@
       "platform": "macOS / arm64",
       "clientVersion": "Codex CLI 0.179.0",
       "pluginVersion": "0.33.0",
-      "sourceCommit": "79b270a2a28c485a7414057025220f1d50a19fef",
+      "sourceCommit": "a9423174eb22463ad83783c72f67b967cb47fb88",
       "method": "隔离 CODEX_HOME 中 codex plugin marketplace add / plugin add / plugin list；插件 installed, enabled，版本 0.33.0。未触发模型会话。",
       "artifact": "docs/wukong-code-project/verification/2026-12-18-client-discovery.md",
       "result": "passed",
@@ -85,7 +85,7 @@
           "status": "untested"
         }
       },
-      "notes": "原生 marketplace 安装契约已测试；真实客户端发现与渲染未验证。"
+      "notes": "原生 marketplace 安装契约已测试；官方客户端已枚举 skill，但模型会话触发、环境检查与渲染未验证。"
     },
     {
       "surfaceId": "codex-native",
@@ -108,7 +108,7 @@
           "status": "untested"
         }
       },
-      "notes": "Codex 原生清单与 marketplace 契约已测试；真实客户端未验证。"
+      "notes": "Codex 原生清单与 marketplace 契约已测试；插件管理面已安装并枚举，但模型会话触发、环境检查与渲染未验证。"
     },
     {
       "surfaceId": "codex-portable",
@@ -156,7 +156,7 @@
           "status": "untested"
         }
       },
-      "notes": "Devin 原生清单契约已测试；真实客户端发现与渲染未验证。"
+      "notes": "Devin 原生清单契约已测试；本机正式安装渠道已枚举 skill，但模型会话触发、环境检查与渲染未验证。"
     },
     {
       "surfaceId": "cascade-portable",

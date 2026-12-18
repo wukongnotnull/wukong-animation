@@ -10,8 +10,34 @@ import path from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { initializeProduction } from '../plugin/engine/core/state.mjs';
-import { psnrMin } from '../plugin/engine/core/approval.mjs';
+
 import { summarizeFrameProfile } from './bench-frame-transport.mjs';
+
+/** 两段视频逐帧 PSNR 的 min/avg（dB）；帧数不同视为完全不一致。与 approval.psnrMin 同实现，但保留全部帧值。 */
+function psnrStats(a, b) {
+  const count = (file) => {
+    const r = spawnSync('ffprobe', ['-v', 'error', '-count_frames', '-select_streams', 'v:0', '-show_entries', 'stream=nb_read_frames', '-of', 'csv=p=0', file], { encoding: 'utf8' });
+    return Number.parseInt(r.stdout, 10);
+  };
+  if (count(a) !== count(b)) return { min: 0, avg: 0 };
+  const work = fs.mkdtempSync(path.join(os.tmpdir(), 'wka-psnr-'));
+  try {
+    const r = spawnSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-i', path.resolve(a), '-i', path.resolve(b), '-lavfi', 'psnr=stats_file=psnr.log', '-f', 'null', '-'], { cwd: work, encoding: 'utf8' });
+    if (r.status !== 0) throw new Error(`PSNR 比对失败：${a} ↔ ${b}\n${String(r.stderr).slice(-400)}`);
+    const values = fs.readFileSync(path.join(work, 'psnr.log'), 'utf8').split('\n').flatMap((line) => {
+      const m = /psnr_avg:(\S+)/.exec(line);
+      return m ? [m[1] === 'inf' ? Infinity : Number(m[1])] : [];
+    });
+    if (!values.length) throw new Error('PSNR 比对没有读到任何帧');
+    const finite = values.filter((v) => Number.isFinite(v));
+    return {
+      min: Math.min(...values),
+      avg: finite.length === values.length ? values.reduce((s, v) => s + v, 0) / values.length : Infinity,
+    };
+  } finally {
+    fs.rmSync(work, { recursive: true, force: true });
+  }
+}
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const WKA = path.join(ROOT, 'plugin/engine/bin/wka.mjs');
@@ -183,11 +209,13 @@ async function benchPair(name, makeDir, { proxy, home }) {
     const jpegSegs = manifestSegments(jpegDir);
     const wcSegs = manifestSegments(wcDir);
     const psnrRows = [];
+    const bareKey = (key) => key.replace(/-wc(-\d+)?/, '').replace(/-proxy$/, '');
     for (const js of jpegSegs) {
-      const shotId = js.key.replace(/-proxy$/, '');
-      const ws = wcSegs.find((s) => s.key.replace(/-proxy$/, '').replace(/-wc(-\d+)?$/, '') === shotId);
+      const shotId = bareKey(js.key);
+      const ws = wcSegs.find((s) => bareKey(s.key) === shotId);
       if (!ws) continue;
-      psnrRows.push({ shot: shotId, psnrMinDb: await psnrMin(js.file, ws.file) });
+      const stats = psnrStats(js.file, ws.file);
+      psnrRows.push({ shot: shotId, psnrMinDb: stats.min, psnrAvgDb: stats.avg });
     }
     const probeOf = (segs) => segs.map((s) => ({
       key: s.key,

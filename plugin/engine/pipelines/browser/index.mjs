@@ -317,9 +317,12 @@ async function renderShotWebCodecs(browser, job, hostFile, { shot, out }, abort,
     const bitrate = parseBitrateOverride() ?? defaultBitrate(job.W, job.H, job.fps);
     const init = await page.evaluate(wcInitPage, { codecs: codecCandidates(), width: job.W, height: job.H, fps: job.fps, bitrate });
     job.log(`  ${shot.id} WebCodecs ${init.codec} @ ${(init.bitrate / 1e6).toFixed(2)}Mbps`);
+    // 裸 annexb 流没有容器时间戳，demuxer 按 -framerate 生成时会量化到自身 timebase，
+    // 1/fps 除不尽微秒（15/30fps 等）会累积漂移；帧序严格，按帧序号整体重建精确时间戳（同 concatVideo 思路）
     enc = openImagePipe([
       '-f', 'h264', '-framerate', String(job.fps), '-i', '-',
-      '-c', 'copy', '-movflags', '+faststart', '-f', 'mp4', part,
+      '-c', 'copy', '-bsf:v', `setts=pts=N/(TB*${job.fps}):dts=N/(TB*${job.fps}):duration=1/(TB*${job.fps})`,
+      '-movflags', '+faststart', '-f', 'mp4', part,
     ]);
     const validator = createChunkValidator(n);
     const keyint = keyframeInterval(job.fps);

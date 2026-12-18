@@ -19,13 +19,13 @@ const opts = { skip: ready ? false : 'browser 管线依赖未安装（运行 wka
 
 const SHOT = (body) => `wk.shot({ render(ctx, t, s) { ctx.fillStyle = '#F2EDE3'; ctx.fillRect(0, 0, s.W, s.H); ${body} } });\n`;
 
-function makeFilm(shots, extra = {}) {
+function makeFilm(shots, extra = {}, { fps = 10 } = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'wka-wc-it-'));
   initializeProduction(dir);
   fs.mkdirSync(path.join(dir, 'shots'));
   for (const [id, src] of Object.entries(shots)) fs.writeFileSync(path.join(dir, 'shots', `${id}.js`), src);
   const film = {
-    title: 'wc-it', style: 'ink-wash', size: [320, 180], fps: 10, seed: 1,
+    title: 'wc-it', style: 'ink-wash', size: [320, 180], fps, seed: 1,
     shots: Object.keys(shots).map((id) => ({ id, file: `shots/${id}.js`, duration: 1 })),
     ...extra,
   };
@@ -50,7 +50,7 @@ test('WKA_WEBCODECS=1 渲染全片：逐镜与成片时间轴检查通过，确�
   const dir = makeFilm({
     s01: SHOT("ctx.fillStyle='#D97757';ctx.fillRect((t/s.T)*s.W*0.8,40,30,30);"),
     s02: SHOT("ctx.fillStyle='#1D4ED8';ctx.beginPath();ctx.arc(s.W/2,s.H/2,20+t*30,0,Math.PI*2);ctx.fill();"),
-  });
+  }, {}, { fps: 30 });
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
 
   const r = wka({ WKA_WEBCODECS: '1' }, 'render', dir);
@@ -59,12 +59,12 @@ test('WKA_WEBCODECS=1 渲染全片：逐镜与成片时间轴检查通过，确�
   const segs = segmentFiles(dir);
   assert.equal(segs.length, 2, `应有 2 个镜头分段：${segs}`);
   for (const file of segs) {
-    const check = inspectVideo(file, { fps: 10, frames: 10 });
+    const check = inspectVideo(file, { fps: 30, frames: 30 });
     assert.equal(check.ok, true, `${path.basename(file)}：${check.errors.join('；')}`);
     assert.equal(hasX264Sei(file), false, 'WebCodecs 产物不应带 x264 参数 SEI（走了 JPEG 路径才会带）');
   }
   const video = path.join(dir, '.cache', '16x9', 'video.mp4');
-  const final = inspectVideo(video, { fps: 10, frames: 20 });
+  const final = inspectVideo(video, { fps: 30, frames: 60 });
   assert.equal(final.ok, true, `成片 concat 时间轴：${final.errors.join('；')}`);
   assert.match(r.stdout + r.stderr, /WebCodecs/, '日志应声明使用 WebCodecs 编码');
 });

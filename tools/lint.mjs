@@ -7,6 +7,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { BUILTIN_FIXTURE_STYLES } from '../tests/fixtures/performance.mjs';
 import { checkManifests } from './build-manifests.mjs';
+import { checkClientSupport } from './build-client-matrix.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PLUGIN = path.join(ROOT, 'plugin');
@@ -72,6 +73,7 @@ function frontmatter(file) {
 // 1. JSON 清单与发布版本同步；宿主清单必须由 canonical metadata 生成
 errors.push(...checkReleaseVersions(ROOT));
 errors.push(...checkManifests(ROOT).map((f) => `${f}: 不是最新，请运行 node tools/build-manifests.mjs`));
+errors.push(...checkClientSupport(ROOT).map((f) => `${f}: 不是最新，请运行 node tools/build-client-matrix.mjs`));
 
 // 2. 插槽
 const reg = getRegistry({ fresh: true });

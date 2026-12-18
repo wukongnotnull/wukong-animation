@@ -118,7 +118,7 @@ node install-agent.mjs status --agent cursor --scope project --project "<已存�
 
 ## 工具与作用域
 
-表中的 portable 路径均追加 /wukong-animation；不同客户端/版本可能需要启用技能。Antigravity App、CLI、IDE 的原生插件与技能目录见[官方技能文档](https://antigravity.google/docs/skills)和[插件文档](https://antigravity.google/docs/build-plugins)。其他工具的 minimumVersion 尚未确认数字下限，需使用支持 Agent Skills 的版本。下表是目录安装契约，实际发现、渲染和媒体打开结果见[验证记录](wukong-code-project/reports/2026-10-29-agent-installation-validation.md)，不能把该表当作全功能实测。
+表中的 portable 路径均追加 /wukong-animation；不同客户端/版本可能需要启用技能。Antigravity App、CLI、IDE 的原生插件与技能目录见[官方技能文档](https://antigravity.google/docs/skills)和[插件文档](https://antigravity.google/docs/build-plugins)。其他工具的 minimumVersion 尚未确认数字下限，需使用支持 Agent Skills 的版本。下表是目录安装契约，实际发现、渲染和媒体打开证据见[客户端支持矩阵](client-support.md)与[历史验证记录](wukong-code-project/reports/2026-10-29-agent-installation-validation.md)，不能把该表当作全功能实测。
 
 | ID | 工具族 | 项目目录 | 用户目录 | 状态 |
 | --- | --- | --- | --- | --- |

@@ -8,6 +8,10 @@ import { requireDep } from '../../core/deps.mjs';
 import { hasFfmpeg, openImagePipe } from '../../core/ffmpeg.mjs';
 import { ENGINE_VERSION } from '../../core/paths.mjs';
 import { aspectOf, orientationOf } from '../../core/variants.mjs';
+import {
+  webcodecsEnabled, parseBitrateOverride, defaultBitrate, keyframeInterval, codecCandidates,
+  createChunkValidator, wcInitPage, wcFramePage, wcFinishPage,
+} from './webcodecs.mjs';
 
 const RUNTIME_ORDER = ['wk.js', 'rng.js', 'easing.js', 'noise.js', 'timeline.js'];
 
@@ -199,6 +203,12 @@ function writeFrameProfile(file, profile) {
 export async function renderShots(job, todo, { onDone } = {}) {
   const { chromium } = requireDep('playwright');
   const hostFile = buildHost(job);
+  // WebCodecs 原型为严格模式：码率覆盖值先验掉，别等镜头渲到一半才报
+  const useWebCodecs = webcodecsEnabled();
+  if (useWebCodecs) {
+    parseBitrateOverride();
+    job.log('  WebCodecs 实验编码已启用（严格模式，不支持即失败，不回退 JPEG）');
+  }
   const browser = await chromium.launch({ args: LAUNCH_ARGS });
   const workers = Math.min(todo.length, renderWorkers(job));
   const queue = [...todo];
@@ -217,7 +227,8 @@ export async function renderShots(job, todo, { onDone } = {}) {
         while (queue.length && !abort.error) {
           const item = queue.shift();
           try {
-            await renderShot(browser, job, hostFile, item, abort, frameProfile);
+            if (useWebCodecs) await renderShotWebCodecs(browser, job, hostFile, item, abort, frameProfile);
+            else await renderShot(browser, job, hostFile, item, abort, frameProfile);
             onDone?.(item);
           } catch (e) {
             abort.error ??= e;
@@ -279,6 +290,101 @@ async function renderShot(browser, job, hostFile, { shot, out }, abort, framePro
         shotId: shot.id,
         frames: n,
         wallMs: Date.now() - t0,
+        frameBytes,
+        totals,
+      });
+    }
+    enc = null;
+    fs.renameSync(part, out);
+  } catch (e) {
+    await enc?.abort();
+    fs.rmSync(part, { force: true });
+    throw e;
+  } finally {
+    await page?.close().catch(() => {});
+  }
+}
+
+/** WebCodecs 原型路径（WKA_WEBCODECS=1 严格模式）：浏览器内 H.264 直编，裸 annexb 流 copy mux。骨架与 renderShot 一致。 */
+async function renderShotWebCodecs(browser, job, hostFile, { shot, out }, abort, frameProfile = null) {
+  const part = out + '.part';
+  let page = null;
+  let enc = null;
+  try {
+    let errors;
+    ({ page, errors } = await openShotPage(browser, job, hostFile, shot));
+    const n = shot.frames;
+    const bitrate = parseBitrateOverride() ?? defaultBitrate(job.W, job.H, job.fps);
+    const init = await page.evaluate(wcInitPage, { codecs: codecCandidates(), width: job.W, height: job.H, fps: job.fps, bitrate });
+    job.log(`  ${shot.id} WebCodecs ${init.codec} @ ${(init.bitrate / 1e6).toFixed(2)}Mbps`);
+    enc = openImagePipe([
+      '-f', 'h264', '-framerate', String(job.fps), '-i', '-',
+      '-c', 'copy', '-movflags', '+faststart', '-f', 'mp4', part,
+    ]);
+    const validator = createChunkValidator(n);
+    const keyint = keyframeInterval(job.fps);
+    const frameDuration = Math.round(1e6 / job.fps);
+    const t0 = Date.now();
+    const profileKeys = ['evaluateMs', 'renderMs', 'videoFrameMs', 'encodeSubmitMs', 'encodeWaitMs', 'drainMs', 'transportMs', 'ffmpegWriteMs', 'ffmpegEndMs', 'flushMs'];
+    const totals = Object.fromEntries(profileKeys.map((key) => [key, 0]));
+    const frameBytes = [];
+    let nextLog = 0.25;
+    const writeChunks = async (chunks) => {
+      let bytes = 0;
+      for (const chunk of chunks) {
+        await enc.write(Buffer.from(chunk.data));
+        bytes += chunk.data.byteLength;
+      }
+      return bytes;
+    };
+    for (let i = 0; i < n; i++) {
+      if (abort.error) throw new Error(`镜头 ${shot.id} 已中止（另一个镜头失败）`);
+      const evalStart = performance.now();
+      const res = await page.evaluate(wcFramePage, {
+        id: shot.id,
+        meta: { duration: shot.duration, start: shot.start, renderStart: shot.renderStart, wordFrames: shot.wordFrames },
+        t: i / job.fps,
+        frame: i,
+        keyFrame: i % keyint === 0,
+        timestamp: Math.round((i * 1e6) / job.fps),
+        duration: frameDuration,
+        maxQueue: 4,
+      });
+      const evaluateMs = performance.now() - evalStart;
+      if (errors.length) throw new Error(`镜头 ${shot.id} 第 ${i} 帧出错：${errors.join(' | ')}`);
+      validator.accept(res.chunks);
+      const writeStart = performance.now();
+      const bytes = await writeChunks(res.chunks);
+      if (frameProfile) {
+        totals.evaluateMs += evaluateMs;
+        for (const key of ['renderMs', 'videoFrameMs', 'encodeSubmitMs', 'encodeWaitMs', 'drainMs']) totals[key] += res[key];
+        totals.transportMs += Math.max(0, evaluateMs - res.renderMs - res.videoFrameMs - res.encodeSubmitMs - res.encodeWaitMs - res.drainMs);
+        totals.ffmpegWriteMs += performance.now() - writeStart;
+        frameBytes.push(bytes);
+      }
+      if ((i + 1) / n >= nextLog) {
+        job.log(`  ${shot.id} ${Math.round(((i + 1) / n) * 100)}%  (${i + 1}/${n} 帧, ${((Date.now() - t0) / 1000).toFixed(1)}s)`);
+        nextLog += 0.25;
+      }
+    }
+    const fin = await page.evaluate(wcFinishPage);
+    if (errors.length) throw new Error(`镜头 ${shot.id} 收尾出错：${errors.join(' | ')}`);
+    validator.accept(fin.chunks);
+    // 尾部批次没有帧序号：按 spec 归属到最后一帧
+    const tailBytes = await writeChunks(fin.chunks);
+    validator.finish();
+    const endStart = performance.now();
+    await enc.end();
+    if (frameProfile) {
+      totals.flushMs += fin.flushMs;
+      totals.ffmpegEndMs += performance.now() - endStart;
+      if (frameBytes.length) frameBytes[frameBytes.length - 1] += tailBytes;
+      frameProfile.shots.push({
+        shotId: shot.id,
+        frames: n,
+        wallMs: Date.now() - t0,
+        codec: init.codec,
+        bitrate: init.bitrate,
         frameBytes,
         totals,
       });

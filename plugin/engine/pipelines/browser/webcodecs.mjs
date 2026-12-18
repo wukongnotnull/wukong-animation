@@ -72,3 +72,103 @@ export function createChunkValidator(expectedFrames) {
     },
   };
 }
+
+// ———— 页面侧函数：经 page.evaluate 序列化注入，必须自包含（不能引用模块作用域）————
+
+/**
+ * 初始化：探测 codec、创建编码器。返回实际配置；不支持则抛错（严格模式）。
+ * 状态挂在 window.__wkWc：{ encoder, chunks, error }。
+ */
+export async function wcInitPage(args) {
+  if (typeof VideoEncoder === 'undefined') {
+    throw new Error('此浏览器环境没有 VideoEncoder（WebCodecs 不可用）。去掉 WKA_WEBCODECS 即回 JPEG 路径');
+  }
+  const attempts = [];
+  let config = null;
+  for (const codec of args.codecs) {
+    const candidate = {
+      codec,
+      width: args.width,
+      height: args.height,
+      framerate: args.fps,
+      bitrate: args.bitrate,
+      bitrateMode: 'variable',
+      latencyMode: 'quality',
+      avc: { format: 'annexb' },
+    };
+    let support;
+    try {
+      support = await VideoEncoder.isConfigSupported(candidate);
+    } catch (e) {
+      support = { supported: false, error: String(e && e.message || e) };
+    }
+    attempts.push(`${codec}: ${support.supported ? '支持' : `不支持${support.error ? `（${support.error}）` : ''}`}`);
+    if (!config && support.supported) config = candidate;
+  }
+  if (!config) {
+    throw new Error(`WebCodecs H.264 annexb 不可用：${attempts.join('；')}。去掉 WKA_WEBCODECS 即回 JPEG 路径`);
+  }
+  const state = { chunks: [], error: null, encoder: null };
+  state.encoder = new VideoEncoder({
+    output: (chunk) => {
+      const data = new Uint8Array(chunk.byteLength);
+      chunk.copyTo(data);
+      state.chunks.push({ timestamp: chunk.timestamp, type: chunk.type, data });
+    },
+    error: (e) => { state.error = String(e && e.message || e); },
+  });
+  state.encoder.configure(config);
+  window.__wkWc = state;
+  return { codec: config.codec, bitrate: config.bitrate, attempts };
+}
+
+/** 单帧：绘制 → VideoFrame → encode → close → 背压 → drain。返回本批 chunks 与分段耗时。 */
+export async function wcFramePage(args) {
+  const st = window.__wkWc;
+  if (!st || !st.encoder) throw new Error('WebCodecs 编码器未初始化');
+  if (st.error) throw new Error(`WebCodecs 编码器此前报错：${st.error}`);
+  const renderStart = performance.now();
+  wk._renderAt(args.id, args.meta, args.t, args.frame);
+  const videoFrameStart = performance.now();
+  const frame = new VideoFrame(wk.canvas, { timestamp: args.timestamp, duration: args.duration });
+  const encodeStart = performance.now();
+  st.encoder.encode(frame, { keyFrame: args.keyFrame });
+  frame.close();
+  const waitStart = performance.now();
+  const deadline = waitStart + 5000;
+  while (st.encoder.encodeQueueSize > args.maxQueue) {
+    if (st.error) throw new Error(`WebCodecs 编码器报错：${st.error}`);
+    if (performance.now() > deadline) throw new Error(`WebCodecs 编码队列 5 秒未排空（queueSize=${st.encoder.encodeQueueSize}），疑似死锁`);
+    await new Promise((resolve) => setTimeout(resolve, 4));
+  }
+  const drainStart = performance.now();
+  const chunks = st.chunks;
+  st.chunks = [];
+  const done = performance.now();
+  return {
+    chunks,
+    renderMs: videoFrameStart - renderStart,
+    videoFrameMs: encodeStart - videoFrameStart,
+    encodeSubmitMs: waitStart - encodeStart,
+    encodeWaitMs: drainStart - waitStart,
+    drainMs: done - drainStart,
+  };
+}
+
+/** 收尾：flush 取回尾部 chunks，校验编码器无错后关闭。 */
+export async function wcFinishPage() {
+  const st = window.__wkWc;
+  if (!st || !st.encoder) throw new Error('WebCodecs 编码器未初始化');
+  const flushStart = performance.now();
+  try {
+    await st.encoder.flush();
+  } catch (e) {
+    throw new Error(`WebCodecs flush 失败：${st.error || (e && e.message) || e}`);
+  }
+  if (st.error) throw new Error(`WebCodecs 编码器报错：${st.error}`);
+  const chunks = st.chunks;
+  st.chunks = [];
+  try { st.encoder.close(); } catch { /* 已关闭也算收尾成功 */ }
+  window.__wkWc = null;
+  return { chunks, flushMs: performance.now() - flushStart };
+}

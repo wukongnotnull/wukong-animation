@@ -8,6 +8,7 @@
 2. `tests/browser/` 下的工作台浏览器验证脚本没有统一自动入口，也未接入 CI。
 3. engine 依赖存在 critical/high 漏洞；CI 没有依赖审计步骤。
 4. smoke workflow 串行渲染全风格库，反馈时间随风格数线性增长。
+5. 部分核心纯函数缺少直接单元测试，后续重构只能靠集成测试间接保护。
 
 目标是让 Agent 不再读到过期事实，让工作台浏览器验证可重复运行，把 critical/high 漏洞清零并防止回归，同时缩短 smoke workflow 的墙钟时间。
 
@@ -42,6 +43,11 @@
 - 使用 npm `overrides` 将 Remotion 传递依赖里的 `semver` 固定到 7.8.6，消除上游 pin 住的已知 ReDoS 版本；不放宽直接依赖版本。
 - smoke workflow 增加 `npm --prefix plugin/engine audit --audit-level=high`，critical/high 漏洞会使 CI 失败；moderate/low 不阻断，由后续依赖维护继续处理。
 
+### 核心纯函数直接测试
+
+- 为 `render-profile`、`semver`、`spoken-text` 补 characterization tests，只固定当前明确语义，不改变实现。
+- 其他核心模块的直接测试不在本批强制补齐。
+
 ### smoke 分片
 
 - `tests/smoke/run.mjs` 支持 `--shard=<index>/<count>`；index 从 1 开始，按排序后的风格 id 以取模方式分配，count 必须为正整数且 index 不超过 count。
@@ -75,4 +81,5 @@
 3. `npm test`、`npm run lint` 通过。
 4. `npm --prefix plugin/engine audit --audit-level=high` 退出码为 0。
 5. `npm run smoke -- --shard=1/4 ink-wash` 或等价小范围命令通过；workflow YAML 能表达测试 lane、4 个 smoke shard 与独立 artifact 名。
-6. 本批不要求本地全量 140 风格 smoke 全部重跑；若浏览器升级导致单风格基准差异，如实记录。
+6. 新增核心纯函数测试通过。
+7. 本批不要求本地全量 140 风格 smoke 全部重跑；若浏览器升级导致单风格基准差异，如实记录。

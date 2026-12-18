@@ -61,7 +61,15 @@
 
 验证：audit、相关测试、lint。
 
-### 5. 收尾
+### 5. 核心纯函数直接测试
+
+1. 为 `render-profile`、`semver`、`spoken-text` 补 characterization tests。
+2. 运行新增测试。
+3. 提交。
+
+验证：`node --test tests/unit/render-profile.test.mjs tests/unit/semver.test.mjs tests/unit/spoken-text.test.mjs`。
+
+### 6. 收尾
 
 1. 复制或安装 worktree 依赖，运行 `npm test`、`npm run lint`、`npm run test:browser`。
 2. 查看 diff，确认没有无关改动。

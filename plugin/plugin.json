@@ -3,18 +3,31 @@
   "name": "wukong-animation",
   "version": "0.33.0",
   "description": "140 种代码动画风格库与本地制作流程，用代码逐帧渲染短片，不用视频生成模型。",
-  "author": { "name": "悟空非空也" },
+  "author": {
+    "name": "悟空非空也"
+  },
   "homepage": "https://github.com/wukongnotnull/wukong-animation",
   "repository": "https://github.com/wukongnotnull/wukong-animation",
   "license": "MIT",
-  "keywords": ["video", "animation", "canvas", "webgl", "creative-coding", "ink-wash", "minimal-presentation", "remotion"],
+  "keywords": [
+    "video",
+    "animation",
+    "canvas",
+    "webgl",
+    "three",
+    "d3",
+    "creative-coding",
+    "ink-wash",
+    "minimal-presentation",
+    "remotion"
+  ],
   "extensions": {
     "com.openai": {
       "onboardingSkill": "./skills/setup/SKILL.md",
       "interface": {
         "displayName": "wukong-animation · 代码动画",
         "shortDescription": "用代码在本机制作动画短片",
-        "longDescription": "从方案简报、剧本、配乐、分镜稿、局部分镜到小样、成片、画幅调整和剪映草稿的本地动画制作流程。支持水墨写意与极简演示风格，接入用户录音并在本地定位台词，成片附独立 SRT，剪映草稿带可编辑字幕轨。旧项目只读留档。各审片节点由用户确认，工作台负责预览与审阅。需要可访问本地终端和文件的桌面执行环境、Node.js 20+ 与 ffmpeg；制作依赖按需在本机准备。",
+        "longDescription": "从方案简报、剧本、配乐、分镜稿、局部分镜到小样、成片、画幅调整和剪映草稿的本地动画制作流程，提供 140 种代码动画风格。接入用户录音并在本地定位台词，成片附独立 SRT，剪映草稿带可编辑字幕轨。旧项目只读留档。各审片节点由用户确认，工作台负责预览与审阅。需要可访问本地终端和文件的桌面执行环境、Node.js 20+ 与 ffmpeg；制作依赖按需在本机准备。",
         "developerName": "悟空非空也",
         "category": "Creativity",
         "defaultPrompt": [

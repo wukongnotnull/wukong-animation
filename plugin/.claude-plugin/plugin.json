@@ -6,5 +6,16 @@
     "name": "悟空非空也"
   },
   "license": "MIT",
-  "keywords": ["video", "animation", "canvas", "webgl", "creative-coding", "ink-wash"]
+  "keywords": [
+    "video",
+    "animation",
+    "canvas",
+    "webgl",
+    "three",
+    "d3",
+    "creative-coding",
+    "ink-wash",
+    "minimal-presentation",
+    "remotion"
+  ]
 }

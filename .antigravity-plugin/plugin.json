@@ -3,7 +3,7 @@
   "name": "wukong-animation",
   "displayName": "wukong-animation · 代码动画",
   "version": "0.33.0",
-  "description": "用代码逐帧制作动画短片，提供水墨写意与极简演示风格、本地渲染引擎和分阶段审阅流程。",
+  "description": "140 种代码动画风格库与本地制作流程，用代码逐帧渲染短片，不用视频生成模型。",
   "skills": [
     "antigravity/skills/director",
     "plugin/skills/film",
@@ -25,5 +25,16 @@
   "homepage": "https://github.com/wukongnotnull/wukong-animation",
   "repository": "https://github.com/wukongnotnull/wukong-animation",
   "license": "MIT",
-  "keywords": ["animation", "creative-coding", "video", "ink-wash", "remotion"]
+  "keywords": [
+    "video",
+    "animation",
+    "canvas",
+    "webgl",
+    "three",
+    "d3",
+    "creative-coding",
+    "ink-wash",
+    "minimal-presentation",
+    "remotion"
+  ]
 }

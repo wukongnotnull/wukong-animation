@@ -1,7 +1,7 @@
 {
   "name": "wukong-animation",
   "interface": {
-    "displayName": "wukong-animation · 代码七十二变"
+    "displayName": "wukong-animation · 代码动画"
   },
   "plugins": [
     {

@@ -39,8 +39,8 @@
 
 ### 依赖升级与审计
 
-- `playwright` 升级到 1.66.1；`remotion`、`@remotion/bundler`、`@remotion/renderer` 升级到 4.0.550，继续使用精确版本。
-- 使用 npm `overrides` 将 Remotion 传递依赖里的 `semver` 固定到 7.8.6，消除上游 pin 住的已知 ReDoS 版本；不放宽直接依赖版本。
+- `playwright` 升级到 1.66.0；`remotion`、`@remotion/bundler`、`@remotion/renderer` 升级到 4.0.549，继续使用精确版本。避开发布不足一周的最新补丁，降低供应链风险。
+- 使用 npm `overrides` 将 Remotion 传递依赖里的 `semver` 固定到 7.8.6、`terser` 固定到 5.51.4，消除上游 pin 住或锁文件滞留的已知漏洞版本；不放宽直接依赖版本。
 - smoke workflow 增加 `npm --prefix plugin/engine audit --audit-level=high`，critical/high 漏洞会使 CI 失败；moderate/low 不阻断，由后续依赖维护继续处理。
 
 ### 核心纯函数直接测试

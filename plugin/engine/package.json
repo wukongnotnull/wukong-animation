@@ -11,14 +11,18 @@
     "node": ">=20"
   },
   "dependencies": {
-    "playwright": "1.64.1",
-    "remotion": "4.0.539",
-    "@remotion/bundler": "4.0.539",
-    "@remotion/renderer": "4.0.539",
+    "playwright": "1.66.0",
+    "remotion": "4.0.549",
+    "@remotion/bundler": "4.0.549",
+    "@remotion/renderer": "4.0.549",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "d3": "7.9.2",
     "three": "0.187.0"
   },
-  "optionalDependencies": {}
+  "optionalDependencies": {},
+  "overrides": {
+    "semver": "7.8.6",
+    "terser": "5.51.4"
+  }
 }

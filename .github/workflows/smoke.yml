@@ -16,7 +16,19 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: 依赖漏洞审计（high/critical 失败）
+        run: npm --prefix plugin/engine audit --audit-level=high
+
   validate:
+    needs: audit
     runs-on: ubuntu-latest
     timeout-minutes: 25
     strategy:
@@ -100,9 +112,6 @@ jobs:
         with:
           path: ~/apt-archives
           key: apt-${{ runner.os }}-deps-${{ steps.apt.outputs.hash }}
-      - name: 依赖漏洞审计（high/critical 失败）
-        if: matrix.lane == 'test'
-        run: npm --prefix plugin/engine audit --audit-level=high
       - name: 单元与集成测试
         if: matrix.lane == 'test'
         timeout-minutes: 10

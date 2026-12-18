@@ -141,7 +141,7 @@ codex plugin add wukong-animation@wukong-animation
 3. 「用 wukong-animation 拍一支水墨短片」检查环境、识别在制项目，随后按导演流程等待各节点确认。
 4. 无选择卡片工具时退回文字；异步卡片的默认值或等待超时不能当签批。文件链接能在当前宿主打开。
 
-维护时同步 `plugin/plugin.json`、`plugin/.codex-plugin/plugin.json`、`plugin/.claude-plugin/plugin.json` 与 Claude marketplace 的版本；同步两个 OpenAI 清单的展示字段及 onboarding 路径。运行 `node --test tests/integration/desktop-plugin.test.mjs` 检查安装契约与复制后的路径独立性，再运行 `npm test` 和 `npm run lint`。真实桌面 UI 的技能发现、设置入口与音视频预览需要按上面步骤单独验收。
+维护插件清单时只改 `distribution/plugin-meta.json` 与 `tools/build-manifests.mjs`，再运行 `node tools/build-manifests.mjs` 重新生成 `plugin/plugin.json`、各宿主子清单和 marketplace 文件；不要手改生成结果。版本号仍需先获明确允许，批准后也只改 canonical metadata 并重新生成。运行 `node --test tests/integration/desktop-plugin.test.mjs` 检查安装契约与复制后的路径独立性，再运行 `npm test` 和 `npm run lint`。真实桌面 UI 的技能发现、设置入口与音视频预览需要按上面步骤单独验收。
 
 官方格式参考：[插件打包与本地 marketplace](https://developers.openai.com/plugins/build/plugins)。
 

@@ -5,7 +5,8 @@
 ```
 wukong-animation/                          # GitHub 仓库
 ├── .agents/plugins/marketplace.json # Codex / ChatGPT 桌面来源，指向 ./plugin
-├── .claude-plugin/marketplace.json   # Claude Code 来源，指向 ./plugin
+├── .claude-plugin/marketplace.json   # Claude Code 来源，指向 ./plugin；由 canonical metadata 生成
+├── distribution/plugin-meta.json    # 插件身份、描述与宿主差异的唯一事实源
 ├── plugin/                        # ★ 只有这里分发给用户
 │   ├── plugin.json                # Agent Plugins 1.0：身份、展示、setup onboarding
 │   ├── .codex-plugin/plugin.json   # Codex 兼容清单

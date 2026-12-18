@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "name": "wukong-animation",
+  "version": "0.33.0",
+  "author": { "name": "悟空非空也" },
+  "homepage": "https://github.com/wukongnotnull/wukong-animation",
+  "repository": "https://github.com/wukongnotnull/wukong-animation",
+  "license": "MIT",
+  "displayName": "wukong-animation · 代码动画",
+  "developerName": "悟空非空也",
+  "category": "Creativity",
+  "marketplaceDescription": "代码动画：用代码拍短片的风格库",
+  "description": "{styleCount} 种代码动画风格库与本地制作流程，用代码逐帧渲染短片，不用视频生成模型。",
+  "claudeDescription": "{styleCount} 种动画风格，Claude 用代码逐帧渲染短片，不用视频模型。",
+  "claudeMarketplaceDescription": "{styleCount} 种动画风格，每种一个 skill；Claude 写代码逐帧渲染短片，不用视频模型。",
+  "shortDescription": "用代码在本机制作动画短片",
+  "longDescription": "从方案简报、剧本、配乐、分镜稿、局部分镜到小样、成片、画幅调整和剪映草稿的本地动画制作流程，提供 {styleCount} 种代码动画风格。接入用户录音并在本地定位台词，成片附独立 SRT，剪映草稿带可编辑字幕轨。旧项目只读留档。各审片节点由用户确认，工作台负责预览与审阅。需要可访问本地终端和文件的桌面执行环境、Node.js 20+ 与 ffmpeg；制作依赖按需在本机准备。",
+  "onboardingSkill": "./skills/setup/SKILL.md",
+  "defaultPrompt": [
+    "用 wukong-animation 检查并配置本地动画制作环境",
+    "用 wukong-animation 拍一支关于秋天离别的水墨短片，20 秒",
+    "用 wukong-animation 推荐适合产品发布的动画风格"
+  ],
+  "keywords": ["video", "animation", "canvas", "webgl", "three", "d3", "creative-coding", "ink-wash", "minimal-presentation", "remotion"],
+  "antigravity": {
+    "schema": "https://antigravity.google/schemas/v1/plugin.json",
+    "skills": [
+      "antigravity/skills/director",
+      "plugin/skills/film",
+      "plugin/skills/ink-wash",
+      "plugin/skills/minimal-presentation",
+      "plugin/skills/new-style",
+      "plugin/skills/setup",
+      "plugin/skills/styles"
+    ],
+    "suggestedPrompts": [
+      "用 wukong-animation 检查本地动画制作环境",
+      "用 wukong-animation 推荐适合故事的动画风格",
+      "用 wukong-animation 开始制作一支动画短片"
+    ]
+  }
+}

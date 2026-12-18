@@ -6,6 +6,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { BUILTIN_FIXTURE_STYLES } from '../tests/fixtures/performance.mjs';
+import { checkManifests } from './build-manifests.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PLUGIN = path.join(ROOT, 'plugin');
@@ -68,8 +69,9 @@ function frontmatter(file) {
   return o;
 }
 
-// 1. JSON 清单与发布版本同步
+// 1. JSON 清单与发布版本同步；宿主清单必须由 canonical metadata 生成
 errors.push(...checkReleaseVersions(ROOT));
+errors.push(...checkManifests(ROOT).map((f) => `${f}: 不是最新，请运行 node tools/build-manifests.mjs`));
 
 // 2. 插槽
 const reg = getRegistry({ fresh: true });

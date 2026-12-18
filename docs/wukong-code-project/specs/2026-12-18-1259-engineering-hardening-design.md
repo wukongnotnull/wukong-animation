@@ -47,7 +47,7 @@
 - `tests/smoke/run.mjs` 支持 `--shard=<index>/<count>`；index 从 1 开始，按排序后的风格 id 以取模方式分配，count 必须为正整数且 index 不超过 count。
 - 未传 `--shard` 时保持现有全量行为；显式风格 id 参数仍可再缩小范围。
 - workflow 使用 4 个 shard 并行跑冒烟；基准更新 artifact 名称带 shard 编号，避免并行任务互相覆盖。
-- 单元与集成测试仍在单独步骤运行，不复制到每个 shard；浏览器测试也只在独立测试 job 中运行一次。
+- 单元与集成测试仍在单独步骤运行，不复制到每个 shard；浏览器测试只在测试 lane 中运行一次。
 
 ## 约束、兼容性与非目标
 
@@ -74,5 +74,5 @@
 2. `npm run test:browser` 本地实际通过，输出搜索、全屏与预览宽度三项验证。
 3. `npm test`、`npm run lint` 通过。
 4. `npm --prefix plugin/engine audit --audit-level=high` 退出码为 0。
-5. `npm run smoke -- --shard=1/4 ink-wash` 或等价小范围命令通过；workflow YAML 能表达 4 shard 与独立 artifact 名。
+5. `npm run smoke -- --shard=1/4 ink-wash` 或等价小范围命令通过；workflow YAML 能表达测试 lane、4 个 smoke shard 与独立 artifact 名。
 6. 本批不要求本地全量 140 风格 smoke 全部重跑；若浏览器升级导致单风格基准差异，如实记录。

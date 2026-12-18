@@ -14,11 +14,24 @@ on:
 concurrency:
   group: smoke-${{ github.ref }}
   cancel-in-progress: true
+
 jobs:
-  smoke:
+  validate:
     runs-on: ubuntu-latest
-    # 单元测试之外，完整风格库还需要逐片渲染两遍并比较基准。
-    timeout-minutes: 40
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lane: test
+          - lane: smoke
+            shard: 1
+          - lane: smoke
+            shard: 2
+          - lane: smoke
+            shard: 3
+          - lane: smoke
+            shard: 4
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -87,15 +100,24 @@ jobs:
         with:
           path: ~/apt-archives
           key: apt-${{ runner.os }}-deps-${{ steps.apt.outputs.hash }}
+      - name: 依赖漏洞审计（high/critical 失败）
+        if: matrix.lane == 'test'
+        run: npm --prefix plugin/engine audit --audit-level=high
       - name: 单元与集成测试
+        if: matrix.lane == 'test'
         timeout-minutes: 10
         run: npm test
-      - name: 冒烟测试（确定性 + 基准图比对）
-        timeout-minutes: 20
-        run: npm run smoke -- ${{ inputs.update && '--update' || '' }}
+      - name: 工作台浏览器测试
+        if: matrix.lane == 'test'
+        timeout-minutes: 8
+        run: npm run test:browser
+      - name: 冒烟测试（确定性 + 基准图比对，shard ${{ matrix.shard }}/4）
+        if: matrix.lane == 'smoke'
+        timeout-minutes: 15
+        run: npm run smoke -- --shard=${{ matrix.shard }}/4 ${{ inputs.update && '--update' || '' }}
       - name: 上传 linux 基准图
-        if: ${{ inputs.update }}
+        if: ${{ inputs.update && matrix.lane == 'smoke' }}
         uses: actions/upload-artifact@v4
         with:
-          name: smoke-baseline-linux
+          name: smoke-baseline-linux-shard-${{ matrix.shard }}
           path: tests/smoke/baseline/linux/

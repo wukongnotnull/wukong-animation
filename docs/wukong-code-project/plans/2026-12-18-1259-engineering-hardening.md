@@ -45,7 +45,7 @@
 1. 新增 shard 纯函数或测试可导入模块，先写非法参数和确定性分配测试，确认失败。
 2. 修改 `tests/smoke/run.mjs` 支持 `--shard=<index>/<count>`。
 3. 小范围实际运行一个命中风格的 shard。
-4. 修改 workflow matrix 与 artifact 名。
+4. 修改 workflow matrix、测试 lane 与 artifact 名。
 5. 提交。
 
 验证：`node --test tests/unit/smoke-shard.test.mjs`、`npm run smoke -- --shard=1/4 ink-wash`（或实际命中 ink-wash 的 shard）。

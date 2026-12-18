@@ -204,3 +204,29 @@ test('正常页面的 chunk 流单调且一帧一 chunk（真实编码器端到�
     assert.doesNotThrow(() => validator.finish());
   });
 });
+
+test('WKA_FRAME_PROFILE 在 WebCodecs 路径输出编码分段键，JPEG 路径结构不变', opts, (t) => {
+  const wcDir = makeFilm({ s01: SHOT("ctx.fillStyle='#D97757';ctx.fillRect((t/s.T)*s.W*0.8,40,30,30);") });
+  const jpegDir = makeFilm({ s01: SHOT("ctx.fillStyle='#D97757';ctx.fillRect((t/s.T)*s.W*0.8,40,30,30);") });
+  t.after(() => { for (const d of [wcDir, jpegDir]) fs.rmSync(d, { recursive: true, force: true }); });
+
+  const wcProfile = path.join(wcDir, 'frame-profile.json');
+  const r1 = wka({ WKA_WEBCODECS: '1', WKA_FRAME_PROFILE: wcProfile, WKA_WORKERS: '1' }, 'render', wcDir, '--proxy');
+  assert.equal(r1.status, 0, r1.stderr);
+  const wc = JSON.parse(fs.readFileSync(wcProfile, 'utf8'));
+  assert.equal(wc.shots.length, 1);
+  const wcTotals = wc.shots[0].totals;
+  for (const key of ['renderMs', 'videoFrameMs', 'encodeSubmitMs', 'encodeWaitMs', 'drainMs', 'transportMs', 'ffmpegWriteMs', 'ffmpegEndMs', 'flushMs']) {
+    assert.ok(Number.isFinite(wcTotals[key]), `WebCodecs profile 缺 ${key}`);
+  }
+  assert.ok(wcTotals.videoFrameMs + wcTotals.encodeSubmitMs >= 0);
+  assert.ok(wc.shots[0].codec?.startsWith('avc1.'), 'profile 应记录实际 codec');
+  assert.equal(wc.shots[0].frameBytes.length, wc.shots[0].frames, 'frameBytes 按帧序号归属');
+
+  const jpegProfile = path.join(jpegDir, 'frame-profile.json');
+  const r2 = wka({ WKA_FRAME_PROFILE: jpegProfile, WKA_WORKERS: '1' }, 'render', jpegDir, '--proxy');
+  assert.equal(r2.status, 0, r2.stderr);
+  const jpeg = JSON.parse(fs.readFileSync(jpegProfile, 'utf8'));
+  const jpegKeys = Object.keys(jpeg.shots[0].totals).sort();
+  assert.deepEqual(jpegKeys, ['decodeMs', 'evaluateMs', 'ffmpegEndMs', 'ffmpegWriteMs', 'grabMs', 'renderMs', 'transportMs'], 'JPEG 路径 profile 键结构不得变化');
+});

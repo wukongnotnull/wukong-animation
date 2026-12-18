@@ -103,10 +103,13 @@ export async function concatVideo(segments, { fps, list, out }) {
     '-bsf:v', `setts=pts=round(PTS*${grid})/(${grid}):dts=(N-${delay})/(${grid}):duration=1/(${grid})`, out]);
 }
 
-/** 仅引擎生成混音的半帧量化尾隙：编码时补静音，不改原文件或掩盖更大的音频短缺。 */
+/** 仅引擎生成混音的量化安全尾隙：编码时补静音，不改原文件或掩盖更大的音频短缺。 */
 export function generatedMixPadding(audio, duration, fps) {
   if (!/[\\/]\.cache[\\/]mix\.wav$/.test(audio)) return [];
   const gap=duration-probeDuration(audio);
-  if(gap<=0 || gap>0.5/fps+1/48000) return [];
-  return ['-af',`apad=pad_dur=${gap+1/48000}`];
+  if(gap>0.5/fps+1/48000) return [];
+  // 等长边界对 -shortest 不稳：至少多一个 AAC frame，让复制视频成为限制流。
+  const pad=gap+1025/48000;
+  if(pad<=0) return [];
+  return ['-af',`apad=pad_dur=${pad}`];
 }

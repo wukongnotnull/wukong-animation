@@ -107,7 +107,8 @@ jobs:
           echo "hash=$(ls ~/apt-archives/*.deb | xargs -n1 basename | sort | sha256sum | cut -c1-16)" >> "$GITHUB_OUTPUT"
       # 包有变化（首次运行、Ubuntu 更新了版本）才另存一份新缓存
       - name: 保存 apt 安装包缓存
-        if: steps.apt-restore.outputs.cache-matched-key != format('apt-{0}-deps-{1}', runner.os, steps.apt.outputs.hash)
+        # 多个 matrix lane 并行时只由测试 lane 保存，避免同时写同一个 cache key
+        if: matrix.lane == 'test' && steps.apt-restore.outputs.cache-matched-key != format('apt-{0}-deps-{1}', runner.os, steps.apt.outputs.hash)
         uses: actions/cache/save@v4
         with:
           path: ~/apt-archives

@@ -18,6 +18,7 @@
 - `tests/unit/smoke-shard.test.mjs` 或等价测试：覆盖 shard 参数解析与分配。
 - `.github/workflows/smoke.yml`：增加浏览器测试、依赖审计和 4 路 smoke matrix。
 - `plugin/engine/package.json`、`plugin/engine/package-lock.json`：升级 playwright/Remotion 并固定 semver override。
+- `tests/integration/remotion.test.mjs`：修正验证中暴露的负载敏感并发超时与诊断信息。
 
 ## 任务
 
@@ -74,3 +75,4 @@
 1. 复制或安装 worktree 依赖，运行 `npm test`、`npm run lint`、`npm run test:browser`。
 2. 查看 diff，确认没有无关改动。
 3. 在 #190 评论实施范围、验证结果和剩余后续项。
+4. 若收尾验证暴露与产品语义无关的既有测试不稳定，先确认根因并最小修正测试，再重跑完整验证。

@@ -49,9 +49,10 @@ export function projectCommands({ pos, opt, log, aspectOpt }) {
     log(`✓ 已创建 ${path.relative(process.cwd(), brief) || brief}`);
   }
 
-  function cmdNew(what, id, { name, category = 'custom', order = 101, dest = USER_STYLES_DIR }) {
+  function cmdNew(what, id, { name, category = 'custom', order = null, dest = USER_STYLES_DIR }) {
     if (what !== 'style') fail('wka new 只支持 style（工具包、管线、导出器要在插件仓库里实现）');
     if (!id || !NAME_RE.test(id) || !name || name === true) fail('用法：wka new style <id> --name 名称 [--category 分类] [--order N] [--dest 目录]（id 只用小写字母、数字和连字符）');
+    if (order == null) order = Math.max(0, ...[...getStyles().styles.values()].map((s) => Number(s.order) || 0)) + 1;
     if (!/^\d+$/.test(String(order)) || Number(order) < 1 || Number(order) > 999) fail(`--order 要是 1–999 的整数，收到 "${order}"`);
     const dir = path.resolve(dest, id);
     if (fs.existsSync(dir)) fail(`${dir} 已存在`);
@@ -88,7 +89,7 @@ export function projectCommands({ pos, opt, log, aspectOpt }) {
       return cmdBrief(pos[0], { dir: opt('dir', '.') });
     },
     'new': async () => {
-      return cmdNew(pos[0], pos[1], { name: opt('name'), category: opt('category', 'custom'), order: opt('order', 101), dest: opt('dest', USER_STYLES_DIR) });
+      return cmdNew(pos[0], pos[1], { name: opt('name'), category: opt('category', 'custom'), order: opt('order'), dest: opt('dest', USER_STYLES_DIR) });
     },
     'init': async () => {
       return cmdInit(pos[0], { style: opt('style'), dir: opt('dir', '.'), aspect: opt('aspect', '16:9') });

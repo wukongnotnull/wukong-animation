@@ -20,7 +20,11 @@ const run = (script, home, ...args) =>
   });
 const styleJson = (dir) => JSON.parse(fs.readFileSync(path.join(dir, 'style.json'), 'utf8'));
 
-test('默认生成到用户风格目录，占位符全部替换，category 为 custom、order 为 101', () => {
+test('默认生成到用户风格目录，占位符全部替换，category 为 custom、order 排在已登记风格之后', () => {
+  const maxOrder = Math.max(...fs.readdirSync(path.join(ROOT, 'plugin/skills')).map((id) => {
+    const file = path.join(ROOT, 'plugin/skills', id, 'style.json');
+    return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')).order : 0;
+  }));
   const home = tmp();
   const r = run(WKA, home, 'new', 'style', 'paper-cut', '--name', '剪纸');
   assert.equal(r.status, 0, r.stderr);
@@ -33,7 +37,7 @@ test('默认生成到用户风格目录，占位符全部替换，category 为 c
   assert.equal(json.id, 'paper-cut');
   assert.equal(json.name, '剪纸');
   assert.equal(json.category, 'custom');
-  assert.equal(json.order, 101);
+  assert.equal(json.order, maxOrder + 1);
   assert.match(fs.readFileSync(path.join(dir, 'scripts/style.js'), 'utf8'), /paperCut/);
 });
 

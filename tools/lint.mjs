@@ -96,7 +96,7 @@ for (const d of fs.readdirSync(skillsDir, { withFileTypes: true }).filter((x) =>
     if (fm.name !== d.name) errors.push(`${rel(skill)}: name "${fm.name}" 应与目录名 "${d.name}" 一致`);
     if (!fm.description) errors.push(`${rel(skill)}: 缺少 description`);
     else if (fm.description.length > 1024) errors.push(`${rel(skill)}: description 超过 1024 字符`);
-    else if (fm.description.length > 200) warns.push(`${rel(skill)}: description ${fm.description.length} 字符，72 个风格常驻上下文，建议 ≤ 200`);
+    else if (fm.description.length > 200) warns.push(`${rel(skill)}: description ${fm.description.length} 字符，风格常驻上下文，建议 ≤ 200`);
   }
 }
 

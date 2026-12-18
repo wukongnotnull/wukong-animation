@@ -213,7 +213,7 @@
 | 无头浏览器（Headless Chromium） | 没有界面的浏览器，引擎用它逐帧打开镜头页面、截图出画 | browser 管线；setup 时下载到 `~/.wukong-animation/deps/` |
 | 按需下载 / 本机缓存（Local Cache） | 字体、录音音效、浏览器依赖都在用到时才下载到用户目录，插件升级不用重下 | `~/.wukong-animation/` 下的 `cache/fonts`、`cache/sfx`、`deps/`；字体可用 `WKA_FONT_MIRROR` 指定镜像 |
 | 风格 skill（Style Skill） | 〔本项目用语〕每种风格是一个独立 skill，只管「画成什么样、用什么技术画」；制作流程只在 director 里 | `plugin/skills/<id>/` |
-| 72 变 / 第 N 变 | 〔本项目用语〕项目把 72 种风格比作「七十二变」，每种风格是一变 | 水墨是第 1 变，极简演示是第 70 变，自定义风格从第 73 变起 |
+| 七十二变 / 第 N 变 | 〔本项目用语〕最初规划表借用「七十二变」的说法；现在「第 N 变」只是风格编号惯例，当前总数以 catalog.json 为准 | 水墨是第 1 变，极简演示是第 70 变；自定义风格默认排在当前已登记风格之后 |
 | 风格库（catalog.json） | 〔本项目用语〕全部风格的自动生成索引，美术定调时从这里挑 | 第 2 道；`wka list styles` |
 | available / planned / experimental | 〔本项目用语〕风格或插槽的状态：可以直接开拍、还没搭建（规划中）、实验性 | `catalog.json` 的 `status`；planned 不能出现在方案卡片里 |
 | 自定义风格（Custom Style） | 〔本项目用语〕用户自己新建、存在用户目录里的风格，升级插件不会覆盖 | `wka new style`；`~/.wukong-animation/styles/`；列表里标 `[用户]` |

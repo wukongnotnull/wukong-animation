@@ -1,5 +1,5 @@
 ---
-description: 列出 wukong-animation 的动画风格（72 变）与可用状态
+description: 列出 wukong-animation 的动画风格与可用状态
 argument-hint: "[关键词，可留空]"
 ---
 

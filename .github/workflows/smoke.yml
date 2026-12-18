@@ -121,6 +121,10 @@ jobs:
         if: matrix.lane == 'test'
         timeout-minutes: 8
         run: npm run test:browser
+      - name: 准备 shard 基准输出
+        if: ${{ inputs.update && matrix.lane == 'smoke' }}
+        # update 模式会重写本 shard 的每张基准；先移走仓库自带基准，artifact 里就只保留这个 shard 的产物
+        run: mv tests/smoke/baseline/linux tests/smoke/baseline/linux-existing
       - name: 冒烟测试（确定性 + 基准图比对，shard ${{ matrix.shard }}/4）
         if: matrix.lane == 'smoke'
         timeout-minutes: 15

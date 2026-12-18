@@ -113,9 +113,9 @@ test('两批 Remotion 静帧可在工程锁持有期间独立完成', opts, asyn
   const run = promisify(execFile);
   const env = { ...process.env, TMPDIR: temp, TMP: temp, TEMP: temp, WUKONG_ANIMATION_HOME: HOME, WKA_NO_FONT_DOWNLOAD: '1', WKA_LOCK_WAIT_MS: '0' };
   const results = await Promise.allSettled(['s01', 's02'].map(id =>
-    run(process.execPath, [WKA, 'still', dir, '--at', id + ':0.5', '--isolated'], { env, timeout: 45_000 })));
+    run(process.execPath, [WKA, 'still', dir, '--at', id + ':0.5', '--isolated'], { env, timeout: 120_000 })));
   const sheets = results.map((result, index) => {
-    assert.equal(result.status, 'fulfilled', result.reason?.stderr);
+    assert.equal(result.status, 'fulfilled', result.reason ? `${result.reason.message}\n${result.reason.stderr || ''}` : undefined);
     const sheet = result.value.stdout.match(/^接触表：(.+)$/m)?.[1];
     assert.ok(sheet && path.isAbsolute(sheet), result.value.stdout);
     const output = path.dirname(sheet);

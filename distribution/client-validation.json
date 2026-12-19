@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-18",
+  "updatedAt": "2026-12-19",
   "steps": [
     "discovery",
     "environment",
@@ -72,7 +72,7 @@
       "tier": 1,
       "steps": {
         "discovery": {
-          "status": "verified",
+          "status": "stale",
           "evidence": "claude-2026-12-18-native"
         },
         "environment": {
@@ -95,7 +95,7 @@
       "tier": 1,
       "steps": {
         "discovery": {
-          "status": "verified",
+          "status": "stale",
           "evidence": "codex-2026-12-18-native"
         },
         "environment": {
@@ -133,7 +133,7 @@
           "status": "untested"
         }
       },
-      "notes": "0.15.0 证据只代表旧版本；当前 0.33.0 需要重新验证。"
+      "notes": "0.15.0 证据只代表旧版本；当前 0.34.0 需要重新验证。"
     },
     {
       "surfaceId": "devin-native",
@@ -143,7 +143,7 @@
       "tier": 1,
       "steps": {
         "discovery": {
-          "status": "verified",
+          "status": "stale",
           "evidence": "devin-2026-12-18-native"
         },
         "environment": {

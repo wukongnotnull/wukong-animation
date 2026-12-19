@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
   "name": "wukong-animation",
-  "version": "0.33.0",
-  "author": { "name": "悟空非空也" },
+  "version": "0.34.0",
+  "author": {
+    "name": "悟空非空也"
+  },
   "homepage": "https://github.com/wukongnotnull/wukong-animation",
   "repository": "https://github.com/wukongnotnull/wukong-animation",
   "license": "MIT",
@@ -21,7 +23,18 @@
     "用 wukong-animation 拍一支关于秋天离别的水墨短片，20 秒",
     "用 wukong-animation 推荐适合产品发布的动画风格"
   ],
-  "keywords": ["video", "animation", "canvas", "webgl", "three", "d3", "creative-coding", "ink-wash", "minimal-presentation", "remotion"],
+  "keywords": [
+    "video",
+    "animation",
+    "canvas",
+    "webgl",
+    "three",
+    "d3",
+    "creative-coding",
+    "ink-wash",
+    "minimal-presentation",
+    "remotion"
+  ],
   "antigravity": {
     "schema": "https://antigravity.google/schemas/v1/plugin.json",
     "skills": [

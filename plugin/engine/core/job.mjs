@@ -148,11 +148,11 @@ export async function render(filmDir, { proxy = false, only = null, selected = n
   for (const r of job.fonts.report) log(`  字体 ${r}`);
 
   const cache = new ShotCache(ctx.filmDir, ctx.variant.cacheDir, { log });
-  // browser 管线的 WebCodecs 原型（WKA_WEBCODECS=1）与 JPEG 路径产物分缓存域：
-  // 严格模式下开启 env 的渲染不得吃到 x264 分段，反之亦然；码率覆盖值也进域
-  const wcCacheDomain = job.pipeline.name === 'browser' && process.env.WKA_WEBCODECS === '1'
-    ? `-wc${process.env.WKA_WEBCODECS_BITRATE ? `-${process.env.WKA_WEBCODECS_BITRATE}` : ''}`
-    : '';
+  // WebCodecs 与 JPEG 产物分缓存域（issue #200）：域由 resolveWebCodecsMode 的解析结果决定，
+  // 与运行时探针/回退无关——keyOf 在浏览器探针之前就要用；两路径产物都是合法 mp4，
+  // 域分离只为质量/字节一致性（spec 论证）。码率覆盖值继续进域。
+  const { resolveWebCodecsMode } = await import('../pipelines/browser/webcodecs.mjs');
+  const wcCacheDomain = resolveWebCodecsMode(process.env, { proxy, pipelineName: job.pipeline.name }).cacheDomain;
   const keyOf = (s) => `${s.id}${proxy ? '-proxy' : ''}${wcCacheDomain}`;
   const todo = [];
   const segments = [];

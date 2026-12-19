@@ -359,3 +359,33 @@ test('strict 模式编码中途失败（钩子模拟）不回退直接报错', o
   assert.notEqual(r.status, 0, 'strict 中途失败不应回退');
   assert.equal(segmentFiles(dir).length, 0, '不应产出分段');
 });
+
+test('生产缓存域：auto+proxy（WebCodecs）与 =0（JPEG）互不命中，同模式重复渲染全命中', opts, (t) => {
+  const dir = makeFilm({ s01: SHOT("ctx.fillStyle='#D97757';ctx.fillRect(20,20,30,30);") }, {}, { fps: 10 });
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+
+  const wc1 = wka({}, 'render', dir, '--proxy');
+  assert.equal(wc1.status, 0, wc1.stderr);
+  assert.doesNotMatch(wc1.stdout, /缓存命中/, '首次渲染无缓存');
+
+  // 同模式重复：全命中
+  const wc2 = wka({}, 'render', dir, '--proxy');
+  assert.equal(wc2.status, 0, wc2.stderr);
+  assert.match(wc2.stdout, /s01 缓存命中/, 'WebCodecs 重复渲染应命中自己的缓存');
+
+  // 切到 =0（JPEG）：不得吃 WebCodecs 产物的缓存。目录里同时存在两个域的分段，按域选文件
+  const jpeg1 = wka({ WKA_WEBCODECS: '0' }, 'render', dir, '--proxy');
+  assert.equal(jpeg1.status, 0, jpeg1.stderr);
+  assert.doesNotMatch(jpeg1.stdout, /缓存命中/, 'JPEG 路径不应吃 WebCodecs 缓存');
+  const jpegSeg = segmentFiles(dir).find((f) => !path.basename(f).includes('-wc-'));
+  assert.ok(jpegSeg, `应有 JPEG 域分段：${segmentFiles(dir)}`);
+  assert.equal(hasX264Sei(jpegSeg), true);
+
+  // 再切回 auto：仍命中最初的 WebCodecs 缓存（域隔离是双向的）
+  const wc3 = wka({}, 'render', dir, '--proxy');
+  assert.equal(wc3.status, 0, wc3.stderr);
+  assert.match(wc3.stdout, /s01 缓存命中/, '切回 WebCodecs 应命中最初的缓存');
+  const wcSeg = segmentFiles(dir).find((f) => path.basename(f).includes('-wc-'));
+  assert.ok(wcSeg, '应有 WebCodecs 域分段');
+  assert.equal(hasX264Sei(wcSeg), false);
+});

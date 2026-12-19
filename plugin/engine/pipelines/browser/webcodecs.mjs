@@ -7,6 +7,27 @@ export function webcodecsEnabled(env = process.env) {
   return env.WKA_WEBCODECS === '1';
 }
 
+/**
+ * 生产接入的启用语义解析（issue #200）：四态 env × proxy 分流。
+ * auto（未设置）只在 proxy=true 启用——preview --native（daily+非 proxy）是质量验收用途，留 JPEG；
+ * =0 全关；=1 全开 lenient（失败回退 JPEG）；=strict 全开严格（失败即报错，CI/排障用）。
+ * 非 browser 管线一律不启用。返回 cacheDomain 供 keyOf 分域——按解析结果而非运行时探针，
+ * 因为缓存查找发生在浏览器探针之前，且两路径产物都是合法 mp4（spec 论证）。
+ */
+export function resolveWebCodecsMode(env = process.env, { proxy = false, pipelineName = 'browser' } = {}) {
+  const off = { enabled: false, strict: false, cacheDomain: '' };
+  if (pipelineName !== 'browser') return off;
+  const raw = env.WKA_WEBCODECS;
+  if (raw !== undefined && !['0', '1', 'strict'].includes(raw)) {
+    throw new Error(`WKA_WEBCODECS 只能是 0（关闭）、1（强制开启）或 strict（严格模式），实际为 ${JSON.stringify(raw)}`);
+  }
+  const enabled = raw === '1' || raw === 'strict' || (raw === undefined && proxy);
+  if (!enabled) return off;
+  const strict = raw === 'strict';
+  const bitrate = env.WKA_WEBCODECS_BITRATE;
+  return { enabled, strict, cacheDomain: `-wc${bitrate ? `-${bitrate}` : ''}` };
+}
+
 /** WKA_WEBCODECS_BITRATE 覆盖码率（bps）；缺省 null，非法值报错。 */
 export function parseBitrateOverride(env = process.env) {
   const raw = env.WKA_WEBCODECS_BITRATE;
@@ -74,6 +95,25 @@ export function createChunkValidator(expectedFrames) {
 }
 
 // ———— 页面侧函数：经 page.evaluate 序列化注入，必须自包含（不能引用模块作用域）————
+
+/**
+ * codec 支持探针：对 Node 侧构造好的候选配置逐个 isConfigSupported，返回首个支持的 codec 或 null。
+ * 配置由 Node 侧 encoderConfig 构造后传入，保证探针与实际编码配置是同一份。
+ * 生产接入（issue #200）在 renderShots 启动浏览器后探一次，决定整次渲染走哪条路。
+ */
+export async function probeCodecSupportPage(configs) {
+  if (typeof VideoEncoder === 'undefined') return null;
+  for (const cfg of configs) {
+    try {
+      const support = await VideoEncoder.isConfigSupported(cfg);
+      if (support.supported) return { codec: cfg.codec };
+    } catch {
+      // 配置非法/不识别的 codec 视为不支持，试下一个候选
+    }
+  }
+  return null;
+}
+
 
 /**
  * 初始化：探测 codec、创建编码器。返回实际配置；不支持则抛错（严格模式）。

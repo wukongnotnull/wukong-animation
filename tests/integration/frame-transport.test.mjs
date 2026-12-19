@@ -49,7 +49,7 @@ test('browser 管线默认关闭帧测量，开启后写出分解指标', opts, 
   });
   const run = ({ home, dir }, env) => spawnSync(process.execPath, [WKA, 'render', dir, '--proxy'], {
     encoding: 'utf8',
-    env: { ...process.env, WUKONG_ANIMATION_HOME: home, WKA_NO_FONT_DOWNLOAD: '1', WKA_WORKERS: '1', ...env },
+    env: { ...process.env, WUKONG_ANIMATION_HOME: home, WKA_NO_FONT_DOWNLOAD: '1', WKA_WORKERS: '1', WKA_WEBCODECS: '0', ...env },
   });
 
   const profile = path.join(measured.dir, 'frame-profile.json');

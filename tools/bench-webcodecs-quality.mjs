@@ -107,7 +107,7 @@ async function calibrateOne(styleId, film, makeDir, { proxy, ladder, cropsDir })
     const pristineRoot = fs.mkdtempSync(path.join(os.tmpdir(), `wka-pristine-${styleId}-`));
     dirs.push(pristineRoot);
     const refProfile = path.join(refDir, 'profile.json');
-    const ref = await runRender(refDir, { proxy, webcodecs: false, profilePath: refProfile, extraEnv: { WKA_CAPTURE_PNG_DIR: pristineRoot } });
+    const ref = await runRender(refDir, { proxy, webcodecs: false, profilePath: refProfile, extraEnv: { WKA_CAPTURE_PNG_DIR: pristineRoot, WKA_WEBCODECS: '0' } });
     if (ref.exitCode !== 0) throw new Error(`${styleId} JPEG 参考渲染失败：${ref.stderr.slice(-400)}`);
     const refSegs = manifestSegments(refDir);
     const reference = {

@@ -46,14 +46,14 @@ function segmentFiles(dir) {
 /** x264 默认在码流里写编码参数 SEI；Chromium 的编码器不写。 */
 const hasX264Sei = (file) => fs.readFileSync(file).includes('x264 - core');
 
-test('WKA_WEBCODECS=1 渲染全片：逐镜与成片时间轴检查通过，确为 WebCodecs 产物', opts, (t) => {
+test('WKA_WEBCODECS=strict 渲染全片：逐镜与成片时间轴检查通过，确为 WebCodecs 产物', opts, (t) => {
   const dir = makeFilm({
     s01: SHOT("ctx.fillStyle='#D97757';ctx.fillRect((t/s.T)*s.W*0.8,40,30,30);"),
     s02: SHOT("ctx.fillStyle='#1D4ED8';ctx.beginPath();ctx.arc(s.W/2,s.H/2,20+t*30,0,Math.PI*2);ctx.fill();"),
   }, {}, { fps: 30 });
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
 
-  const r = wka({ WKA_WEBCODECS: '1' }, 'render', dir);
+  const r = wka({ WKA_WEBCODECS: 'strict' }, 'render', dir);
   assert.equal(r.status, 0, r.stderr);
   // wka render 内部已对每镜 assertVideo、对成片 concat 结果 assertVideo；这里独立复查一遍
   const segs = segmentFiles(dir);
@@ -103,8 +103,11 @@ test('渲染中途失败：无 .part 残留、无 ffmpeg 遗留，修复后重�
   const leftovers = fs.existsSync(segDir) ? fs.readdirSync(segDir) : [];
   assert.equal(leftovers.filter((f) => f.endsWith('.part')).length, 0, `leftover: ${leftovers}`);
   assert.equal(leftovers.filter((f) => f.startsWith('s02-')).length, 0, '失败镜头不应留下分段');
-  const ps = spawnSync('pgrep', ['-f', `ffmpeg.*${dir}`], { encoding: 'utf8' });
-  assert.equal(ps.stdout.trim(), '', '不应有 ffmpeg 还在为这个片子运行');
+  if (process.platform !== 'win32') {
+    // pgrep 在 Windows 不存在；进程清理由 close/kill 逻辑保证，win32 下靠 .part 检查覆盖
+    const ps = spawnSync('pgrep', ['-f', `ffmpeg.*${dir}`], { encoding: 'utf8' });
+    assert.equal(ps.stdout.trim(), '', '不应有 ffmpeg 还在为这个片子运行');
+  }
 
   // 修复镜头后重跑：s01 命中缓存，s02 重渲，全片成功
   fs.writeFileSync(path.join(dir, 'shots/s02.js'), SHOT("ctx.fillStyle='#1D4ED8';ctx.fillRect(5,5,10,10);"));
@@ -224,7 +227,7 @@ test('WKA_FRAME_PROFILE 在 WebCodecs 路径输出编码分段键，JPEG 路径�
   assert.equal(wc.shots[0].frameBytes.length, wc.shots[0].frames, 'frameBytes 按帧序号归属');
 
   const jpegProfile = path.join(jpegDir, 'frame-profile.json');
-  const r2 = wka({ WKA_FRAME_PROFILE: jpegProfile, WKA_WORKERS: '1' }, 'render', jpegDir, '--proxy');
+  const r2 = wka({ WKA_WEBCODECS: '0', WKA_FRAME_PROFILE: jpegProfile, WKA_WORKERS: '1' }, 'render', jpegDir, '--proxy');
   assert.equal(r2.status, 0, r2.stderr);
   const jpeg = JSON.parse(fs.readFileSync(jpegProfile, 'utf8'));
   const jpegKeys = Object.keys(jpeg.shots[0].totals).sort();
@@ -259,4 +262,133 @@ test('WKA_WEBCODECS_BITRATE 覆盖值进入缓存域：不同码率不互相吃�
   const again = wka({ WKA_WEBCODECS: '1', WKA_WEBCODECS_BITRATE: '2000000' }, 'render', dir);
   assert.equal(again.status, 0, again.stderr);
   assert.match(again.stdout, /s01\S* 缓存命中/);
+});
+
+// ———— 生产接入语义（issue #200）：proxy 默认启用 lenient，native 不变 ————
+
+test('生产语义：proxy 无 env 默认走 WebCodecs（无 x264 SEI），日志声明编码器', opts, (t) => {
+  const dir = makeFilm({
+    s01: SHOT("ctx.fillStyle='#D97757';ctx.fillRect((t/s.T)*s.W*0.8,40,30,30);"),
+    s02: SHOT("ctx.fillStyle='#1D4ED8';ctx.beginPath();ctx.arc(s.W/2,s.H/2,20+t*30,0,Math.PI*2);ctx.fill();"),
+  }, {}, { fps: 10 });
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+
+  const r = wka({}, 'render', dir, '--proxy');
+  assert.equal(r.status, 0, r.stderr);
+  const segs = segmentFiles(dir);
+  assert.equal(segs.length, 2);
+  for (const file of segs) {
+    assert.equal(hasX264Sei(file), false, 'proxy 默认应走 WebCodecs（产物无 x264 SEI）');
+    const check = inspectVideo(file, { fps: 10, frames: 10 });
+    assert.equal(check.ok, true, `${path.basename(file)}：${check.errors.join('；')}`);
+  }
+  assert.match(r.stdout + r.stderr, /WebCodecs/, '日志应声明 WebCodecs');
+});
+
+test('生产语义：native 无 env 仍走 JPEG（有 x264 SEI，零回归）', opts, (t) => {
+  const dir = makeFilm({ s01: SHOT("ctx.fillStyle='#D97757';ctx.fillRect(20,20,30,30);") });
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const r = wka({}, 'render', dir);
+  assert.equal(r.status, 0, r.stderr);
+  const segs = segmentFiles(dir);
+  assert.equal(segs.length, 1);
+  assert.equal(hasX264Sei(segs[0]), true, 'native 默认应保持 JPEG→x264');
+});
+
+test('生产语义：WKA_WEBCODECS=0 时 proxy 也走 JPEG', opts, (t) => {
+  const dir = makeFilm({ s01: SHOT("ctx.fillStyle='#D97757';ctx.fillRect(20,20,30,30);") });
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const r = wka({ WKA_WEBCODECS: '0' }, 'render', dir, '--proxy');
+  assert.equal(r.status, 0, r.stderr);
+  const segs = segmentFiles(dir);
+  assert.equal(segs.length, 1);
+  assert.equal(hasX264Sei(segs[0]), true, '=0 应强制 JPEG');
+  assert.doesNotMatch(r.stdout + r.stderr, /WebCodecs 实验编码|WebCodecs avc/, '日志不应出现编码器初始化');
+});
+
+test('生产语义：preview --native 组合（daily+非 proxy）不走 WebCodecs', opts, (t) => {
+  // preview --native 是质量验收用途，标定结论要求它留在 JPEG（spec 论证）
+  const dir = makeFilm({ s01: SHOT("ctx.fillStyle='#D97757';ctx.fillRect(20,20,30,30);") });
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const r = wka({}, 'preview', dir, '--native');
+  assert.equal(r.status, 0, r.stderr);
+  const segs = segmentFiles(dir);
+  if (segs.length) assert.equal(hasX264Sei(segs[0]), true, 'preview --native 应保持 JPEG');
+});
+
+// ———— lenient 回退路径（issue #200）：测试钩子仅在集成测试使用 ————
+
+test('lenient 回退：探针失败（钩子模拟）时 proxy 渲染成功走 JPEG，日志说明回退', opts, (t) => {
+  const dir = makeFilm({ s01: SHOT("ctx.fillStyle='#D97757';ctx.fillRect(20,20,30,30);") });
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const r = wka({ WKA_WEBCODECS_TEST_PROBE_FAIL: '1' }, 'render', dir, '--proxy');
+  assert.equal(r.status, 0, r.stderr);
+  const segs = segmentFiles(dir);
+  assert.equal(segs.length, 1);
+  assert.equal(hasX264Sei(segs[0]), true, '探针失败应回退 JPEG（产物有 x264 SEI）');
+  assert.match(r.stdout + r.stderr, /WebCodecs 不可用.*JPEG/, '日志应说明回退');
+});
+
+test('strict 模式探针失败（钩子模拟）直接报错并提示回退用法', opts, (t) => {
+  const dir = makeFilm({ s01: SHOT("ctx.fillStyle='#D97757';ctx.fillRect(20,20,30,30);") });
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const r = wka({ WKA_WEBCODECS: 'strict', WKA_WEBCODECS_TEST_PROBE_FAIL: '1' }, 'render', dir, '--proxy');
+  assert.notEqual(r.status, 0, 'strict 探针失败应报错');
+  assert.match(r.stderr, /WKA_WEBCODECS=1|移除该环境变量/, '错误信息应提示如何回退');
+  assert.equal(segmentFiles(dir).length, 0, '不应产出分段');
+});
+
+test('lenient 回退：编码中途失败（钩子模拟）该镜头重试走 JPEG，产物合法且日志说明', opts, (t) => {
+  const dir = makeFilm({
+    s01: SHOT("ctx.fillStyle='#D97757';ctx.fillRect((t/s.T)*s.W*0.8,40,30,30);"),
+  }, {}, { fps: 10 });
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const r = wka({ WKA_WEBCODECS_TEST_FAIL_AFTER: '3' }, 'render', dir, '--proxy');
+  assert.equal(r.status, 0, `中途失败应回退成功：${r.stderr}`);
+  const segs = segmentFiles(dir);
+  assert.equal(segs.length, 1);
+  assert.equal(hasX264Sei(segs[0]), true, '重试走 JPEG，产物应有 x264 SEI');
+  const check = inspectVideo(segs[0], { fps: 10, frames: 10 });
+  assert.equal(check.ok, true, `产物时间轴：${check.errors.join('；')}`);
+  assert.match(r.stdout + r.stderr, /WebCodecs.*失败.*JPEG|改用 JPEG/, '日志应说明中途回退');
+  const segDir = path.join(dir, '.cache', '16x9', 'segments');
+  assert.equal(fs.readdirSync(segDir).filter((f) => f.endsWith('.part')).length, 0, '不应有 .part 残留');
+});
+
+test('strict 模式编码中途失败（钩子模拟）不回退直接报错', opts, (t) => {
+  const dir = makeFilm({ s01: SHOT("ctx.fillStyle='#D97757';ctx.fillRect(20,20,30,30);") }, {}, { fps: 10 });
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const r = wka({ WKA_WEBCODECS: 'strict', WKA_WEBCODECS_TEST_FAIL_AFTER: '3' }, 'render', dir, '--proxy');
+  assert.notEqual(r.status, 0, 'strict 中途失败不应回退');
+  assert.equal(segmentFiles(dir).length, 0, '不应产出分段');
+});
+
+test('生产缓存域：auto+proxy（WebCodecs）与 =0（JPEG）互不命中，同模式重复渲染全命中', opts, (t) => {
+  const dir = makeFilm({ s01: SHOT("ctx.fillStyle='#D97757';ctx.fillRect(20,20,30,30);") }, {}, { fps: 10 });
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+
+  const wc1 = wka({}, 'render', dir, '--proxy');
+  assert.equal(wc1.status, 0, wc1.stderr);
+  assert.doesNotMatch(wc1.stdout, /缓存命中/, '首次渲染无缓存');
+
+  // 同模式重复：全命中
+  const wc2 = wka({}, 'render', dir, '--proxy');
+  assert.equal(wc2.status, 0, wc2.stderr);
+  assert.match(wc2.stdout, /s01 缓存命中/, 'WebCodecs 重复渲染应命中自己的缓存');
+
+  // 切到 =0（JPEG）：不得吃 WebCodecs 产物的缓存。目录里同时存在两个域的分段，按域选文件
+  const jpeg1 = wka({ WKA_WEBCODECS: '0' }, 'render', dir, '--proxy');
+  assert.equal(jpeg1.status, 0, jpeg1.stderr);
+  assert.doesNotMatch(jpeg1.stdout, /缓存命中/, 'JPEG 路径不应吃 WebCodecs 缓存');
+  const jpegSeg = segmentFiles(dir).find((f) => !path.basename(f).includes('-wc-'));
+  assert.ok(jpegSeg, `应有 JPEG 域分段：${segmentFiles(dir)}`);
+  assert.equal(hasX264Sei(jpegSeg), true);
+
+  // 再切回 auto：仍命中最初的 WebCodecs 缓存（域隔离是双向的）
+  const wc3 = wka({}, 'render', dir, '--proxy');
+  assert.equal(wc3.status, 0, wc3.stderr);
+  assert.match(wc3.stdout, /s01 缓存命中/, '切回 WebCodecs 应命中最初的缓存');
+  const wcSeg = segmentFiles(dir).find((f) => path.basename(f).includes('-wc-'));
+  assert.ok(wcSeg, '应有 WebCodecs 域分段');
+  assert.equal(hasX264Sei(wcSeg), false);
 });

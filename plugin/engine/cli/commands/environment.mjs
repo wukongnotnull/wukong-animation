@@ -42,6 +42,18 @@ export function environmentCommands({ pos, opt, log, aspectOpt }) {
       log(`  ${r.ok ? '✓' : '✗'} ${p.name.padEnd(10)} ${r.ok ? p.status : '缺少 ' + r.missing.join('、')}`);
       if (!r.ok) bad++;
     }
+    // WebCodecs 预览加速可用性：纯信息行——不可用只是预览回退 JPEG，不算问题（issue #200）
+    try {
+      const bp = reg.pipelines.get('browser');
+      if (bp && bp.status !== 'planned') {
+        const mod = await loadModule(bp);
+        if ((await mod.check()).ok && typeof mod.probeWebCodecsAvailability === 'function') {
+          const codec = await mod.probeWebCodecsAvailability();
+          log(`  ${codec ? '✓' : '·'} ${'WebCodecs'.padEnd(10)} ${codec ? `预览加速可用（${codec}）` : '不可用，预览将使用 JPEG 编码（x264）'}`);
+        }
+      }
+    } catch { /* 信息性探测失败不影响 check 结果 */ }
+
     log('\n工具包');
     for (const k of reg.kits.values()) log(`  ${k.status === 'planned' ? '·' : '✓'} ${k.name.padEnd(10)} ${k.version.padEnd(7)} ${k.status}`);
     log('\n导出器');

@@ -1,0 +1,525 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-18T10:13:23.799Z",
+  "environment": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "node": "v25.8.1",
+    "cpus": 10,
+    "cpuModel": "Apple M1 Pro",
+    "memoryGb": 17,
+    "ffmpeg": "ffmpeg version 8.0.1 Copyright (c) 2000-2025 the FFmpeg developers",
+    "playwright": "1.66.0",
+    "userAgentNote": "headless Chromium（Playwright）"
+  },
+  "workloads": [
+    {
+      "name": "synthetic-proxy",
+      "proxy": true,
+      "jpeg": {
+        "wallMs": 2708.655208,
+        "peakRssKb": 232768,
+        "cpuSec": 0.9,
+        "frameProfile": {
+          "frames": 30,
+          "wallMs": 401,
+          "totals": {
+            "evaluateMs": 250.0941660000003,
+            "renderMs": 30.600000619888306,
+            "grabMs": 163.5999994277954,
+            "transportMs": 55.8941659523166,
+            "decodeMs": 1.1754160000002685,
+            "ffmpegWriteMs": 3.8682909999995445,
+            "ffmpegEndMs": 145.39758400000005
+          },
+          "perFrameMs": {
+            "evaluateMs": 8.33647220000001,
+            "renderMs": 1.0200000206629436,
+            "grabMs": 5.453333314259847,
+            "transportMs": 1.86313886507722,
+            "decodeMs": 0.03918053333334228,
+            "ffmpegWriteMs": 0.12894303333331816,
+            "ffmpegEndMs": 4.846586133333335
+          },
+          "shares": {
+            "renderMs": 0.11993515607887932,
+            "grabMs": 0.6412219303395829,
+            "transportMs": 0.2190743588754327,
+            "decodeMs": 0.004606983613131665,
+            "ffmpegWriteMs": 0.015161571092973494
+          },
+          "averageFrameBytes": 74690.63333333333
+        },
+        "segments": [
+          {
+            "key": "s01-proxy",
+            "bytes": 417922,
+            "width": 960,
+            "height": 540,
+            "pix_fmt": "yuvj420p",
+            "color_range": "pc",
+            "color_space": "bt470bg",
+            "bit_rate": "1664868",
+            "side_data_list": [
+              {}
+            ]
+          }
+        ]
+      },
+      "webcodecs": {
+        "wallMs": 1665.166875,
+        "peakRssKb": 161680,
+        "cpuSec": 0.66,
+        "frameProfile": {
+          "frames": 30,
+          "wallMs": 161,
+          "totals": {
+            "evaluateMs": 152.16966800000023,
+            "renderMs": 15.999999761581421,
+            "videoFrameMs": 89.5,
+            "encodeSubmitMs": 0.40000057220458984,
+            "encodeWaitMs": 4.599999904632568,
+            "drainMs": 0,
+            "transportMs": 41.66966776158165,
+            "ffmpegWriteMs": 1.0882920000001377,
+            "ffmpegEndMs": 2.9133749999999736,
+            "flushMs": 2.5
+          },
+          "averageChunkBytes": 8773.866666666667
+        },
+        "codec": "avc1.640034",
+        "bitrate": 1010880,
+        "segments": [
+          {
+            "key": "s01-proxy-wc",
+            "bytes": 264187,
+            "width": 960,
+            "height": 540,
+            "pix_fmt": "yuvj420p",
+            "color_range": "pc",
+            "color_space": "bt709",
+            "color_transfer": "iec61966-2-1",
+            "bit_rate": "1052864"
+          }
+        ]
+      },
+      "psnr": [
+        {
+          "shot": "s01",
+          "psnrMinDb": 37.1,
+          "psnrAvgDb": 37.376333333333335
+        }
+      ]
+    },
+    {
+      "name": "synthetic-native",
+      "proxy": false,
+      "jpeg": {
+        "wallMs": 3680.736749999999,
+        "peakRssKb": 741584,
+        "cpuSec": 3.9899999999999998,
+        "frameProfile": {
+          "frames": 60,
+          "wallMs": 1759,
+          "totals": {
+            "evaluateMs": 1422.1758800000002,
+            "renderMs": 25.600000143051147,
+            "grabMs": 1152.900000333786,
+            "transportMs": 243.67587952316308,
+            "decodeMs": 4.3687960000000885,
+            "ffmpegWriteMs": 67.8693710000008,
+            "ffmpegEndMs": 263.4087919999997
+          },
+          "perFrameMs": {
+            "evaluateMs": 23.702931333333336,
+            "renderMs": 0.42666666905085243,
+            "grabMs": 19.215000005563102,
+            "transportMs": 4.061264658719384,
+            "decodeMs": 0.07281326666666814,
+            "ffmpegWriteMs": 1.1311561833333466,
+            "ffmpegEndMs": 4.390146533333328
+          },
+          "shares": {
+            "renderMs": 0.017130460058537664,
+            "grabMs": 0.7714729412830427,
+            "transportMs": 0.1630578085185537,
+            "decodeMs": 0.0029234173813946257,
+            "ffmpegWriteMs": 0.045415372758471365
+          },
+          "averageFrameBytes": 308994.7166666667
+        },
+        "segments": [
+          {
+            "key": "s01",
+            "bytes": 2141455,
+            "width": 1920,
+            "height": 1080,
+            "pix_fmt": "yuvj420p",
+            "color_range": "pc",
+            "color_space": "bt470bg",
+            "bit_rate": "8557456",
+            "side_data_list": [
+              {}
+            ]
+          }
+        ]
+      },
+      "webcodecs": {
+        "wallMs": 2688.514542000001,
+        "peakRssKb": 186320,
+        "cpuSec": 1.05,
+        "frameProfile": {
+          "frames": 60,
+          "wallMs": 679,
+          "totals": {
+            "evaluateMs": 666.1989610000007,
+            "renderMs": 26.299999237060547,
+            "videoFrameMs": 528.8000011444092,
+            "encodeSubmitMs": 1.4000000953674316,
+            "encodeWaitMs": 0.09999990463256836,
+            "drainMs": 0.09999990463256836,
+            "transportMs": 109.49896071389844,
+            "ffmpegWriteMs": 2.7375429999992775,
+            "ffmpegEndMs": 2.877292000000125,
+            "flushMs": 5.5
+          },
+          "averageChunkBytes": 34196.6
+        },
+        "codec": "avc1.640034",
+        "bitrate": 8087040,
+        "segments": [
+          {
+            "key": "s01-wc",
+            "bytes": 2052903,
+            "width": 1920,
+            "height": 1080,
+            "pix_fmt": "yuvj420p",
+            "color_range": "pc",
+            "color_space": "bt709",
+            "color_transfer": "iec61966-2-1",
+            "bit_rate": "8207184"
+          }
+        ]
+      },
+      "psnr": [
+        {
+          "shot": "s01",
+          "psnrMinDb": 42.35,
+          "psnrAvgDb": 42.79283333333331
+        }
+      ]
+    },
+    {
+      "name": "ink-proxy",
+      "proxy": true,
+      "jpeg": {
+        "wallMs": 4695.041707999999,
+        "peakRssKb": 243376,
+        "cpuSec": 1.12,
+        "frameProfile": {
+          "frames": 180,
+          "wallMs": 2784,
+          "totals": {
+            "evaluateMs": 2483.6709120000023,
+            "renderMs": 713.0000004768372,
+            "grabMs": 1468.3999993801117,
+            "transportMs": 302.27091214305347,
+            "decodeMs": 4.65554099999747,
+            "ffmpegWriteMs": 6.551254000002473,
+            "ffmpegEndMs": 286.705459
+          },
+          "perFrameMs": {
+            "evaluateMs": 13.798171733333346,
+            "renderMs": 3.9611111137602064,
+            "grabMs": 8.157777774333955,
+            "transportMs": 1.679282845239186,
+            "decodeMs": 0.02586411666665261,
+            "ffmpegWriteMs": 0.0363958555555693,
+            "ffmpegEndMs": 1.5928081055555556
+          },
+          "shares": {
+            "renderMs": 0.2857855511219398,
+            "grabMs": 0.5885659225941812,
+            "transportMs": 0.12115660470850212,
+            "decodeMs": 0.0018660397609611033,
+            "ffmpegWriteMs": 0.0026258818144157103
+          },
+          "averageFrameBytes": 57718.84444444445
+        },
+        "segments": [
+          {
+            "key": "s01-proxy",
+            "bytes": 125276,
+            "width": 960,
+            "height": 540,
+            "pix_fmt": "yuvj420p",
+            "color_range": "pc",
+            "color_space": "bt470bg",
+            "bit_rate": "246438",
+            "side_data_list": [
+              {}
+            ]
+          },
+          {
+            "key": "s02-proxy",
+            "bytes": 129986,
+            "width": 960,
+            "height": 540,
+            "pix_fmt": "yuvj420p",
+            "color_range": "pc",
+            "color_space": "bt470bg",
+            "bit_rate": "255922",
+            "side_data_list": [
+              {}
+            ]
+          },
+          {
+            "key": "s03-proxy",
+            "bytes": 98753,
+            "width": 960,
+            "height": 540,
+            "pix_fmt": "yuvj420p",
+            "color_range": "pc",
+            "color_space": "bt470bg",
+            "bit_rate": "193440",
+            "side_data_list": [
+              {}
+            ]
+          }
+        ]
+      },
+      "webcodecs": {
+        "wallMs": 4311.1680000000015,
+        "peakRssKb": 173504,
+        "cpuSec": 1.1400000000000001,
+        "frameProfile": {
+          "frames": 180,
+          "wallMs": 1946,
+          "totals": {
+            "evaluateMs": 1922.541165000001,
+            "renderMs": 685.2000005245209,
+            "videoFrameMs": 974.4000015258789,
+            "encodeSubmitMs": 3.200000524520874,
+            "encodeWaitMs": 0.19999980926513672,
+            "drainMs": 0.2999997138977051,
+            "transportMs": 259.2411629019176,
+            "ffmpegWriteMs": 6.236199999997893,
+            "ffmpegEndMs": 6.531375999999682,
+            "flushMs": 5.000000238418579
+          },
+          "averageChunkBytes": 7654.05
+        },
+        "codec": "avc1.640034",
+        "bitrate": 1010880,
+        "segments": [
+          {
+            "key": "s01-proxy-wc",
+            "bytes": 467194,
+            "width": 960,
+            "height": 540,
+            "pix_fmt": "yuvj420p",
+            "color_range": "pc",
+            "color_space": "bt709",
+            "color_transfer": "iec61966-2-1",
+            "bit_rate": "932198"
+          },
+          {
+            "key": "s02-proxy-wc",
+            "bytes": 516511,
+            "width": 960,
+            "height": 540,
+            "pix_fmt": "yuvj420p",
+            "color_range": "pc",
+            "color_space": "bt709",
+            "color_transfer": "iec61966-2-1",
+            "bit_rate": "1030832"
+          },
+          {
+            "key": "s03-proxy-wc",
+            "bytes": 397309,
+            "width": 960,
+            "height": 540,
+            "pix_fmt": "yuvj420p",
+            "color_range": "pc",
+            "color_space": "bt709",
+            "color_transfer": "iec61966-2-1",
+            "bit_rate": "792428"
+          }
+        ]
+      },
+      "psnr": [
+        {
+          "shot": "s01",
+          "psnrMinDb": 39.57,
+          "psnrAvgDb": 39.89950000000001
+        },
+        {
+          "shot": "s02",
+          "psnrMinDb": 39.19,
+          "psnrAvgDb": 39.55816666666668
+        },
+        {
+          "shot": "s03",
+          "psnrMinDb": 39.61,
+          "psnrAvgDb": 39.92133333333334
+        }
+      ]
+    },
+    {
+      "name": "ink-native",
+      "proxy": false,
+      "jpeg": {
+        "wallMs": 14986.342290999997,
+        "peakRssKb": 1378336,
+        "cpuSec": 9.59,
+        "frameProfile": {
+          "frames": 360,
+          "wallMs": 17019,
+          "totals": {
+            "evaluateMs": 15725.81062399998,
+            "renderMs": 2097.5999977588654,
+            "grabMs": 11151.399999380112,
+            "transportMs": 2476.8106268610027,
+            "decodeMs": 37.99978400000134,
+            "ffmpegWriteMs": 351.482461000012,
+            "ffmpegEndMs": 899.4692930000001
+          },
+          "perFrameMs": {
+            "evaluateMs": 43.68280728888883,
+            "renderMs": 5.826666660441292,
+            "grabMs": 30.976111109389198,
+            "transportMs": 6.880029519058341,
+            "decodeMs": 0.10555495555555928,
+            "ffmpegWriteMs": 0.9763401694444778,
+            "ffmpegEndMs": 2.498525813888889
+          },
+          "shares": {
+            "renderMs": 0.13016207740126712,
+            "grabMs": 0.6919762544825593,
+            "transportMs": 0.15369318119098488,
+            "decodeMs": 0.00235799524767553,
+            "ffmpegWriteMs": 0.02181049167751319
+          },
+          "averageFrameBytes": 623282.5194444444
+        },
+        "segments": [
+          {
+            "key": "s02",
+            "bytes": 1713500,
+            "width": 1920,
+            "height": 1080,
+            "pix_fmt": "yuvj420p",
+            "color_range": "pc",
+            "color_space": "bt470bg",
+            "bit_rate": "3421442",
+            "side_data_list": [
+              {}
+            ]
+          },
+          {
+            "key": "s01",
+            "bytes": 1791342,
+            "width": 1920,
+            "height": 1080,
+            "pix_fmt": "yuvj420p",
+            "color_range": "pc",
+            "color_space": "bt470bg",
+            "bit_rate": "3577094",
+            "side_data_list": [
+              {}
+            ]
+          },
+          {
+            "key": "s03",
+            "bytes": 1220011,
+            "width": 1920,
+            "height": 1080,
+            "pix_fmt": "yuvj420p",
+            "color_range": "pc",
+            "color_space": "bt470bg",
+            "bit_rate": "2434448",
+            "side_data_list": [
+              {}
+            ]
+          }
+        ]
+      },
+      "webcodecs": {
+        "wallMs": 10281.349166,
+        "peakRssKb": 229744,
+        "cpuSec": 2.54,
+        "frameProfile": {
+          "frames": 360,
+          "wallMs": 9333,
+          "totals": {
+            "evaluateMs": 9268.816718,
+            "renderMs": 2059.900002479553,
+            "videoFrameMs": 5704.099999904633,
+            "encodeSubmitMs": 9.8000009059906,
+            "encodeWaitMs": 0.19999980926513672,
+            "drainMs": 0.7999997138977051,
+            "transportMs": 1494.0167151866615,
+            "ffmpegWriteMs": 29.421028000003616,
+            "ffmpegEndMs": 9.217666000000463,
+            "flushMs": 17.09999990463257
+          },
+          "averageChunkBytes": 18608.81388888889
+        },
+        "codec": "avc1.640034",
+        "bitrate": 8087040,
+        "segments": [
+          {
+            "key": "s02-wc",
+            "bytes": 2803632,
+            "width": 1920,
+            "height": 1080,
+            "pix_fmt": "yuvj420p",
+            "color_range": "pc",
+            "color_space": "bt709",
+            "color_transfer": "iec61966-2-1",
+            "bit_rate": "5604530"
+          },
+          {
+            "key": "s01-wc",
+            "bytes": 1957547,
+            "width": 1920,
+            "height": 1080,
+            "pix_fmt": "yuvj420p",
+            "color_range": "pc",
+            "color_space": "bt709",
+            "color_transfer": "iec61966-2-1",
+            "bit_rate": "3912416"
+          },
+          {
+            "key": "s03-wc",
+            "bytes": 1942051,
+            "width": 1920,
+            "height": 1080,
+            "pix_fmt": "yuvj420p",
+            "color_range": "pc",
+            "color_space": "bt709",
+            "color_transfer": "iec61966-2-1",
+            "bit_rate": "3881400"
+          }
+        ]
+      },
+      "psnr": [
+        {
+          "shot": "s02",
+          "psnrMinDb": 37.03,
+          "psnrAvgDb": 41.52491666666667
+        },
+        {
+          "shot": "s01",
+          "psnrMinDb": 37.2,
+          "psnrAvgDb": 41.191916666666664
+        },
+        {
+          "shot": "s03",
+          "psnrMinDb": 37.03,
+          "psnrAvgDb": 41.64274999999994
+        }
+      ]
+    }
+  ]
+}

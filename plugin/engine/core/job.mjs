@@ -148,7 +148,12 @@ export async function render(filmDir, { proxy = false, only = null, selected = n
   for (const r of job.fonts.report) log(`  字体 ${r}`);
 
   const cache = new ShotCache(ctx.filmDir, ctx.variant.cacheDir, { log });
-  const keyOf = (s) => (proxy ? `${s.id}-proxy` : s.id);
+  // browser 管线的 WebCodecs 原型（WKA_WEBCODECS=1）与 JPEG 路径产物分缓存域：
+  // 严格模式下开启 env 的渲染不得吃到 x264 分段，反之亦然；码率覆盖值也进域
+  const wcCacheDomain = job.pipeline.name === 'browser' && process.env.WKA_WEBCODECS === '1'
+    ? `-wc${process.env.WKA_WEBCODECS_BITRATE ? `-${process.env.WKA_WEBCODECS_BITRATE}` : ''}`
+    : '';
+  const keyOf = (s) => `${s.id}${proxy ? '-proxy' : ''}${wcCacheDomain}`;
   const todo = [];
   const segments = [];
   const hashes = {};

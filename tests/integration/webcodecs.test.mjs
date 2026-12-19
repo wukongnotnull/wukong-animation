@@ -1,0 +1,262 @@
+// WebCodecs 原型端到端验证：opt-in 路径接入现有时间轴/concat 检查，默认路径零变化。
+// 需要真实的 Chromium + ffmpeg（wka setup）；缺依赖时整组跳过。
+import { initializeProduction } from '../../plugin/engine/core/state.mjs';
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { check } from '../../plugin/engine/pipelines/browser/index.mjs';
+import { inspectVideo } from '../../plugin/engine/core/timing.mjs';
+import { requireDep } from '../../plugin/engine/core/deps.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const WKA = path.join(ROOT, 'plugin/engine/bin/wka.mjs');
+const ready = (await check()).ok;
+const opts = { skip: ready ? false : 'browser 管线依赖未安装（运行 wka setup）', timeout: 120_000 };
+
+const SHOT = (body) => `wk.shot({ render(ctx, t, s) { ctx.fillStyle = '#F2EDE3'; ctx.fillRect(0, 0, s.W, s.H); ${body} } });\n`;
+
+function makeFilm(shots, extra = {}, { fps = 10 } = {}) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'wka-wc-it-'));
+  initializeProduction(dir);
+  fs.mkdirSync(path.join(dir, 'shots'));
+  for (const [id, src] of Object.entries(shots)) fs.writeFileSync(path.join(dir, 'shots', `${id}.js`), src);
+  const film = {
+    title: 'wc-it', style: 'ink-wash', size: [320, 180], fps, seed: 1,
+    shots: Object.keys(shots).map((id) => ({ id, file: `shots/${id}.js`, duration: 1 })),
+    ...extra,
+  };
+  fs.writeFileSync(path.join(dir, 'film.json'), JSON.stringify(film));
+  return dir;
+}
+
+const wka = (env, ...args) => spawnSync(process.execPath, [WKA, ...args], {
+  encoding: 'utf8',
+  env: { ...process.env, WKA_NO_FONT_DOWNLOAD: '1', WKA_WORKERS: '2', ...env },
+});
+
+function segmentFiles(dir) {
+  const seg = path.join(dir, '.cache', '16x9', 'segments');
+  return fs.existsSync(seg) ? fs.readdirSync(seg).filter((f) => f.endsWith('.mp4')).sort().map((f) => path.join(seg, f)) : [];
+}
+
+/** x264 默认在码流里写编码参数 SEI；Chromium 的编码器不写。 */
+const hasX264Sei = (file) => fs.readFileSync(file).includes('x264 - core');
+
+test('WKA_WEBCODECS=1 渲染全片：逐镜与成片时间轴检查通过，确为 WebCodecs 产物', opts, (t) => {
+  const dir = makeFilm({
+    s01: SHOT("ctx.fillStyle='#D97757';ctx.fillRect((t/s.T)*s.W*0.8,40,30,30);"),
+    s02: SHOT("ctx.fillStyle='#1D4ED8';ctx.beginPath();ctx.arc(s.W/2,s.H/2,20+t*30,0,Math.PI*2);ctx.fill();"),
+  }, {}, { fps: 30 });
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+
+  const r = wka({ WKA_WEBCODECS: '1' }, 'render', dir);
+  assert.equal(r.status, 0, r.stderr);
+  // wka render 内部已对每镜 assertVideo、对成片 concat 结果 assertVideo；这里独立复查一遍
+  const segs = segmentFiles(dir);
+  assert.equal(segs.length, 2, `应有 2 个镜头分段：${segs}`);
+  for (const file of segs) {
+    const check = inspectVideo(file, { fps: 30, frames: 30 });
+    assert.equal(check.ok, true, `${path.basename(file)}：${check.errors.join('；')}`);
+    assert.equal(hasX264Sei(file), false, 'WebCodecs 产物不应带 x264 参数 SEI（走了 JPEG 路径才会带）');
+  }
+  const video = path.join(dir, '.cache', '16x9', 'video.mp4');
+  const final = inspectVideo(video, { fps: 30, frames: 60 });
+  assert.equal(final.ok, true, `成片 concat 时间轴：${final.errors.join('；')}`);
+  assert.match(r.stdout + r.stderr, /WebCodecs/, '日志应声明使用 WebCodecs 编码');
+});
+
+test('未设 WKA_WEBCODECS 时仍走 JPEG 路径（零回归对照）', opts, (t) => {
+  const dir = makeFilm({ s01: SHOT("ctx.fillStyle='#D97757';ctx.fillRect(20,20,30,30);") });
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const r = wka({}, 'render', dir);
+  assert.equal(r.status, 0, r.stderr);
+  const segs = segmentFiles(dir);
+  assert.equal(segs.length, 1);
+  assert.equal(hasX264Sei(segs[0]), true, '默认路径应由 libx264 编码（码流带 x264 SEI）');
+  assert.doesNotMatch(r.stdout + r.stderr, /WebCodecs/);
+});
+
+test('WKA_WEBCODECS_BITRATE 非法值在渲染前就报错', opts, (t) => {
+  const dir = makeFilm({ s01: SHOT('') });
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const r = wka({ WKA_WEBCODECS: '1', WKA_WEBCODECS_BITRATE: 'abc' }, 'render', dir);
+  assert.notEqual(r.status, 0);
+  assert.match(r.stderr, /WKA_WEBCODECS_BITRATE/);
+  assert.equal(segmentFiles(dir).length, 0, '不应产出任何分段');
+});
+
+test('渲染中途失败：无 .part 残留、无 ffmpeg 遗留，修复后重跑利用缓存恢复', opts, (t) => {
+  const dir = makeFilm({
+    s01: SHOT("ctx.fillStyle='#D97757';ctx.fillRect(20,20,30,30);"),
+    s02: SHOT("if (s.frame >= 5) throw new Error('boom at frame ' + s.frame); ctx.fillRect(5,5,10,10);"),
+  });
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const env = { WKA_WEBCODECS: '1', WKA_WORKERS: '1' }; // 单 worker 保证 s01 先完成进缓存
+  const first = wka(env, 'render', dir);
+  assert.notEqual(first.status, 0);
+  assert.match(first.stderr, /boom at frame 5/);
+  const segDir = path.join(dir, '.cache', '16x9', 'segments');
+  const leftovers = fs.existsSync(segDir) ? fs.readdirSync(segDir) : [];
+  assert.equal(leftovers.filter((f) => f.endsWith('.part')).length, 0, `leftover: ${leftovers}`);
+  assert.equal(leftovers.filter((f) => f.startsWith('s02-')).length, 0, '失败镜头不应留下分段');
+  const ps = spawnSync('pgrep', ['-f', `ffmpeg.*${dir}`], { encoding: 'utf8' });
+  assert.equal(ps.stdout.trim(), '', '不应有 ffmpeg 还在为这个片子运行');
+
+  // 修复镜头后重跑：s01 命中缓存，s02 重渲，全片成功
+  fs.writeFileSync(path.join(dir, 'shots/s02.js'), SHOT("ctx.fillStyle='#1D4ED8';ctx.fillRect(5,5,10,10);"));
+  const second = wka(env, 'render', dir);
+  assert.equal(second.status, 0, second.stderr);
+  assert.match(second.stdout, /s01 缓存命中/);
+  const final = inspectVideo(path.join(dir, '.cache', '16x9', 'video.mp4'), { fps: 10, frames: 20 });
+  assert.equal(final.ok, true, final.errors.join('；'));
+});
+
+// ———— 浏览器级：直接驱动页面注入函数，模拟 codec 不支持与编码器中途报错 ————
+
+async function withWcPage(t, fn) {
+  const { chromium } = requireDep('playwright');
+  const browser = await chromium.launch({ args: ['--allow-file-access-from-files'] });
+  const html = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'wka-wc-page-')), 'host.html');
+  fs.writeFileSync(html, '<html><body></body></html>');
+  const page = await browser.newPage();
+  try {
+    await page.goto(pathToFileURL(html).href);
+    await page.evaluate(() => {
+      const canvas = document.createElement('canvas');
+      canvas.width = 320;
+      canvas.height = 180;
+      document.body.appendChild(canvas);
+      const ctx = canvas.getContext('2d');
+      window.wk = {
+        canvas,
+        _renderAt: (id, meta, t) => {
+          ctx.fillStyle = `hsl(${Math.round(t * 360)},70%,50%)`;
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+        },
+      };
+    });
+    await fn(page);
+  } finally {
+    await browser.close();
+    fs.rmSync(path.dirname(html), { recursive: true, force: true });
+  }
+}
+
+test('codec 全部不支持时报错并列出候选与提示', opts, async (t) => {
+  const { wcInitPage } = await import('../../plugin/engine/pipelines/browser/webcodecs.mjs');
+  await withWcPage(t, async (page) => {
+    await assert.rejects(
+      page.evaluate(wcInitPage, { codecs: ['avc1.bogus00'], width: 320, height: 180, fps: 10, bitrate: 500000 }),
+      /annexb 不可用.*avc1\.bogus00.*JPEG/s,
+    );
+  });
+});
+
+test('编码器中途异常：下一帧 evaluate 传播错误；error 回调状态也被检出', opts, async (t) => {
+  const { wcInitPage, wcFramePage, wcFinishPage } = await import('../../plugin/engine/pipelines/browser/webcodecs.mjs');
+  await withWcPage(t, async (page) => {
+    const init = await page.evaluate(wcInitPage, { codecs: ['avc1.640034', 'avc1.4d0034'], width: 320, height: 180, fps: 10, bitrate: 500000 });
+    assert.match(init.codec, /^avc1\./);
+    const frameArgs = (i) => ({
+      id: 's01', meta: { duration: 1, start: 0 }, t: i / 10, frame: i,
+      keyFrame: i === 0, timestamp: Math.round((i * 1e6) / 10), duration: 100000, maxQueue: 4,
+    });
+    // 先正常跑两帧
+    for (const i of [0, 1]) {
+      const res = await page.evaluate(wcFramePage, frameArgs(i));
+      assert.ok(Array.isArray(res.chunks));
+    }
+    // 注入同步异常：encode 直接抛
+    await page.evaluate(() => {
+      window.__wkWc.encoder.encode = () => { throw new Error('injected encode failure'); };
+    });
+    await assert.rejects(page.evaluate(wcFramePage, frameArgs(2)), /injected encode failure/);
+    // 模拟异步 error 回调：状态置错后下一帧开头就应检出
+    await page.evaluate(() => { window.__wkWc.error = 'simulated async codec failure'; });
+    await assert.rejects(page.evaluate(wcFramePage, frameArgs(3)), /编码器此前报错.*simulated async codec failure/);
+    // finish 也把错误抛出来而不是静默成功
+    await assert.rejects(page.evaluate(wcFinishPage), /simulated async codec failure|flush 失败/);
+  });
+});
+
+test('正常页面的 chunk 流单调且一帧一 chunk（真实编码器端到端行为）', opts, async (t) => {
+  const { wcInitPage, wcFramePage, wcFinishPage, createChunkValidator } = await import('../../plugin/engine/pipelines/browser/webcodecs.mjs');
+  await withWcPage(t, async (page) => {
+    await page.evaluate(wcInitPage, { codecs: ['avc1.640034', 'avc1.4d0034'], width: 320, height: 180, fps: 10, bitrate: 500000 });
+    const validator = createChunkValidator(10);
+    let total = 0;
+    for (let i = 0; i < 10; i++) {
+      const res = await page.evaluate(wcFramePage, {
+        id: 's01', meta: { duration: 1, start: 0 }, t: i / 10, frame: i,
+        keyFrame: i === 0, timestamp: Math.round((i * 1e6) / 10), duration: 100000, maxQueue: 4,
+      });
+      validator.accept(res.chunks.map((c) => ({ timestamp: c.timestamp, type: c.type })));
+      total += res.chunks.length;
+    }
+    const fin = await page.evaluate(wcFinishPage);
+    validator.accept(fin.chunks.map((c) => ({ timestamp: c.timestamp, type: c.type })));
+    total += fin.chunks.length;
+    assert.equal(total, 10, '10 帧应恰好产出 10 个 chunk');
+    assert.doesNotThrow(() => validator.finish());
+  });
+});
+
+test('WKA_FRAME_PROFILE 在 WebCodecs 路径输出编码分段键，JPEG 路径结构不变', opts, (t) => {
+  const wcDir = makeFilm({ s01: SHOT("ctx.fillStyle='#D97757';ctx.fillRect((t/s.T)*s.W*0.8,40,30,30);") });
+  const jpegDir = makeFilm({ s01: SHOT("ctx.fillStyle='#D97757';ctx.fillRect((t/s.T)*s.W*0.8,40,30,30);") });
+  t.after(() => { for (const d of [wcDir, jpegDir]) fs.rmSync(d, { recursive: true, force: true }); });
+
+  const wcProfile = path.join(wcDir, 'frame-profile.json');
+  const r1 = wka({ WKA_WEBCODECS: '1', WKA_FRAME_PROFILE: wcProfile, WKA_WORKERS: '1' }, 'render', wcDir, '--proxy');
+  assert.equal(r1.status, 0, r1.stderr);
+  const wc = JSON.parse(fs.readFileSync(wcProfile, 'utf8'));
+  assert.equal(wc.shots.length, 1);
+  const wcTotals = wc.shots[0].totals;
+  for (const key of ['renderMs', 'videoFrameMs', 'encodeSubmitMs', 'encodeWaitMs', 'drainMs', 'transportMs', 'ffmpegWriteMs', 'ffmpegEndMs', 'flushMs']) {
+    assert.ok(Number.isFinite(wcTotals[key]), `WebCodecs profile 缺 ${key}`);
+  }
+  assert.ok(wcTotals.videoFrameMs + wcTotals.encodeSubmitMs >= 0);
+  assert.ok(wc.shots[0].codec?.startsWith('avc1.'), 'profile 应记录实际 codec');
+  assert.equal(wc.shots[0].frameBytes.length, wc.shots[0].frames, 'frameBytes 按帧序号归属');
+
+  const jpegProfile = path.join(jpegDir, 'frame-profile.json');
+  const r2 = wka({ WKA_FRAME_PROFILE: jpegProfile, WKA_WORKERS: '1' }, 'render', jpegDir, '--proxy');
+  assert.equal(r2.status, 0, r2.stderr);
+  const jpeg = JSON.parse(fs.readFileSync(jpegProfile, 'utf8'));
+  const jpegKeys = Object.keys(jpeg.shots[0].totals).sort();
+  assert.deepEqual(jpegKeys, ['decodeMs', 'evaluateMs', 'ffmpegEndMs', 'ffmpegWriteMs', 'grabMs', 'renderMs', 'transportMs'], 'JPEG 路径 profile 键结构不得变化');
+});
+
+test('JPEG 与 WebCodecs 缓存域隔离：同一片子换路径必须重渲，不吃对方缓存', opts, (t) => {
+  const dir = makeFilm({ s01: SHOT("ctx.fillStyle='#D97757';ctx.fillRect(20,20,30,30);") });
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+
+  // 先 JPEG 渲染，再开 WebCodecs：不得命中 JPEG 缓存
+  assert.equal(wka({}, 'render', dir).status, 0);
+  const second = wka({ WKA_WEBCODECS: '1' }, 'render', dir);
+  assert.equal(second.status, 0, second.stderr);
+  assert.doesNotMatch(second.stdout, /s01\S* 缓存命中/, 'WebCodecs 不得命中 JPEG 路径的缓存');
+  // 反向：再跑普通 JPEG，应命中 JPEG 自己最初的缓存（两域共存，互不污染）
+  const third = wka({}, 'render', dir);
+  assert.equal(third.status, 0, third.stderr);
+  assert.match(third.stdout, /s01\S* 缓存命中/, 'JPEG 域自己的缓存应保留可用');
+  // 两个域的分段文件同时存在
+  assert.ok(segmentFiles(dir).length >= 2, `两域分段应同时存在：${segmentFiles(dir)}`);
+});
+
+test('WKA_WEBCODECS_BITRATE 覆盖值进入缓存域：不同码率不互相吃缓存', opts, (t) => {
+  const dir = makeFilm({ s01: SHOT("ctx.fillStyle='#D97757';ctx.fillRect(20,20,30,30);") });
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  assert.equal(wka({ WKA_WEBCODECS: '1', WKA_WEBCODECS_BITRATE: '500000' }, 'render', dir).status, 0);
+  const hi = wka({ WKA_WEBCODECS: '1', WKA_WEBCODECS_BITRATE: '2000000' }, 'render', dir);
+  assert.equal(hi.status, 0, hi.stderr);
+  assert.doesNotMatch(hi.stdout, /s01\S* 缓存命中/, '码率不同不得命中缓存');
+  // 相同码率再跑应命中
+  const again = wka({ WKA_WEBCODECS: '1', WKA_WEBCODECS_BITRATE: '2000000' }, 'render', dir);
+  assert.equal(again.status, 0, again.stderr);
+  assert.match(again.stdout, /s01\S* 缓存命中/);
+});

@@ -99,8 +99,9 @@ export async function concatVideo(segments, { fps, list, out }) {
     return depth;
   }));
   const grid = `TB*${fps}`;
+  // -f mp4 显式指定：镜内组装的中间产物是 .part 结尾，不能靠扩展名推断（issue #205）
   await run(['-f', 'concat', '-safe', '0', '-i', list, '-c', 'copy',
-    '-bsf:v', `setts=pts=round(PTS*${grid})/(${grid}):dts=(N-${delay})/(${grid}):duration=1/(${grid})`, out]);
+    '-bsf:v', `setts=pts=round(PTS*${grid})/(${grid}):dts=(N-${delay})/(${grid}):duration=1/(${grid})`, '-f', 'mp4', out]);
 }
 
 /** 仅引擎生成混音的量化安全尾隙：编码时补静音，不改原文件或掩盖更大的音频短缺。 */

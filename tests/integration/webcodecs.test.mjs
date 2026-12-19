@@ -422,3 +422,129 @@ test('并行渲染与串行的解码像素逐比特一致（issue #203 并行安
   }
   assert.equal(hashes[0], hashes[1], 'workers=1 与 workers=3 的解码像素必须逐比特一致（openh264 码流字节含运行时元数据、不以字节断言；判据见 spec 修订 1）');
 });
+
+// ———— 镜内分段并行（issue #205）：超长镜头切 chunk 并行渲染后镜内拼接 ————
+
+const LONG_SHOT = (body) => SHOT(`ctx.fillStyle='#D97757';ctx.fillRect((t/s.T)*s.W*0.8,40,30,30);${body}`);
+
+test('镜内分段：单镜 180f@proxy workers=3 切 3 chunk，组装后仍一个分段且时间轴合法', opts, (t) => {
+  const dir = makeFilm({ s01: LONG_SHOT("ctx.fillStyle='#1D4ED8';ctx.beginPath();ctx.arc(s.W/2,s.H/2,20+t*30,0,Math.PI*2);ctx.fill();") }, {}, { fps: 30 });
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  // film.json duration 需 >4s 才触发分割：makeFilm 默认 duration=1，改写为 12s
+  const filmFile = path.join(dir, 'film.json');
+  const film = JSON.parse(fs.readFileSync(filmFile, 'utf8'));
+  film.shots[0].duration = 12;
+  fs.writeFileSync(filmFile, JSON.stringify(film));
+
+  const r = wka({ WKA_WEBCODECS: 'strict', WKA_WORKERS: '3' }, 'render', dir, '--proxy');
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /s01 分 3 段并行渲染/, '应声明镜内分段');
+  const segs = segmentFiles(dir);
+  assert.equal(segs.length, 1, `镜内分段应组装为单个镜头分段：${segs}`);
+  const check = inspectVideo(segs[0], { fps: 15, frames: 180 });
+  assert.equal(check.ok, true, `组装分段时间轴：${check.errors.join('；')}`);
+  const video = path.join(dir, '.cache', '16x9', 'video-proxy.mp4');
+  const final = inspectVideo(video, { fps: 15, frames: 180 });
+  assert.equal(final.ok, true, `成片时间轴：${final.errors.join('；')}`);
+  // chunk 中间产物不得残留（segments 目录与 workDir 全面检查）
+  const leftovers = [];
+  const walk = (d) => { for (const f of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, f.name); if (f.isDirectory()) walk(p); else if (/\.chunk|\.chunks\.txt|\.part$/.test(f.name)) leftovers.push(p); } };
+  walk(path.join(dir, '.cache'));
+  assert.deepEqual(leftovers, [], `chunk 中间产物残留：${leftovers}`);
+  // 缓存语义不变：二次渲染命中镜头级缓存
+  const r2 = wka({ WKA_WEBCODECS: 'strict', WKA_WORKERS: '3' }, 'render', dir, '--proxy');
+  assert.equal(r2.status, 0, r2.stderr);
+  assert.match(r2.stdout, /s01 缓存命中/, '组装产物应按镜头粒度进缓存');
+});
+
+test('镜内分段：混合镜头——长镜分段、短镜不分，分段数=镜头数', opts, (t) => {
+  const dir = makeFilm({
+    s01: LONG_SHOT("ctx.fillStyle='#0F766E';ctx.fillRect(30,20+t*40,50,20);"),
+    s02: SHOT("ctx.fillStyle='#9333EA';ctx.fillRect(10,10,20,20);"),
+  }, {}, { fps: 30 });
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const filmFile = path.join(dir, 'film.json');
+  const film = JSON.parse(fs.readFileSync(filmFile, 'utf8'));
+  film.shots[0].duration = 12; // 180f → 分段
+  film.shots[1].duration = 2;  // 30f → 不分
+  fs.writeFileSync(filmFile, JSON.stringify(film));
+
+  const r = wka({ WKA_WEBCODECS: 'strict', WKA_WORKERS: '3' }, 'render', dir, '--proxy');
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /s01 分 3 段并行渲染/, '长镜应分段');
+  assert.doesNotMatch(r.stdout, /s02 分 \d+ 段/, '短镜不应分段');
+  const segs = segmentFiles(dir);
+  assert.equal(segs.length, 2, `两镜应各产出一个分段：${segs.map((f) => path.basename(f))}`);
+  const byFrames = segs.map((f) => ({ f, frames: inspectVideo(f, { fps: 15 }).frames }));
+  assert.deepEqual(byFrames.map((s) => s.frames).sort((a, b) => a - b), [30, 180], '分段帧数应为 30+180');
+});
+
+test('镜内分段：WKA_SHOT_SPLIT=0 关闭后长镜走原路径，产物同样合法', opts, (t) => {
+  const dir = makeFilm({ s01: LONG_SHOT("") }, {}, { fps: 30 });
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const filmFile = path.join(dir, 'film.json');
+  const film = JSON.parse(fs.readFileSync(filmFile, 'utf8'));
+  film.shots[0].duration = 12;
+  fs.writeFileSync(filmFile, JSON.stringify(film));
+  const r = wka({ WKA_WEBCODECS: 'strict', WKA_WORKERS: '3', WKA_SHOT_SPLIT: '0' }, 'render', dir, '--proxy');
+  assert.equal(r.status, 0, r.stderr);
+  const segs = segmentFiles(dir);
+  assert.equal(segs.length, 1);
+  assert.equal(inspectVideo(segs[0], { fps: 15, frames: 180 }).ok, true);
+});
+
+test('镜内分段：lenient 中途失败——未完成 chunk 改 JPEG 重试，混合分段拼接合法', opts, (t) => {
+  const dir = makeFilm({ s01: LONG_SHOT("") }, {}, { fps: 30 });
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const filmFile = path.join(dir, 'film.json');
+  const film = JSON.parse(fs.readFileSync(filmFile, 'utf8'));
+  film.shots[0].duration = 12;
+  fs.writeFileSync(filmFile, JSON.stringify(film));
+  // 每 chunk 前 3 帧正常、第 4 帧起注入失败（chunk 局部序号）→ 全部 chunk 回退 JPEG
+  const r = wka({ WKA_WEBCODECS_TEST_FAIL_AFTER: '3', WKA_WORKERS: '3' }, 'render', dir, '--proxy');
+  assert.equal(r.status, 0, `分段回退应成功：${r.stderr}`);
+  assert.match(r.stdout, /s01 分 \d+ 段并行渲染/, '回退测试前提：镜头确实分段');
+  const segs = segmentFiles(dir);
+  assert.equal(segs.length, 1, '回退后仍应组装为单段');
+  const check = inspectVideo(segs[0], { fps: 15, frames: 180 });
+  assert.equal(check.ok, true, `回退产物时间轴：${check.errors.join('；')}`);
+  assert.equal(hasX264Sei(segs[0]), true, '全部 chunk 回退 JPEG 后产物应含 x264 SEI');
+  assert.match(r.stdout + r.stderr, /WebCodecs.*失败.*JPEG|改用 JPEG/, '日志应说明回退');
+});
+
+test('镜内分段：分割 vs 不分割解码像素差异在编码损失容差内（issue #205 验收判据）', opts, (t) => {
+  const shots = { s01: LONG_SHOT("ctx.fillStyle='#1D4ED8';ctx.beginPath();ctx.arc(s.W/2,s.H/2,20+t*30,0,Math.PI*2);ctx.fill();") };
+  const dirs = [];
+  t.after(() => { for (const d of dirs) fs.rmSync(d, { recursive: true, force: true }); });
+  const renderVariant = (split) => {
+    const dir = makeFilm(shots, {}, { fps: 30 });
+    dirs.push(dir);
+    const filmFile = path.join(dir, 'film.json');
+    const film = JSON.parse(fs.readFileSync(filmFile, 'utf8'));
+    film.shots[0].duration = 12;
+    fs.writeFileSync(filmFile, JSON.stringify(film));
+    const env = { WKA_WEBCODECS: 'strict', WKA_WORKERS: '3' };
+    if (!split) env.WKA_SHOT_SPLIT = '0';
+    const r = wka(env, 'render', dir, '--proxy');
+    assert.equal(r.status, 0, `split=${split}：${r.stderr}`);
+    return segmentFiles(dir)[0];
+  };
+  const decoded = (file) => {
+    const r = spawnSync('ffmpeg', ['-v', 'error', '-i', file, '-pix_fmt', 'rgb24', '-f', 'rawvideo', '-'], { encoding: 'buffer', maxBuffer: 128 * 1024 * 1024 });
+    assert.equal(r.status, 0, `解码失败：${file}`);
+    return r.stdout;
+  };
+  const A = decoded(renderVariant(true));
+  const B = decoded(renderVariant(false));
+  assert.equal(A.length, B.length, '分割与不分割帧数/尺寸应一致');
+  // 实测标定（2026-12-19 hanjiang proxy）：maxAbs=14、meanAbs=1.05，最差帧聚集 chunk 边界。
+  // 阈值取 ~4× 余量：能抓住帧错位/内容损坏（diff>>64），放过编码器状态重置噪声。
+  let maxDiff = 0, sum = 0;
+  for (let k = 0; k < A.length; k++) {
+    const d = Math.abs(A[k] - B[k]);
+    if (d > maxDiff) maxDiff = d;
+    sum += d;
+  }
+  assert.ok(maxDiff < 64, `分割产物最大像素差 ${maxDiff} 超容差（帧错位/损坏特征）`);
+  assert.ok(sum / A.length < 2.5, `分割产物平均像素差 ${(sum / A.length).toFixed(3)} 超容差`);
+});

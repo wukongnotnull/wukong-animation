@@ -18,11 +18,11 @@
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Devin Desktop / Windsurf（portable skills） | portable | 1 | untested | untested | untested | untested | Cascade 目录契约已测试；真实客户端未验证。 |
 | ChatGPT 桌面本地执行（原生插件） | native | 1 | untested | untested | untested | untested | 需要能访问本地终端和文件的桌面执行环境；普通网页聊天不适用。 |
-| Claude Code（原生插件） | native | 1 | stale (claude-2026-12-19-native) | untested | untested | untested | 原生 marketplace 安装契约已测试；官方客户端已枚举 skill，但模型会话触发、环境检查与渲染未验证。 |
-| Codex（原生插件） | native | 1 | stale (codex-2026-12-19-native) | untested | untested | untested | Codex 原生清单与 marketplace 契约已测试；插件管理面已安装并枚举，但模型会话触发、环境检查与渲染未验证。 |
+| Claude Code（原生插件） | native | 1 | verified (claude-2026-12-19-v035) | untested | untested | untested | 原生 marketplace 安装契约已测试；官方客户端已枚举 skill，但模型会话触发、环境检查与渲染未验证。 |
+| Codex（原生插件） | native | 1 | verified (codex-2026-12-19-v035) | untested | untested | untested | Codex 原生清单与 marketplace 契约已测试；插件管理面已安装并枚举，但模型会话触发、环境检查与渲染未验证。 |
 | Codex（portable skills） | portable | 1 | stale (codex-2026-10-29-portable) | stale (codex-2026-10-29-portable) | stale (codex-2026-10-29-portable) | untested | 0.15.0 证据只代表旧版本；当前 0.35.0 需要重新验证。 |
 | Cursor（portable skills） | portable | 1 | untested | untested | untested | untested | Cursor 目录契约已测试；真实客户端发现与渲染未验证。 |
-| Devin CLI/Desktop（原生插件） | native | 1 | stale (devin-2026-12-19-native) | untested | untested | untested | Devin 原生清单契约已测试；本机正式安装渠道已枚举 skill，但模型会话触发、环境检查与渲染未验证。 |
+| Devin CLI/Desktop（原生插件） | native | 1 | verified (devin-2026-12-19-v035) | untested | untested | untested | Devin 原生清单契约已测试；本机正式安装渠道已枚举 skill，但模型会话触发、环境检查与渲染未验证。 |
 
 ## 证据
 
@@ -35,6 +35,9 @@
 | claude-2026-12-19-native | 2026-12-19 | Claude Code 2.1.353 | 0.34.0 | `eb46d83` | claude plugin validate plugin；claude plugin validate .claude-plugin/marketplace.json。官方客户端解析并枚举 skill 清单，未触发模型会话。 | docs/wukong-code-project/verification/2026-12-19-client-discovery-v034.md |
 | codex-2026-12-19-native | 2026-12-19 | Codex CLI 0.179.0 | 0.34.0 | `eb46d83` | 隔离 CODEX_HOME 中 codex plugin marketplace add / plugin add / plugin list；安装到缓存 0.34.0 并枚举为 installed, enabled。 | docs/wukong-code-project/verification/2026-12-19-client-discovery-v034.md |
 | devin-2026-12-19-native | 2026-12-19 | Devin 3000.17.20 | 0.34.0 | `eb46d83` | plugin/ 本地副本 devin plugins install --local；list 显示 v0.34.0 与正式 v0.33.0 并存；info 枚举全部 skill。验证后 remove 并确认用户注册表恢复。 | docs/wukong-code-project/verification/2026-12-19-client-discovery-v034.md |
+| claude-2026-12-19-v035 | 2026-12-19 | Claude Code 2.1.353 | 0.35.0 | `075fe23` | claude plugin validate plugin；claude plugin validate .claude-plugin/marketplace.json。官方客户端解析并枚举 skill 清单，未触发模型会话。 | docs/wukong-code-project/verification/2026-12-19-client-discovery-v035.md |
+| codex-2026-12-19-v035 | 2026-12-19 | Codex CLI 0.179.0 | 0.35.0 | `075fe23` | 隔离 CODEX_HOME 中 codex plugin marketplace add / plugin add；安装到缓存 0.35.0（安装输出明示版本路径）。 | docs/wukong-code-project/verification/2026-12-19-client-discovery-v035.md |
+| devin-2026-12-19-v035 | 2026-12-19 | Devin 3000.17.20 | 0.35.0 | `075fe23` | plugin/ 本地副本 devin plugins install --local；list 显示 v0.35.0 与正式 v0.34.0 并存；skill 清单枚举正确。验证后 remove 并确认用户注册表恢复。 | docs/wukong-code-project/verification/2026-12-19-client-discovery-v035.md |
 
 ## 验证协议
 

@@ -100,6 +100,45 @@
       "steps": [
         "discovery"
       ]
+    },
+    "claude-2026-12-19-v035": {
+      "checkedAt": "2026-12-19",
+      "platform": "macOS / arm64",
+      "pluginVersion": "0.35.0",
+      "sourceCommit": "075fe23285a01a5d9e58844bf5f76f98d53c9268",
+      "artifact": "docs/wukong-code-project/verification/2026-12-19-client-discovery-v035.md",
+      "result": "passed",
+      "steps": [
+        "discovery"
+      ],
+      "clientVersion": "Claude Code 2.1.353",
+      "method": "claude plugin validate plugin；claude plugin validate .claude-plugin/marketplace.json。官方客户端解析并枚举 skill 清单，未触发模型会话。"
+    },
+    "codex-2026-12-19-v035": {
+      "checkedAt": "2026-12-19",
+      "platform": "macOS / arm64",
+      "pluginVersion": "0.35.0",
+      "sourceCommit": "075fe23285a01a5d9e58844bf5f76f98d53c9268",
+      "artifact": "docs/wukong-code-project/verification/2026-12-19-client-discovery-v035.md",
+      "result": "passed",
+      "steps": [
+        "discovery"
+      ],
+      "clientVersion": "Codex CLI 0.179.0",
+      "method": "隔离 CODEX_HOME 中 codex plugin marketplace add / plugin add；安装到缓存 0.35.0（安装输出明示版本路径）。"
+    },
+    "devin-2026-12-19-v035": {
+      "checkedAt": "2026-12-19",
+      "platform": "macOS / arm64",
+      "pluginVersion": "0.35.0",
+      "sourceCommit": "075fe23285a01a5d9e58844bf5f76f98d53c9268",
+      "artifact": "docs/wukong-code-project/verification/2026-12-19-client-discovery-v035.md",
+      "result": "passed",
+      "steps": [
+        "discovery"
+      ],
+      "clientVersion": "Devin 3000.17.20",
+      "method": "plugin/ 本地副本 devin plugins install --local；list 显示 v0.35.0 与正式 v0.34.0 并存；skill 清单枚举正确。验证后 remove 并确认用户注册表恢复。"
     }
   },
   "clients": [
@@ -111,8 +150,8 @@
       "tier": 1,
       "steps": {
         "discovery": {
-          "status": "stale",
-          "evidence": "claude-2026-12-19-native"
+          "status": "verified",
+          "evidence": "claude-2026-12-19-v035"
         },
         "environment": {
           "status": "untested"
@@ -134,8 +173,8 @@
       "tier": 1,
       "steps": {
         "discovery": {
-          "status": "stale",
-          "evidence": "codex-2026-12-19-native"
+          "status": "verified",
+          "evidence": "codex-2026-12-19-v035"
         },
         "environment": {
           "status": "untested"
@@ -182,8 +221,8 @@
       "tier": 1,
       "steps": {
         "discovery": {
-          "status": "stale",
-          "evidence": "devin-2026-12-19-native"
+          "status": "verified",
+          "evidence": "devin-2026-12-19-v035"
         },
         "environment": {
           "status": "untested"

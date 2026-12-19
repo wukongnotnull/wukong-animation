@@ -244,7 +244,7 @@
 | 镜头缓存（Shot Cache） | 每镜渲染后存缓存；代码、种子、用到的同步点等任何一项变了才重渲这一镜 | `wka render`、`wka final` 自动使用；同步点名要写成字面量 |
 | 缓存图层 / 离屏画布（Offscreen Canvas） | 画好之后不再变的部分先画到一张看不见的画布上存起来，之后每帧直接贴上去，加快渲染 | `wk.c2d.cached` / `offscreen` |
 | 镜头片段 / 拼接（Concatenation） | 每镜先单独渲染成一段视频，再按顺序拼起来、混音、导出 | 渲染数据流，见 `docs/ARCHITECTURE.md` |
-| 并行渲染（WKA_WORKERS） | 同时开几个页面渲染不同镜头 | 环境变量，默认 min(2, CPU 数) |
+| 并行渲染（WKA_WORKERS） | 同时开几个页面渲染不同镜头 | 环境变量；小样/日常默认 min(3, CPU 数/2)，正式渲染默认 min(2, CPU 数) |
 | 胶片颗粒（Film Grain）/ LUT 调色（LUT Grading）/ 遮幅（Letterbox） | 通用后期效果：仿胶片噪点、套用调色表、上下黑边 | film-post 工具包，规划中 |
 
 ## 九、开发与维护

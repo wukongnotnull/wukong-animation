@@ -5,14 +5,14 @@
     "name": "悟空非空也"
   },
   "metadata": {
-    "version": "0.34.0"
+    "version": "0.35.0"
   },
   "plugins": [
     {
       "name": "wukong-animation",
       "source": "./plugin",
       "description": "140 种代码动画风格库与本地制作流程，用代码逐帧渲染短片，不用视频生成模型。",
-      "version": "0.34.0",
+      "version": "0.35.0",
       "category": "creative",
       "keywords": [
         "video",

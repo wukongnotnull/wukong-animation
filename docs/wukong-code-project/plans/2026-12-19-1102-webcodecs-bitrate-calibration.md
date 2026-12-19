@@ -2,7 +2,7 @@
 
 目标：按 spec 跑出 4 风格×2 模式的码率梯子曲线，得出 proxy/native 默认 bppf 并按结论调整 `defaultBitrate`（spec：`docs/wukong-code-project/specs/2026-12-19-1102-webcodecs-bitrate-calibration-design.md`）。
 
-架构：新工具 `tools/bench-webcodecs-quality.mjs` 复用 `bench-webcodecs.mjs` 辅助函数；不改管线（除可能的常量）。
+架构：新工具 `tools/bench-webcodecs-quality.mjs` 复用 `bench-webcodecs.mjs` 辅助函数；JPEG 路径加 `WKA_CAPTURE_PNG_DIR` 无损真值捕获（修订 1：比较对象从 JPEG 参考改为 pristine 画布，依据见 spec 修订说明）。
 
 技术栈：Node.js 20+、ffmpeg psnr/ssim 滤镜；无新依赖。
 
@@ -13,7 +13,9 @@
 | 文件 | 职责 |
 | --- | --- |
 | `tools/bench-webcodecs.mjs` | 修改：加 direct-run guard、导出辅助函数（runRender/manifestSegments/probeVideo/psnrStats/writeInkFilm），行为不变 |
-| `tools/bench-webcodecs-quality.mjs` | 新建：梯子驱动、SSIM/PSNR 度量、放大图导出、JSON 输出 |
+| `tools/bench-webcodecs-quality.mjs` | 新建：梯子驱动、对 pristine 的 SSIM/PSNR 度量、dev-jpeg 水平线、放大图导出、JSON 输出 |
+| `plugin/engine/pipelines/browser/index.mjs` | 修改：帧循环加 `WKA_CAPTURE_PNG_DIR` 无损 PNG 旁路捕获（默认关闭，行为不变） |
+| `tests/integration/webcodecs.test.mjs` 或新文件 | 捕获模式集成测试 |
 | `tests/unit/webcodecs.test.mjs` | 若改常量：先改失败测试 |
 | `plugin/engine/pipelines/browser/webcodecs.mjs` | 若改常量：defaultBitrate 新值/签名 |
 | `docs/wukong-code-project/reports/<date>-webcodecs-bitrate-calibration.md/.json` | 标定报告与原始数据 |
@@ -27,11 +29,18 @@
 2. 冒烟：`node tools/bench-webcodecs.mjs --only synthetic-proxy --out /tmp/x.json` 行为不变。
 3. 提交。
 
-### 任务 2：标定工具
+### 任务 1.5：pristine PNG 捕获（TDD）
 
 步骤：
-1. `tools/bench-webcodecs-quality.mjs`：4 风格前两镜片段、jpeg 参考 + 5 档梯子、SSIM/PSNR min/avg、字节/实际码率、边界档放大图、JSON 输出。支持 `--only <style>`、`--mode proxy|native` 便于调试。
-2. 用 `--only ink-wash --mode proxy` 小跑验证解析正确，修正后提交。
+1. 先写集成测试：设 `WKA_CAPTURE_PNG_DIR` 渲染小样片，断言 `<dir>/<shotKey>/` 下 PNG 帧数与视频帧数一致、PNG 可解码且非纯色；不设环境变量时无捕获目录。
+2. 在 JPEG 路径帧循环里加捕获：每帧追加 `canvas.toDataURL('image/png')` 写盘（视频管线照常）。
+3. 测试转绿后提交。
+
+### 任务 2：标定工具改造（方法论修订）
+
+步骤：
+1. 已完成初版（jpeg 参考对比、RGB 域单次解码双指标）；按修订 1 改造：参考渲染时开 PNG 捕获；梯子各档与 jpeg 参考统一对 pristine PNG 计算 SSIM/PSNR；输出 dev-jpeg 水平线。
+2. 用 `--only ink-wash --mode proxy` 验证曲线可区分档位（dev-wc 应随码率单调改善并收敛），修正后提交。
 
 ### 任务 3：全量标定与报告
 

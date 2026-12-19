@@ -2,6 +2,14 @@
 
 跟踪 issue：#198。状态：已确认（用户授权 spec 默认通过）。
 
+> **修订 1（2026-12-19）**：初版实施中发现「对 JPEG 参考做 SSIM/PSNR」的方法论不成立，按根因调试证据改为「双路径对 pristine 画布真值」方法论。证据链：
+>
+> 1. 首轮烟测质量曲线全平且随码率微降（ink-proxy SSIM 0.8852→0.8793 横跨 10 倍码率）——压缩噪声不可能这样。
+> 2. 饿死测试：码率降到 20kbps（体积 1/47），mean abs diff 仅 2.5→3.2/255——度量被恒定本底淹没。
+> 3. 同配置重复渲染逐比特一致（diff = 0.000）——两路径各自完全确定，本底不是随机性。
+> 4. 跨路径 diff 图为遍布全帧的均匀细噪声（含平坦区），无块效应结构——是 JPEG q0.92 压缩噪声，不是编码器伪影。
+> 5. 结论：JPEG 参考本身是有损的，dev(jpeg, wc) ≈ 2.5/255 的本底**就是生产链自身的损耗**；任何码率都无法缩小它，因为它不在 WebCodecs 链里。对参考的偏高度量因此无法区分梯子档位——方法论必须改。
+
 ## 问题与目标
 
 WebCodecs 原型（PR #197，已合并）的默认码率公式 `round(W×H×fps×0.13)` bits/s 只是原型起点。原型报告证实它在 ink-wash 上多花 42%–290% 文件字节而无视觉收益；`bitrateMode: 'quantizer'` 在当前 Chromium 不受支持，无法直接对齐 x264 CRF 语义，只能用 VBR 码率梯子实测。
@@ -23,15 +31,23 @@ WebCodecs 原型（PR #197，已合并）的默认码率公式 `round(W×H×fps�
 
 ```
 每个风格×模式：
-  JPEG 参考渲染（现状路径，crf16/crf23 x264）         ← 生产质量基线
+  JPEG 参考渲染（现状路径）+ 同 run 无损 PNG 真值捕获   ← 一次渲染两个产物
   5 个梯子点渲染（WKA_WEBCODECS=1 + BITRATE 覆盖）
-  逐梯子点：输出字节/实际码率 + SSIM(min/avg) + PSNR(min/avg) vs JPEG 参考
+  逐梯子点：输出字节/实际码率 + SSIM/PSNR(min/avg) vs pristine PNG 真值
+  生产基线 bar：dev(JPEG 参考输出, pristine) —— JPEG 链自身的总损耗
   边界梯子点：解码帧局部放大图归档
-→ 质量-码率曲线 → 按决策规则选默认值 → 报告
+→ dev-wc 曲线 vs dev-jpeg 水平线 → 按决策规则选默认值 → 报告
 ```
 
-- 新工具 `tools/bench-webcodecs-quality.mjs`：标定驱动。复用 `tools/bench-webcodecs.mjs` 的辅助函数（runRender、manifestSegments、probeVideo、psnrStats、示范片复制），为此给 `bench-webcodecs.mjs` 加「仅直接运行才执行 main」的 guard 并导出辅助函数（不改变其行为）。
-- 不动管线实现本身；唯一可能的产品代码改动是 `defaultBitrate` 的常量/签名。
+**核心修订：比较对象从「JPEG 参考输出」改为「pristine 画布帧」**。JPEG 输出不是金标准，是失真测量对象之一；两条链各自对真值的偏离才可比较：
+
+- dev(jpeg-chain, pristine)：生产链总损耗（JPEG q0.92 捕获噪声 + x264 crf 量化），作为验收水平线。
+- dev(wc-bitrate, pristine)：WebCodecs 链损耗。选「不比生产链更偏离真值」的最低档。
+
+- 新工具 `tools/bench-webcodecs-quality.mjs`：标定驱动。复用 `tools/bench-webcodecs.mjs` 的辅助函数（runRender、manifestSegments、probeVideo、示范片复制），为此给 `bench-webcodecs.mjs` 加「仅直接运行才执行 main」的 guard 并导出辅助函数（不改变其行为）。
+- 产品代码改动两处，皆严格增量：
+  1. browser 管线 JPEG 路径加**测量用无损捕获**：`WKA_CAPTURE_PNG_DIR` 设置时，逐帧在原有 JPEG 捕获之外追加 `canvas.toDataURL('image/png')` 并写盘为 `<dir>/<shotKey>/<frame>.png`；视频输出照常产生，下游零影响。默认不设置时行为逐比特不变。
+  2. 若结论与 0.13 不同，按 TDD 修改 `defaultBitrate`。
 
 ## 接口、数据与行为
 
@@ -60,20 +76,22 @@ bits/px/frame 五档：`[0.02, 0.04, 0.07, 0.13, 0.20]`，覆盖 0.13 现状两�
 ### 度量
 
 - 字节与实际码率：逐档逐镜 ffprobe（bit_rate）与文件大小。
-- SSIM / PSNR：逐镜对 JPEG 参考同镜分段，ffmpeg 滤镜逐帧计算，记录 min/avg。参考系是「当前生产输出」，测的是与生产基线的偏离而非绝对质量——crf16/23 本身不是无损，此局限性写进报告。
-- 视觉证据：每风格选「曲线拐点所在档」与「最低档」各抽一帧 2× 放大局部归档到报告 assets。
-- wall time  informational 记录但不作为决策输入（原型已证码率对它影响微小）。
+- pristine 真值：`WKA_CAPTURE_PNG_DIR` 在 JPEG 参考渲染的同一次 run 中捕获（帧时序两路径一致——渲染确定性已证：同配置重复渲染逐比特一致）。PNG 无损无子采样，是画布真值。
+- SSIM / PSNR：RGB 域逐帧计算（先 `format=rgb24` 再比对——YUV 域会比对矩阵差而非画质，修订 1 证据）。逐镜对齐帧序号：视频第 i 帧对 PNG 第 i 帧。记录 min/avg。
+- 生产基线：JPEG 参考输出同样对 pristine 计算 SSIM/PSNR，得 dev-jpeg 水平线。
+- 视觉证据：每风格选「候选档」与「最低档」各抽一帧 2× 放大局部归档到报告 assets。
+- wall time informational 记录但不作为决策输入（原型已证码率对它影响微小）。
 
-### 决策规则（已确认）
+### 决策规则（修订 1）
 
 按模式分别决策：
 
-1. 每风格画出 SSIM(avg)-bppf 曲线。**候选值 = 该风格满足 SSIM 均值阈值（native ≥ 0.98，proxy ≥ 0.95）的最低 bppf 档**；全部不满足时取梯子最高档并在报告标记该风格为风险。
-2. **模式默认值 = 4 个风格候选值中的最大值**（取最严格，不让任何代表风格跌出阈值）。
+1. 每风格画出 dev-wc(bppf) 的 SSIM/PSNR 曲线与 dev-jpeg 水平线。**候选值 = 该风格满足 `ssimAvg_wc ≥ ssimAvg_jpeg` 且 `psnrAvg_wc ≥ psnrAvg_jpeg` 的最低 bppf 档**——即「对真值的保真不劣于现行生产链」；全部不满足时取梯子最高档并在报告标记该风格为风险。
+2. **模式默认值 = 4 个风格候选值中的最大值**（取最严格，不让任何代表风格掉过生产水平线）。
 3. 视觉抽查确认候选档无块效应、文字破损或色偏；若最低满足档视觉有疑，升一档并在报告说明。
 4. 若结论与 0.13 一致，报告说明即可不改代码；若不同，`defaultBitrate` 按结论修改——proxy 与 native 值可不同，需要时给签名加 proxy 维度，调用处（`renderShotWebCodecs` 已能拿到 job.proxy）同步更新，常量改动走 TDD。
 
-阈值依据：SSIM 0.98 通常对应视觉上难以察觉的差异、0.95 对预览用途足够；它们与「参考系即生产基线」配合，保证新路径不明显退化于现状。
+规则依据：同一真值下的保真度比较是公平比较——dev-wc ≤ dev-jpeg 意味着观众看到的失真不会比现状更多。SSIM/PSNR 双指标同时要求是为防单一指标被特定内容欺骗（SSIM 对平区噪声敏感、PSNR 对均匀偏移敏感）。
 
 ## 约束、兼容性与非目标
 
@@ -87,10 +105,12 @@ bits/px/frame 五档：`[0.02, 0.04, 0.07, 0.13, 0.20]`，覆盖 0.13 现状两�
 - 任一渲染失败：工具报错并附上风格/档位上下文，已完成的档位数据保留写出。
 - 梯子渲染全部用临时片目录，不污染仓库与缓存。
 - ffmpeg 度量失败按渲染失败处理。
+- PNG 真值捕获失败（帧数不足/文件缺失）：该风格×模式整组作废报错——没有真值就无法度量，不允许静默退化。
 
 ## 验收标准与测试
 
 1. 报告 `docs/wukong-code-project/reports/`：含每风格×模式的 SSIM/PSNR-码率曲线数据表、视觉放大图、按决策规则得出的 proxy/native 推荐值、风险与局限。
 2. 若改 `defaultBitrate`：先改失败测试（单测断言新常量/签名），`tests/unit/webcodecs.test.mjs` 与集成测试全绿。
-3. `npm test`、`npm run lint` 全量通过。
-4. 全部 TDD；benchmark 工具变更不影响 `tools/bench-webcodecs.mjs` 既有行为（`--help` 级冒烟验证）。
+3. `WKA_CAPTURE_PNG_DIR` 捕获模式有集成测试：帧数正确、PNG 可解码、不设环境变量时无捕获文件且行为不变。
+4. `npm test`、`npm run lint` 全量通过。
+5. 全部 TDD；benchmark 工具变更不影响 `tools/bench-webcodecs.mjs` 既有行为（`--help` 级冒烟验证）。

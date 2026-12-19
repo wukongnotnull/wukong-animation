@@ -127,7 +127,7 @@ export function sampleGroup(pgid) {
   return procs ? { rssKb, cpuSec } : null;
 }
 
-export function runRender(dir, { proxy, webcodecs, profilePath }) {
+export function runRender(dir, { proxy, webcodecs, profilePath, extraEnv = {} }) {
   return new Promise((resolve, reject) => {
     const args = [WKA, 'render', dir, ...(proxy ? ['--proxy'] : [])];
     const env = {
@@ -135,6 +135,7 @@ export function runRender(dir, { proxy, webcodecs, profilePath }) {
       WKA_NO_FONT_DOWNLOAD: '1',
       WKA_FRAME_PROFILE: profilePath,
       ...(webcodecs ? { WKA_WEBCODECS: '1' } : {}),
+      ...extraEnv,
     };
     const child = spawn(process.execPath, args, { env, detached: true, stdio: ['ignore', 'pipe', 'pipe'] });
     let stdout = '';

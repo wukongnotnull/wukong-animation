@@ -7,7 +7,9 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { requireDep } from '../../core/deps.mjs';
 import { hasFfmpeg, openImagePipe, concatVideo } from '../../core/ffmpeg.mjs';
-import { phaseStart, phaseEnd } from '../../core/phase-timing.mjs';
+import { phaseStart, phaseEnd, phaseMark } from '../../core/phase-timing.mjs';
+import { digest } from '../../core/evidence.mjs';
+import { HOME } from '../../core/paths.mjs';
 import { ENGINE_VERSION } from '../../core/paths.mjs';
 import { aspectOf, orientationOf } from '../../core/variants.mjs';
 import { planShotChunks, splitEligible } from './shot-chunks.mjs';
@@ -233,17 +235,46 @@ export async function probeWebCodecsAvailability() {
   }
 }
 
+/** 探针磁盘缓存（issue #209）：键含浏览器版本+平台+配置 digest——浏览器升级自动失效。
+ *  正负结果都缓存（不支持的平台每次渲染重探也是浪费）。WKA_PROBE_CACHE=0 禁用。 */
+function probeCacheRead(key) {
+  if (process.env.WKA_PROBE_CACHE === '0') return undefined;
+  try {
+    const file = path.join(HOME, 'cache', 'webcodecs-probe.json');
+    const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+    if (data.key === key) return data.codec;
+  } catch { /* 缓存缺失/损坏视为未命中 */ }
+  return undefined;
+}
+
+function probeCacheWrite(key, codec) {
+  if (process.env.WKA_PROBE_CACHE === '0') return;
+  try {
+    const file = path.join(HOME, 'cache', 'webcodecs-probe.json');
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, JSON.stringify({ key, codec }));
+  } catch { /* 缓存写失败不影响渲染 */ }
+}
+
 /** 启动后一次性 codec 探针：配置与正式编码同一份（encoderConfig 构造），返回可用 codec 或 null。 */
 async function probeWebCodecs(browser, job, hostFile) {
   // 测试钩子（仅集成测试使用）：模拟平台不支持，验证 lenient 回退与 strict 报错
   if (process.env.WKA_WEBCODECS_TEST_PROBE_FAIL === '1') return null;
   const bitrate = parseBitrateOverride() ?? defaultBitrate(job.W, job.H, job.fps);
   const configs = codecCandidates().map((codec) => encoderConfig({ codec, W: job.W, H: job.H, fps: job.fps, bitrate }));
+  const cacheKey = digest({ version: browser.version(), platform: process.platform, arch: process.arch, configs });
+  const cached = probeCacheRead(cacheKey);
+  if (cached !== undefined) {
+    phaseMark('rs.probeCacheHit', 0);
+    return cached;
+  }
   const page = await browser.newPage();
   try {
     // VideoEncoder 只在 secure context 暴露：about:blank 不是，必须导航到宿主页（file:// 是可信上下文）
     await page.goto(pathToFileURL(hostFile).href);
-    return (await page.evaluate(probeCodecSupportPage, configs))?.codec ?? null;
+    const probed = (await page.evaluate(probeCodecSupportPage, configs))?.codec ?? null;
+    probeCacheWrite(cacheKey, probed);
+    return probed;
   } catch {
     return null;
   } finally {

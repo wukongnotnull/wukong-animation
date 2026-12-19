@@ -17,7 +17,7 @@ WebCodecs 原型（#196）证明了技术可行性，码率标定（#198）定�
 
 已核实的事实依据（写 spec 前验证）：
 
-- 启用面：`wka preview`（daily 局部小样）、`wka render --proxy`、`wka final --proxy`、`wka qc --proxy` 都经 `render()` 的 proxy/daily 通道；native 正式输出（`wka render`/`wka final` 无 --proxy、`preview --native`）是同一函数的另一组参数——用 `(proxy || daily)` 即可精确分流，不影响 native。
+- 启用面：`wka preview`（daily 局部小样）、`wka render --proxy`、`wka final --proxy`、`wka qc --proxy` 都是 `proxy=true`；native 正式输出（`wka render`/`wka final` 无 --proxy）为 `proxy=false`——用 `proxy` 标志即可精确分流。**注意 `preview --native` 是 daily=true + proxy=false**：它是「原画质小样」，用户用它验收质量，而标定结论正是 native 保真追不上 x264——所以它必须留在 JPEG 路径。换言之启用条件是 `proxy === true`，不是 `proxy || daily`；daily 标志只影响 worker 数与缓存新鲜度，不参与 WebCodecs 决策。
 - 缓存域：当前 `-wc` 后缀由 env var 驱动（`job.mjs` keyOf），默认启用后 env 不再存在，域逻辑必须改为按解析出的模式决定。
 - CI 平台覆盖：npm test 的 test lane 只在 ubuntu-latest；三平台矩阵只用于 installation contracts（不跑集成测试）。跨平台 codec 验证需要新增轻量 lane。
 - 剪映链路：成片进剪映走 native 正式输出，proxy 分段不进剪映草稿；且 WebCodecs 产物本身就是标准 H.264 faststart mp4（原型集成测试已验证 concat/时间轴），兼容面与 x264 产物相同。
@@ -52,7 +52,7 @@ render() 调用（proxy/daily 或强制开启）
 
 | 值 | 语义 |
 | --- | --- |
-| 未设置（auto） | proxy/daily 渲染启用（lenient）；native 不启用 |
+| 未设置（auto） | `proxy=true` 的渲染启用（lenient）；其余（含 `preview --native`）不启用 |
 | `0` | 全不启用 |
 | `1` | 全启用含 native（lenient，实验用） |
 | `strict` | 全启用，不支持/失败即报错不回退（CI 与排障） |
@@ -110,7 +110,7 @@ strict 模式下不做任何回退，错误原样抛出（现状不变）。
 
 ## 验收标准与测试
 
-1. `resolveWebCodecsMode` 单测覆盖四态×proxy/native×pipeline、非法值报错。
+1. `resolveWebCodecsMode` 单测覆盖四态×proxy/native(含 preview --native 的 daily 组合)×pipeline、非法值报错。
 2. 集成测试（lenient）：
    - proxy 默认（无 env）渲染产物确为 WebCodecs 编码（无 x264 SEI）且时间轴检查通过；
    - native 默认渲染仍为 x264（有 SEI）——零回归对照；

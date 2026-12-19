@@ -105,3 +105,45 @@ test('chunk validator 跨批次保持状态', () => {
   v.accept([{ timestamp: 33333, type: 'delta' }]);
   assert.doesNotThrow(() => v.finish());
 });
+
+// ———— resolveWebCodecsMode：生产接入的启用语义（issue #200）————
+
+import { resolveWebCodecsMode } from '../../plugin/engine/pipelines/browser/webcodecs.mjs';
+
+const M = (env, opts) => resolveWebCodecsMode(env, { pipelineName: 'browser', ...opts });
+
+test('resolveWebCodecsMode auto（无 env）：仅 proxy 启用，native 与 preview --native 不启用', () => {
+  assert.deepEqual(M({}, { proxy: true, daily: false }), { enabled: true, strict: false, cacheDomain: '-wc' });
+  assert.deepEqual(M({}, { proxy: true, daily: true }), { enabled: true, strict: false, cacheDomain: '-wc' });
+  assert.deepEqual(M({}, { proxy: false, daily: false }), { enabled: false, strict: false, cacheDomain: '' });
+  // preview --native 是 daily=true + proxy=false：质量验收用途，留 JPEG
+  assert.deepEqual(M({}, { proxy: false, daily: true }), { enabled: false, strict: false, cacheDomain: '' });
+});
+
+test('resolveWebCodecsMode：=0 全关、=1 全开 lenient、=strict 全开严格', () => {
+  assert.deepEqual(M({ WKA_WEBCODECS: '0' }, { proxy: true }), { enabled: false, strict: false, cacheDomain: '' });
+  assert.deepEqual(M({ WKA_WEBCODECS: '1' }, { proxy: false }), { enabled: true, strict: false, cacheDomain: '-wc' });
+  assert.deepEqual(M({ WKA_WEBCODECS: 'strict' }, { proxy: false }), { enabled: true, strict: true, cacheDomain: '-wc' });
+  assert.deepEqual(M({ WKA_WEBCODECS: 'strict' }, { proxy: true }), { enabled: true, strict: true, cacheDomain: '-wc' });
+});
+
+test('resolveWebCodecsMode：remotion 管线一律不启用', () => {
+  for (const env of [{}, { WKA_WEBCODECS: '1' }, { WKA_WEBCODECS: 'strict' }]) {
+    assert.equal(resolveWebCodecsMode(env, { proxy: true, pipelineName: 'remotion' }).enabled, false);
+    assert.equal(resolveWebCodecsMode(env, { proxy: true, pipelineName: 'remotion' }).cacheDomain, '');
+  }
+});
+
+test('resolveWebCodecsMode：非法值报错并列出合法值', () => {
+  for (const bad of ['true', 'yes', '2', 'on']) {
+    assert.throws(() => M({ WKA_WEBCODECS: bad }, { proxy: true }), /WKA_WEBCODECS.*0.*1.*strict/s, `应拒绝 ${bad}`);
+  }
+});
+
+test('resolveWebCodecsMode：bitrate 覆盖值进缓存域（仅启用时），不同码率不同域', () => {
+  const env = { WKA_WEBCODECS_BITRATE: '8000000' };
+  assert.equal(M(env, { proxy: true }).cacheDomain, '-wc-8000000');
+  assert.equal(M({ ...env, WKA_WEBCODECS: '0' }, { proxy: true }).cacheDomain, '', '禁用时覆盖值不进域');
+  assert.equal(M({ WKA_WEBCODECS_BITRATE: '4000000' }, { proxy: true }).cacheDomain, '-wc-4000000');
+  assert.notEqual(M({ WKA_WEBCODECS_BITRATE: '8000000' }, { proxy: true }).cacheDomain, M({}, { proxy: true }).cacheDomain);
+});

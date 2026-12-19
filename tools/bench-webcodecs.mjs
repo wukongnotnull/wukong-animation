@@ -14,7 +14,7 @@ import { initializeProduction } from '../plugin/engine/core/state.mjs';
 import { summarizeFrameProfile } from './bench-frame-transport.mjs';
 
 /** 两段视频逐帧 PSNR 的 min/avg（dB）；帧数不同视为完全不一致。与 approval.psnrMin 同实现，但保留全部帧值。 */
-function psnrStats(a, b) {
+export function psnrStats(a, b) {
   const count = (file) => {
     const r = spawnSync('ffprobe', ['-v', 'error', '-count_frames', '-select_streams', 'v:0', '-show_entries', 'stream=nb_read_frames', '-of', 'csv=p=0', file], { encoding: 'utf8' });
     return Number.parseInt(r.stdout, 10);
@@ -43,7 +43,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const WKA = path.join(ROOT, 'plugin/engine/bin/wka.mjs');
 const HANJIANG = path.join(ROOT, 'plugin/skills/ink-wash/examples/hanjiang');
 
-function parseArgs(argv) {
+export function parseArgs(argv) {
   const options = { out: null, only: null };
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === '--out') options.out = argv[++i];
@@ -54,7 +54,7 @@ function parseArgs(argv) {
 }
 
 /** 合成 fixture：与 bench-frame-transport 相同的 2D 负载画法。 */
-function writeSyntheticFilm(root, home) {
+export function writeSyntheticFilm(root, home) {
   const dir = fs.mkdtempSync(path.join(root, 'film-synthetic-'));
   fs.mkdirSync(path.join(home, 'styles', 'bench-webcodecs'), { recursive: true });
   fs.writeFileSync(path.join(home, 'styles', 'bench-webcodecs', 'style.json'), JSON.stringify({
@@ -97,7 +97,7 @@ function writeSyntheticFilm(root, home) {
 }
 
 /** ink-wash 示范片《寒江》：新建进度再复制源文件。音频配置剥离（render 不测音频，画面无影响），cues 保留。 */
-function writeInkFilm(root) {
+export function writeInkFilm(root) {
   const dir = fs.mkdtempSync(path.join(root, 'film-ink-'));
   initializeProduction(dir);
   fs.cpSync(HANJIANG, dir, { recursive: true, filter: (f) => !['.wka', '.cache', 'review'].includes(path.basename(f)) });
@@ -109,7 +109,7 @@ function writeInkFilm(root) {
 }
 
 /** ps 采样：进程组 RSS 总和（KB）与 CPU 时间总和（秒）。短寿进程会漏，属近似值。 */
-function sampleGroup(pgid) {
+export function sampleGroup(pgid) {
   const r = spawnSync('ps', ['-eo', 'pid,pgid,rss,time'], { encoding: 'utf8' });
   if (r.status !== 0) return null;
   let rssKb = 0;
@@ -127,7 +127,7 @@ function sampleGroup(pgid) {
   return procs ? { rssKb, cpuSec } : null;
 }
 
-function runRender(dir, { proxy, webcodecs, profilePath }) {
+export function runRender(dir, { proxy, webcodecs, profilePath, extraEnv = {} }) {
   return new Promise((resolve, reject) => {
     const args = [WKA, 'render', dir, ...(proxy ? ['--proxy'] : [])];
     const env = {
@@ -135,6 +135,7 @@ function runRender(dir, { proxy, webcodecs, profilePath }) {
       WKA_NO_FONT_DOWNLOAD: '1',
       WKA_FRAME_PROFILE: profilePath,
       ...(webcodecs ? { WKA_WEBCODECS: '1' } : {}),
+      ...extraEnv,
     };
     const child = spawn(process.execPath, args, { env, detached: true, stdio: ['ignore', 'pipe', 'pipe'] });
     let stdout = '';
@@ -172,13 +173,13 @@ function runRender(dir, { proxy, webcodecs, profilePath }) {
 }
 
 /** manifest 里登记的镜头分段（benchmark 每路径独立片目录，互不混淆）。 */
-function manifestSegments(dir) {
+export function manifestSegments(dir) {
   const file = path.join(dir, '.cache', '16x9', 'manifest.json');
   const data = JSON.parse(fs.readFileSync(file, 'utf8'));
   return Object.entries(data.shots).map(([key, value]) => ({ key, file: value.file }));
 }
 
-function probeVideo(file) {
+export function probeVideo(file) {
   const r = spawnSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries',
     'stream=pix_fmt,color_space,color_range,color_transfer,bit_rate,width,height', '-of', 'json', file], { encoding: 'utf8' });
   if (r.status !== 0) return {};
@@ -243,7 +244,7 @@ async function benchPair(name, makeDir, { proxy, home }) {
   }
 }
 
-function environment() {
+export function environment() {
   const ffmpeg = spawnSync('ffmpeg', ['-version'], { encoding: 'utf8' }).stdout?.split('\n')[0] || 'unknown';
   let playwright = 'unknown';
   try {
@@ -289,7 +290,9 @@ async function main() {
   fs.rmSync(root, { recursive: true, force: true });
 }
 
-main().catch((e) => {
-  console.error(e);
-  process.exit(1);
-});
+if (process.argv[1] && fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url))) {
+  main().catch((e) => {
+    console.error(e);
+    process.exit(1);
+  });
+}

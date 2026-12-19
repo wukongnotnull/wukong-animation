@@ -1,0 +1,2069 @@
+{
+ "schemaVersion": 1,
+ "results": [
+  {
+   "style": "ink-wash",
+   "proxy": true,
+   "size": {
+    "W": 960,
+    "H": 540,
+    "fps": 15
+   },
+   "reference": {
+    "wallMs": 7904.86475,
+    "segments": [
+     {
+      "key": "s01-proxy",
+      "file": "/var/folders/zc/71mnngz96gb6qpm2yznd3n4c0000gn/T/wka-wc-quality-boq3dz/run-ink-wash-JYi74A/.cache/16x9/segments/s01-proxy-4100c430498363fe.mp4",
+      "bytes": 125276,
+      "width": 960,
+      "height": 540,
+      "pix_fmt": "yuvj420p",
+      "color_range": "pc",
+      "color_space": "bt470bg",
+      "bit_rate": "246438",
+      "side_data_list": [
+       {}
+      ],
+      "psnrMinDb": 25.73,
+      "psnrAvgDb": 30.730999999999998,
+      "ssimMin": 0.842184,
+      "ssimAvg": 0.8582962999999998
+     },
+     {
+      "key": "s02-proxy",
+      "file": "/var/folders/zc/71mnngz96gb6qpm2yznd3n4c0000gn/T/wka-wc-quality-boq3dz/run-ink-wash-JYi74A/.cache/16x9/segments/s02-proxy-3a26f47728a36c30.mp4",
+      "bytes": 129986,
+      "width": 960,
+      "height": 540,
+      "pix_fmt": "yuvj420p",
+      "color_range": "pc",
+      "color_space": "bt470bg",
+      "bit_rate": "255922",
+      "side_data_list": [
+       {}
+      ],
+      "psnrMinDb": 19.17,
+      "psnrAvgDb": 24.810000000000002,
+      "ssimMin": 0.810238,
+      "ssimAvg": 0.83437475
+     }
+    ]
+   },
+   "ladder": [
+    {
+     "bppf": 0.02,
+     "bitrateBps": 155520,
+     "wallMs": 3454.109416000001,
+     "totalBytes": 246806,
+     "referenceTotalBytes": 255262,
+     "shots": [
+      {
+       "shot": "s01",
+       "bytes": 120688,
+       "referenceBytes": 125276,
+       "width": 960,
+       "height": 540,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "239186",
+       "psnrMinDb": 25.55,
+       "psnrAvgDb": 30.362166666666667,
+       "ssimMin": 0.793862,
+       "ssimAvg": 0.8481468999999998
+      },
+      {
+       "shot": "s02",
+       "bytes": 126118,
+       "referenceBytes": 129986,
+       "width": 960,
+       "height": 540,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "250046",
+       "psnrMinDb": 19.11,
+       "psnrAvgDb": 24.503500000000017,
+       "ssimMin": 0.785876,
+       "ssimAvg": 0.8211956666666668
+      }
+     ]
+    },
+    {
+     "bppf": 0.04,
+     "bitrateBps": 311040,
+     "wallMs": 3983.5231249999997,
+     "totalBytes": 390218,
+     "referenceTotalBytes": 255262,
+     "shots": [
+      {
+       "shot": "s01",
+       "bytes": 206733,
+       "referenceBytes": 125276,
+       "width": 960,
+       "height": 540,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "411276",
+       "psnrMinDb": 25.62,
+       "psnrAvgDb": 30.532000000000014,
+       "ssimMin": 0.794883,
+       "ssimAvg": 0.87294235
+      },
+      {
+       "shot": "s02",
+       "bytes": 183485,
+       "referenceBytes": 129986,
+       "width": 960,
+       "height": 540,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "364780",
+       "psnrMinDb": 19.11,
+       "psnrAvgDb": 24.542333333333353,
+       "ssimMin": 0.786896,
+       "ssimAvg": 0.8257436833333334
+      }
+     ]
+    },
+    {
+     "bppf": 0.07,
+     "bitrateBps": 544320,
+     "wallMs": 3865.754499999999,
+     "totalBytes": 688640,
+     "referenceTotalBytes": 255262,
+     "shots": [
+      {
+       "shot": "s01",
+       "bytes": 328749,
+       "referenceBytes": 125276,
+       "width": 960,
+       "height": 540,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "655308",
+       "psnrMinDb": 25.63,
+       "psnrAvgDb": 30.843333333333344,
+       "ssimMin": 0.795684,
+       "ssimAvg": 0.9032953166666666
+      },
+      {
+       "shot": "s02",
+       "bytes": 359891,
+       "referenceBytes": 129986,
+       "width": 960,
+       "height": 540,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "717592",
+       "psnrMinDb": 19.12,
+       "psnrAvgDb": 24.77616666666668,
+       "ssimMin": 0.787712,
+       "ssimAvg": 0.8866955999999995
+      }
+     ]
+    },
+    {
+     "bppf": 0.13,
+     "bitrateBps": 1010880,
+     "wallMs": 5205.051499999998,
+     "totalBytes": 983705,
+     "referenceTotalBytes": 255262,
+     "shots": [
+      {
+       "shot": "s01",
+       "bytes": 467194,
+       "referenceBytes": 125276,
+       "width": 960,
+       "height": 540,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "932198",
+       "psnrMinDb": 25.68,
+       "psnrAvgDb": 31.32716666666666,
+       "ssimMin": 0.803512,
+       "ssimAvg": 0.9397465500000003
+      },
+      {
+       "shot": "s02",
+       "bytes": 516511,
+       "referenceBytes": 129986,
+       "width": 960,
+       "height": 540,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "1030832",
+       "psnrMinDb": 19.11,
+       "psnrAvgDb": 25.034000000000013,
+       "ssimMin": 0.796057,
+       "ssimAvg": 0.9179082999999999
+      }
+     ]
+    },
+    {
+     "bppf": 0.2,
+     "bitrateBps": 1555200,
+     "wallMs": 4062.2343340000007,
+     "totalBytes": 1194635,
+     "referenceTotalBytes": 255262,
+     "shots": [
+      {
+       "shot": "s01",
+       "bytes": 583209,
+       "referenceBytes": 125276,
+       "width": 960,
+       "height": 540,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "1164228",
+       "psnrMinDb": 25.71,
+       "psnrAvgDb": 31.656999999999996,
+       "ssimMin": 0.82727,
+       "ssimAvg": 0.9545489000000001
+      },
+      {
+       "shot": "s02",
+       "bytes": 611426,
+       "referenceBytes": 129986,
+       "width": 960,
+       "height": 540,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "1220662",
+       "psnrMinDb": 19.11,
+       "psnrAvgDb": 25.24900000000001,
+       "ssimMin": 0.821169,
+       "ssimAvg": 0.9335434333333333
+      }
+     ]
+    }
+   ],
+   "example": "hanjiang"
+  },
+  {
+   "style": "ink-wash",
+   "proxy": false,
+   "size": {
+    "W": 1920,
+    "H": 1080,
+    "fps": 30
+   },
+   "reference": {
+    "wallMs": 28616.735374999997,
+    "segments": [
+     {
+      "key": "s02",
+      "file": "/var/folders/zc/71mnngz96gb6qpm2yznd3n4c0000gn/T/wka-wc-quality-boq3dz/run-ink-wash-LiQSUi/.cache/16x9/segments/s02-064c3195517b0c99.mp4",
+      "bytes": 1713500,
+      "width": 1920,
+      "height": 1080,
+      "pix_fmt": "yuvj420p",
+      "color_range": "pc",
+      "color_space": "bt470bg",
+      "bit_rate": "3421442",
+      "side_data_list": [
+       {}
+      ],
+      "psnrMinDb": 18.95,
+      "psnrAvgDb": 29.590000000000003,
+      "ssimMin": 0.91219,
+      "ssimAvg": 0.9369944500000003
+     },
+     {
+      "key": "s01",
+      "file": "/var/folders/zc/71mnngz96gb6qpm2yznd3n4c0000gn/T/wka-wc-quality-boq3dz/run-ink-wash-LiQSUi/.cache/16x9/segments/s01-39fc7eb5d8922231.mp4",
+      "bytes": 1791342,
+      "width": 1920,
+      "height": 1080,
+      "pix_fmt": "yuvj420p",
+      "color_range": "pc",
+      "color_space": "bt470bg",
+      "bit_rate": "3577094",
+      "side_data_list": [
+       {}
+      ],
+      "psnrMinDb": 26.01,
+      "psnrAvgDb": 35.73785714285713,
+      "ssimMin": 0.935895,
+      "ssimAvg": 0.9485459928571434
+     }
+    ]
+   },
+   "ladder": [
+    {
+     "bppf": 0.02,
+     "bitrateBps": 1244160,
+     "wallMs": 12191.300000000003,
+     "totalBytes": 1424272,
+     "referenceTotalBytes": 3504842,
+     "shots": [
+      {
+       "shot": "s02",
+       "bytes": 797082,
+       "referenceBytes": 1713500,
+       "width": 1920,
+       "height": 1080,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "1591494",
+       "psnrMinDb": 19.01,
+       "psnrAvgDb": 28.221785714285716,
+       "ssimMin": 0.786878,
+       "ssimAvg": 0.8666888071428571
+      },
+      {
+       "shot": "s01",
+       "bytes": 627190,
+       "referenceBytes": 1791342,
+       "width": 1920,
+       "height": 1080,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "1251710",
+       "psnrMinDb": 26.17,
+       "psnrAvgDb": 33.38492857142857,
+       "ssimMin": 0.793999,
+       "ssimAvg": 0.8662876928571429
+      }
+     ]
+    },
+    {
+     "bppf": 0.04,
+     "bitrateBps": 2488320,
+     "wallMs": 7148.354124999998,
+     "totalBytes": 2499048,
+     "referenceTotalBytes": 3504842,
+     "shots": [
+      {
+       "shot": "s02",
+       "bytes": 1409400,
+       "referenceBytes": 1713500,
+       "width": 1920,
+       "height": 1080,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "2816098",
+       "psnrMinDb": 19.01,
+       "psnrAvgDb": 28.546785714285708,
+       "ssimMin": 0.787073,
+       "ssimAvg": 0.8896925785714288
+      },
+      {
+       "shot": "s01",
+       "bytes": 1089648,
+       "referenceBytes": 1791342,
+       "width": 1920,
+       "height": 1080,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "2176594",
+       "psnrMinDb": 26.27,
+       "psnrAvgDb": 34.07185714285714,
+       "ssimMin": 0.795063,
+       "ssimAvg": 0.8952668571428569
+      }
+     ]
+    },
+    {
+     "bppf": 0.07,
+     "bitrateBps": 4354560,
+     "wallMs": 7461.6337080000085,
+     "totalBytes": 3651027,
+     "referenceTotalBytes": 3504842,
+     "shots": [
+      {
+       "shot": "s02",
+       "bytes": 2027009,
+       "referenceBytes": 1713500,
+       "width": 1920,
+       "height": 1080,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "4051316",
+       "psnrMinDb": 19.03,
+       "psnrAvgDb": 28.72757142857142,
+       "ssimMin": 0.788371,
+       "ssimAvg": 0.918571842857143
+      },
+      {
+       "shot": "s01",
+       "bytes": 1624018,
+       "referenceBytes": 1791342,
+       "width": 1920,
+       "height": 1080,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "3245334",
+       "psnrMinDb": 26.33,
+       "psnrAvgDb": 34.348000000000006,
+       "ssimMin": 0.796299,
+       "ssimAvg": 0.9120306571428575
+      }
+     ]
+    },
+    {
+     "bppf": 0.13,
+     "bitrateBps": 8087040,
+     "wallMs": 8722.843707999986,
+     "totalBytes": 4761179,
+     "referenceTotalBytes": 3504842,
+     "shots": [
+      {
+       "shot": "s02",
+       "bytes": 2803632,
+       "referenceBytes": 1713500,
+       "width": 1920,
+       "height": 1080,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "5604530",
+       "psnrMinDb": 19.03,
+       "psnrAvgDb": 29.078428571428567,
+       "ssimMin": 0.806158,
+       "ssimAvg": 0.9432798714285712
+      },
+      {
+       "shot": "s01",
+       "bytes": 1957547,
+       "referenceBytes": 1791342,
+       "width": 1920,
+       "height": 1080,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "3912416",
+       "psnrMinDb": 26.3,
+       "psnrAvgDb": 35.12171428571432,
+       "ssimMin": 0.813134,
+       "ssimAvg": 0.9467255714285717
+      }
+     ]
+    },
+    {
+     "bppf": 0.2,
+     "bitrateBps": 12441600,
+     "wallMs": 9785.077667000005,
+     "totalBytes": 5512730,
+     "referenceTotalBytes": 3504842,
+     "shots": [
+      {
+       "shot": "s02",
+       "bytes": 3207638,
+       "referenceBytes": 1713500,
+       "width": 1920,
+       "height": 1080,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "6412510",
+       "psnrMinDb": 19.04,
+       "psnrAvgDb": 29.41335714285714,
+       "ssimMin": 0.821321,
+       "ssimAvg": 0.955991607142857
+      },
+      {
+       "shot": "s01",
+       "bytes": 2305092,
+       "referenceBytes": 1791342,
+       "width": 1920,
+       "height": 1080,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "4607450",
+       "psnrMinDb": 26.3,
+       "psnrAvgDb": 35.64485714285713,
+       "ssimMin": 0.827518,
+       "ssimAvg": 0.9640943357142854
+      }
+     ]
+    }
+   ],
+   "example": "hanjiang"
+  },
+  {
+   "style": "cyber-hud",
+   "proxy": true,
+   "size": {
+    "W": 960,
+    "H": 540,
+    "fps": 15
+   },
+   "reference": {
+    "wallMs": 11310.981624999999,
+    "segments": [
+     {
+      "key": "s01-proxy",
+      "file": "/var/folders/zc/71mnngz96gb6qpm2yznd3n4c0000gn/T/wka-wc-quality-xE6RLX/run-cyber-hud-6Al6yM/.cache/16x9/segments/s01-proxy-a80d597554371074.mp4",
+      "bytes": 864647,
+      "width": 960,
+      "height": 540,
+      "pix_fmt": "yuvj420p",
+      "color_range": "pc",
+      "color_space": "bt470bg",
+      "bit_rate": "1725180",
+      "side_data_list": [
+       {}
+      ],
+      "psnrMinDb": 17.08,
+      "psnrAvgDb": 21.853500000000004,
+      "ssimMin": 0.455314,
+      "ssimAvg": 0.6080417166666668
+     },
+     {
+      "key": "s02-proxy",
+      "file": "/var/folders/zc/71mnngz96gb6qpm2yznd3n4c0000gn/T/wka-wc-quality-xE6RLX/run-cyber-hud-6Al6yM/.cache/16x9/segments/s02-proxy-0961b20a4abce6f7.mp4",
+      "bytes": 831896,
+      "width": 960,
+      "height": 540,
+      "pix_fmt": "yuvj420p",
+      "color_range": "pc",
+      "color_space": "bt470bg",
+      "bit_rate": "1659694",
+      "side_data_list": [
+       {}
+      ],
+      "psnrMinDb": 15.65,
+      "psnrAvgDb": 20.350999999999996,
+      "ssimMin": 0.479717,
+      "ssimAvg": 0.6123644666666669
+     }
+    ]
+   },
+   "ladder": [
+    {
+     "bppf": 0.02,
+     "bitrateBps": 155520,
+     "wallMs": 5454.710917,
+     "totalBytes": 215523,
+     "referenceTotalBytes": 1696543,
+     "shots": [
+      {
+       "shot": "s01",
+       "bytes": 105655,
+       "referenceBytes": 864647,
+       "width": 960,
+       "height": 540,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "209120",
+       "psnrMinDb": 17.2,
+       "psnrAvgDb": 21.535333333333337,
+       "ssimMin": 0.444242,
+       "ssimAvg": 0.5695271833333333
+      },
+      {
+       "shot": "s02",
+       "bytes": 109868,
+       "referenceBytes": 831896,
+       "width": 960,
+       "height": 540,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "217546",
+       "psnrMinDb": 15.73,
+       "psnrAvgDb": 20.123000000000005,
+       "ssimMin": 0.456686,
+       "ssimAvg": 0.5636999666666667
+      }
+     ]
+    },
+    {
+     "bppf": 0.04,
+     "bitrateBps": 311040,
+     "wallMs": 5114.302624999997,
+     "totalBytes": 352659,
+     "referenceTotalBytes": 1696543,
+     "shots": [
+      {
+       "shot": "s01",
+       "bytes": 174676,
+       "referenceBytes": 864647,
+       "width": 960,
+       "height": 540,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "347162",
+       "psnrMinDb": 17.1,
+       "psnrAvgDb": 21.594999999999995,
+       "ssimMin": 0.427403,
+       "ssimAvg": 0.572774
+      },
+      {
+       "shot": "s02",
+       "bytes": 177983,
+       "referenceBytes": 831896,
+       "width": 960,
+       "height": 540,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "353776",
+       "psnrMinDb": 15.72,
+       "psnrAvgDb": 20.116833333333332,
+       "ssimMin": 0.445733,
+       "ssimAvg": 0.5618190833333334
+      }
+     ]
+    },
+    {
+     "bppf": 0.07,
+     "bitrateBps": 544320,
+     "wallMs": 6606.7304589999985,
+     "totalBytes": 594949,
+     "referenceTotalBytes": 1696543,
+     "shots": [
+      {
+       "shot": "s01",
+       "bytes": 296121,
+       "referenceBytes": 864647,
+       "width": 960,
+       "height": 540,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "590052",
+       "psnrMinDb": 17.07,
+       "psnrAvgDb": 21.662166666666664,
+       "ssimMin": 0.429003,
+       "ssimAvg": 0.5796802000000001
+      },
+      {
+       "shot": "s02",
+       "bytes": 298828,
+       "referenceBytes": 831896,
+       "width": 960,
+       "height": 540,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "595466",
+       "psnrMinDb": 15.65,
+       "psnrAvgDb": 20.14883333333334,
+       "ssimMin": 0.436704,
+       "ssimAvg": 0.5684144666666666
+      }
+     ]
+    },
+    {
+     "bppf": 0.13,
+     "bitrateBps": 1010880,
+     "wallMs": 6312.0718750000015,
+     "totalBytes": 1090583,
+     "referenceTotalBytes": 1696543,
+     "shots": [
+      {
+       "shot": "s01",
+       "bytes": 542393,
+       "referenceBytes": 864647,
+       "width": 960,
+       "height": 540,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "1082596",
+       "psnrMinDb": 17.05,
+       "psnrAvgDb": 21.778666666666673,
+       "ssimMin": 0.435938,
+       "ssimAvg": 0.5951670166666667
+      },
+      {
+       "shot": "s02",
+       "bytes": 548190,
+       "referenceBytes": 831896,
+       "width": 960,
+       "height": 540,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "1094190",
+       "psnrMinDb": 15.64,
+       "psnrAvgDb": 20.206833333333346,
+       "ssimMin": 0.443978,
+       "ssimAvg": 0.5835583833333332
+      }
+     ]
+    },
+    {
+     "bppf": 0.2,
+     "bitrateBps": 1555200,
+     "wallMs": 9579.572166999998,
+     "totalBytes": 1661997,
+     "referenceTotalBytes": 1696543,
+     "shots": [
+      {
+       "shot": "s01",
+       "bytes": 826629,
+       "referenceBytes": 864647,
+       "width": 960,
+       "height": 540,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "1651068",
+       "psnrMinDb": 17.04,
+       "psnrAvgDb": 21.872,
+       "ssimMin": 0.445216,
+       "ssimAvg": 0.6059736166666666
+      },
+      {
+       "shot": "s02",
+       "bytes": 835368,
+       "referenceBytes": 831896,
+       "width": 960,
+       "height": 540,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "1668546",
+       "psnrMinDb": 15.63,
+       "psnrAvgDb": 20.257666666666683,
+       "ssimMin": 0.458629,
+       "ssimAvg": 0.5994781000000002
+      }
+     ]
+    }
+   ],
+   "example": "suoding"
+  },
+  {
+   "style": "cyber-hud",
+   "proxy": false,
+   "size": {
+    "W": 1920,
+    "H": 1080,
+    "fps": 30
+   },
+   "reference": {
+    "wallMs": 62295.885625,
+    "segments": [
+     {
+      "key": "s02",
+      "file": "/var/folders/zc/71mnngz96gb6qpm2yznd3n4c0000gn/T/wka-wc-quality-xE6RLX/run-cyber-hud-H5qS1z/.cache/16x9/segments/s02-de00a773cd5e9312.mp4",
+      "bytes": 14119215,
+      "width": 1920,
+      "height": 1080,
+      "pix_fmt": "yuvj420p",
+      "color_range": "pc",
+      "color_space": "bt470bg",
+      "bit_rate": "28232472",
+      "side_data_list": [
+       {}
+      ],
+      "psnrMinDb": 15.19,
+      "psnrAvgDb": 21.96521428571429,
+      "ssimMin": 0.564236,
+      "ssimAvg": 0.7434577357142858
+     },
+     {
+      "key": "s01",
+      "file": "/var/folders/zc/71mnngz96gb6qpm2yznd3n4c0000gn/T/wka-wc-quality-xE6RLX/run-cyber-hud-H5qS1z/.cache/16x9/segments/s01-b1d697c2d03dbf3c.mp4",
+      "bytes": 13853881,
+      "width": 1920,
+      "height": 1080,
+      "pix_fmt": "yuvj420p",
+      "color_range": "pc",
+      "color_space": "bt470bg",
+      "bit_rate": "27701884",
+      "side_data_list": [
+       {}
+      ],
+      "psnrMinDb": 16.09,
+      "psnrAvgDb": 23.786785714285713,
+      "ssimMin": 0.550371,
+      "ssimAvg": 0.7494629500000003
+     }
+    ]
+   },
+   "ladder": [
+    {
+     "bppf": 0.02,
+     "bitrateBps": 1244160,
+     "wallMs": 13757.662540999998,
+     "totalBytes": 1418343,
+     "referenceTotalBytes": 27973096,
+     "shots": [
+      {
+       "shot": "s02",
+       "bytes": 709487,
+       "referenceBytes": 14119215,
+       "width": 1920,
+       "height": 1080,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "1416304",
+       "psnrMinDb": 15.33,
+       "psnrAvgDb": 21.831285714285713,
+       "ssimMin": 0.510834,
+       "ssimAvg": 0.6739348142857143
+      },
+      {
+       "shot": "s01",
+       "bytes": 708856,
+       "referenceBytes": 13853881,
+       "width": 1920,
+       "height": 1080,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "1415042",
+       "psnrMinDb": 16.2,
+       "psnrAvgDb": 23.366714285714284,
+       "ssimMin": 0.50431,
+       "ssimAvg": 0.6817951500000001
+      }
+     ]
+    },
+    {
+     "bppf": 0.04,
+     "bitrateBps": 2488320,
+     "wallMs": 15454.288874999998,
+     "totalBytes": 2599474,
+     "referenceTotalBytes": 27973096,
+     "shots": [
+      {
+       "shot": "s02",
+       "bytes": 1309319,
+       "referenceBytes": 14119215,
+       "width": 1920,
+       "height": 1080,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "2615936",
+       "psnrMinDb": 15.29,
+       "psnrAvgDb": 21.842714285714287,
+       "ssimMin": 0.512703,
+       "ssimAvg": 0.6836275571428573
+      },
+      {
+       "shot": "s01",
+       "bytes": 1290155,
+       "referenceBytes": 13853881,
+       "width": 1920,
+       "height": 1080,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "2577608",
+       "psnrMinDb": 16.16,
+       "psnrAvgDb": 23.483928571428574,
+       "ssimMin": 0.504801,
+       "ssimAvg": 0.6951755928571429
+      }
+     ]
+    },
+    {
+     "bppf": 0.07,
+     "bitrateBps": 4354560,
+     "wallMs": 14170.642332999996,
+     "totalBytes": 4499275,
+     "referenceTotalBytes": 27973096,
+     "shots": [
+      {
+       "shot": "s02",
+       "bytes": 2257800,
+       "referenceBytes": 14119215,
+       "width": 1920,
+       "height": 1080,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "4512866",
+       "psnrMinDb": 15.24,
+       "psnrAvgDb": 21.869642857142853,
+       "ssimMin": 0.513823,
+       "ssimAvg": 0.6954841785714286
+      },
+      {
+       "shot": "s01",
+       "bytes": 2241475,
+       "referenceBytes": 13853881,
+       "width": 1920,
+       "height": 1080,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "4480240",
+       "psnrMinDb": 16.11,
+       "psnrAvgDb": 23.601642857142867,
+       "ssimMin": 0.503979,
+       "ssimAvg": 0.7083443000000001
+      }
+     ]
+    },
+    {
+     "bppf": 0.13,
+     "bitrateBps": 8087040,
+     "wallMs": 17324.153875000018,
+     "totalBytes": 8302870,
+     "referenceTotalBytes": 27973096,
+     "shots": [
+      {
+       "shot": "s02",
+       "bytes": 4159096,
+       "referenceBytes": 14119215,
+       "width": 1920,
+       "height": 1080,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "8315418",
+       "psnrMinDb": 15.23,
+       "psnrAvgDb": 21.917214285714287,
+       "ssimMin": 0.537267,
+       "ssimAvg": 0.72329405
+      },
+      {
+       "shot": "s01",
+       "bytes": 4143774,
+       "referenceBytes": 13853881,
+       "width": 1920,
+       "height": 1080,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "8284782",
+       "psnrMinDb": 16.09,
+       "psnrAvgDb": 23.729571428571425,
+       "ssimMin": 0.517163,
+       "ssimAvg": 0.7281853928571427
+      }
+     ]
+    },
+    {
+     "bppf": 0.2,
+     "bitrateBps": 12441600,
+     "wallMs": 16217.159833000012,
+     "totalBytes": 12710109,
+     "referenceTotalBytes": 27973096,
+     "shots": [
+      {
+       "shot": "s02",
+       "bytes": 6368432,
+       "referenceBytes": 14119215,
+       "width": 1920,
+       "height": 1080,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "12734098",
+       "psnrMinDb": 15.22,
+       "psnrAvgDb": 21.938642857142856,
+       "ssimMin": 0.557845,
+       "ssimAvg": 0.7374408642857143
+      },
+      {
+       "shot": "s01",
+       "bytes": 6341677,
+       "referenceBytes": 13853881,
+       "width": 1920,
+       "height": 1080,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "12680516",
+       "psnrMinDb": 16.08,
+       "psnrAvgDb": 23.77828571428572,
+       "ssimMin": 0.529009,
+       "ssimAvg": 0.7387657214285711
+      }
+     ]
+    }
+   ],
+   "example": "suoding"
+  },
+  {
+   "style": "data-viz",
+   "proxy": true,
+   "size": {
+    "W": 960,
+    "H": 540,
+    "fps": 15
+   },
+   "reference": {
+    "wallMs": 4047.6902079999995,
+    "segments": [
+     {
+      "key": "s01-proxy",
+      "file": "/var/folders/zc/71mnngz96gb6qpm2yznd3n4c0000gn/T/wka-wc-quality-fcJK70/run-data-viz-WTrCoj/.cache/16x9/segments/s01-proxy-fd5ef28c37368728.mp4",
+      "bytes": 79906,
+      "width": 960,
+      "height": 540,
+      "pix_fmt": "yuvj420p",
+      "color_range": "pc",
+      "color_space": "bt470bg",
+      "bit_rate": "176452",
+      "side_data_list": [
+       {}
+      ],
+      "psnrMinDb": 15.96,
+      "psnrAvgDb": 27.794528301886782,
+      "ssimMin": 0.925173,
+      "ssimAvg": 0.9684550566037731
+     },
+     {
+      "key": "s02-proxy",
+      "file": "/var/folders/zc/71mnngz96gb6qpm2yznd3n4c0000gn/T/wka-wc-quality-fcJK70/run-data-viz-WTrCoj/.cache/16x9/segments/s02-proxy-8f23ab2e3c106699.mp4",
+      "bytes": 88509,
+      "width": 960,
+      "height": 540,
+      "pix_fmt": "yuvj420p",
+      "color_range": "pc",
+      "color_space": "bt470bg",
+      "bit_rate": "173032",
+      "side_data_list": [
+       {}
+      ],
+      "psnrMinDb": 15.38,
+      "psnrAvgDb": 32.43233333333335,
+      "ssimMin": 0.852885,
+      "ssimAvg": 0.969467283333333
+     }
+    ]
+   },
+   "ladder": [
+    {
+     "bppf": 0.02,
+     "bitrateBps": 155520,
+     "wallMs": 3034.5361669999993,
+     "totalBytes": 147248,
+     "referenceTotalBytes": 168415,
+     "shots": [
+      {
+       "shot": "s01",
+       "bytes": 70026,
+       "referenceBytes": 79906,
+       "width": 960,
+       "height": 540,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "156133",
+       "psnrMinDb": 15.96,
+       "psnrAvgDb": 26.67698113207547,
+       "ssimMin": 0.907155,
+       "ssimAvg": 0.9552456226415093
+      },
+      {
+       "shot": "s02",
+       "bytes": 77222,
+       "referenceBytes": 88509,
+       "width": 960,
+       "height": 540,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "152254",
+       "psnrMinDb": 15.35,
+       "psnrAvgDb": 32.425,
+       "ssimMin": 0.845175,
+       "ssimAvg": 0.9640589666666666
+      }
+     ]
+    },
+    {
+     "bppf": 0.04,
+     "bitrateBps": 311040,
+     "wallMs": 2537.8924580000003,
+     "totalBytes": 211165,
+     "referenceTotalBytes": 168415,
+     "shots": [
+      {
+       "shot": "s01",
+       "bytes": 118014,
+       "referenceBytes": 79906,
+       "width": 960,
+       "height": 540,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "264785",
+       "psnrMinDb": 15.95,
+       "psnrAvgDb": 28.19716981132077,
+       "ssimMin": 0.929674,
+       "ssimAvg": 0.9730219811320755
+      },
+      {
+       "shot": "s02",
+       "bytes": 93151,
+       "referenceBytes": 88509,
+       "width": 960,
+       "height": 540,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "184112",
+       "psnrMinDb": 15.35,
+       "psnrAvgDb": 32.83283333333333,
+       "ssimMin": 0.848298,
+       "ssimAvg": 0.973202216666667
+      }
+     ]
+    },
+    {
+     "bppf": 0.07,
+     "bitrateBps": 544320,
+     "wallMs": 2996.936582999999,
+     "totalBytes": 245846,
+     "referenceTotalBytes": 168415,
+     "shots": [
+      {
+       "shot": "s01",
+       "bytes": 135629,
+       "referenceBytes": 79906,
+       "width": 960,
+       "height": 540,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "304668",
+       "psnrMinDb": 15.96,
+       "psnrAvgDb": 28.397169811320754,
+       "ssimMin": 0.929929,
+       "ssimAvg": 0.9735886037735848
+      },
+      {
+       "shot": "s02",
+       "bytes": 110217,
+       "referenceBytes": 88509,
+       "width": 960,
+       "height": 540,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "218244",
+       "psnrMinDb": 15.36,
+       "psnrAvgDb": 33.08216666666667,
+       "ssimMin": 0.846841,
+       "ssimAvg": 0.9756120666666664
+      }
+     ]
+    },
+    {
+     "bppf": 0.13,
+     "bitrateBps": 1010880,
+     "wallMs": 2421.4379579999986,
+     "totalBytes": 276133,
+     "referenceTotalBytes": 168415,
+     "shots": [
+      {
+       "shot": "s01",
+       "bytes": 148570,
+       "referenceBytes": 79906,
+       "width": 960,
+       "height": 540,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "333969",
+       "psnrMinDb": 15.96,
+       "psnrAvgDb": 28.632452830188683,
+       "ssimMin": 0.929989,
+       "ssimAvg": 0.973823698113207
+      },
+      {
+       "shot": "s02",
+       "bytes": 127563,
+       "referenceBytes": 88509,
+       "width": 960,
+       "height": 540,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "252936",
+       "psnrMinDb": 15.35,
+       "psnrAvgDb": 33.15766666666667,
+       "ssimMin": 0.848829,
+       "ssimAvg": 0.975994966666667
+      }
+     ]
+    },
+    {
+     "bppf": 0.2,
+     "bitrateBps": 1555200,
+     "wallMs": 3695.9355829999986,
+     "totalBytes": 300592,
+     "referenceTotalBytes": 168415,
+     "shots": [
+      {
+       "shot": "s01",
+       "bytes": 158468,
+       "referenceBytes": 79906,
+       "width": 960,
+       "height": 540,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "356379",
+       "psnrMinDb": 15.96,
+       "psnrAvgDb": 28.77698113207546,
+       "ssimMin": 0.930759,
+       "ssimAvg": 0.9748457547169813
+      },
+      {
+       "shot": "s02",
+       "bytes": 142124,
+       "referenceBytes": 88509,
+       "width": 960,
+       "height": 540,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "282058",
+       "psnrMinDb": 15.35,
+       "psnrAvgDb": 33.218666666666664,
+       "ssimMin": 0.845786,
+       "ssimAvg": 0.9763517166666665
+      }
+     ]
+    }
+   ],
+   "example": "chengshizhanggao"
+  },
+  {
+   "style": "data-viz",
+   "proxy": false,
+   "size": {
+    "W": 1920,
+    "H": 1080,
+    "fps": 30
+   },
+   "reference": {
+    "wallMs": 6587.165666000001,
+    "segments": [
+     {
+      "key": "s01",
+      "file": "/var/folders/zc/71mnngz96gb6qpm2yznd3n4c0000gn/T/wka-wc-quality-fcJK70/run-data-viz-uBGhHy/.cache/16x9/segments/s01-bf3e7f8c760a6798.mp4",
+      "bytes": 289546,
+      "width": 1920,
+      "height": 1080,
+      "pix_fmt": "yuvj420p",
+      "color_range": "pc",
+      "color_space": "bt470bg",
+      "bit_rate": "655915",
+      "side_data_list": [
+       {}
+      ],
+      "psnrMinDb": 15.88,
+      "psnrAvgDb": 29.122845528455304,
+      "ssimMin": 0.946515,
+      "ssimAvg": 0.9809079105691061
+     },
+     {
+      "key": "s02",
+      "file": "/var/folders/zc/71mnngz96gb6qpm2yznd3n4c0000gn/T/wka-wc-quality-fcJK70/run-data-viz-uBGhHy/.cache/16x9/segments/s02-c8095e4a2a46bab2.mp4",
+      "bytes": 331872,
+      "width": 1920,
+      "height": 1080,
+      "pix_fmt": "yuvj420p",
+      "color_range": "pc",
+      "color_space": "bt470bg",
+      "bit_rate": "658522",
+      "side_data_list": [
+       {}
+      ],
+      "psnrMinDb": 15.1,
+      "psnrAvgDb": 34.9860714285714,
+      "ssimMin": 0.888407,
+      "ssimAvg": 0.9836210071428567
+     }
+    ]
+   },
+   "ladder": [
+    {
+     "bppf": 0.02,
+     "bitrateBps": 1244160,
+     "wallMs": 3729.0267499999973,
+     "totalBytes": 739845,
+     "referenceTotalBytes": 621418,
+     "shots": [
+      {
+       "shot": "s01",
+       "bytes": 446691,
+       "referenceBytes": 289546,
+       "width": 1920,
+       "height": 1080,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "1018093",
+       "psnrMinDb": 15.88,
+       "psnrAvgDb": 28.158861788617898,
+       "ssimMin": 0.946476,
+       "ssimAvg": 0.9800531707317075
+      },
+      {
+       "shot": "s02",
+       "bytes": 293154,
+       "referenceBytes": 331872,
+       "width": 1920,
+       "height": 1080,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "583638",
+       "psnrMinDb": 15.1,
+       "psnrAvgDb": 34.59228571428568,
+       "ssimMin": 0.892388,
+       "ssimAvg": 0.9843674857142862
+      }
+     ]
+    },
+    {
+     "bppf": 0.04,
+     "bitrateBps": 2488320,
+     "wallMs": 5138.704208999996,
+     "totalBytes": 834544,
+     "referenceTotalBytes": 621418,
+     "shots": [
+      {
+       "shot": "s01",
+       "bytes": 485407,
+       "referenceBytes": 289546,
+       "width": 1920,
+       "height": 1080,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "1106587",
+       "psnrMinDb": 15.88,
+       "psnrAvgDb": 28.30869918699187,
+       "ssimMin": 0.946712,
+       "ssimAvg": 0.9805658292682915
+      },
+      {
+       "shot": "s02",
+       "bytes": 349137,
+       "referenceBytes": 331872,
+       "width": 1920,
+       "height": 1080,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "695604",
+       "psnrMinDb": 15.1,
+       "psnrAvgDb": 34.68164285714281,
+       "ssimMin": 0.889485,
+       "ssimAvg": 0.9844569999999996
+      }
+     ]
+    },
+    {
+     "bppf": 0.07,
+     "bitrateBps": 4354560,
+     "wallMs": 9575.980958,
+     "totalBytes": 867863,
+     "referenceTotalBytes": 621418,
+     "shots": [
+      {
+       "shot": "s01",
+       "bytes": 496657,
+       "referenceBytes": 289546,
+       "width": 1920,
+       "height": 1080,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "1132301",
+       "psnrMinDb": 15.88,
+       "psnrAvgDb": 28.500000000000007,
+       "ssimMin": 0.946655,
+       "ssimAvg": 0.9808017398373996
+      },
+      {
+       "shot": "s02",
+       "bytes": 371206,
+       "referenceBytes": 331872,
+       "width": 1920,
+       "height": 1080,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "739742",
+       "psnrMinDb": 15.1,
+       "psnrAvgDb": 34.75607142857143,
+       "ssimMin": 0.891025,
+       "ssimAvg": 0.9847432428571438
+      }
+     ]
+    },
+    {
+     "bppf": 0.13,
+     "bitrateBps": 8087040,
+     "wallMs": 24589.59975000001,
+     "totalBytes": 907993,
+     "referenceTotalBytes": 621418,
+     "shots": [
+      {
+       "shot": "s01",
+       "bytes": 507935,
+       "referenceBytes": 289546,
+       "width": 1920,
+       "height": 1080,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "1158080",
+       "psnrMinDb": 15.88,
+       "psnrAvgDb": 28.698780487804914,
+       "ssimMin": 0.946527,
+       "ssimAvg": 0.9812386016260153
+      },
+      {
+       "shot": "s02",
+       "bytes": 400058,
+       "referenceBytes": 331872,
+       "width": 1920,
+       "height": 1080,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "797446",
+       "psnrMinDb": 15.1,
+       "psnrAvgDb": 34.78457142857146,
+       "ssimMin": 0.889679,
+       "ssimAvg": 0.9847871999999995
+      }
+     ]
+    },
+    {
+     "bppf": 0.2,
+     "bitrateBps": 12441600,
+     "wallMs": 5641.559374999997,
+     "totalBytes": 976914,
+     "referenceTotalBytes": 621418,
+     "shots": [
+      {
+       "shot": "s01",
+       "bytes": 556703,
+       "referenceBytes": 289546,
+       "width": 1920,
+       "height": 1080,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "1269549",
+       "psnrMinDb": 15.88,
+       "psnrAvgDb": 28.750894308943035,
+       "ssimMin": 0.946876,
+       "ssimAvg": 0.9814763902439038
+      },
+      {
+       "shot": "s02",
+       "bytes": 420211,
+       "referenceBytes": 331872,
+       "width": 1920,
+       "height": 1080,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "837752",
+       "psnrMinDb": 15.1,
+       "psnrAvgDb": 34.812571428571395,
+       "ssimMin": 0.889038,
+       "ssimAvg": 0.9848157857142845
+      }
+     ]
+    }
+   ],
+   "example": "chengshizhanggao"
+  },
+  {
+   "style": "charcoal",
+   "proxy": true,
+   "size": {
+    "W": 960,
+    "H": 540,
+    "fps": 15
+   },
+   "reference": {
+    "wallMs": 10382.1685,
+    "segments": [
+     {
+      "key": "s01-proxy",
+      "file": "/var/folders/zc/71mnngz96gb6qpm2yznd3n4c0000gn/T/wka-wc-quality-yuKrY8/run-charcoal-pD74nD/.cache/16x9/segments/s01-proxy-dd73baa9e66c4e70.mp4",
+      "bytes": 592543,
+      "width": 960,
+      "height": 540,
+      "pix_fmt": "yuvj420p",
+      "color_range": "pc",
+      "color_space": "bt470bg",
+      "bit_rate": "1181164",
+      "side_data_list": [
+       {}
+      ],
+      "psnrMinDb": 14.16,
+      "psnrAvgDb": 20.437666666666665,
+      "ssimMin": 0.697044,
+      "ssimAvg": 0.8004427666666664
+     },
+     {
+      "key": "s02-proxy",
+      "file": "/var/folders/zc/71mnngz96gb6qpm2yznd3n4c0000gn/T/wka-wc-quality-yuKrY8/run-charcoal-pD74nD/.cache/16x9/segments/s02-proxy-5aac3ac5f5d9cc23.mp4",
+      "bytes": 500134,
+      "width": 960,
+      "height": 540,
+      "pix_fmt": "yuvj420p",
+      "color_range": "pc",
+      "color_space": "bt470bg",
+      "bit_rate": "996330",
+      "side_data_list": [
+       {}
+      ],
+      "psnrMinDb": 12.95,
+      "psnrAvgDb": 22.288333333333338,
+      "ssimMin": 0.660771,
+      "ssimAvg": 0.8056489666666667
+     }
+    ]
+   },
+   "ladder": [
+    {
+     "bppf": 0.02,
+     "bitrateBps": 155520,
+     "wallMs": 5160.701415999998,
+     "totalBytes": 210266,
+     "referenceTotalBytes": 1092677,
+     "shots": [
+      {
+       "shot": "s01",
+       "bytes": 94876,
+       "referenceBytes": 592543,
+       "width": 960,
+       "height": 540,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "187562",
+       "psnrMinDb": 14.08,
+       "psnrAvgDb": 19.415833333333342,
+       "ssimMin": 0.505738,
+       "ssimAvg": 0.5536261833333334
+      },
+      {
+       "shot": "s02",
+       "bytes": 115390,
+       "referenceBytes": 500134,
+       "width": 960,
+       "height": 540,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "228590",
+       "psnrMinDb": 12.91,
+       "psnrAvgDb": 20.656333333333336,
+       "ssimMin": 0.519714,
+       "ssimAvg": 0.6049451333333333
+      }
+     ]
+    },
+    {
+     "bppf": 0.04,
+     "bitrateBps": 311040,
+     "wallMs": 5157.466832999999,
+     "totalBytes": 420486,
+     "referenceTotalBytes": 1092677,
+     "shots": [
+      {
+       "shot": "s01",
+       "bytes": 182370,
+       "referenceBytes": 592543,
+       "width": 960,
+       "height": 540,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "362550",
+       "psnrMinDb": 14.12,
+       "psnrAvgDb": 19.663833333333336,
+       "ssimMin": 0.605469,
+       "ssimAvg": 0.6515772166666666
+      },
+      {
+       "shot": "s02",
+       "bytes": 238116,
+       "referenceBytes": 500134,
+       "width": 960,
+       "height": 540,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "474042",
+       "psnrMinDb": 12.92,
+       "psnrAvgDb": 21.226333333333333,
+       "ssimMin": 0.614839,
+       "ssimAvg": 0.7112391666666665
+      }
+     ]
+    },
+    {
+     "bppf": 0.07,
+     "bitrateBps": 544320,
+     "wallMs": 6037.141208000001,
+     "totalBytes": 707048,
+     "referenceTotalBytes": 1092677,
+     "shots": [
+      {
+       "shot": "s01",
+       "bytes": 315808,
+       "referenceBytes": 592543,
+       "width": 960,
+       "height": 540,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "629426",
+       "psnrMinDb": 14.12,
+       "psnrAvgDb": 19.90183333333334,
+       "ssimMin": 0.665401,
+       "ssimAvg": 0.7278062499999999
+      },
+      {
+       "shot": "s02",
+       "bytes": 391240,
+       "referenceBytes": 500134,
+       "width": 960,
+       "height": 540,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "780290",
+       "psnrMinDb": 12.91,
+       "psnrAvgDb": 21.61949999999999,
+       "ssimMin": 0.667285,
+       "ssimAvg": 0.7602576333333334
+      }
+     ]
+    },
+    {
+     "bppf": 0.13,
+     "bitrateBps": 1010880,
+     "wallMs": 5565.305041,
+     "totalBytes": 1314281,
+     "referenceTotalBytes": 1092677,
+     "shots": [
+      {
+       "shot": "s01",
+       "bytes": 632918,
+       "referenceBytes": 592543,
+       "width": 960,
+       "height": 540,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "1263646",
+       "psnrMinDb": 14.13,
+       "psnrAvgDb": 20.28633333333333,
+       "ssimMin": 0.729486,
+       "ssimAvg": 0.805612633333333
+      },
+      {
+       "shot": "s02",
+       "bytes": 681363,
+       "referenceBytes": 500134,
+       "width": 960,
+       "height": 540,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "1360536",
+       "psnrMinDb": 12.91,
+       "psnrAvgDb": 22.365833333333324,
+       "ssimMin": 0.696786,
+       "ssimAvg": 0.8140975833333334
+      }
+     ]
+    },
+    {
+     "bppf": 0.2,
+     "bitrateBps": 1555200,
+     "wallMs": 7354.868833,
+     "totalBytes": 1769790,
+     "referenceTotalBytes": 1092677,
+     "shots": [
+      {
+       "shot": "s01",
+       "bytes": 863580,
+       "referenceBytes": 592543,
+       "width": 960,
+       "height": 540,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "1724970",
+       "psnrMinDb": 14.13,
+       "psnrAvgDb": 20.51633333333333,
+       "ssimMin": 0.736722,
+       "ssimAvg": 0.8301072166666666
+      },
+      {
+       "shot": "s02",
+       "bytes": 906210,
+       "referenceBytes": 500134,
+       "width": 960,
+       "height": 540,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "1810230",
+       "psnrMinDb": 12.91,
+       "psnrAvgDb": 22.887999999999995,
+       "ssimMin": 0.698353,
+       "ssimAvg": 0.8355822833333332
+      }
+     ]
+    }
+   ],
+   "example": "fengqi"
+  },
+  {
+   "style": "charcoal",
+   "proxy": false,
+   "size": {
+    "W": 1920,
+    "H": 1080,
+    "fps": 30
+   },
+   "reference": {
+    "wallMs": 59283.20525,
+    "segments": [
+     {
+      "key": "s01",
+      "file": "/var/folders/zc/71mnngz96gb6qpm2yznd3n4c0000gn/T/wka-wc-quality-yuKrY8/run-charcoal-Yqt8Uu/.cache/16x9/segments/s01-93577c706f656723.mp4",
+      "bytes": 4172681,
+      "width": 1920,
+      "height": 1080,
+      "pix_fmt": "yuvj420p",
+      "color_range": "pc",
+      "color_space": "bt470bg",
+      "bit_rate": "8340108",
+      "side_data_list": [
+       {}
+      ],
+      "psnrMinDb": 14.27,
+      "psnrAvgDb": 27.060714285714283,
+      "ssimMin": 0.773783,
+      "ssimAvg": 0.9239489142857142
+     },
+     {
+      "key": "s02",
+      "file": "/var/folders/zc/71mnngz96gb6qpm2yznd3n4c0000gn/T/wka-wc-quality-yuKrY8/run-charcoal-Yqt8Uu/.cache/16x9/segments/s02-4bb926de39bba598.mp4",
+      "bytes": 2974032,
+      "width": 1920,
+      "height": 1080,
+      "pix_fmt": "yuvj420p",
+      "color_range": "pc",
+      "color_space": "bt470bg",
+      "bit_rate": "5942746",
+      "side_data_list": [
+       {}
+      ],
+      "psnrMinDb": 13.58,
+      "psnrAvgDb": 29.635571428571424,
+      "ssimMin": 0.767332,
+      "ssimAvg": 0.9152655785714285
+     }
+    ]
+   },
+   "ladder": [
+    {
+     "bppf": 0.02,
+     "bitrateBps": 1244160,
+     "wallMs": 13849.454750000004,
+     "totalBytes": 1550210,
+     "referenceTotalBytes": 7146713,
+     "shots": [
+      {
+       "shot": "s01",
+       "bytes": 736224,
+       "referenceBytes": 4172681,
+       "width": 1920,
+       "height": 1080,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "1469778",
+       "psnrMinDb": 14.4,
+       "psnrAvgDb": 25.459571428571422,
+       "ssimMin": 0.696121,
+       "ssimAvg": 0.8348543857142854
+      },
+      {
+       "shot": "s02",
+       "bytes": 813986,
+       "referenceBytes": 2974032,
+       "width": 1920,
+       "height": 1080,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "1625302",
+       "psnrMinDb": 13.68,
+       "psnrAvgDb": 26.359071428571408,
+       "ssimMin": 0.668148,
+       "ssimAvg": 0.8300736714285712
+      }
+     ]
+    },
+    {
+     "bppf": 0.04,
+     "bitrateBps": 2488320,
+     "wallMs": 17126.202000000005,
+     "totalBytes": 2929966,
+     "referenceTotalBytes": 7146713,
+     "shots": [
+      {
+       "shot": "s01",
+       "bytes": 1421448,
+       "referenceBytes": 4172681,
+       "width": 1920,
+       "height": 1080,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "2840194",
+       "psnrMinDb": 14.34,
+       "psnrAvgDb": 25.973857142857142,
+       "ssimMin": 0.729474,
+       "ssimAvg": 0.8829434857142863
+      },
+      {
+       "shot": "s02",
+       "bytes": 1508518,
+       "referenceBytes": 2974032,
+       "width": 1920,
+       "height": 1080,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "3014334",
+       "psnrMinDb": 13.65,
+       "psnrAvgDb": 27.632928571428565,
+       "ssimMin": 0.707591,
+       "ssimAvg": 0.8711439928571424
+      }
+     ]
+    },
+    {
+     "bppf": 0.07,
+     "bitrateBps": 4354560,
+     "wallMs": 14757.145416999992,
+     "totalBytes": 4526852,
+     "referenceTotalBytes": 7146713,
+     "shots": [
+      {
+       "shot": "s01",
+       "bytes": 2268585,
+       "referenceBytes": 4172681,
+       "width": 1920,
+       "height": 1080,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "4534436",
+       "psnrMinDb": 14.32,
+       "psnrAvgDb": 26.353714285714293,
+       "ssimMin": 0.749422,
+       "ssimAvg": 0.9046786714285713
+      },
+      {
+       "shot": "s02",
+       "bytes": 2258267,
+       "referenceBytes": 2974032,
+       "width": 1920,
+       "height": 1080,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "4513800",
+       "psnrMinDb": 13.63,
+       "psnrAvgDb": 28.26421428571428,
+       "ssimMin": 0.739005,
+       "ssimAvg": 0.8945064428571433
+      }
+     ]
+    },
+    {
+     "bppf": 0.13,
+     "bitrateBps": 8087040,
+     "wallMs": 16490.697874999983,
+     "totalBytes": 7950462,
+     "referenceTotalBytes": 7146713,
+     "shots": [
+      {
+       "shot": "s01",
+       "bytes": 3970627,
+       "referenceBytes": 4172681,
+       "width": 1920,
+       "height": 1080,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "7938456",
+       "psnrMinDb": 14.31,
+       "psnrAvgDb": 26.583571428571425,
+       "ssimMin": 0.766132,
+       "ssimAvg": 0.9182131142857143
+      },
+      {
+       "shot": "s02",
+       "bytes": 3979835,
+       "referenceBytes": 2974032,
+       "width": 1920,
+       "height": 1080,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "7956872",
+       "psnrMinDb": 13.62,
+       "psnrAvgDb": 28.88464285714286,
+       "ssimMin": 0.76455,
+       "ssimAvg": 0.9106767285714283
+      }
+     ]
+    },
+    {
+     "bppf": 0.2,
+     "bitrateBps": 12441600,
+     "wallMs": 17854.46875,
+     "totalBytes": 12228272,
+     "referenceTotalBytes": 7146713,
+     "shots": [
+      {
+       "shot": "s01",
+       "bytes": 6117848,
+       "referenceBytes": 4172681,
+       "width": 1920,
+       "height": 1080,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "12232834",
+       "psnrMinDb": 14.31,
+       "psnrAvgDb": 26.67607142857142,
+       "ssimMin": 0.774041,
+       "ssimAvg": 0.9230412928571425
+      },
+      {
+       "shot": "s02",
+       "bytes": 6110424,
+       "referenceBytes": 2974032,
+       "width": 1920,
+       "height": 1080,
+       "pix_fmt": "yuvj420p",
+       "color_range": "pc",
+       "color_space": "bt709",
+       "color_transfer": "iec61966-2-1",
+       "bit_rate": "12218018",
+       "psnrMinDb": 13.61,
+       "psnrAvgDb": 29.378928571428585,
+       "ssimMin": 0.770301,
+       "ssimAvg": 0.9161044142857142
+      }
+     ]
+    }
+   ],
+   "example": "fengqi"
+  }
+ ]
+}

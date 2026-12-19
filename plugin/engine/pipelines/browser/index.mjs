@@ -265,10 +265,18 @@ async function renderShot(browser, job, hostFile, { shot, out }, abort, framePro
     const totals = emptyFrameTotals();
     const frameBytes = [];
     let nextLog = 0.25;
+    // 码率标定的测量仪器（issue #198）：设置时逐帧旁路捕获无损 PNG 真值，视频管线照常
+    const captureRoot = process.env.WKA_CAPTURE_PNG_DIR;
+    const captureDir = captureRoot ? path.join(captureRoot, shot.id) : null;
+    if (captureDir) fs.mkdirSync(captureDir, { recursive: true });
     for (let i = 0; i < n; i++) {
       if (abort.error) throw new Error(`镜头 ${shot.id} 已中止（另一个镜头失败）`);
       const rendered = await renderFrame(page, shot, i / job.fps, i, 'image/jpeg', job.proxy ? 0.85 : 0.95, Boolean(frameProfile));
       if (errors.length) throw new Error(`镜头 ${shot.id} 第 ${i} 帧出错：${errors.join(' | ')}`);
+      if (captureDir) {
+        const pngB64 = await page.evaluate(() => wk._grab('image/png'));
+        fs.writeFileSync(path.join(captureDir, `${String(i).padStart(5, '0')}.png`), Buffer.from(pngB64, 'base64'));
+      }
       const buf = frameProfile ? rendered.buffer : rendered;
       const writeStart = frameProfile ? performance.now() : 0;
       await enc.write(buf);

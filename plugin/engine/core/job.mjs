@@ -16,6 +16,7 @@ import { run, drawLabel, concatVideo } from './ffmpeg.mjs';
 import { pickCues } from './cues.mjs';
 import { labelPngs } from './labels.mjs';
 import { prepareWordShots, writeWordReview } from './word-sync.mjs';
+import { phaseStart, phaseEnd } from './phase-timing.mjs';
 import { buildFrameTimeline, TIMING_VERSION, assertVideo, recordTiming, timingFailure, requireTiming, checkOutputTiming, checkAnimaticTiming } from './timing.mjs';
 import { captureFinalGeneration, recordFinalArtifact } from './final-delivery.mjs';
 import { assertActiveProduction } from './state.mjs';
@@ -136,12 +137,20 @@ async function pipelineModule(job) {
 
 /** 渲染所有（或指定）镜头并拼接成一条无声视频，返回其路径。 */
 export async function render(filmDir, { proxy = false, only = null, selected = null, daily = false, force = false, aspect = null, segmentsOnly = false, log = console.log } = {}) {
+  phaseStart('render.loadFilm1');
   let ctx = loadFilm(filmDir, { aspect });
+  phaseEnd('render.loadFilm1');
   for (const id of selected || only || []) if (!ctx.shots.some(s => s.id === id)) throw new Error(`没有镜头 ${id}`);
   renderWorkers({ proxy, daily }); // 在准备声音、字体或浏览器之前校验
+  phaseStart('render.soundtrack');
   const soundtrack = await (await import('../audio/soundtrack.mjs')).mixSoundtrack(filmDir, { log });
+  phaseEnd('render.soundtrack');
+  phaseStart('render.loadFilm2');
   ctx = loadFilm(filmDir, { aspect });
+  phaseEnd('render.loadFilm2');
+  phaseStart('render.createJob');
   const job = createRenderJob(ctx, { proxy, log });
+  phaseEnd('render.createJob');
   job.daily = daily;
   log(`[${ctx.variant.aspect} ${proxy?'小样':'高清'} · segments] 开始`);
   log(`《${ctx.film.title}》${ctx.variant.isMain ? '' : `${ctx.variant.aspect} 副版 · `}风格 ${ctx.style.id} · 管线 ${job.pipeline.name} · ${job.W}×${job.H} @${job.fps}fps${proxy ? ' (预览)' : ''}`);
@@ -182,6 +191,7 @@ export async function render(filmDir, { proxy = false, only = null, selected = n
 
   if (todo.length) {
     const mod = await pipelineModule(job);
+    phaseStart('render.renderShots');
     const t0 = Date.now();
     try {
       await mod.renderShots(job, todo, { onDone: ({ shot, hash, out }) => {
@@ -192,6 +202,7 @@ export async function render(filmDir, { proxy = false, only = null, selected = n
       timingFailure(ctx, e, { proxy, log });
       throw e;
     }
+    phaseEnd('render.renderShots');
     const elapsed = Date.now() - t0;
     recordRenderSpeed(ctx.filmDir, { proxy, pipeline: job.pipeline.name, width: job.W, height: job.H, frames: todo.reduce((sum, item) => sum + item.shot.frames, 0), ms: elapsed });
     log(`  渲染 ${todo.length} 个镜头用时 ${(elapsed / 1000).toFixed(1)}s`);
@@ -203,6 +214,7 @@ export async function render(filmDir, { proxy = false, only = null, selected = n
   rememberArtifacts(ctx.filmDir,{stage:daily?'preview-segments':'segments',aspect:ctx.variant.aspect,proxy,signature:digest(hashes),value:shotSegments,outputs:segments});
   if(segmentsOnly) return {video:null,job,segments:shotSegments,soundtrack};
   try {
+    phaseStart('render.concat');
     await runStage(ctx.filmDir,{stage:'concat',aspect:ctx.variant.aspect,proxy,force,signature:digest({fps:job.fps,segments:segments.map(file=>fileDigest(file))}),log,
       run:async()=>{await concatVideo(segments,{fps:job.fps,list,out:video});return {value:video,outputs:[video]};},
       validate:file=>{try{assertVideo(file,{fps:job.fps,frames:job.timeline.totalFrames},{cacheDir:ctx.variant.cacheDir,fresh:true});return true;}catch{return false;}}});
@@ -210,8 +222,13 @@ export async function render(filmDir, { proxy = false, only = null, selected = n
     timingFailure(ctx, e, { proxy, log });
     throw e;
   }
+  phaseEnd('render.concat');
+  phaseStart('render.recordTiming');
   recordTiming(ctx, video, segments, { proxy, log });
+  phaseEnd('render.recordTiming');
+  phaseStart('render.wordReview');
   await writeWordReview(job, { video });
+  phaseEnd('render.wordReview');
   log(`  已拼接 → ${path.relative(ctx.filmDir, video)}`);
   return { video, job, segments: shotSegments, soundtrack };
 }

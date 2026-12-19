@@ -7,6 +7,9 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { requireDep } from '../../core/deps.mjs';
 import { hasFfmpeg, openImagePipe, concatVideo } from '../../core/ffmpeg.mjs';
+import { phaseStart, phaseEnd, phaseMark } from '../../core/phase-timing.mjs';
+import { digest } from '../../core/evidence.mjs';
+import { HOME } from '../../core/paths.mjs';
 import { ENGINE_VERSION } from '../../core/paths.mjs';
 import { aspectOf, orientationOf } from '../../core/variants.mjs';
 import { planShotChunks, splitEligible } from './shot-chunks.mjs';
@@ -112,7 +115,11 @@ function buildHost(job) {
   return file;
 }
 
+let openShotPageSeq = 0;
+
 async function openShotPage(browser, job, hostFile, shot) {
+  const ospKey = `rs.openShotPage#${openShotPageSeq++}`;
+  phaseStart(ospKey);
   const page = await browser.newPage({ viewport: { width: job.W, height: job.H }, deviceScaleFactor: 1 });
   const errors = [];
   const warned = new Set();
@@ -128,8 +135,10 @@ async function openShotPage(browser, job, hostFile, shot) {
     await loadShot(page, job, hostFile, shot, errors);
   } catch (e) {
     await page.close().catch(() => {});
+    phaseEnd(ospKey);
     throw e;
   }
+  phaseEnd(ospKey);
   return { page, errors };
 }
 
@@ -226,17 +235,46 @@ export async function probeWebCodecsAvailability() {
   }
 }
 
+/** 探针磁盘缓存（issue #209）：键含浏览器版本+平台+配置 digest——浏览器升级自动失效。
+ *  正负结果都缓存（不支持的平台每次渲染重探也是浪费）。WKA_PROBE_CACHE=0 禁用。 */
+function probeCacheRead(key) {
+  if (process.env.WKA_PROBE_CACHE === '0') return undefined;
+  try {
+    const file = path.join(HOME, 'cache', 'webcodecs-probe.json');
+    const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+    if (data.key === key) return data.codec;
+  } catch { /* 缓存缺失/损坏视为未命中 */ }
+  return undefined;
+}
+
+function probeCacheWrite(key, codec) {
+  if (process.env.WKA_PROBE_CACHE === '0') return;
+  try {
+    const file = path.join(HOME, 'cache', 'webcodecs-probe.json');
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, JSON.stringify({ key, codec }));
+  } catch { /* 缓存写失败不影响渲染 */ }
+}
+
 /** 启动后一次性 codec 探针：配置与正式编码同一份（encoderConfig 构造），返回可用 codec 或 null。 */
 async function probeWebCodecs(browser, job, hostFile) {
   // 测试钩子（仅集成测试使用）：模拟平台不支持，验证 lenient 回退与 strict 报错
   if (process.env.WKA_WEBCODECS_TEST_PROBE_FAIL === '1') return null;
   const bitrate = parseBitrateOverride() ?? defaultBitrate(job.W, job.H, job.fps);
   const configs = codecCandidates().map((codec) => encoderConfig({ codec, W: job.W, H: job.H, fps: job.fps, bitrate }));
+  const cacheKey = digest({ version: browser.version(), platform: process.platform, arch: process.arch, configs });
+  const cached = probeCacheRead(cacheKey);
+  if (cached !== undefined) {
+    phaseMark('rs.probeCacheHit', 0);
+    return cached;
+  }
   const page = await browser.newPage();
   try {
     // VideoEncoder 只在 secure context 暴露：about:blank 不是，必须导航到宿主页（file:// 是可信上下文）
     await page.goto(pathToFileURL(hostFile).href);
-    return (await page.evaluate(probeCodecSupportPage, configs))?.codec ?? null;
+    const probed = (await page.evaluate(probeCodecSupportPage, configs))?.codec ?? null;
+    probeCacheWrite(cacheKey, probed);
+    return probed;
   } catch {
     return null;
   } finally {
@@ -246,12 +284,16 @@ async function probeWebCodecs(browser, job, hostFile) {
 
 export async function renderShots(job, todo, { onDone } = {}) {
   const { chromium } = requireDep('playwright');
+  phaseStart('rs.buildHost');
   const hostFile = buildHost(job);
+  phaseEnd('rs.buildHost');
   // 生产语义（issue #200）：auto 仅 proxy 启用；lenient 探针失败回退 JPEG；strict 失败即报错。
   // 码率覆盖值先验掉，别等镜头渲到一半才报
   const wcMode = resolveWebCodecsMode(process.env, { proxy: job.proxy, pipelineName: job.pipeline?.name ?? 'browser' });
   if (wcMode.enabled) parseBitrateOverride();
+  phaseStart('rs.launch');
   const browser = await chromium.launch({ args: LAUNCH_ARGS });
+  phaseEnd('rs.launch');
   // 镜内分段并行（issue #205）：超长镜头按 planShotChunks 切成 chunk 级工作项，
   // worker 拉取执行；chunkCount=1 的镜头 chunkOut=out，与原单镜路径完全一致。
   // 并行度上限用 renderWorkers 而非 todo.length——分段后工作项可以超过镜头数。
@@ -302,7 +344,9 @@ export async function renderShots(job, todo, { onDone } = {}) {
   const wc = { active: false, codec: null };
   try {
     if (wcMode.enabled) {
+      phaseStart('rs.probe');
       wc.codec = await probeWebCodecs(browser, job, hostFile);
+      phaseEnd('rs.probe');
       if (wc.codec) {
         wc.active = true;
         job.log(`  WebCodecs 预览编码已启用（${wc.codec}${wcMode.strict ? '，严格模式' : '，不支持时自动回退 JPEG'}）`);
@@ -404,6 +448,8 @@ export async function renderShots(job, todo, { onDone } = {}) {
       if (frameProfile) writeFrameProfile(profilePath, frameProfile);
     }
   } finally {
+    phaseStart('rs.browserClose');
+    phaseEnd('rs.browserClose');
     await browser.close();
   }
 }
@@ -596,7 +642,9 @@ async function renderShotWebCodecs(browser, job, hostFile, { shot, out, chunkOut
 
 export async function renderStills(job, points, outDir) {
   const { chromium } = requireDep('playwright');
+  phaseStart('rs.buildHost');
   const hostFile = buildHost(job);
+  phaseEnd('rs.buildHost');
   const browser = await chromium.launch({ args: LAUNCH_ARGS });
   const files = [];
   try {

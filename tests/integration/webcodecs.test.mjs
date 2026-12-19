@@ -567,3 +567,31 @@ test('镜内分段：饱和队列（镜头数≥workers 且无长尾）不分割
   assert.doesNotMatch(r.stdout, /分 \d+ 段并行渲染/, '饱和均匀队列不应分段');
   assert.equal(segmentFiles(dir).length, 4);
 });
+
+test('probe 磁盘缓存（issue #209）：首次渲染写缓存，二次渲染跳过 probe 相，WKA_PROBE_CACHE=0 禁用', opts, (t) => {
+  const dir = makeFilm({
+    s01: SHOT("ctx.fillStyle='#D97757';ctx.fillRect((t/s.T)*s.W*0.8,40,30,30);"),
+  });
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'wka-wc-home-'));
+  t.after(() => { fs.rmSync(dir, { recursive: true, force: true }); fs.rmSync(home, { recursive: true, force: true }); });
+  const phases1 = path.join(dir, 'ph1.json');
+  const phases2 = path.join(dir, 'ph2.json');
+  const phases3 = path.join(dir, 'ph3.json');
+  const env = { WUKONG_ANIMATION_HOME: home };
+
+  const r1 = wka({ ...env, WKA_PHASE_TIMING_FILE: phases1 }, 'render', dir, '--proxy');
+  assert.equal(r1.status, 0, r1.stderr);
+  const p1 = JSON.parse(fs.readFileSync(phases1, 'utf8'));
+  assert.ok(p1.some((r) => r.name === 'rs.probe'), '首次渲染必须有 probe 相');
+
+  const r2 = wka({ ...env, WKA_PHASE_TIMING_FILE: phases2 }, 'render', dir, '--proxy', '--force');
+  assert.equal(r2.status, 0, r2.stderr);
+  const p2 = JSON.parse(fs.readFileSync(phases2, 'utf8'));
+  assert.ok(p2.some((r) => r.name === 'rs.probeCacheHit'), '缓存命中后第二次渲染必须命中缓存');
+
+  const r3 = wka({ ...env, WKA_PHASE_TIMING_FILE: phases3, WKA_PROBE_CACHE: '0' }, 'render', dir, '--proxy', '--force');
+  assert.equal(r3.status, 0, r3.stderr);
+  const p3 = JSON.parse(fs.readFileSync(phases3, 'utf8'));
+  assert.ok(!p3.some((r) => r.name === 'rs.probeCacheHit'), 'WKA_PROBE_CACHE=0 不得命中缓存');
+  assert.ok(p3.some((r) => r.name === 'rs.probe'), 'WKA_PROBE_CACHE=0 必须重新探测');
+});

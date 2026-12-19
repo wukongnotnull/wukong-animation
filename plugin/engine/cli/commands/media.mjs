@@ -99,12 +99,17 @@ export function mediaCommands({ pos, opt, log, aspectOpt }) {
       const { video, job } = await render(pos[0], { proxy, only: opt('only') ? String(opt('only')).split(',') : null, force: !!opt('force'), aspect: aspectOpt(), log });
       if (!proxy) return;
       // 小样配上声轨，放进 review/ 交给用户审阅
+      const { phaseStart, phaseEnd } = await import('../../core/phase-timing.mjs');
       const mix = path.join(path.resolve(pos[0]), '.cache', 'mix.wav');
       const hasMix = fs.existsSync(mix);
       if (!hasMix) log('  ! 没有 .cache/mix.wav，小样不带声音（先运行 wka soundtrack）');
       const args = hasMix ? ['-i', video, '-i', mix, '-map', '0:v:0', '-map', '1:a:0', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', ...generatedMixPadding(mix,job.timeline.duration,job.fps), '-shortest'] : ['-i', video, '-c', 'copy'];
+      phaseStart('cli.previewMux');
       const out = await writeReview(pos[0], job.variant.review('小样.mp4'), [...args, '-movflags', '+faststart']);
+      phaseEnd('cli.previewMux');
+      phaseStart('cli.checkOutputTiming');
       checkOutputTiming(job, out, { proxy, log });
+      phaseEnd('cli.checkOutputTiming');
       registerReview(pos[0],'proxy',[out],aspectOpt(),true);
       log(`小样：${out}`);
       return;

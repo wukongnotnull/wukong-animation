@@ -46,14 +46,14 @@ function segmentFiles(dir) {
 /** x264 默认在码流里写编码参数 SEI；Chromium 的编码器不写。 */
 const hasX264Sei = (file) => fs.readFileSync(file).includes('x264 - core');
 
-test('WKA_WEBCODECS=1 渲染全片：逐镜与成片时间轴检查通过，确为 WebCodecs 产物', opts, (t) => {
+test('WKA_WEBCODECS=strict 渲染全片：逐镜与成片时间轴检查通过，确为 WebCodecs 产物', opts, (t) => {
   const dir = makeFilm({
     s01: SHOT("ctx.fillStyle='#D97757';ctx.fillRect((t/s.T)*s.W*0.8,40,30,30);"),
     s02: SHOT("ctx.fillStyle='#1D4ED8';ctx.beginPath();ctx.arc(s.W/2,s.H/2,20+t*30,0,Math.PI*2);ctx.fill();"),
   }, {}, { fps: 30 });
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
 
-  const r = wka({ WKA_WEBCODECS: '1' }, 'render', dir);
+  const r = wka({ WKA_WEBCODECS: 'strict' }, 'render', dir);
   assert.equal(r.status, 0, r.stderr);
   // wka render 内部已对每镜 assertVideo、对成片 concat 结果 assertVideo；这里独立复查一遍
   const segs = segmentFiles(dir);

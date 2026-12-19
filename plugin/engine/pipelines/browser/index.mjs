@@ -1,6 +1,7 @@
 // browser 管线：Chromium 逐帧 seek → JPEG → ffmpeg(libx264)。
 // 接口（所有管线一致）：check() / renderShots(job, todo, {onDone}) / renderStills(job, points, outDir)
 import fs from 'node:fs';
+import os from 'node:os';
 import { renderWorkers } from '../../core/render-profile.mjs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -199,6 +200,29 @@ function writeFrameProfile(file, profile) {
   }
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, `${JSON.stringify(profile, null, 2)}\n`);
+}
+
+/** 独立可用性探测（wka check 用）：自启浏览器在 file:// secure context 下探 codec，返回可用 codec 或 null。 */
+export async function probeWebCodecsAvailability() {
+  const { chromium } = requireDep('playwright');
+  const browser = await chromium.launch({ args: LAUNCH_ARGS });
+  const tmp = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'wka-wc-probe-')), 'probe.html');
+  fs.writeFileSync(tmp, '<html><body></body></html>');
+  try {
+    const page = await browser.newPage();
+    try {
+      await page.goto(pathToFileURL(tmp).href);
+      const configs = codecCandidates().map((codec) => encoderConfig({ codec, W: 1280, H: 720, fps: 30, bitrate: 2_000_000 }));
+      return (await page.evaluate(probeCodecSupportPage, configs))?.codec ?? null;
+    } finally {
+      await page.close().catch(() => {});
+    }
+  } catch {
+    return null;
+  } finally {
+    await browser.close().catch(() => {});
+    fs.rmSync(path.dirname(tmp), { recursive: true, force: true });
+  }
 }
 
 /** 启动后一次性 codec 探针：配置与正式编码同一份（encoderConfig 构造），返回可用 codec 或 null。 */

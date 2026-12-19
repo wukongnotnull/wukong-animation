@@ -1,0 +1,71 @@
+# WebCodecs 跨平台验证矩阵（issue #200）：三平台跑 strict 模式集成测试——
+# 任何平台 codec 不支持即红，这正是矩阵的目的。编码器在 Chromium 内部，
+# 平台差异本该小，但「本该」需要证据而不是假设。
+name: webcodecs-matrix
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  webcodecs:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: plugin/engine/package-lock.json
+
+      # ffmpeg：macOS/Windows runner 镜像自带；Ubuntu 需要 apt 装（顺带中文字体）
+      - name: 安装 ffmpeg 与中文字体（Ubuntu）
+        if: runner.os == 'Linux'
+        timeout-minutes: 10
+        run: |
+          sudo apt-get update
+          for i in 1 2; do sudo timeout 240 apt-get install -y --no-install-recommends ffmpeg fonts-noto-cjk && break; done
+          ffmpeg -version > /dev/null
+      - name: 确认 ffmpeg（macOS/Windows 镜像自带）
+        if: runner.os != 'Linux'
+        run: ffmpeg -version
+        shell: bash
+
+      - name: 安装 npm 依赖
+        run: |
+          npm ci --no-audit --no-fund
+          npm run setup
+
+      - name: 缓存 Chromium
+        id: pw-cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.os == 'Windows' && '~/AppData/Local/ms-playwright' || '~/.cache/ms-playwright' }}
+          key: playwright-${{ runner.os }}-${{ hashFiles('plugin/engine/package-lock.json') }}
+      - name: 安装 Chromium（Linux 带系统依赖）
+        if: runner.os == 'Linux'
+        timeout-minutes: 8
+        working-directory: plugin/engine
+        run: for i in 1 2; do timeout 210 npx playwright install --with-deps chromium && break; done
+      - name: 安装 Chromium（macOS/Windows）
+        if: runner.os != 'Linux'
+        timeout-minutes: 8
+        working-directory: plugin/engine
+        run: npx playwright install chromium
+        shell: bash
+
+      - name: WebCodecs strict 集成测试（不支持即红）
+        run: node --test tests/integration/webcodecs.test.mjs tests/integration/png-capture.test.mjs
+        shell: bash
+        env:
+          CI: true

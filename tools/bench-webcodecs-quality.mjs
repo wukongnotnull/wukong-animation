@@ -51,16 +51,22 @@ export function writeStyleExcerpt(root, styleId, shots = 2) {
 }
 
 /**
- * 逐镜质量：RGB 域单次解码同时算 SSIM 与 PSNR 的 min/avg。
+ * 逐镜质量：视频 vs pristine PNG 序列，RGB 域单次解码同时算 SSIM 与 PSNR 的 min/avg。
  * 必须先转 rgb24 再比对：两条路径的 YUV 矩阵不同（JPEG 路径 bt470bg、WebCodecs bt709），
- * 直接在 YUV 域比会把矩阵差计入误差，使码率曲线出现伪平台（spec 补充证据见标定报告）。
+ * 直接在 YUV 域比会把矩阵差计入误差（spec 修订 1 证据）。
+ * 帧按序号一一对齐：视频第 i 帧对 PNG 第 i 帧（两路径帧时序一致、渲染确定性已证）。
  */
-function qualityStats(a, b) {
+function qualityStats(video, pngDir) {
   const work = fs.mkdtempSync(path.join(os.tmpdir(), 'wka-quality-'));
   try {
     const graph = '[0:v]format=rgb24,split=2[a1][a2];[1:v]format=rgb24,split=2[b1][b2];[a1][b1]psnr=stats_file=psnr.log;[a2][b2]ssim=stats_file=ssim.log';
-    const r = spawnSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-i', path.resolve(a), '-i', path.resolve(b), '-lavfi', graph, '-f', 'null', '-'], { cwd: work, encoding: 'utf8' });
-    if (r.status !== 0) throw new Error(`质量比对失败：${a} ↔ ${b}\n${String(r.stderr).slice(-400)}`);
+    const r = spawnSync('ffmpeg', [
+      '-hide_banner', '-loglevel', 'error',
+      '-i', path.resolve(video),
+      '-start_number', '0', '-i', path.join(pngDir, '%05d.png'),
+      '-lavfi', graph, '-f', 'null', '-',
+    ], { cwd: work, encoding: 'utf8' });
+    if (r.status !== 0) throw new Error(`质量比对失败：${video}\n${String(r.stderr).slice(-400)}`);
     const read = (file, pattern) => {
       const values = fs.readFileSync(path.join(work, file), 'utf8').split('\n').flatMap((line) => {
         const m = pattern.exec(line);
@@ -71,7 +77,7 @@ function qualityStats(a, b) {
     };
     const psnr = read('psnr.log', /psnr_avg:([\d.inf]+)/);
     const ssim = read('ssim.log', /All:([\d.]+)/);
-    return { psnr, ssim };
+    return { psnr, ssim, frames: fs.readdirSync(pngDir).filter((x) => x.endsWith('.png')).length };
   } finally {
     fs.rmSync(work, { recursive: true, force: true });
   }
@@ -95,16 +101,23 @@ async function calibrateOne(styleId, film, makeDir, { proxy, ladder, cropsDir })
   const dirs = [];
   const cleanup = () => { for (const d of dirs) fs.rmSync(d, { recursive: true, force: true }); };
   try {
-    // JPEG 参考（生产基线）
+    // JPEG 参考（生产基线）+ 同 run pristine PNG 捕获
     const refDir = makeDir();
     dirs.push(refDir);
+    const pristineRoot = fs.mkdtempSync(path.join(os.tmpdir(), `wka-pristine-${styleId}-`));
+    dirs.push(pristineRoot);
     const refProfile = path.join(refDir, 'profile.json');
-    const ref = await runRender(refDir, { proxy, webcodecs: false, profilePath: refProfile });
+    const ref = await runRender(refDir, { proxy, webcodecs: false, profilePath: refProfile, extraEnv: { WKA_CAPTURE_PNG_DIR: pristineRoot } });
     if (ref.exitCode !== 0) throw new Error(`${styleId} JPEG 参考渲染失败：${ref.stderr.slice(-400)}`);
     const refSegs = manifestSegments(refDir);
     const reference = {
       wallMs: ref.wallMs,
-      segments: refSegs.map((s) => ({ key: s.key, file: s.file, bytes: fs.statSync(s.file).size, ...probeVideo(s.file) })),
+      segments: refSegs.map((s) => {
+        const pngDir = path.join(pristineRoot, bareKey(s.key));
+        if (!fs.existsSync(pngDir) || !fs.readdirSync(pngDir).length) throw new Error(`${styleId} ${s.key} 没有 pristine 捕获——真值缺失无法度量`);
+        const q = qualityStats(s.file, pngDir);
+        return { key: s.key, file: s.file, bytes: fs.statSync(s.file).size, ...probeVideo(s.file), psnrMinDb: q.psnr.min, psnrAvgDb: q.psnr.avg, ssimMin: q.ssim.min, ssimAvg: q.ssim.avg };
+      }),
     };
     if (cropsDir) {
       const first = refSegs[0];
@@ -124,7 +137,7 @@ async function calibrateOne(styleId, film, makeDir, { proxy, ladder, cropsDir })
         const shotId = bareKey(rs.key);
         const ws = segs.find((s) => bareKey(s.key) === shotId);
         if (!ws) continue;
-        const q = qualityStats(rs.file, ws.file);
+        const q = qualityStats(ws.file, path.join(pristineRoot, shotId));
         shots.push({
           shot: shotId,
           bytes: fs.statSync(ws.file).size,

@@ -36,10 +36,15 @@ jobs:
           sudo apt-get update
           for i in 1 2; do sudo timeout 240 apt-get install -y --no-install-recommends ffmpeg fonts-noto-cjk && break; done
           ffmpeg -version > /dev/null
-      - name: 确认 ffmpeg（macOS/Windows 镜像自带）
-        if: runner.os != 'Linux'
-        run: ffmpeg -version
+      - name: 安装 ffmpeg（macOS）
+        if: runner.os == 'macOS'
+        timeout-minutes: 10
+        run: for i in 1 2; do brew install ffmpeg && break; done
+      - name: 安装 ffmpeg（Windows）
+        if: runner.os == 'Windows'
+        timeout-minutes: 10
         shell: bash
+        run: for i in 1 2; do choco install ffmpeg -y --no-progress && break; done
 
       - name: 安装 npm 依赖
         run: |

@@ -399,6 +399,10 @@ async function renderShotWebCodecs(browser, job, hostFile, { shot, out }, abort,
     const validator = createChunkValidator(n);
     const keyint = keyframeInterval(job.fps);
     const frameDuration = Math.round(1e6 / job.fps);
+    // pristine 捕获与 JPEG 路径同构：画布帧与编码器无关（渲染确定性已证），仪器跨路径一致
+    const captureRoot = process.env.WKA_CAPTURE_PNG_DIR;
+    const captureDir = captureRoot ? path.join(captureRoot, shot.id) : null;
+    if (captureDir) fs.mkdirSync(captureDir, { recursive: true });
     const t0 = Date.now();
     const profileKeys = ['evaluateMs', 'renderMs', 'videoFrameMs', 'encodeSubmitMs', 'encodeWaitMs', 'drainMs', 'transportMs', 'ffmpegWriteMs', 'ffmpegEndMs', 'flushMs'];
     const totals = Object.fromEntries(profileKeys.map((key) => [key, 0]));
@@ -430,6 +434,10 @@ async function renderShotWebCodecs(browser, job, hostFile, { shot, out }, abort,
       });
       const evaluateMs = performance.now() - evalStart;
       if (errors.length) throw new Error(`镜头 ${shot.id} 第 ${i} 帧出错：${errors.join(' | ')}`);
+      if (captureDir) {
+        const pngB64 = await page.evaluate(() => wk._grab('image/png'));
+        fs.writeFileSync(path.join(captureDir, `${String(i).padStart(5, '0')}.png`), Buffer.from(pngB64, 'base64'));
+      }
       validator.accept(res.chunks);
       const writeStart = performance.now();
       const bytes = await writeChunks(res.chunks);

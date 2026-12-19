@@ -48,7 +48,7 @@ test('WKA_CAPTURE_PNG_DIR 捕获：帧数与视频一致，PNG 可解码且内�
   const capture = fs.mkdtempSync(path.join(os.tmpdir(), 'wka-capture-out-'));
   t.after(() => { fs.rmSync(dir, { recursive: true, force: true }); fs.rmSync(capture, { recursive: true, force: true }); });
 
-  const r = wka({ WKA_CAPTURE_PNG_DIR: capture }, 'render', dir, '--proxy');
+  const r = wka({ WKA_CAPTURE_PNG_DIR: capture, WKA_WEBCODECS: '0' }, 'render', dir, '--proxy');
   assert.equal(r.status, 0, r.stderr);
 
   const frames = captureFrames(capture, 's01');
@@ -79,4 +79,20 @@ test('未设 WKA_CAPTURE_PNG_DIR 时无捕获文件（零回归）', opts, (t) =
   const r = wka({}, 'render', dir, '--proxy');
   assert.equal(r.status, 0, r.stderr);
   assert.equal(fs.existsSync(capture), false);
+});
+
+test('WebCodecs 默认路径同样捕获 pristine（测量仪器与编码器无关）', opts, (t) => {
+  const dir = makeFilm({
+    s01: SHOT("ctx.fillStyle='#D97757';ctx.fillRect((t/s.T)*s.W*0.8,40,30,30);"),
+  }, { fps: 10 });
+  const capture = fs.mkdtempSync(path.join(os.tmpdir(), 'wka-capture-out-'));
+  t.after(() => { fs.rmSync(dir, { recursive: true, force: true }); fs.rmSync(capture, { recursive: true, force: true }); });
+
+  // 不设 WKA_WEBCODECS：proxy 默认走 WebCodecs——画布帧与编码器无关，捕获应照常
+  const r = wka({ WKA_CAPTURE_PNG_DIR: capture }, 'render', dir, '--proxy');
+  assert.equal(r.status, 0, r.stderr);
+  const frames = captureFrames(capture, 's01');
+  assert.equal(frames.length, 10, `WebCodecs 路径也应捕获 10 帧，实际 ${frames.length}`);
+  const first = path.join(capture, 's01', frames[0]);
+  assert.deepEqual(fs.readFileSync(first).subarray(1, 4).toString(), 'PNG');
 });

@@ -6,9 +6,10 @@ import { renderWorkers } from '../../core/render-profile.mjs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { requireDep } from '../../core/deps.mjs';
-import { hasFfmpeg, openImagePipe } from '../../core/ffmpeg.mjs';
+import { hasFfmpeg, openImagePipe, concatVideo } from '../../core/ffmpeg.mjs';
 import { ENGINE_VERSION } from '../../core/paths.mjs';
 import { aspectOf, orientationOf } from '../../core/variants.mjs';
+import { planShotChunks, splitEligible } from './shot-chunks.mjs';
 import {
   parseBitrateOverride, defaultBitrate, keyframeInterval, codecCandidates, encoderConfig,
   resolveWebCodecsMode, probeCodecSupportPage,
@@ -251,8 +252,43 @@ export async function renderShots(job, todo, { onDone } = {}) {
   const wcMode = resolveWebCodecsMode(process.env, { proxy: job.proxy, pipelineName: job.pipeline?.name ?? 'browser' });
   if (wcMode.enabled) parseBitrateOverride();
   const browser = await chromium.launch({ args: LAUNCH_ARGS });
-  const workers = Math.min(todo.length, renderWorkers(job));
-  const queue = [...todo];
+  // 镜内分段并行（issue #205）：超长镜头按 planShotChunks 切成 chunk 级工作项，
+  // worker 拉取执行；chunkCount=1 的镜头 chunkOut=out，与原单镜路径完全一致。
+  // 并行度上限用 renderWorkers 而非 todo.length——分段后工作项可以超过镜头数。
+  // shotStates 按镜头跟踪 chunk 完成度，末位 chunk 完成者负责镜内 concat 组装。
+  const maxWorkers = renderWorkers(job);
+  const queue = [];
+  const shotStates = new Map();
+  const workItem = (state, spec, retried = false) => ({
+    ...state.item,
+    startFrame: spec.start,
+    frameCount: spec.count,
+    chunkIndex: spec.chunkIndex,
+    chunkCount: state.specs.length,
+    chunkOut: spec.chunkOut,
+    ...(retried ? { retried: true } : {}),
+  });
+  // 分割资格门（梯子实测修订）：队列已能喂饱 workers 时分割只添开销（C-uniform 实测 -16%），
+  // 仅当镜头数不足 workers（有空闲容量）或存在 >2×中位数的长尾镜头时才分。
+  const allFrames = todo.map((i) => i.shot.frames);
+  for (const item of todo) {
+    const plan = splitEligible(item.shot.frames, allFrames, maxWorkers)
+      ? planShotChunks(item.shot.frames, { workers: maxWorkers, fps: job.fps })
+      : null;
+    const specs = (plan ?? [{ start: 0, count: item.shot.frames }]).map((c, idx) => ({
+      ...c,
+      chunkIndex: idx,
+      chunkOut: plan ? `${item.out}.chunk${idx}` : item.out,
+    }));
+    const state = { item, specs, done: new Set(), pending: new Set(), inflight: new Set(), assembling: false };
+    shotStates.set(item.out, state);
+    for (const spec of specs) {
+      state.pending.add(spec.chunkIndex);
+      queue.push(workItem(state, spec));
+    }
+    if (plan) job.log(`  ${item.shot.id} 分 ${plan.length} 段并行渲染（${item.shot.frames} 帧）`);
+  }
+  const workers = Math.min(queue.length, maxWorkers);
   // 任何一个镜头失败，其余 worker 在下一帧停下；等所有 worker 都收拾干净再关浏览器
   const abort = { error: null };
   const profilePath = process.env.WKA_FRAME_PROFILE;
@@ -276,31 +312,94 @@ export async function renderShots(job, todo, { onDone } = {}) {
         job.log('  WebCodecs 不可用，本次预览使用 JPEG 编码（x264）');
       }
     }
+    // 镜内组装：全部 chunk 完成后 concat 成镜头分段（concat demuxer -c copy，chunk 首帧均为 IDR）
+    const assembleShot = async (state) => {
+      const { item } = state;
+      if (state.specs.length === 1) {
+        onDone?.(item);
+        return;
+      }
+      const part = `${item.out}.part`;
+      const list = `${item.out}.chunks.txt`;
+      try {
+        await concatVideo(state.specs.map((s) => s.chunkOut), { fps: job.fps, list, out: part });
+        fs.renameSync(part, item.out);
+      } finally {
+        fs.rmSync(part, { force: true });
+        fs.rmSync(list, { force: true });
+        for (const s of state.specs) {
+          fs.rmSync(s.chunkOut, { force: true });
+          fs.rmSync(`${s.chunkOut}.part`, { force: true });
+        }
+      }
+      onDone?.(item);
+    };
     try {
       const worker = async () => {
         while (queue.length && !abort.error) {
           const item = queue.shift();
+          const state = shotStates.get(item.out);
+          state.pending.delete(item.chunkIndex);
+          state.inflight.add(item.chunkIndex);
           const useWc = wc.active && !wc.disabled && !item.retried;
+          let ok = false;
           try {
             if (useWc) await renderShotWebCodecs(browser, job, hostFile, item, abort, frameProfile);
             else await renderShot(browser, job, hostFile, item, abort, frameProfile);
-            onDone?.(item);
+            ok = true;
           } catch (e) {
-            // lenient 中途回退：禁用本次渲染的 WebCodecs，失败镜头回队走 JPEG 重试一次；
+            // 先摘除在途标记：finally 虽也会删，但回退扫描发生在 finally 之前，
+            // 必须让失败的 chunkIndex 立即可被重排（否则镜头永久缺块）
+            state.inflight.delete(item.chunkIndex);
+            // lenient 中途回退：禁用本次渲染的 WebCodecs，该镜头所有未完成且不在途的
+            // chunk 回队走 JPEG 重试；在途 WC chunk 跑完仍登记（openh264/x264 同为 avc1，
+            // concat -c copy 混流合法，即现状镜头级回退的同一机制）。
             // JPEG 也失败则是内容错误（两路径一致），按原 abort 抛出——用户只看 JPEG 稳定报错
             if (useWc && !wcMode.strict) {
               wc.disabled = true;
-              item.retried = true;
-              queue.unshift(item);
-              job.log(`  ${item.shot.id} WebCodecs 编码失败（${e.message}），本次渲染改用 JPEG 重试`);
+              const retry = [];
+              for (const spec of state.specs) {
+                const idx = spec.chunkIndex;
+                if (!state.done.has(idx) && !state.inflight.has(idx) && !state.pending.has(idx)) {
+                  state.pending.add(idx);
+                  retry.push(workItem(state, spec, true));
+                }
+              }
+              queue.unshift(...retry);
+              job.log(`  ${state.item.shot.id} WebCodecs 编码失败（${e.message}），本次渲染改用 JPEG 重试`);
             } else {
               abort.error ??= e;
+            }
+          } finally {
+            state.inflight.delete(item.chunkIndex);
+          }
+          if (ok) {
+            state.done.add(item.chunkIndex);
+            if (state.done.size === state.specs.length && !state.assembling) {
+              // done.add 与 inflight.delete 之间无 await，单线程下与回退扫描不会交错
+              state.assembling = true;
+              try {
+                await assembleShot(state);
+              } catch (e) {
+                abort.error ??= e;
+              }
             }
           }
         }
       };
       await Promise.all(Array.from({ length: workers }, worker));
-      if (abort.error) throw abort.error;
+      if (abort.error) {
+        // 清理未完成镜头的 chunk 中间产物（已组装镜头的 chunk 在 assembleShot 中已删）
+        for (const state of shotStates.values()) {
+          if (state.specs.length > 1 && state.done.size < state.specs.length) {
+            for (const s of state.specs) {
+              fs.rmSync(s.chunkOut, { force: true });
+              fs.rmSync(`${s.chunkOut}.part`, { force: true });
+            }
+          }
+        }
+        throw abort.error;
+      }
     } finally {
       if (frameProfile) writeFrameProfile(profilePath, frameProfile);
     }
@@ -309,15 +408,17 @@ export async function renderShots(job, todo, { onDone } = {}) {
   }
 }
 
-/** 渲染一个镜头到 out。先写 .part，成功才改名；失败时杀掉编码器、关页面、删半成品。 */
-async function renderShot(browser, job, hostFile, { shot, out }, abort, frameProfile = null) {
-  const part = out + '.part';
+/** 渲染一个镜头（或其 chunk）到 chunkOut。先写 .part，成功才改名；失败时杀掉编码器、关页面、删半成品。
+ *  chunk 语义（issue #205）：startFrame/frameCount 为镜头内局部帧区间，渲染参数用区间内
+ *  绝对帧号 i=startFrame+j，与不分割渲染逐帧一致；chunkOut 缺省=out（不分割时零回归）。 */
+async function renderShot(browser, job, hostFile, { shot, out, chunkOut = out, startFrame = 0, frameCount = shot.frames, chunkIndex = 0, chunkCount = 1 }, abort, frameProfile = null) {
+  const part = chunkOut + '.part';
   let page = null;
   let enc = null;
   try {
     let errors;
     ({ page, errors } = await openShotPage(browser, job, hostFile, shot));
-    const n = shot.frames;
+    const n = frameCount;
     enc = openImagePipe([
       '-f', 'image2pipe', '-framerate', String(job.fps), '-c:v', 'mjpeg', '-i', '-',
       '-c:v', 'libx264', '-preset', job.proxy ? 'veryfast' : 'fast',
@@ -333,7 +434,8 @@ async function renderShot(browser, job, hostFile, { shot, out }, abort, framePro
     const captureRoot = process.env.WKA_CAPTURE_PNG_DIR;
     const captureDir = captureRoot ? path.join(captureRoot, shot.id) : null;
     if (captureDir) fs.mkdirSync(captureDir, { recursive: true });
-    for (let i = 0; i < n; i++) {
+    for (let j = 0; j < n; j++) {
+      const i = startFrame + j;
       if (abort.error) throw new Error(`镜头 ${shot.id} 已中止（另一个镜头失败）`);
       const rendered = await renderFrame(page, shot, i / job.fps, i, 'image/jpeg', job.proxy ? 0.85 : 0.95, Boolean(frameProfile));
       if (errors.length) throw new Error(`镜头 ${shot.id} 第 ${i} 帧出错：${errors.join(' | ')}`);
@@ -349,8 +451,8 @@ async function renderShot(browser, job, hostFile, { shot, out }, abort, framePro
         totals.ffmpegWriteMs += performance.now() - writeStart;
         frameBytes.push(buf.length);
       }
-      if ((i + 1) / n >= nextLog) {
-        job.log(`  ${shot.id} ${Math.round(((i + 1) / n) * 100)}%  (${i + 1}/${n} 帧, ${((Date.now() - t0) / 1000).toFixed(1)}s)`);
+      if ((i + 1) / shot.frames >= nextLog) {
+        job.log(`  ${shot.id} ${Math.round(((i + 1) / shot.frames) * 100)}%  (${j + 1}/${n} 帧, ${((Date.now() - t0) / 1000).toFixed(1)}s)`);
         nextLog += 0.25;
       }
     }
@@ -364,10 +466,11 @@ async function renderShot(browser, job, hostFile, { shot, out }, abort, framePro
         wallMs: Date.now() - t0,
         frameBytes,
         totals,
+        ...(chunkCount > 1 ? { chunkIndex, chunkCount, startFrame } : {}),
       });
     }
     enc = null;
-    fs.renameSync(part, out);
+    fs.renameSync(part, chunkOut);
   } catch (e) {
     await enc?.abort();
     fs.rmSync(part, { force: true });
@@ -378,14 +481,14 @@ async function renderShot(browser, job, hostFile, { shot, out }, abort, framePro
 }
 
 /** WebCodecs 原型路径（WKA_WEBCODECS=1 严格模式）：浏览器内 H.264 直编，裸 annexb 流 copy mux。骨架与 renderShot 一致。 */
-async function renderShotWebCodecs(browser, job, hostFile, { shot, out }, abort, frameProfile = null) {
-  const part = out + '.part';
+async function renderShotWebCodecs(browser, job, hostFile, { shot, out, chunkOut = out, startFrame = 0, frameCount = shot.frames, chunkIndex = 0, chunkCount = 1 }, abort, frameProfile = null) {
+  const part = chunkOut + '.part';
   let page = null;
   let enc = null;
   try {
     let errors;
     ({ page, errors } = await openShotPage(browser, job, hostFile, shot));
-    const n = shot.frames;
+    const n = frameCount;
     const bitrate = parseBitrateOverride() ?? defaultBitrate(job.W, job.H, job.fps);
     const init = await page.evaluate(wcInitPage, { codecs: codecCandidates(), width: job.W, height: job.H, fps: job.fps, bitrate });
     job.log(`  ${shot.id} WebCodecs ${init.codec} @ ${(init.bitrate / 1e6).toFixed(2)}Mbps`);
@@ -418,17 +521,21 @@ async function renderShotWebCodecs(browser, job, hostFile, { shot, out }, abort,
     };
     // 测试钩子（仅集成测试使用）：第 N 帧起注入失败，验证 lenient 中途回退
     const testFailAfter = process.env.WKA_WEBCODECS_TEST_FAIL_AFTER === undefined ? null : Number(process.env.WKA_WEBCODECS_TEST_FAIL_AFTER);
-    for (let i = 0; i < n; i++) {
+    for (let j = 0; j < n; j++) {
+      const i = startFrame + j;
       if (abort.error) throw new Error(`镜头 ${shot.id} 已中止（另一个镜头失败）`);
-      if (testFailAfter !== null && i >= testFailAfter) throw new Error(`WebCodecs 编码器第 ${i} 帧注入失败（测试钩子）`);
+      // 测试钩子按 chunk 局部帧序号判定（chunk 是独立编码流，等价于原镜头内序号）
+      if (testFailAfter !== null && j >= testFailAfter) throw new Error(`WebCodecs 编码器第 ${j} 帧注入失败（测试钩子）`);
       const evalStart = performance.now();
       const res = await page.evaluate(wcFramePage, {
         id: shot.id,
         meta: { duration: shot.duration, start: shot.start, renderStart: shot.renderStart, wordFrames: shot.wordFrames },
         t: i / job.fps,
         frame: i,
-        keyFrame: i % keyint === 0,
-        timestamp: Math.round((i * 1e6) / job.fps),
+        // chunk 首帧强制 IDR（concat -c copy 要求每段以关键帧起）；其余对齐原 keyint 节奏
+        keyFrame: j === 0 || i % keyint === 0,
+        // 编码器时间戳用 chunk 局部序号（裸流经 setts 按 demuxer 序号重建，编码器只需单调即可）
+        timestamp: Math.round((j * 1e6) / job.fps),
         duration: frameDuration,
         maxQueue: 4,
       });
@@ -448,8 +555,8 @@ async function renderShotWebCodecs(browser, job, hostFile, { shot, out }, abort,
         totals.ffmpegWriteMs += performance.now() - writeStart;
         frameBytes.push(bytes);
       }
-      if ((i + 1) / n >= nextLog) {
-        job.log(`  ${shot.id} ${Math.round(((i + 1) / n) * 100)}%  (${i + 1}/${n} 帧, ${((Date.now() - t0) / 1000).toFixed(1)}s)`);
+      if ((i + 1) / shot.frames >= nextLog) {
+        job.log(`  ${shot.id} ${Math.round(((i + 1) / shot.frames) * 100)}%  (${j + 1}/${n} 帧, ${((Date.now() - t0) / 1000).toFixed(1)}s)`);
         nextLog += 0.25;
       }
     }
@@ -473,10 +580,11 @@ async function renderShotWebCodecs(browser, job, hostFile, { shot, out }, abort,
         bitrate: init.bitrate,
         frameBytes,
         totals,
+        ...(chunkCount > 1 ? { chunkIndex, chunkCount, startFrame } : {}),
       });
     }
     enc = null;
-    fs.renameSync(part, out);
+    fs.renameSync(part, chunkOut);
   } catch (e) {
     await enc?.abort();
     fs.rmSync(part, { force: true });

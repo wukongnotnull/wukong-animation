@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-19T06:43:31.551Z",
+  "machine": "arm64 10cpus",
+  "results": [
+    {
+      "load": "A-single-12s",
+      "workers": 1,
+      "split": true,
+      "wallMs": 3587,
+      "renderShotsMs": 2700,
+      "peakRssMb": 181,
+      "cpuSec": 1,
+      "splitShots": 0
+    },
+    {
+      "load": "A-single-12s",
+      "workers": 2,
+      "split": false,
+      "wallMs": 3481,
+      "renderShotsMs": 2600,
+      "peakRssMb": 176,
+      "cpuSec": 1,
+      "splitShots": 0
+    },
+    {
+      "load": "A-single-12s",
+      "workers": 2,
+      "split": true,
+      "wallMs": 3276,
+      "renderShotsMs": 2200,
+      "peakRssMb": 177,
+      "cpuSec": 1,
+      "splitShots": 1
+    },
+    {
+      "load": "A-single-12s",
+      "workers": 3,
+      "split": false,
+      "wallMs": 3423,
+      "renderShotsMs": 2600,
+      "peakRssMb": 182,
+      "cpuSec": 0.9,
+      "splitShots": 0
+    },
+    {
+      "load": "A-single-12s",
+      "workers": 3,
+      "split": true,
+      "wallMs": 3711,
+      "renderShotsMs": 2600,
+      "peakRssMb": 176,
+      "cpuSec": 1.2,
+      "splitShots": 1
+    },
+    {
+      "load": "B-mixed-12-4-4",
+      "workers": 1,
+      "split": true,
+      "wallMs": 5713,
+      "renderShotsMs": 4300,
+      "peakRssMb": 181,
+      "cpuSec": 1.4,
+      "splitShots": 0
+    },
+    {
+      "load": "B-mixed-12-4-4",
+      "workers": 2,
+      "split": false,
+      "wallMs": 5015,
+      "renderShotsMs": 3300,
+      "peakRssMb": 172,
+      "cpuSec": 1.4,
+      "splitShots": 0
+    },
+    {
+      "load": "B-mixed-12-4-4",
+      "workers": 2,
+      "split": true,
+      "wallMs": 4855,
+      "renderShotsMs": 3300,
+      "peakRssMb": 193,
+      "cpuSec": 1.4,
+      "splitShots": 1
+    },
+    {
+      "load": "B-mixed-12-4-4",
+      "workers": 3,
+      "split": false,
+      "wallMs": 4635,
+      "renderShotsMs": 3000,
+      "peakRssMb": 196,
+      "cpuSec": 1.4,
+      "splitShots": 0
+    },
+    {
+      "load": "B-mixed-12-4-4",
+      "workers": 3,
+      "split": true,
+      "wallMs": 4432,
+      "renderShotsMs": 2900,
+      "peakRssMb": 188,
+      "cpuSec": 1.5,
+      "splitShots": 1
+    },
+    {
+      "load": "C-uniform-8s",
+      "workers": 1,
+      "split": true,
+      "wallMs": 6451,
+      "renderShotsMs": 5000,
+      "peakRssMb": 170,
+      "cpuSec": 1.5,
+      "splitShots": 0
+    },
+    {
+      "load": "C-uniform-8s",
+      "workers": 2,
+      "split": false,
+      "wallMs": 5004,
+      "renderShotsMs": 3500,
+      "peakRssMb": 170,
+      "cpuSec": 1.4,
+      "splitShots": 0
+    },
+    {
+      "load": "C-uniform-8s",
+      "workers": 2,
+      "split": true,
+      "wallMs": 5007,
+      "renderShotsMs": 3500,
+      "peakRssMb": 192,
+      "cpuSec": 1.4,
+      "splitShots": 0
+    },
+    {
+      "load": "C-uniform-8s",
+      "workers": 3,
+      "split": false,
+      "wallMs": 4183,
+      "renderShotsMs": 2700,
+      "peakRssMb": 189,
+      "cpuSec": 1.4,
+      "splitShots": 0
+    },
+    {
+      "load": "C-uniform-8s",
+      "workers": 3,
+      "split": true,
+      "wallMs": 4098,
+      "renderShotsMs": 2600,
+      "peakRssMb": 201,
+      "cpuSec": 1.3,
+      "splitShots": 0
+    }
+  ]
+}

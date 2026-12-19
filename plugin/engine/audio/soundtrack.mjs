@@ -144,7 +144,13 @@ export async function mixSoundtrack(filmDir, { log = console.log } = {}) {
   applyVoiceAlignment(filmDir);
   const ctx=loadFilm(filmDir,{requireShots:false}),audio=ctx.film.audio||{};
   const music=musicConfig(ctx.film),files=[...(audio.tracks||[]),...(audio.voices||[]),...(music?[music]:[])].filter(t=>t.file).map(t=>path.resolve(ctx.filmDir,t.file)).filter(file=>fs.existsSync(file));
-  const signature=audio.build?null:digest({audio,shots:ctx.shots.map(s=>[s.id,s.duration]),style:ctx.style.loudness,files:files.map(file=>[file,fileDigest(file)]),engine:treeEvidence(path.join(ENGINE_ROOT,'audio'))});
+  // 内容寻址缓存（issue #209）：audio.build 不再放弃签名——build 脚本与 audio/ 内全部
+  // 脚本的内容 digest 进键（与 shotHash 同一确定性哲学）。脚本改动即重混，未变则复用。
+  // 注意：若 build 脚本 import audio/ 之外的本地文件且其内容变化，需手动 wka clean 或改动脚本本身。
+  const scriptEvidence = audio.build
+    ? treeEvidence(path.join(ctx.filmDir, 'audio'), (rel) => !/\.(mjs|js|cjs)$/.test(rel))
+    : [];
+  const signature=digest({audio,shots:ctx.shots.map(s=>[s.id,s.duration]),style:ctx.style.loudness,files:files.map(file=>[file,fileDigest(file)]),engine:treeEvidence(path.join(ENGINE_ROOT,'audio')),scripts:scriptEvidence});
   const value=await runStage(ctx.filmDir,{stage:'soundtrack',aspect:ctx.variant.aspect,signature,log,onReuse:()=>{if(audio.voices?.length)log('  · 声音同步点未变化（完整声轨与同步点文件已核对）');},run:async()=>{
     const value=await mixSoundtrackFresh(filmDir,{log});
     return {value,outputs:[path.join(ctx.filmDir,'film.json'),...(value.mix?[value.mix]:[]),path.join(ctx.filmDir,'.wka/voice-sources.json'),...value.tracks.map(t=>t.file)]};

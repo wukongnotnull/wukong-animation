@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import crypto from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { check } from '../../plugin/engine/pipelines/browser/index.mjs';
 import { inspectVideo } from '../../plugin/engine/core/timing.mjs';
@@ -391,4 +392,33 @@ test('生产缓存域：auto+proxy（WebCodecs）与 =0（JPEG）互不命中，
   const wcSeg = segmentFiles(dir).find((f) => path.basename(f).includes('-wc-'));
   assert.ok(wcSeg, '应有 WebCodecs 域分段');
   assert.equal(hasX264Sei(wcSeg), false);
+});
+
+test('并行渲染与串行的解码像素逐比特一致（issue #203 并行安全性回归）', opts, (t) => {
+  const shots = {
+    s01: SHOT("ctx.fillStyle='#D97757';ctx.fillRect((t/s.T)*s.W*0.8,40,30,30);"),
+    s02: SHOT("ctx.fillStyle='#1D4ED8';ctx.beginPath();ctx.arc(s.W/2,s.H/2,20+t*30,0,Math.PI*2);ctx.fill();"),
+    s03: SHOT("ctx.fillStyle='#0F766E';ctx.fillRect(30,20+t*40,50,20);"),
+  };
+  const dirs = [];
+  t.after(() => { for (const d of dirs) fs.rmSync(d, { recursive: true, force: true }); });
+  const decodedHash = (dir) => {
+    const hash = crypto.createHash('sha256');
+    for (const file of segmentFiles(dir)) {
+      const r = spawnSync('ffmpeg', ['-v', 'error', '-i', file, '-pix_fmt', 'rgb24', '-f', 'rawvideo', '-'], { encoding: 'buffer', maxBuffer: 64 * 1024 * 1024 });
+      assert.equal(r.status, 0, `解码失败：${file}`);
+      hash.update(r.stdout);
+    }
+    return hash.digest('hex');
+  };
+  const hashes = [];
+  for (const workers of ['1', '3']) {
+    const dir = makeFilm(shots, {}, { fps: 30 });
+    dirs.push(dir);
+    const r = wka({ WKA_WEBCODECS: 'strict', WKA_WORKERS: workers }, 'render', dir, '--proxy');
+    assert.equal(r.status, 0, `workers=${workers}：${r.stderr}`);
+    assert.equal(segmentFiles(dir).length, 3, `workers=${workers} 应有 3 个分段`);
+    hashes.push(decodedHash(dir));
+  }
+  assert.equal(hashes[0], hashes[1], 'workers=1 与 workers=3 的解码像素必须逐比特一致（openh264 码流字节含运行时元数据、不以字节断言；判据见 spec 修订 1）');
 });

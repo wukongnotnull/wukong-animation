@@ -24,10 +24,14 @@ test('Remotion proxy 只有整除时才按原生时间轴抽帧', () => {
   assert.equal(proxySampling({ fps: 30 }, false, 'remotion'), 1);
 });
 
-test('renderWorkers 默认保守，环境变量必须是正整数', () => {
-  assert.equal(renderWorkers({ proxy: true }, {}), 1);
-  assert.equal(renderWorkers({ daily: true }, {}), 1);
+test('renderWorkers：proxy/daily 按核数自适应、封顶 3，环境变量优先（issue #203）', () => {
+  // 梯子实测 w2 缩放效率 67-90%、w3 仍有收益、w4 噪声主导且超出常见镜数——封顶 3
+  const expected = Math.min(3, Math.max(1, Math.floor(os.cpus().length / 2)));
+  assert.equal(renderWorkers({ proxy: true }, {}), expected);
+  assert.equal(renderWorkers({ daily: true }, {}), expected);
   assert.equal(renderWorkers({}, {}), Math.min(2, os.cpus().length));
+  assert.equal(renderWorkers({ proxy: true }, { WKA_WORKERS: '3' }), 3);
   assert.equal(renderWorkers({}, { WKA_WORKERS: '3' }), 3);
+  assert.equal(renderWorkers({ proxy: true }, { WKA_WORKERS: '1' }), 1);
   for (const value of ['0', '-1', '1.5', 'abc']) assert.throws(() => renderWorkers({}, { WKA_WORKERS: value }), /正整数/);
 });

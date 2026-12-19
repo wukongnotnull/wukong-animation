@@ -203,6 +203,8 @@ function writeFrameProfile(file, profile) {
 
 /** 启动后一次性 codec 探针：配置与正式编码同一份（encoderConfig 构造），返回可用 codec 或 null。 */
 async function probeWebCodecs(browser, job, hostFile) {
+  // 测试钩子（仅集成测试使用）：模拟平台不支持，验证 lenient 回退与 strict 报错
+  if (process.env.WKA_WEBCODECS_TEST_PROBE_FAIL === '1') return null;
   const bitrate = parseBitrateOverride() ?? defaultBitrate(job.W, job.H, job.fps);
   const configs = codecCandidates().map((codec) => encoderConfig({ codec, W: job.W, H: job.H, fps: job.fps, bitrate }));
   const page = await browser.newPage();
@@ -254,12 +256,22 @@ export async function renderShots(job, todo, { onDone } = {}) {
       const worker = async () => {
         while (queue.length && !abort.error) {
           const item = queue.shift();
+          const useWc = wc.active && !wc.disabled && !item.retried;
           try {
-            if (wc.active) await renderShotWebCodecs(browser, job, hostFile, item, abort, frameProfile);
+            if (useWc) await renderShotWebCodecs(browser, job, hostFile, item, abort, frameProfile);
             else await renderShot(browser, job, hostFile, item, abort, frameProfile);
             onDone?.(item);
           } catch (e) {
-            abort.error ??= e;
+            // lenient 中途回退：禁用本次渲染的 WebCodecs，失败镜头回队走 JPEG 重试一次；
+            // JPEG 也失败则是内容错误（两路径一致），按原 abort 抛出——用户只看 JPEG 稳定报错
+            if (useWc && !wcMode.strict) {
+              wc.disabled = true;
+              item.retried = true;
+              queue.unshift(item);
+              job.log(`  ${item.shot.id} WebCodecs 编码失败（${e.message}），本次渲染改用 JPEG 重试`);
+            } else {
+              abort.error ??= e;
+            }
           }
         }
       };
@@ -376,8 +388,11 @@ async function renderShotWebCodecs(browser, job, hostFile, { shot, out }, abort,
       }
       return bytes;
     };
+    // 测试钩子（仅集成测试使用）：第 N 帧起注入失败，验证 lenient 中途回退
+    const testFailAfter = process.env.WKA_WEBCODECS_TEST_FAIL_AFTER === undefined ? null : Number(process.env.WKA_WEBCODECS_TEST_FAIL_AFTER);
     for (let i = 0; i < n; i++) {
       if (abort.error) throw new Error(`镜头 ${shot.id} 已中止（另一个镜头失败）`);
+      if (testFailAfter !== null && i >= testFailAfter) throw new Error(`WebCodecs 编码器第 ${i} 帧注入失败（测试钩子）`);
       const evalStart = performance.now();
       const res = await page.evaluate(wcFramePage, {
         id: shot.id,

@@ -312,3 +312,50 @@ test('生产语义：preview --native 组合（daily+非 proxy）不走 WebCodec
   const segs = segmentFiles(dir);
   if (segs.length) assert.equal(hasX264Sei(segs[0]), true, 'preview --native 应保持 JPEG');
 });
+
+// ———— lenient 回退路径（issue #200）：测试钩子仅在集成测试使用 ————
+
+test('lenient 回退：探针失败（钩子模拟）时 proxy 渲染成功走 JPEG，日志说明回退', opts, (t) => {
+  const dir = makeFilm({ s01: SHOT("ctx.fillStyle='#D97757';ctx.fillRect(20,20,30,30);") });
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const r = wka({ WKA_WEBCODECS_TEST_PROBE_FAIL: '1' }, 'render', dir, '--proxy');
+  assert.equal(r.status, 0, r.stderr);
+  const segs = segmentFiles(dir);
+  assert.equal(segs.length, 1);
+  assert.equal(hasX264Sei(segs[0]), true, '探针失败应回退 JPEG（产物有 x264 SEI）');
+  assert.match(r.stdout + r.stderr, /WebCodecs 不可用.*JPEG/, '日志应说明回退');
+});
+
+test('strict 模式探针失败（钩子模拟）直接报错并提示回退用法', opts, (t) => {
+  const dir = makeFilm({ s01: SHOT("ctx.fillStyle='#D97757';ctx.fillRect(20,20,30,30);") });
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const r = wka({ WKA_WEBCODECS: 'strict', WKA_WEBCODECS_TEST_PROBE_FAIL: '1' }, 'render', dir, '--proxy');
+  assert.notEqual(r.status, 0, 'strict 探针失败应报错');
+  assert.match(r.stderr, /WKA_WEBCODECS=1|移除该环境变量/, '错误信息应提示如何回退');
+  assert.equal(segmentFiles(dir).length, 0, '不应产出分段');
+});
+
+test('lenient 回退：编码中途失败（钩子模拟）该镜头重试走 JPEG，产物合法且日志说明', opts, (t) => {
+  const dir = makeFilm({
+    s01: SHOT("ctx.fillStyle='#D97757';ctx.fillRect((t/s.T)*s.W*0.8,40,30,30);"),
+  }, {}, { fps: 10 });
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const r = wka({ WKA_WEBCODECS_TEST_FAIL_AFTER: '3' }, 'render', dir, '--proxy');
+  assert.equal(r.status, 0, `中途失败应回退成功：${r.stderr}`);
+  const segs = segmentFiles(dir);
+  assert.equal(segs.length, 1);
+  assert.equal(hasX264Sei(segs[0]), true, '重试走 JPEG，产物应有 x264 SEI');
+  const check = inspectVideo(segs[0], { fps: 10, frames: 10 });
+  assert.equal(check.ok, true, `产物时间轴：${check.errors.join('；')}`);
+  assert.match(r.stdout + r.stderr, /WebCodecs.*失败.*JPEG|改用 JPEG/, '日志应说明中途回退');
+  const segDir = path.join(dir, '.cache', '16x9', 'segments');
+  assert.equal(fs.readdirSync(segDir).filter((f) => f.endsWith('.part')).length, 0, '不应有 .part 残留');
+});
+
+test('strict 模式编码中途失败（钩子模拟）不回退直接报错', opts, (t) => {
+  const dir = makeFilm({ s01: SHOT("ctx.fillStyle='#D97757';ctx.fillRect(20,20,30,30);") }, {}, { fps: 10 });
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const r = wka({ WKA_WEBCODECS: 'strict', WKA_WEBCODECS_TEST_FAIL_AFTER: '3' }, 'render', dir, '--proxy');
+  assert.notEqual(r.status, 0, 'strict 中途失败不应回退');
+  assert.equal(segmentFiles(dir).length, 0, '不应产出分段');
+});

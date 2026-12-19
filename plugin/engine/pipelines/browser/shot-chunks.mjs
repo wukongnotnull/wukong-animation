@@ -7,6 +7,21 @@ const targetFrames = (fps) => Math.max(45, Math.round(4 * fps));
 const minChunkFrames = (fps) => Math.max(30, Math.round(2 * fps));
 
 /**
+ * 分割资格门（梯子实测修订）：队列已能喂饱 workers（镜头数 ≥ workers）时分割只添
+ * chunk 开销与编码边界差异（C-uniform 实测 -16%），仅当镜头数不足 workers（有空闲
+ * 容量）或存在 >2×中位数的长尾镜头时返回 true。
+ * @param {number} shotFrames 本镜头帧数
+ * @param {number[]} allFrames 全部待渲染镜头帧数
+ * @param {number} maxWorkers renderWorkers 上限
+ */
+export function splitEligible(shotFrames, allFrames, maxWorkers) {
+  if (allFrames.length < maxWorkers) return true;
+  const sorted = [...allFrames].sort((a, b) => a - b);
+  const median = sorted[Math.floor(sorted.length / 2)];
+  return shotFrames > 2 * median;
+}
+
+/**
  * 计算镜头的 chunk 切分；不满足条件返回 null（走原单镜路径，零回归）。
  * @param {number} frameCount 镜头总帧数（shot.frames）
  * @param {{workers:number, fps:number, env?:object}} opts

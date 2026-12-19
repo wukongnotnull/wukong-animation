@@ -9,7 +9,7 @@ import { requireDep } from '../../core/deps.mjs';
 import { hasFfmpeg, openImagePipe, concatVideo } from '../../core/ffmpeg.mjs';
 import { ENGINE_VERSION } from '../../core/paths.mjs';
 import { aspectOf, orientationOf } from '../../core/variants.mjs';
-import { planShotChunks } from './shot-chunks.mjs';
+import { planShotChunks, splitEligible } from './shot-chunks.mjs';
 import {
   parseBitrateOverride, defaultBitrate, keyframeInterval, codecCandidates, encoderConfig,
   resolveWebCodecsMode, probeCodecSupportPage,
@@ -268,8 +268,13 @@ export async function renderShots(job, todo, { onDone } = {}) {
     chunkOut: spec.chunkOut,
     ...(retried ? { retried: true } : {}),
   });
+  // 分割资格门（梯子实测修订）：队列已能喂饱 workers 时分割只添开销（C-uniform 实测 -16%），
+  // 仅当镜头数不足 workers（有空闲容量）或存在 >2×中位数的长尾镜头时才分。
+  const allFrames = todo.map((i) => i.shot.frames);
   for (const item of todo) {
-    const plan = planShotChunks(item.shot.frames, { workers: maxWorkers, fps: job.fps });
+    const plan = splitEligible(item.shot.frames, allFrames, maxWorkers)
+      ? planShotChunks(item.shot.frames, { workers: maxWorkers, fps: job.fps })
+      : null;
     const specs = (plan ?? [{ start: 0, count: item.shot.frames }]).map((c, idx) => ({
       ...c,
       chunkIndex: idx,

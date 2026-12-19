@@ -67,3 +67,19 @@ test('native fps=30 阈值同比例放大', () => {
   assert.equal(chunks.length, 3);
   assert.deepEqual(chunks.map((c) => c.count), [100, 100, 100]);
 });
+
+test('splitEligible：镜头数<workers 全 eligible；饱和时仅 >2×中位数长尾', async () => {
+  const { splitEligible } = await import('../../plugin/engine/pipelines/browser/shot-chunks.mjs');
+  // 镜头数 < workers：有空闲容量，全部 eligible
+  assert.equal(splitEligible(200, [200, 60], 3), true);
+  assert.equal(splitEligible(60, [200, 60], 3), true);
+  // 饱和（镜头数 ≥ workers）：均匀队列无人 eligible
+  assert.equal(splitEligible(120, [120, 120, 120, 120], 3), false);
+  assert.equal(splitEligible(120, [120, 120, 120], 3), false);
+  // 饱和但存在长尾：仅长尾 eligible
+  const frames = [180, 60, 60, 60];
+  assert.equal(splitEligible(180, frames, 3), true);   // 180 > 2×60
+  assert.equal(splitEligible(60, frames, 3), false);   // 60 不 >120（且自身也不超 TARGET）
+  // 临界：恰好 2× 中位数不算长尾
+  assert.equal(splitEligible(240, [240, 120, 120, 120], 3), false);
+});

@@ -35,7 +35,8 @@ H 比预期小一个数量级——分割开销主要来自并发 page 的内存
 - `K = min(ceil(shot.frames / CHUNK_TARGET_FRAMES), workers, floor(shot.frames / MIN_CHUNK_FRAMES))`，帧均分且 Σ=shot.frames 精确；
 - 效果：单镜 360f@proxy workers=3 → K=3，每 chunk ≈1.3s vs 串行 4.8s（渲染段），理论 wall ≈ H+F·120+C ≈ 1.4s；
 - chunk 文件放 workDir（`out + '.chunk' + i`），组装成功后删除；
-- `WKA_SHOT_SPLIT=0` 一键关闭分割（排障/对照用），默认开启。
+- `WKA_SHOT_SPLIT=0` 一键关闭分割（排障/对照用），默认开启；
+- **资格门（梯子实测修订 2）**：`splitEligible(shotFrames, allFrames, maxWorkers)`——镜头数 < workers 或 >2×中位数帧数才分；饱和均匀队列分割实测 -16%（C-uniform），已拦截。
 
 ### 镜内组装
 
@@ -57,7 +58,7 @@ frameProfile 按 chunk 记录（shotId+chunkIndex），汇总时聚合回 shot �
 1. 任务 1 数据：chunk 固定开销实测值 + 阈值推导过程记录；
 2. 解码像素跨分割/不分割在编码损失容差内一致（PSNR/最大差阈值任务 2 实测标定，替代 #203 逐比特判据——chunk 边界编码器状态不同，逐比特不成立）；
 3. 分割 shot 的 `assertVideo(fps, frames)` 通过、concat 后总时间轴通过；
-4. 梯子实测：长镜头片 workers 收益显著优于镜级并行（目标 ≥1.3× 追加收益或长尾消除）；
+4. 梯子实测：单镜 24s renderShots -35%/wall -20%（两轮一致）；收益随镜头长度放大，固定成本摊薄；饱和队列零回归（资格门）；
 5. 缓存语义零变化：shot 级 cache.store/lookup 路径不动，二次渲染全命中；
 6. `npm test` 全绿 + 新增集成回归常驻。
 

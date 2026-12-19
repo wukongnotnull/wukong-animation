@@ -548,3 +548,22 @@ test('镜内分段：分割 vs 不分割解码像素差异在编码损失容差�
   assert.ok(maxDiff < 64, `分割产物最大像素差 ${maxDiff} 超容差（帧错位/损坏特征）`);
   assert.ok(sum / A.length < 2.5, `分割产物平均像素差 ${(sum / A.length).toFixed(3)} 超容差`);
 });
+
+test('镜内分段：饱和队列（镜头数≥workers 且无长尾）不分割——梯子实测的负收益防护', opts, (t) => {
+  // 4×8s=120f 均匀镜头，workers=3：每镜都超 TARGET 但队列已饱和，无长尾 → 不分
+  const dir = makeFilm({
+    s01: LONG_SHOT("ctx.fillStyle='#D97757';ctx.fillRect(20,20,30,30);"),
+    s02: LONG_SHOT("ctx.fillStyle='#1D4ED8';ctx.fillRect(40,40,30,30);"),
+    s03: LONG_SHOT("ctx.fillStyle='#0F766E';ctx.fillRect(60,60,30,30);"),
+    s04: LONG_SHOT("ctx.fillStyle='#9333EA';ctx.fillRect(80,80,30,30);"),
+  }, {}, { fps: 30 });
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const filmFile = path.join(dir, 'film.json');
+  const film = JSON.parse(fs.readFileSync(filmFile, 'utf8'));
+  for (const s of film.shots) s.duration = 8;
+  fs.writeFileSync(filmFile, JSON.stringify(film));
+  const r = wka({ WKA_WEBCODECS: 'strict', WKA_WORKERS: '3' }, 'render', dir, '--proxy');
+  assert.equal(r.status, 0, r.stderr);
+  assert.doesNotMatch(r.stdout, /分 \d+ 段并行渲染/, '饱和均匀队列不应分段');
+  assert.equal(segmentFiles(dir).length, 4);
+});

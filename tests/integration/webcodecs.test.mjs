@@ -224,7 +224,7 @@ test('WKA_FRAME_PROFILE 在 WebCodecs 路径输出编码分段键，JPEG 路径�
   assert.equal(wc.shots[0].frameBytes.length, wc.shots[0].frames, 'frameBytes 按帧序号归属');
 
   const jpegProfile = path.join(jpegDir, 'frame-profile.json');
-  const r2 = wka({ WKA_FRAME_PROFILE: jpegProfile, WKA_WORKERS: '1' }, 'render', jpegDir, '--proxy');
+  const r2 = wka({ WKA_WEBCODECS: '0', WKA_FRAME_PROFILE: jpegProfile, WKA_WORKERS: '1' }, 'render', jpegDir, '--proxy');
   assert.equal(r2.status, 0, r2.stderr);
   const jpeg = JSON.parse(fs.readFileSync(jpegProfile, 'utf8'));
   const jpegKeys = Object.keys(jpeg.shots[0].totals).sort();
@@ -259,4 +259,56 @@ test('WKA_WEBCODECS_BITRATE 覆盖值进入缓存域：不同码率不互相吃�
   const again = wka({ WKA_WEBCODECS: '1', WKA_WEBCODECS_BITRATE: '2000000' }, 'render', dir);
   assert.equal(again.status, 0, again.stderr);
   assert.match(again.stdout, /s01\S* 缓存命中/);
+});
+
+// ———— 生产接入语义（issue #200）：proxy 默认启用 lenient，native 不变 ————
+
+test('生产语义：proxy 无 env 默认走 WebCodecs（无 x264 SEI），日志声明编码器', opts, (t) => {
+  const dir = makeFilm({
+    s01: SHOT("ctx.fillStyle='#D97757';ctx.fillRect((t/s.T)*s.W*0.8,40,30,30);"),
+    s02: SHOT("ctx.fillStyle='#1D4ED8';ctx.beginPath();ctx.arc(s.W/2,s.H/2,20+t*30,0,Math.PI*2);ctx.fill();"),
+  }, {}, { fps: 10 });
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+
+  const r = wka({}, 'render', dir, '--proxy');
+  assert.equal(r.status, 0, r.stderr);
+  const segs = segmentFiles(dir);
+  assert.equal(segs.length, 2);
+  for (const file of segs) {
+    assert.equal(hasX264Sei(file), false, 'proxy 默认应走 WebCodecs（产物无 x264 SEI）');
+    const check = inspectVideo(file, { fps: 10, frames: 10 });
+    assert.equal(check.ok, true, `${path.basename(file)}：${check.errors.join('；')}`);
+  }
+  assert.match(r.stdout + r.stderr, /WebCodecs/, '日志应声明 WebCodecs');
+});
+
+test('生产语义：native 无 env 仍走 JPEG（有 x264 SEI，零回归）', opts, (t) => {
+  const dir = makeFilm({ s01: SHOT("ctx.fillStyle='#D97757';ctx.fillRect(20,20,30,30);") });
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const r = wka({}, 'render', dir);
+  assert.equal(r.status, 0, r.stderr);
+  const segs = segmentFiles(dir);
+  assert.equal(segs.length, 1);
+  assert.equal(hasX264Sei(segs[0]), true, 'native 默认应保持 JPEG→x264');
+});
+
+test('生产语义：WKA_WEBCODECS=0 时 proxy 也走 JPEG', opts, (t) => {
+  const dir = makeFilm({ s01: SHOT("ctx.fillStyle='#D97757';ctx.fillRect(20,20,30,30);") });
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const r = wka({ WKA_WEBCODECS: '0' }, 'render', dir, '--proxy');
+  assert.equal(r.status, 0, r.stderr);
+  const segs = segmentFiles(dir);
+  assert.equal(segs.length, 1);
+  assert.equal(hasX264Sei(segs[0]), true, '=0 应强制 JPEG');
+  assert.doesNotMatch(r.stdout + r.stderr, /WebCodecs 实验编码|WebCodecs avc/, '日志不应出现编码器初始化');
+});
+
+test('生产语义：preview --native 组合（daily+非 proxy）不走 WebCodecs', opts, (t) => {
+  // preview --native 是质量验收用途，标定结论要求它留在 JPEG（spec 论证）
+  const dir = makeFilm({ s01: SHOT("ctx.fillStyle='#D97757';ctx.fillRect(20,20,30,30);") });
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const r = wka({}, 'preview', dir, '--native');
+  assert.equal(r.status, 0, r.stderr);
+  const segs = segmentFiles(dir);
+  if (segs.length) assert.equal(hasX264Sei(segs[0]), true, 'preview --native 应保持 JPEG');
 });

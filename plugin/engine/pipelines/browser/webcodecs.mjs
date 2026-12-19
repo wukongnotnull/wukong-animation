@@ -97,6 +97,25 @@ export function createChunkValidator(expectedFrames) {
 // ———— 页面侧函数：经 page.evaluate 序列化注入，必须自包含（不能引用模块作用域）————
 
 /**
+ * codec 支持探针：对 Node 侧构造好的候选配置逐个 isConfigSupported，返回首个支持的 codec 或 null。
+ * 配置由 Node 侧 encoderConfig 构造后传入，保证探针与实际编码配置是同一份。
+ * 生产接入（issue #200）在 renderShots 启动浏览器后探一次，决定整次渲染走哪条路。
+ */
+export async function probeCodecSupportPage(configs) {
+  if (typeof VideoEncoder === 'undefined') return null;
+  for (const cfg of configs) {
+    try {
+      const support = await VideoEncoder.isConfigSupported(cfg);
+      if (support.supported) return { codec: cfg.codec };
+    } catch {
+      // 配置非法/不识别的 codec 视为不支持，试下一个候选
+    }
+  }
+  return null;
+}
+
+
+/**
  * 初始化：探测 codec、创建编码器。返回实际配置；不支持则抛错（严格模式）。
  * 状态挂在 window.__wkWc：{ encoder, chunks, error }。
  */

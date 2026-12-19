@@ -9,7 +9,8 @@ import { hasFfmpeg, openImagePipe } from '../../core/ffmpeg.mjs';
 import { ENGINE_VERSION } from '../../core/paths.mjs';
 import { aspectOf, orientationOf } from '../../core/variants.mjs';
 import {
-  webcodecsEnabled, parseBitrateOverride, defaultBitrate, keyframeInterval, codecCandidates,
+  parseBitrateOverride, defaultBitrate, keyframeInterval, codecCandidates, encoderConfig,
+  resolveWebCodecsMode, probeCodecSupportPage,
   createChunkValidator, wcInitPage, wcFramePage, wcFinishPage,
 } from './webcodecs.mjs';
 
@@ -200,15 +201,29 @@ function writeFrameProfile(file, profile) {
   fs.writeFileSync(file, `${JSON.stringify(profile, null, 2)}\n`);
 }
 
+/** 启动后一次性 codec 探针：配置与正式编码同一份（encoderConfig 构造），返回可用 codec 或 null。 */
+async function probeWebCodecs(browser, job, hostFile) {
+  const bitrate = parseBitrateOverride() ?? defaultBitrate(job.W, job.H, job.fps);
+  const configs = codecCandidates().map((codec) => encoderConfig({ codec, W: job.W, H: job.H, fps: job.fps, bitrate }));
+  const page = await browser.newPage();
+  try {
+    // VideoEncoder 只在 secure context 暴露：about:blank 不是，必须导航到宿主页（file:// 是可信上下文）
+    await page.goto(pathToFileURL(hostFile).href);
+    return (await page.evaluate(probeCodecSupportPage, configs))?.codec ?? null;
+  } catch {
+    return null;
+  } finally {
+    await page.close().catch(() => {});
+  }
+}
+
 export async function renderShots(job, todo, { onDone } = {}) {
   const { chromium } = requireDep('playwright');
   const hostFile = buildHost(job);
-  // WebCodecs 原型为严格模式：码率覆盖值先验掉，别等镜头渲到一半才报
-  const useWebCodecs = webcodecsEnabled();
-  if (useWebCodecs) {
-    parseBitrateOverride();
-    job.log('  WebCodecs 实验编码已启用（严格模式，不支持即失败，不回退 JPEG）');
-  }
+  // 生产语义（issue #200）：auto 仅 proxy 启用；lenient 探针失败回退 JPEG；strict 失败即报错。
+  // 码率覆盖值先验掉，别等镜头渲到一半才报
+  const wcMode = resolveWebCodecsMode(process.env, { proxy: job.proxy, pipelineName: job.pipeline?.name ?? 'browser' });
+  if (wcMode.enabled) parseBitrateOverride();
   const browser = await chromium.launch({ args: LAUNCH_ARGS });
   const workers = Math.min(todo.length, renderWorkers(job));
   const queue = [...todo];
@@ -221,13 +236,26 @@ export async function renderShots(job, todo, { onDone } = {}) {
     film: { width: job.W, height: job.H, fps: job.fps, proxy: job.proxy, workers },
     shots: [],
   } : null;
+  // 会话级 WebCodecs 状态：probe 之前是 null（未启用时 false）；中途编码失败会被禁用并回退
+  const wc = { active: false, codec: null };
   try {
+    if (wcMode.enabled) {
+      wc.codec = await probeWebCodecs(browser, job, hostFile);
+      if (wc.codec) {
+        wc.active = true;
+        job.log(`  WebCodecs 预览编码已启用（${wc.codec}${wcMode.strict ? '，严格模式' : '，不支持时自动回退 JPEG'}）`);
+      } else if (wcMode.strict) {
+        throw new Error(`WebCodecs H.264 编码在当前浏览器不可用（候选 ${codecCandidates().join('/')} 均不支持）。严格模式不回落；如需自动回退请改用 WKA_WEBCODECS=1 或移除该环境变量`);
+      } else {
+        job.log('  WebCodecs 不可用，本次预览使用 JPEG 编码（x264）');
+      }
+    }
     try {
       const worker = async () => {
         while (queue.length && !abort.error) {
           const item = queue.shift();
           try {
-            if (useWebCodecs) await renderShotWebCodecs(browser, job, hostFile, item, abort, frameProfile);
+            if (wc.active) await renderShotWebCodecs(browser, job, hostFile, item, abort, frameProfile);
             else await renderShot(browser, job, hostFile, item, abort, frameProfile);
             onDone?.(item);
           } catch (e) {

@@ -103,8 +103,11 @@ test('渲染中途失败：无 .part 残留、无 ffmpeg 遗留，修复后重�
   const leftovers = fs.existsSync(segDir) ? fs.readdirSync(segDir) : [];
   assert.equal(leftovers.filter((f) => f.endsWith('.part')).length, 0, `leftover: ${leftovers}`);
   assert.equal(leftovers.filter((f) => f.startsWith('s02-')).length, 0, '失败镜头不应留下分段');
-  const ps = spawnSync('pgrep', ['-f', `ffmpeg.*${dir}`], { encoding: 'utf8' });
-  assert.equal(ps.stdout.trim(), '', '不应有 ffmpeg 还在为这个片子运行');
+  if (process.platform !== 'win32') {
+    // pgrep 在 Windows 不存在；进程清理由 close/kill 逻辑保证，win32 下靠 .part 检查覆盖
+    const ps = spawnSync('pgrep', ['-f', `ffmpeg.*${dir}`], { encoding: 'utf8' });
+    assert.equal(ps.stdout.trim(), '', '不应有 ffmpeg 还在为这个片子运行');
+  }
 
   // 修复镜头后重跑：s01 命中缓存，s02 重渲，全片成功
   fs.writeFileSync(path.join(dir, 'shots/s02.js'), SHOT("ctx.fillStyle='#1D4ED8';ctx.fillRect(5,5,10,10);"));

@@ -20,20 +20,33 @@ issue #203 落地 workers 自适应并行（镜头级）后，剩余瓶颈：并
 
 `renderShots` 内部把 todo 展开为 chunk 级队列：满足分割条件的镜头生成 K 个工作项 `{shot, hash, out, startFrame, frameCount, chunkIndex, chunkCount, chunkOut}`，worker 拉取执行；未分割镜头生成单项 `{startFrame:0, frameCount:shot.frames, chunkCount:1}`——**两条路径共用同一渲染函数**，零回归靠 chunkCount=1 等价性保证。
 
-### 分割策略
+### 分割策略（任务 1 实测修订）
 
-- 仅 `workers>1` 且 `shot.frames ≥ SPLIT_MIN_FRAMES` 时分割；workers=1 天然不分（串行无收益）；
-- `K = min(workers, ceil(shot.frames / TARGET_CHUNK_FRAMES))`，帧均分且 Σ=shot.frames 精确；
-- `SPLIT_MIN_FRAMES` 与 `TARGET_CHUNK_FRAMES` 由任务 1 实测 chunk 固定开销后推导（预估区间 80-150 帧 @proxy，native 类比放大）；
-- chunk 文件放 workDir（`out + '.chunk' + i + '.part'`），组装成功后删除。
+实测（`tools/probe-shot-chunk-overhead.mjs`，hanjiang proxy 串行，180f 固定帧数扫描）：
+
+- 每镜固定开销 H：WebCodecs **≈86ms**、JPEG **≈236ms**（page open+字体+镜头加载+编码器 init/收尾）；
+- 每帧成本 F：WebCodecs **≈10.2ms**、JPEG **≈13.8ms**（proxy ink-wash）；
+- 镜内 concat：K≤6 仅 **≈80–90ms**（concat demuxer -c copy，与段大小弱相关）。
+
+H 比预期小一个数量级——分割开销主要来自并发 page 的内存（受 workers 上限约束）而非墙钟。策略：
+
+- 仅 `workers>1` 且 `shot.frames > CHUNK_TARGET_FRAMES` 时分割；
+- `CHUNK_TARGET_FRAMES = max(45, round(4 × job.fps))`、`MIN_CHUNK_FRAMES = max(30, round(2 × job.fps))`（目标约 4 秒、下限约 2 秒内容，proxy15→60/30f、native30→120/60f）；
+- `K = min(ceil(shot.frames / CHUNK_TARGET_FRAMES), workers, floor(shot.frames / MIN_CHUNK_FRAMES))`，帧均分且 Σ=shot.frames 精确；
+- 效果：单镜 360f@proxy workers=3 → K=3，每 chunk ≈1.3s vs 串行 4.8s（渲染段），理论 wall ≈ H+F·120+C ≈ 1.4s；
+- chunk 文件放 workDir（`out + '.chunk' + i`），组装成功后删除；
+- `WKA_SHOT_SPLIT=0` 一键关闭分割（排障/对照用），默认开启。
 
 ### 镜内组装
 
 chunk 完成登记进共享 Map；某 shot 全部 chunk 完成时，由**完成最后一个 chunk 的那个 worker** 执行 `concatVideo(chunks → shot .part)` → rename `out` → `onDone`。JS 单线程下 `size===chunkCount && !assembling` 检查天然原子。abort 时清理所有未完成 chunk 的 `.part`。
 
-### 回退兼容
+### 编码器与时间戳细节
 
-WC lenient 中途失败：chunk 级抛错 → 该 shot 标记 retried、`wc.disabled`，**该 shot 所有未完成 chunk** 以 JPEG 重试（已完成 chunk 保留——其产物是合法 mp4 且像素一致，混合编码分段 concat 已是既有能力：fallback 发生在镜头粒度时同理）。strict 模式照旧直接失败。
+- 每 chunk 独立 page + 编码器实例；**渲染用绝对帧号** `i∈[start,start+count)`（t、frame/rng 种子不变），**编码器时间戳用 chunk 内局部序号 j**（setts 反正按 demuxer 序号重建）；
+- WC `keyFrame = (j===0) || (i % keyint === 0)`——chunk 首帧强制 IDR（concat -c copy 要求每段以关键帧起），其余对齐原 keyint 节奏；JPEG/x264 全新编码器自然 IDR 开头；
+- **像素判据修订**：chunk 边界处编码器状态（参考帧/GOP 对齐/码控）与整段编码不同，解码像素**不保证逐比特一致**——验收改为「分割 vs 不分割解码像素 PSNR/最大差在编码损失容差内」（任务 2 实测定阈值），而非 #203 的逐比特判据；
+- WC lenient 中途失败：chunk 级抛错 → 该 shot 标记 retried、`wc.disabled`，**该 shot 所有未完成 chunk** 以 JPEG 重试，已完成 WC chunk 保留——WC(openh264) 与 JPEG(x264) 同为 avc1，concat -c copy 混流即现状 fallback 的既有能力。
 
 ### 观测
 
@@ -42,7 +55,7 @@ frameProfile 按 chunk 记录（shotId+chunkIndex），汇总时聚合回 shot �
 ## 验收标准
 
 1. 任务 1 数据：chunk 固定开销实测值 + 阈值推导过程记录；
-2. 解码像素跨分割/不分割逐比特一致（复用 #203 判据）；
+2. 解码像素跨分割/不分割在编码损失容差内一致（PSNR/最大差阈值任务 2 实测标定，替代 #203 逐比特判据——chunk 边界编码器状态不同，逐比特不成立）；
 3. 分割 shot 的 `assertVideo(fps, frames)` 通过、concat 后总时间轴通过；
 4. 梯子实测：长镜头片 workers 收益显著优于镜级并行（目标 ≥1.3× 追加收益或长尾消除）；
 5. 缓存语义零变化：shot 级 cache.store/lookup 路径不动，二次渲染全命中；
